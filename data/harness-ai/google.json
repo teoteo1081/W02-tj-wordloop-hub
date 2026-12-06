@@ -1,0 +1,1608 @@
+[
+  {
+    "id": "google-prompt-design",
+    "module": 2,
+    "title": "Prompt design strategies",
+    "titleVi": "Các chiến lược thiết kế prompt",
+    "publisher": "Google AI for Developers",
+    "author": null,
+    "date": null,
+    "url": "https://aistudio.google.com/docs/prompting-strategies",
+    "verified": "2026-12-06",
+    "difficulty": "Cơ bản",
+    "topics": [
+      "Prompt engineering",
+      "Context engineering",
+      "Few-shot prompting",
+      "Prompt chaining",
+      "Structured output"
+    ],
+    "excerptHeading": "Prompt design strategies",
+    "excerpt": "Prompt engineering is iterative.",
+    "notes": {
+      "problem": "Prompt mơ hồ dễ cho kết quả nghe hợp lý nhưng thiếu định dạng, ràng buộc hoặc bối cảnh của nghiệp vụ.",
+      "why": "Hướng dẫn của Google nhấn mạnh rằng cách diễn đạt, ví dụ và dữ kiện đầu vào đều tác động đến phản hồi. Với phân tích dữ liệu, kết quả có cấu trúc còn giúp tự động hóa bước kiểm tra.",
+      "mechanism": "Google mô tả cách cho chỉ dẫn cụ thể, cung cấp ngữ cảnh, bổ sung ví dụ few-shot và nối nhiều prompt. Với JSON phức tạp, tài liệu hướng đến tính năng structured output của Gemini API.",
+      "tradeoffs": "Diễn giải của AI. Thêm ví dụ có thể cải thiện sự nhất quán, đồng thời làm prompt dài hơn và khiến mô hình bám vào các mẫu quá hẹp. Nhiều bước giúp khoanh vùng lỗi, đồng thời làm tăng độ trễ.",
+      "apply": "Diễn giải của AI. Áp dụng khi yêu cầu phân loại phản hồi khảo sát có quy tắc nghiệp vụ và có vài mẫu đại diện.",
+      "avoid": "Diễn giải của AI. Tránh dùng câu lệnh tự nhiên làm cơ chế duy nhất cho ràng buộc bắt buộc. Với dữ liệu cho máy đọc, kiểm tra schema và kiểm tra nghiệp vụ ở bước xử lý."
+    },
+    "practice": "Dùng 12 yêu cầu hỗ trợ giả lập. Viết một prompt phân loại với ba nhãn, ba ví dụ có định dạng đồng nhất và một trường đánh dấu thiếu dữ kiện. Chạy thêm bản zero-shot trên cùng tập, đo số dòng đúng nhãn và số phản hồi sai cấu trúc. Giữ riêng một vài dòng chưa từng dùng làm ví dụ.",
+    "questions": [
+      {
+        "en": "What does a few-shot prompt provide?",
+        "vi": "Prompt few-shot cung cấp gì?",
+        "answerEn": "It provides a small set of examples that show the expected task behavior or response format.",
+        "answerVi": "Nó cung cấp một số ít ví dụ minh họa cách làm hoặc định dạng phản hồi mong đợi."
+      },
+      {
+        "en": "How do instructions and contextual information differ?",
+        "vi": "Chỉ dẫn và thông tin ngữ cảnh khác nhau thế nào?",
+        "answerEn": "Instructions describe the action and constraints. Context supplies the facts or reference material the action needs.",
+        "answerVi": "Chỉ dẫn nêu hành động và ràng buộc. Ngữ cảnh đưa dữ kiện hoặc tài liệu mà hành động cần dựa vào."
+      },
+      {
+        "en": "How would you improve a prompt that mislabels refund requests?",
+        "vi": "Bạn sẽ cải thiện prompt hay gắn nhầm nhãn cho yêu cầu hoàn tiền ra sao?",
+        "answerEn": "I would define each label, add contrasting boundary examples, and measure performance on held-out requests.",
+        "answerVi": "Tôi sẽ định nghĩa mỗi nhãn, thêm ví dụ ở ranh giới giữa các nhãn rồi đo trên yêu cầu giữ riêng."
+      },
+      {
+        "en": "Why might adding ten similar examples lower quality?",
+        "vi": "Vì sao thêm mười ví dụ giống nhau có thể làm giảm chất lượng?",
+        "answerEn": "They can consume context and bias the model toward a narrow pattern. I would compare diverse examples on a separate evaluation set.",
+        "answerVi": "Chúng có thể chiếm ngữ cảnh và khiến mô hình thiên về một mẫu hẹp. Tôi sẽ thử các ví dụ đa dạng trên một bộ đánh giá riêng."
+      }
+    ],
+    "vocabulary": [
+      {
+        "term": "prompt engineering",
+        "meaning": "kỹ thuật thiết kế prompt",
+        "pos": "cụm danh từ",
+        "context": "Thử và điều chỉnh yêu cầu gửi đến mô hình dựa trên phản hồi quan sát được.",
+        "example": "Prompt engineering improved label consistency across the ticket dataset.",
+        "reference": "Prompt design strategies",
+        "category": "Thuật ngữ",
+        "definitionEn": "Iterative design of requests to improve a model's responses."
+      },
+      {
+        "term": "elicit",
+        "meaning": "gợi ra, thu được",
+        "pos": "động từ",
+        "context": "Dùng cách đặt yêu cầu để nhận được kiểu phản hồi mong muốn.",
+        "example": "This question elicits a reason for each classification.",
+        "reference": "Prompt design strategies",
+        "category": "Từ vựng học thuật",
+        "definitionEn": "To draw out a desired model response through a request."
+      },
+      {
+        "term": "completion input",
+        "meaning": "đầu vào cần hoàn tất",
+        "pos": "cụm danh từ",
+        "context": "Phần văn bản chưa hoàn chỉnh để mô hình tiếp tục theo mẫu.",
+        "example": "The completion input ends with the next section heading.",
+        "reference": "Input",
+        "category": "Thuật ngữ",
+        "definitionEn": "An unfinished input that the model is asked to continue."
+      },
+      {
+        "term": "response prefix",
+        "meaning": "tiền tố phản hồi",
+        "pos": "cụm danh từ",
+        "context": "Đoạn mở đầu cung cấp mẫu mà mô hình tiếp tục.",
+        "example": "A response prefix helps the model start in the expected format.",
+        "reference": "Partial input completion",
+        "category": "Thuật ngữ",
+        "definitionEn": "Opening response text that establishes a pattern for the model to continue."
+      },
+      {
+        "term": "structured output",
+        "meaning": "đầu ra có cấu trúc",
+        "pos": "cụm danh từ",
+        "context": "Phản hồi tuân theo một cấu trúc khai báo cho ứng dụng xử lý.",
+        "example": "We request structured output before importing the results.",
+        "reference": "Partial input completion",
+        "category": "Thuật ngữ",
+        "definitionEn": "A model response produced in a declared machine-readable structure."
+      },
+      {
+        "term": "zero-shot prompt",
+        "meaning": "prompt không kèm ví dụ",
+        "pos": "cụm danh từ",
+        "context": "Yêu cầu nhiệm vụ mà không đưa mẫu đầu vào và đầu ra.",
+        "example": "We used a zero-shot prompt as the first baseline.",
+        "reference": "Zero-shot vs few-shot prompts",
+        "category": "Thuật ngữ",
+        "definitionEn": "A request that contains no worked examples."
+      },
+      {
+        "term": "few-shot prompt",
+        "meaning": "prompt kèm một số ít ví dụ",
+        "pos": "cụm danh từ",
+        "context": "Yêu cầu có ví dụ minh họa cách xử lý hoặc dạng kết quả.",
+        "example": "The few-shot prompt includes a borderline refund request.",
+        "reference": "Zero-shot vs few-shot prompts",
+        "category": "Thuật ngữ",
+        "definitionEn": "A request that includes a small number of worked examples."
+      },
+      {
+        "term": "pick up on patterns",
+        "meaning": "nhận ra các mẫu",
+        "pos": "cụm động từ",
+        "context": "Mô hình nhận dạng quy luật trong các ví dụ để áp dụng khi sinh phản hồi.",
+        "example": "The model picked up on patterns in the severity labels.",
+        "reference": "Optimal number of examples",
+        "category": "Cụm động từ",
+        "definitionEn": "To recognize recurring features in examples."
+      },
+      {
+        "term": "overfit",
+        "meaning": "quá khớp",
+        "pos": "động từ",
+        "context": "Trong hướng dẫn này, mô hình bám quá sát các ví dụ trong prompt.",
+        "example": "Repeated examples may cause the response to overfit the template.",
+        "reference": "Optimal number of examples",
+        "category": "Thuật ngữ",
+        "definitionEn": "To follow the supplied examples too narrowly to handle new inputs well."
+      },
+      {
+        "term": "consistent formatting",
+        "meaning": "định dạng nhất quán",
+        "pos": "cụm danh từ",
+        "context": "Giữ cách trình bày ví dụ giống nhau để mô hình học đúng mẫu.",
+        "example": "Consistent formatting made the category examples easier to follow.",
+        "reference": "Consistent formatting",
+        "category": "Cụm từ",
+        "definitionEn": "The use of the same structure across examples or responses."
+      },
+      {
+        "term": "chain prompts",
+        "meaning": "nối tiếp các prompt",
+        "pos": "cụm động từ",
+        "context": "Dùng đầu ra của bước này làm đầu vào của bước kế tiếp.",
+        "example": "We chain prompts to extract requirements before classifying them.",
+        "reference": "Break down prompts into components",
+        "category": "Cụm động từ",
+        "definitionEn": "To make one prompt's output the next prompt's input."
+      },
+      {
+        "term": "aggregate responses",
+        "meaning": "tổng hợp các phản hồi",
+        "pos": "cụm động từ",
+        "context": "Kết hợp đầu ra từ những tác vụ xử lý song song.",
+        "example": "We aggregate responses after each region completes its analysis.",
+        "reference": "Break down prompts into components",
+        "category": "Cụm động từ",
+        "definitionEn": "To combine outputs from separate tasks."
+      }
+    ]
+  },
+  {
+    "id": "google-antigravity-rules",
+    "module": 2,
+    "title": "Rules",
+    "titleVi": "Quy tắc",
+    "publisher": "Google Antigravity Docs",
+    "author": null,
+    "date": null,
+    "url": "https://antigravity.google/docs/rules/",
+    "verified": "2026-12-06",
+    "difficulty": "Trung cấp",
+    "topics": [
+      "AGENTS.md",
+      "Rules and invariants",
+      "Repository engineering",
+      "Prompt engineering",
+      "Progressive disclosure"
+    ],
+    "excerptHeading": "Rules",
+    "excerpt": "Rules are persistent instructions, coding standards, and architectural constraints that shape how Antigravity behaves in your codebase.",
+    "notes": {
+      "problem": "Tiêu chuẩn dự án dễ bị bỏ sót nếu mỗi phiên đều phải nhắc lại bằng chat.",
+      "why": "Google Antigravity mô tả quy tắc lưu trên hệ thống tệp để agent tiếp nhận chỉ dẫn bền vững theo phạm vi. Các quy tắc được tìm thấy có thể cộng dồn, nên chuẩn toàn cục và chuẩn dự án cần tương thích.",
+      "mechanism": "Antigravity tìm tệp như AGENTS.md và .agents/rules/*.md trong phạm vi được mô tả. Các tệp mô-đun dùng YAML frontmatter để khai báo khi nào tải, chẳng hạn always_on, model_decision hay glob. Các giao diện có khác biệt về hỗ trợ.",
+      "tradeoffs": "Diễn giải của AI. Luôn tải giúp giữ các bất biến trước mắt mô hình, đồng thời làm tăng chi phí ngữ cảnh. Kích hoạt theo điều kiện tiết kiệm token, đồng thời tạo nguy cơ mô tả chưa đủ rõ để quy tắc được đọc.",
+      "apply": "Diễn giải của AI. Đặt ràng buộc xuyên suốt repository ở nơi dễ tìm. Đặt quy ước chi tiết cho SQL hoặc báo cáo ở phạm vi thích hợp.",
+      "avoid": "Diễn giải của AI. Tránh dùng quy tắc văn bản như lớp kiểm soát quyền duy nhất. Dùng kiểm tra tự động hoặc quyền thực thi cho những ràng buộc cần được cưỡng chế."
+    },
+    "practice": "Soạn một AGENTS.md mẫu cho repo báo cáo. Quy định dữ liệu thô chỉ đọc và mọi KPI phải trỏ đến data dictionary. Tách hướng dẫn SQL theo mẫu *.sql. Yêu cầu Antigravity nêu quy tắc đang áp dụng cho hai nhiệm vụ giả lập, một sửa SQL và một sửa README, rồi so sánh kết quả.",
+    "questions": [
+      {
+        "en": "What is a persistent rule in Antigravity?",
+        "vi": "Quy tắc bền vững trong Antigravity là gì?",
+        "answerEn": "It is a filesystem-discovered instruction that applies across conversations within its configured scope.",
+        "answerVi": "Đó là chỉ dẫn được phát hiện từ hệ thống tệp và áp dụng qua nhiều phiên trong phạm vi được cấu hình."
+      },
+      {
+        "en": "How do always-on and model-decision rules differ?",
+        "vi": "Quy tắc always-on và model-decision khác nhau thế nào?",
+        "answerEn": "An always-on rule is normally included in full. A model-decision rule exposes brief metadata and loads its body when relevant.",
+        "answerVi": "Quy tắc always-on thường được nạp đầy đủ. Quy tắc model-decision hiển thị metadata ngắn rồi tải nội dung khi phù hợp."
+      },
+      {
+        "en": "Where would you record a rule to preserve raw source data?",
+        "vi": "Bạn đặt quy tắc bảo toàn dữ liệu thô ở đâu?",
+        "answerEn": "I would put the repository-wide invariant in AGENTS.md and enforce it with read-only access where practical.",
+        "answerVi": "Tôi sẽ ghi bất biến toàn repository vào AGENTS.md và áp dụng quyền chỉ đọc ở nơi phù hợp."
+      },
+      {
+        "en": "What could go wrong if global and workspace instructions conflict?",
+        "vi": "Điều gì có thể xảy ra nếu chỉ dẫn toàn cục và workspace mâu thuẫn?",
+        "answerEn": "Because discovered rules accumulate, conflicting guidance can yield inconsistent behavior. I would remove the ambiguity and test the affected scope.",
+        "answerVi": "Vì các quy tắc được phát hiện có thể cộng dồn, chỉ dẫn mâu thuẫn làm hành vi thiếu nhất quán. Tôi sẽ bỏ chỗ mơ hồ rồi kiểm tra lại phạm vi chịu ảnh hưởng."
+      }
+    ],
+    "vocabulary": [
+      {
+        "term": "persistent instructions",
+        "meaning": "chỉ dẫn bền vững",
+        "pos": "cụm danh từ",
+        "context": "Chỉ dẫn được lưu ngoài hội thoại và có thể nạp lại trong nhiều phiên.",
+        "example": "Persistent instructions tell each agent where approved KPI definitions live.",
+        "reference": "Rules",
+        "category": "Thuật ngữ",
+        "definitionEn": "Instructions stored for use across multiple conversations."
+      },
+      {
+        "term": "architectural constraints",
+        "meaning": "ràng buộc kiến trúc",
+        "pos": "cụm danh từ",
+        "context": "Giới hạn thiết kế mô tả những cấu trúc và tương tác repository cho phép.",
+        "example": "The workspace rules document the architectural constraints for shared SQL modules.",
+        "reference": "Rules",
+        "category": "Cụm từ",
+        "definitionEn": "Design limitations that govern how a codebase may be structured or changed."
+      },
+      {
+        "term": "invariant",
+        "meaning": "bất biến",
+        "pos": "danh từ",
+        "context": "Điều kiện phải luôn được giữ khi agent xử lý một nhóm tác vụ.",
+        "example": "An invariant requires raw source files to remain untouched.",
+        "reference": "Rules",
+        "category": "Thuật ngữ",
+        "definitionEn": "A condition that must hold across permitted operations."
+      },
+      {
+        "term": "workspace scope",
+        "meaning": "phạm vi workspace",
+        "pos": "cụm danh từ",
+        "context": "Khu vực dự án mà Antigravity dùng để phát hiện và áp dụng quy tắc.",
+        "example": "The workspace scope includes the reporting repository.",
+        "reference": "Where rules are stored",
+        "category": "Thuật ngữ",
+        "definitionEn": "The set of project folders governed by a configuration."
+      },
+      {
+        "term": "directory-scoped rules",
+        "meaning": "quy tắc theo phạm vi thư mục",
+        "pos": "cụm danh từ",
+        "context": "Quy tắc được tìm từ thư mục workspace và các thư mục cha theo cấu hình công cụ.",
+        "example": "Directory-scoped rules give the analysis workspace its own data conventions.",
+        "reference": "Directory-scoped rules",
+        "category": "Thuật ngữ",
+        "definitionEn": "Persistent instructions discovered within a folder-based scope."
+      },
+      {
+        "term": "YAML frontmatter",
+        "meaning": "khối metadata YAML đầu tệp",
+        "pos": "cụm danh từ",
+        "context": "Khối đầu tệp khai báo trigger và các tùy chọn của tệp quy tắc mô-đun.",
+        "example": "The YAML frontmatter sets the trigger for this rule.",
+        "reference": "YAML frontmatter and activation modes",
+        "category": "Thuật ngữ",
+        "definitionEn": "A YAML metadata block at the start of a document."
+      },
+      {
+        "term": "activation mode",
+        "meaning": "chế độ kích hoạt",
+        "pos": "cụm danh từ",
+        "context": "Cách xác định khi nội dung quy tắc được đưa vào ngữ cảnh.",
+        "example": "The activation mode controls whether this rule is loaded on demand.",
+        "reference": "Activation modes",
+        "category": "Thuật ngữ",
+        "definitionEn": "The setting that determines when a rule is loaded."
+      },
+      {
+        "term": "file glob pattern",
+        "meaning": "mẫu khớp đường dẫn tệp",
+        "pos": "cụm danh từ",
+        "context": "Mẫu có ký tự đại diện dùng để kích hoạt quy tắc khi thao tác trên tệp khớp.",
+        "example": "The file glob pattern targets SQL files across analysis folders.",
+        "reference": "Supported frontmatter keys",
+        "category": "Thuật ngữ",
+        "definitionEn": "A wildcard expression used to match paths."
+      },
+      {
+        "term": "progressive disclosure",
+        "meaning": "cung cấp thông tin theo từng lớp",
+        "pos": "cụm danh từ",
+        "context": "Nạp mô tả ngắn lúc đầu rồi đọc toàn văn quy tắc khi liên quan.",
+        "example": "Progressive disclosure keeps detailed SQL conventions outside unrelated turns.",
+        "reference": "Activation modes",
+        "category": "Thuật ngữ",
+        "definitionEn": "Providing initial metadata and loading details only when needed."
+      },
+      {
+        "term": "inline",
+        "meaning": "chèn trực tiếp",
+        "pos": "động từ",
+        "context": "Đưa nội dung tệp tham chiếu thẳng vào văn bản quy tắc trước khi đánh giá prompt.",
+        "example": "We inline one short definition to avoid an extra file lookup.",
+        "reference": "File includes",
+        "category": "Từ vựng kỹ thuật",
+        "definitionEn": "To insert one file's contents directly into another context."
+      },
+      {
+        "term": "token budget",
+        "meaning": "ngân sách token",
+        "pos": "cụm danh từ",
+        "context": "Hạn mức token dành cho quy tắc được tải vào ngữ cảnh.",
+        "example": "A short policy leaves more of the token budget for the report itself.",
+        "reference": "Size limits and token budgets",
+        "category": "Thuật ngữ",
+        "definitionEn": "A limit on the tokens available for a defined purpose."
+      },
+      {
+        "term": "AGENTS.md",
+        "meaning": "tệp hướng dẫn agent trong dự án",
+        "pos": "danh từ riêng",
+        "context": "Một tên tệp Markdown được Antigravity phát hiện trên các phạm vi tài liệu mô tả.",
+        "example": "AGENTS.md points analysts to the approved business glossary.",
+        "reference": "Directory-scoped rules",
+        "category": "Thuật ngữ",
+        "definitionEn": "A Markdown file used to provide project instructions to agents."
+      }
+    ]
+  },
+  {
+    "id": "google-antigravity-agent-skills",
+    "module": 3,
+    "title": "Agent skills",
+    "titleVi": "Skill dành cho agent",
+    "publisher": "Google Antigravity Docs",
+    "author": null,
+    "date": null,
+    "url": "https://antigravity.google/docs/skills/",
+    "verified": "2026-12-06",
+    "difficulty": "Trung cấp",
+    "topics": [
+      "Skills",
+      "Progressive disclosure",
+      "Token optimization",
+      "Repository engineering",
+      "Automation"
+    ],
+    "excerptHeading": "How the agent uses skills",
+    "excerpt": "Skills follow a progressive disclosure pattern:",
+    "notes": {
+      "problem": "Quy trình nhiều bước dễ bị bỏ sót khi sao chép vào từng prompt và tốn ngữ cảnh nếu luôn nạp toàn bộ.",
+      "why": "Google mô tả skill như một gói tái sử dụng có SKILL.md cùng tài liệu và script tùy chọn. Description giúp agent nhận diện lúc thích hợp để sử dụng.",
+      "mechanism": "Antigravity cung cấp tên và mô tả khi khám phá, tải chỉ dẫn đầy đủ khi kích hoạt rồi thực hiện quy trình. Tài liệu còn nêu giới hạn dung lượng đọc và ngân sách tùy chỉnh.",
+      "tradeoffs": "Diễn giải của AI. Skill nhỏ giúp dễ nhận diện, thử nghiệm và bảo trì. Tách quá nhiều skill trùng phạm vi có thể làm agent chọn sai và tăng chi phí tìm kiếm.",
+      "apply": "Diễn giải của AI. Áp dụng cho công việc lặp lại có đầu ra rõ, như kiểm tra cấu trúc tệp và đối chiếu số dòng trước khi nhập dữ liệu.",
+      "avoid": "Diễn giải của AI. Với điều kiện luôn phải giữ, dùng rule hoặc kiểm soát thực thi. Tránh gói nhiều nghiệp vụ độc lập vào một skill có mô tả chung chung."
+    },
+    "practice": "Thiết kế skill kiểm tra chất lượng CSV cho Antigravity, với SKILL.md nêu đầu vào, ba kiểm tra và định dạng báo cáo. Tạo một yêu cầu cần dùng skill và một yêu cầu đọc README nằm ngoài phạm vi. So sánh xem skill được kích hoạt ở tình huống nào và báo cáo có đúng số dòng hay không.",
+    "questions": [
+      {
+        "en": "What does progressive disclosure mean for skills?",
+        "vi": "Progressive disclosure có nghĩa gì đối với skill?",
+        "answerEn": "The agent discovers names and descriptions first and reads detailed instructions when a matching skill is activated.",
+        "answerVi": "Agent thấy tên và mô tả trước, rồi đọc chi tiết khi kích hoạt skill phù hợp."
+      },
+      {
+        "en": "How does a skill differ from a rule?",
+        "vi": "Skill và rule khác nhau thế nào?",
+        "answerEn": "A skill packages a reusable procedure. A rule expresses a standing constraint or instruction within its scope.",
+        "answerVi": "Skill đóng gói một quy trình tái sử dụng. Rule mô tả ràng buộc hay chỉ dẫn có hiệu lực trong phạm vi tương ứng."
+      },
+      {
+        "en": "How would you package a monthly CSV quality check?",
+        "vi": "Bạn sẽ đóng gói bước kiểm tra chất lượng CSV hằng tháng thế nào?",
+        "answerEn": "I would add a narrow description, describe the check sequence in SKILL.md, and store larger examples in a separate folder.",
+        "answerVi": "Tôi sẽ viết mô tả có phạm vi hẹp, nêu thứ tự kiểm tra trong SKILL.md và lưu ví dụ dài trong thư mục riêng."
+      },
+      {
+        "en": "How would you diagnose a skill that triggers on unrelated requests?",
+        "vi": "Bạn chẩn đoán skill kích hoạt cho yêu cầu không liên quan ra sao?",
+        "answerEn": "I would narrow its description, add a negative trigger, and test cases on both sides of the activation boundary.",
+        "answerVi": "Tôi sẽ thu hẹp mô tả, thêm điều kiện loại trừ và kiểm tra các ca ở cả hai phía của ranh giới kích hoạt."
+      }
+    ],
+    "vocabulary": [
+      {
+        "term": "agent skill",
+        "meaning": "skill dành cho agent",
+        "pos": "cụm danh từ",
+        "context": "Gói quy trình tái sử dụng gồm SKILL.md và tài liệu tùy chọn.",
+        "example": "The agent skill checks incoming sales data before analysis.",
+        "reference": "Agent skills",
+        "category": "Thuật ngữ",
+        "definitionEn": "A reusable package of instructions and optional resources for an agent task."
+      },
+      {
+        "term": "open standard",
+        "meaning": "tiêu chuẩn mở",
+        "pos": "cụm danh từ",
+        "context": "Đặc tả được công khai để nhiều công cụ có thể triển khai định dạng skill.",
+        "example": "An open standard makes the skill easier to move between tools.",
+        "reference": "Agent skills",
+        "category": "Thuật ngữ",
+        "definitionEn": "A publicly documented specification other tools can implement."
+      },
+      {
+        "term": "directory bundle",
+        "meaning": "gói dưới dạng thư mục",
+        "pos": "cụm danh từ",
+        "context": "Thư mục chứa tệp hướng dẫn và các tài nguyên đi kèm của skill.",
+        "example": "The directory bundle contains a checklist and sample CSV data.",
+        "reference": "Anatomy of a skill",
+        "category": "Thuật ngữ",
+        "definitionEn": "A folder containing a skill's main file and related resources."
+      },
+      {
+        "term": "manifest",
+        "meaning": "tệp khai báo metadata",
+        "pos": "danh từ",
+        "context": "Tệp mô tả skill, trong trường hợp này là SKILL.md.",
+        "example": "The manifest explains when the reconciliation skill applies.",
+        "reference": "Manifest format (SKILL.md)",
+        "category": "Thuật ngữ",
+        "definitionEn": "A file declaring the metadata and instructions for a package."
+      },
+      {
+        "term": "backward compatibility",
+        "meaning": "tương thích ngược",
+        "pos": "cụm danh từ",
+        "context": "Khả năng tiếp tục nhận diện định dạng hoặc đường dẫn cũ.",
+        "example": "Backward compatibility lets existing projects retain their old skill path during migration.",
+        "reference": "What are skills?",
+        "category": "Thuật ngữ",
+        "definitionEn": "Continued support for older paths, formats, or behavior."
+      },
+      {
+        "term": "progressive disclosure",
+        "meaning": "cung cấp thông tin theo từng lớp",
+        "pos": "cụm danh từ",
+        "context": "Agent đọc tên và mô tả trước, rồi đọc chỉ dẫn khi skill phù hợp.",
+        "example": "Progressive disclosure saves room for the data being analyzed.",
+        "reference": "How the agent uses skills",
+        "category": "Thuật ngữ",
+        "definitionEn": "Providing initial metadata and loading details only when needed."
+      },
+      {
+        "term": "discovery",
+        "meaning": "khám phá",
+        "pos": "danh từ",
+        "context": "Giai đoạn agent nhận danh sách các skill sẵn có và mô tả của chúng.",
+        "example": "During discovery, the agent sees the names of the available skills.",
+        "reference": "How the agent uses skills",
+        "category": "Thuật ngữ",
+        "definitionEn": "The stage when the agent learns which skills are available."
+      },
+      {
+        "term": "activation",
+        "meaning": "kích hoạt",
+        "pos": "danh từ",
+        "context": "Giai đoạn agent đọc SKILL.md sau khi xác định skill phù hợp.",
+        "example": "Activation loads the detailed reconciliation instructions.",
+        "reference": "How the agent uses skills",
+        "category": "Thuật ngữ",
+        "definitionEn": "The stage when the agent loads the details of a relevant skill."
+      },
+      {
+        "term": "token budget",
+        "meaning": "ngân sách token",
+        "pos": "cụm danh từ",
+        "context": "Hạn mức tài nguyên ngữ cảnh cho metadata và các tùy chỉnh.",
+        "example": "Short descriptions make better use of the shared token budget.",
+        "reference": "Size limits and token budgets",
+        "category": "Thuật ngữ",
+        "definitionEn": "A limit on the tokens available for a defined purpose."
+      },
+      {
+        "term": "negative trigger",
+        "meaning": "điều kiện loại trừ kích hoạt",
+        "pos": "cụm danh từ",
+        "context": "Mô tả tình huống gần giống nhưng nằm ngoài phạm vi skill.",
+        "example": "A negative trigger prevents the revenue skill from handling refund reviews.",
+        "reference": "Add negative triggers",
+        "category": "Thuật ngữ",
+        "definitionEn": "A documented condition that rules out activation."
+      },
+      {
+        "term": "black box",
+        "meaning": "hộp đen",
+        "pos": "cụm danh từ",
+        "context": "Script được sử dụng qua giao diện và trợ giúp của nó mà không phải nạp toàn bộ triển khai.",
+        "example": "Treat the CSV validator as a black box with documented inputs.",
+        "reference": "Use scripts as black boxes",
+        "category": "Thuật ngữ",
+        "definitionEn": "A component used through its interface without examining its internals."
+      },
+      {
+        "term": "decision tree",
+        "meaning": "cây quyết định",
+        "pos": "cụm danh từ",
+        "context": "Các nhánh quyết định giúp agent chọn bước trong quy trình có điều kiện.",
+        "example": "The decision tree tells the agent which validation checks to run.",
+        "reference": "Include decision trees",
+        "category": "Thuật ngữ",
+        "definitionEn": "A branching set of conditions used to choose the next step."
+      }
+    ]
+  },
+  {
+    "id": "google-antigravity-reviewing-artifacts",
+    "module": 3,
+    "title": "Reviewing artifacts",
+    "titleVi": "Rà soát artifact",
+    "publisher": "Google Antigravity Docs",
+    "author": null,
+    "date": null,
+    "url": "https://antigravity.google/docs/cli/artifacts/",
+    "verified": "2026-12-06",
+    "difficulty": "Trung cấp",
+    "topics": [
+      "Artifacts and evidence",
+      "Human-in-the-loop",
+      "Feedback loops",
+      "Implementation plans",
+      "Acceptance criteria"
+    ],
+    "excerptHeading": "Collaboration and co-steering",
+    "excerpt": "Instead, you review high-level deliverables at key milestones.",
+    "notes": {
+      "problem": "Khi agent thực hiện tác vụ dài, việc theo dõi từng thao tác gây tốn công và vẫn có thể bỏ sót phương án sai.",
+      "why": "Google mô tả artifact như đầu ra có cấu trúc để người dùng xem tiến độ, đề xuất thay đổi và kết quả. Tùy cấu hình, agent có thể tạm dừng tại mốc để người dùng xem và góp ý.",
+      "mechanism": "Antigravity CLI cho người dùng chọn và xem artifact, đọc đề xuất hay diff, để lại nhận xét theo dòng và phản hồi phê duyệt hoặc từ chối.",
+      "tradeoffs": "Diễn giải của AI. Review theo mốc tiết kiệm thời gian theo dõi, nhưng mốc đặt quá muộn làm tăng chi phí sửa. Artifact dễ đọc nên đi kèm bằng chứng trực tiếp như diff, kết quả kiểm thử hay số liệu đối chiếu.",
+      "apply": "Diễn giải của AI. Dùng khi đổi công thức KPI, thay đổi quy trình nhập dữ liệu hoặc chuẩn bị một bản phát hành cần chốt phạm vi.",
+      "avoid": "Diễn giải của AI. Tránh yêu cầu phê duyệt mọi thao tác có thể đảo ngược. Đặt mốc ở nơi có quyết định nghiệp vụ hoặc tác động đáng kể."
+    },
+    "practice": "Yêu cầu Antigravity CLI đề xuất thay đổi bộ lọc doanh thu bằng implementation plan. Góp ý ở dòng định nghĩa doanh thu thuần, rồi yêu cầu artifact bằng chứng gồm dữ liệu mẫu, giá trị kỳ vọng và thực tế. Tự đối chiếu trước khi phê duyệt chỉnh sửa.",
+    "questions": [
+      {
+        "en": "What is an artifact in the Antigravity CLI review flow?",
+        "vi": "Artifact trong quy trình review của Antigravity CLI là gì?",
+        "answerEn": "It is a structured deliverable, such as a plan, diff, diagram, or visual asset that the user can inspect.",
+        "answerVi": "Đó là đầu ra có cấu trúc, như kế hoạch, diff, sơ đồ hoặc nội dung đa phương tiện mà người dùng có thể xem."
+      },
+      {
+        "en": "How does an implementation plan differ from verification evidence?",
+        "vi": "Kế hoạch triển khai khác bằng chứng xác minh thế nào?",
+        "answerEn": "The plan describes intended work and checks. Evidence records what was actually observed when those checks ran.",
+        "answerVi": "Kế hoạch mô tả việc dự kiến và cách kiểm tra. Bằng chứng ghi kết quả thực sự quan sát được khi chạy kiểm tra."
+      },
+      {
+        "en": "What would you request before approving a KPI change?",
+        "vi": "Bạn sẽ yêu cầu gì trước khi phê duyệt thay đổi KPI?",
+        "answerEn": "I would ask for a formula diff, an approved definition, and expected and observed values on a small dataset.",
+        "answerVi": "Tôi sẽ yêu cầu diff công thức, định nghĩa đã được duyệt và giá trị kỳ vọng lẫn thực tế trên tập dữ liệu nhỏ."
+      },
+      {
+        "en": "What does an attractive screenshot fail to establish by itself?",
+        "vi": "Một ảnh chụp giao diện đẹp chưa chứng minh được điều gì?",
+        "answerEn": "It does not establish formula correctness or rule coverage. I would reproduce the calculation on documented edge cases.",
+        "answerVi": "Nó chưa chứng minh công thức đúng hay quy tắc đã được kiểm tra đầy đủ. Tôi sẽ tính lại trên các ca biên đã ghi rõ."
+      }
+    ],
+    "vocabulary": [
+      {
+        "term": "artifact",
+        "meaning": "hiện vật đầu ra",
+        "pos": "danh từ",
+        "context": "Đầu ra có cấu trúc để người dùng xem và góp ý khi agent thực hiện tác vụ.",
+        "example": "The implementation plan is the first artifact to review.",
+        "reference": "Collaboration and co-steering",
+        "category": "Thuật ngữ",
+        "definitionEn": "An inspectable work product created or modified by an agent."
+      },
+      {
+        "term": "structured deliverable",
+        "meaning": "đầu ra bàn giao có cấu trúc",
+        "pos": "cụm danh từ",
+        "context": "Đầu ra được tổ chức để người nhận có thể kiểm tra và dùng tiếp.",
+        "example": "The reconciliation workbook is a structured deliverable with explicit checks.",
+        "reference": "Collaboration and co-steering",
+        "category": "Cụm từ",
+        "definitionEn": "A work product organized for review or further use."
+      },
+      {
+        "term": "implementation plan",
+        "meaning": "kế hoạch triển khai",
+        "pos": "cụm danh từ",
+        "context": "Artifact trình bày cách agent dự định thực hiện một thay đổi.",
+        "example": "The implementation plan defines the data mapping before any edits.",
+        "reference": "Collaboration and co-steering",
+        "category": "Thuật ngữ",
+        "definitionEn": "A document describing how a proposed change will be performed."
+      },
+      {
+        "term": "code diff",
+        "meaning": "bản chênh lệch mã",
+        "pos": "cụm danh từ",
+        "context": "Biểu diễn các dòng thêm, bỏ hoặc sửa để người review hiểu thay đổi.",
+        "example": "The code diff shows where the new date filter was added.",
+        "reference": "Collaboration and co-steering",
+        "category": "Thuật ngữ",
+        "definitionEn": "A representation of added, removed, or changed code lines."
+      },
+      {
+        "term": "asynchronous collaboration",
+        "meaning": "phối hợp không đồng thời",
+        "pos": "cụm danh từ",
+        "context": "Người dùng review đầu ra tại mốc mà không cần theo dõi liên tục từng công cụ.",
+        "example": "Artifacts support asynchronous collaboration across time zones.",
+        "reference": "Collaboration and co-steering",
+        "category": "Cụm từ",
+        "definitionEn": "Working together by reviewing outputs at different times."
+      },
+      {
+        "term": "milestone",
+        "meaning": "mốc công việc",
+        "pos": "danh từ",
+        "context": "Điểm trung gian thích hợp để xem đầu ra và phản hồi.",
+        "example": "Schema approval is the first milestone in this project.",
+        "reference": "Collaboration and co-steering",
+        "category": "Từ vựng công việc",
+        "definitionEn": "A significant point at which progress or decisions are reviewed."
+      },
+      {
+        "term": "go off-course",
+        "meaning": "đi chệch hướng",
+        "pos": "cụm động từ",
+        "context": "Agent theo đuổi cách làm khác mục tiêu hoặc ràng buộc đã thống nhất.",
+        "example": "The agent went off-course when it used the wrong KPI definition.",
+        "reference": "Collaboration and co-steering",
+        "category": "Cụm động từ",
+        "definitionEn": "To depart from the intended goal or constraints."
+      },
+      {
+        "term": "co-steering",
+        "meaning": "cùng điều chỉnh hướng thực hiện",
+        "pos": "danh động từ",
+        "context": "Người dùng dùng phản hồi tại mốc để đổi hướng công việc của agent.",
+        "example": "Line comments support co-steering when the plan needs a correction.",
+        "reference": "Collaboration and co-steering",
+        "category": "Thuật ngữ",
+        "definitionEn": "Collaboratively redirecting an agent through timely feedback."
+      },
+      {
+        "term": "TUI",
+        "meaning": "giao diện người dùng dạng văn bản",
+        "pos": "chữ viết tắt",
+        "context": "Giao diện trong terminal dùng để chọn, xem và phản hồi về artifact.",
+        "example": "The TUI opens the proposal in a dedicated panel.",
+        "reference": "Collaboration and co-steering",
+        "category": "Chữ viết tắt",
+        "definitionEn": "A text user interface operated in a terminal."
+      },
+      {
+        "term": "syntax highlighting",
+        "meaning": "tô màu cú pháp",
+        "pos": "cụm danh từ",
+        "context": "Hiển thị thành phần cú pháp bằng định dạng trực quan để đọc mã dễ hơn.",
+        "example": "Syntax highlighting helps me spot the changed SQL predicate.",
+        "reference": "Collaboration and co-steering",
+        "category": "Thuật ngữ",
+        "definitionEn": "Visual formatting that distinguishes elements of a programming language."
+      },
+      {
+        "term": "inline commenting",
+        "meaning": "nhận xét ngay tại dòng",
+        "pos": "cụm danh từ",
+        "context": "Gắn góp ý vào vị trí liên quan trong diff hay tài liệu được review.",
+        "example": "Inline commenting keeps the review attached to the changed formula.",
+        "reference": "Collaboration and co-steering",
+        "category": "Thuật ngữ",
+        "definitionEn": "Adding feedback directly at the relevant line or position."
+      }
+    ]
+  },
+  {
+    "id": "google-adk-multi-agent-patterns",
+    "module": 4,
+    "title": "Developer’s guide to multi-agent patterns in ADK",
+    "titleVi": "Hướng dẫn cho nhà phát triển về các mẫu đa agent trong ADK",
+    "publisher": "Google Developers Blog",
+    "author": "Shubham Saboo",
+    "date": "2025-12-16",
+    "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+    "verified": "2026-12-06",
+    "difficulty": "Trung cấp",
+    "topics": [
+      "Multi-agent architecture",
+      "Orchestration",
+      "Delegation",
+      "Parallel and sequential workflows",
+      "Handoff",
+      "Human-in-the-loop",
+      "Feedback loops"
+    ],
+    "excerptHeading": "Developer’s guide to multi-agent patterns in ADK",
+    "excerpt": "Reliability comes from decentralization and specialization.",
+    "notes": {
+      "problem": "Một agent chịu quá nhiều nhiệm vụ có thể khó duy trì chỉ dẫn và khó tìm ra thành phần gây lỗi.",
+      "why": "Bài viết minh họa tám cách phối hợp agent dựa vào quan hệ phụ thuộc, cách chuyển quyền xử lý và yêu cầu giám sát con người.",
+      "mechanism": "Các thao tác phụ thuộc nhau có thể nối tuần tự bằng trạng thái phiên, còn việc độc lập có thể phân nhánh song song rồi tổng hợp. ADK cho phép agent cha gọi agent con qua AgentTool, và vòng generator–critic có thể dùng tiêu chí đạt để dừng.",
+      "tradeoffs": "Diễn giải của AI. Tách agent giúp cô lập vai trò và kiểm tra từng đầu ra, nhưng tăng chi phí phối hợp, token và độ khó khi ghi trạng thái chung. Thời gian song song còn phụ thuộc nhánh chậm nhất và thời gian tổng hợp.",
+      "apply": "Diễn giải của AI. Chỉ chạy song song các phân tích có thể đọc cùng bộ dữ liệu mà không phụ thuộc kết quả của nhau. Sau đó cho bước tổng hợp phát hiện các kết luận mâu thuẫn.",
+      "avoid": "Diễn giải của AI. Với việc một phép tính hay một script đã xử lý ổn định, tách thành nhiều agent làm tăng chi phí vận hành. Giữ người duyệt cho quyết định rủi ro cao."
+    },
+    "practice": "Phác họa workflow báo cáo churn. Một bước tuần tự kiểm tra dữ liệu đầu vào. Ba worker độc lập phân tích theo nhóm khách hàng, khu vực và gói dịch vụ, mỗi worker ghi một khóa kết quả riêng. Agent tổng hợp kiểm tra cùng kỳ dữ liệu và cùng mẫu số, sau đó để TJ duyệt trước khi sử dụng báo cáo.",
+    "questions": [
+      {
+        "en": "How does a fan-out/gather pattern organize work?",
+        "vi": "Mẫu fan-out/gather tổ chức công việc thế nào?",
+        "answerEn": "It starts independent workers concurrently and gathers their outputs into a combined result.",
+        "answerVi": "Nó chạy các worker độc lập đồng thời rồi gom đầu ra thành kết quả chung."
+      },
+      {
+        "en": "When would you choose routing over hierarchical delegation?",
+        "vi": "Khi nào bạn chọn định tuyến thay cho ủy quyền phân cấp?",
+        "answerEn": "Routing hands the request to the relevant specialist. Hierarchical delegation lets a parent assign a subtask and continue using the result.",
+        "answerVi": "Định tuyến chuyển yêu cầu cho chuyên gia phù hợp. Ủy quyền phân cấp cho phép agent cha giao một việc con và dùng kết quả để tiếp tục."
+      },
+      {
+        "en": "How would you prevent workers from overwriting each other’s analyses?",
+        "vi": "Bạn sẽ tránh worker ghi đè kết quả của nhau thế nào?",
+        "answerEn": "I would assign each worker a unique output key and let a separate synthesis step read those keys after the workers finish.",
+        "answerVi": "Tôi sẽ cấp khóa đầu ra riêng cho mỗi worker rồi để bước tổng hợp đọc các khóa sau khi worker hoàn tất."
+      },
+      {
+        "en": "What failure might a generator–critic loop hide?",
+        "vi": "Vòng generator–critic có thể che khuất lỗi nào?",
+        "answerEn": "The critic may share the generator's misconception. I would add an independent calculation or reference case and a bounded exit condition.",
+        "answerVi": "Critic có thể cùng hiểu sai như generator. Tôi sẽ bổ sung một phép tính độc lập hoặc ca tham chiếu và đặt giới hạn dừng."
+      }
+    ],
+    "vocabulary": [
+      {
+        "term": "multi-agent system",
+        "meaning": "hệ thống đa agent",
+        "pos": "cụm danh từ",
+        "context": "Hệ thống phân công các vai trò cụ thể cho nhiều agent phối hợp.",
+        "example": "The multi-agent system assigns separate roles for extraction and review.",
+        "reference": "Developer’s guide to multi-agent patterns in ADK",
+        "category": "Thuật ngữ",
+        "definitionEn": "A system where several agents perform distinct cooperating roles."
+      },
+      {
+        "term": "decentralization",
+        "meaning": "phi tập trung hóa",
+        "pos": "danh từ",
+        "context": "Phân bổ trách nhiệm qua nhiều thành phần để tránh dồn tất cả vào một agent.",
+        "example": "Decentralization lets each specialist own a smaller part of the workflow.",
+        "reference": "Developer’s guide to multi-agent patterns in ADK",
+        "category": "Từ vựng học thuật",
+        "definitionEn": "Distributing responsibility across multiple components."
+      },
+      {
+        "term": "bottleneck",
+        "meaning": "nút thắt",
+        "pos": "danh từ",
+        "context": "Bước hoặc thành phần làm hạn chế tốc độ của toàn hệ thống.",
+        "example": "The slowest regional query became the reporting bottleneck.",
+        "reference": "Developer’s guide to multi-agent patterns in ADK",
+        "category": "Từ vựng kỹ thuật",
+        "definitionEn": "A step or resource that limits overall throughput."
+      },
+      {
+        "term": "sequential pipeline",
+        "meaning": "chuỗi xử lý tuần tự",
+        "pos": "cụm danh từ",
+        "context": "Các bước chạy theo thứ tự khi bước sau phụ thuộc đầu ra của bước trước.",
+        "example": "The sequential pipeline validates the file before extracting the totals.",
+        "reference": "1. Sequential Pipeline Pattern (aka the assembly line)",
+        "category": "Thuật ngữ",
+        "definitionEn": "A workflow where each dependent stage runs after the preceding stage."
+      },
+      {
+        "term": "hand the baton",
+        "meaning": "chuyển giao phần việc",
+        "pos": "thành ngữ",
+        "context": "Bước hiện tại hoàn thành rồi chuyển đầu ra để bước tiếp theo xử lý.",
+        "example": "The extractor hands the baton to the summarizer after validating the fields.",
+        "reference": "1. Sequential Pipeline Pattern (aka the assembly line)",
+        "category": "Cụm từ",
+        "definitionEn": "To pass work or control to the next participant."
+      },
+      {
+        "term": "orchestration",
+        "meaning": "điều phối",
+        "pos": "danh từ",
+        "context": "Sắp xếp thứ tự, định tuyến hoặc phối hợp việc thực thi các agent.",
+        "example": "The orchestration logic starts the quality checks before generating the report.",
+        "reference": "1. Sequential Pipeline Pattern (aka the assembly line)",
+        "category": "Thuật ngữ",
+        "definitionEn": "Coordination of the order, routing, and execution of work."
+      },
+      {
+        "term": "routing",
+        "meaning": "định tuyến",
+        "pos": "danh từ",
+        "context": "Chuyển yêu cầu đến agent chuyên trách dựa trên ý định hoặc loại vấn đề.",
+        "example": "Routing sends refund questions to the billing specialist.",
+        "reference": "2. Coordinator/Dispatcher Pattern (aka the concierge)",
+        "category": "Thuật ngữ",
+        "definitionEn": "Selecting a destination agent according to the request."
+      },
+      {
+        "term": "parallel fan-out/gather",
+        "meaning": "phân nhánh song song rồi tập hợp",
+        "pos": "cụm danh từ",
+        "context": "Chạy nhiều việc độc lập đồng thời rồi tập hợp đầu ra.",
+        "example": "Parallel fan-out/gather combines the regional checks into one review.",
+        "reference": "3. Parallel Fan-Out/Gather Pattern (aka the octopus)",
+        "category": "Thuật ngữ",
+        "definitionEn": "Running independent workers concurrently and combining their outputs."
+      },
+      {
+        "term": "race condition",
+        "meaning": "điều kiện tranh chấp",
+        "pos": "cụm danh từ",
+        "context": "Kết quả phụ thuộc thứ tự các thao tác ghi hoặc đọc diễn ra đồng thời.",
+        "example": "Separate output keys prevent a race condition when reviewers finish together.",
+        "reference": "3. Parallel Fan-Out/Gather Pattern (aka the octopus)",
+        "category": "Thuật ngữ",
+        "definitionEn": "A bug in which results depend on the timing of concurrent operations."
+      },
+      {
+        "term": "hierarchical decomposition",
+        "meaning": "phân rã phân cấp",
+        "pos": "cụm danh từ",
+        "context": "Agent cấp cao chia mục tiêu thành tác vụ con và dùng kết quả để tiếp tục.",
+        "example": "Hierarchical decomposition lets the reporting agent delegate data collection.",
+        "reference": "4. Hierarchical decomposition (aka the russian doll)",
+        "category": "Thuật ngữ",
+        "definitionEn": "Breaking a goal into a hierarchy of tasks and subtasks."
+      },
+      {
+        "term": "delegate",
+        "meaning": "ủy quyền, giao việc",
+        "pos": "động từ",
+        "context": "Giao một phần tác vụ cho agent con hoặc thành phần chuyên trách.",
+        "example": "The coordinator delegates regional checks to separate analysts.",
+        "reference": "4. Hierarchical decomposition (aka the russian doll)",
+        "category": "Từ vựng công việc",
+        "definitionEn": "To assign part of a task to another agent or component."
+      },
+      {
+        "term": "quality gate",
+        "meaning": "điều kiện kiểm soát chất lượng",
+        "pos": "cụm danh từ",
+        "context": "Điều kiện một đầu ra phải thỏa trước khi được chuyển sang bước tiếp theo.",
+        "example": "The quality gate rejects reports with unreconciled totals.",
+        "reference": "5. Generator and critic (aka the editor's desk)",
+        "category": "Thuật ngữ",
+        "definitionEn": "A check that must pass before work proceeds."
+      },
+      {
+        "term": "exit condition",
+        "meaning": "điều kiện thoát",
+        "pos": "cụm danh từ",
+        "context": "Điều kiện để vòng lặp đánh giá và chỉnh sửa kết thúc.",
+        "example": "The exit condition requires validation to pass or the iteration limit to be reached.",
+        "reference": "5. Generator and critic (aka the editor's desk)",
+        "category": "Thuật ngữ",
+        "definitionEn": "A condition that determines when a loop stops."
+      },
+      {
+        "term": "human-in-the-loop",
+        "meaning": "con người tham gia trong vòng xử lý",
+        "pos": "cụm danh từ",
+        "context": "Quy trình chờ hoặc nhận quyết định của người dùng tại bước quan trọng.",
+        "example": "Human-in-the-loop review is required before the report is released.",
+        "reference": "7. Human-in-the-loop (the human safety net)",
+        "category": "Thuật ngữ",
+        "definitionEn": "Human participation in a consequential workflow decision."
+      }
+    ]
+  },
+  {
+    "id": "google-adk-context-compression",
+    "module": 4,
+    "title": "Compress agent context for performance",
+    "titleVi": "Nén ngữ cảnh của agent để cải thiện hiệu năng",
+    "publisher": "Google Agent Development Kit (ADK)",
+    "author": null,
+    "date": null,
+    "url": "https://adk.dev/context/compaction/",
+    "verified": "2026-12-06",
+    "difficulty": "Nâng cao",
+    "topics": [
+      "Context compaction",
+      "Long-running agents",
+      "Memory and state management",
+      "Token optimization",
+      "Checkpoints and recovery"
+    ],
+    "excerptHeading": "Choose your strategy",
+    "excerpt": "If you configure both compaction strategies, the system prioritizes token-based compaction.",
+    "notes": {
+      "problem": "Trong phiên kéo dài, gửi lại lịch sử ngày càng lớn làm tăng lượng đầu vào và có thể tăng độ trễ.",
+      "why": "ADK mô tả việc thay một phần lịch sử cũ trong ngữ cảnh làm việc bằng bản tóm tắt để giữ khả năng tiếp tục và giảm chi phí.",
+      "mechanism": "ADK có chiến lược dựa trên ngưỡng token và theo cửa sổ số lượt. Khi dùng cả hai, ngưỡng token được ưu tiên. Chiến lược theo token có thể giữ một lượng sự kiện gần nhất ở dạng thô. Cửa sổ theo lượt có thể chồng lấn dữ liệu giữa các lần nén.",
+      "tradeoffs": "Diễn giải của AI. Ngưỡng thấp có thể cắt giảm đầu vào sớm, đồng thời bản tóm tắt dễ làm mất ngoại lệ. Giữ lịch sử gần đây hoặc tăng độ chồng lấn giữ thêm chi tiết và cũng tiêu tốn thêm ngân sách.",
+      "apply": "Diễn giải của AI. Dùng cho phiên phân tích nhiều bước có đợt dồn dữ liệu lớn. Ghi riêng các quyết định nghiệp vụ, phiên bản dữ liệu và bằng chứng để khôi phục trạng thái khi cần.",
+      "avoid": "Diễn giải của AI. Nếu cần tiếp tục công việc từ dữ liệu chính xác hoặc xác minh một quyết định, kiểm tra bản ghi bền vững và nguồn gốc thay vì chỉ dựa vào bản tóm tắt của phiên."
+    },
+    "practice": "Mô phỏng một dự án đối soát kéo dài 10 lượt. Cài một ngoại lệ nghiệp vụ ở lượt 2 và một sửa đổi ở lượt 8. Tạo hai bản tóm tắt theo cửa sổ và theo ngưỡng kích thước. Cho người khác dùng chúng để chọn quy tắc có hiệu lực, sau đó đối chiếu kết quả với nhật ký quyết định.",
+    "questions": [
+      {
+        "en": "What does context compaction change in a long-running session?",
+        "vi": "Context compaction thay đổi điều gì trong một phiên dài?",
+        "answerEn": "It summarizes older interactions so the agent can work with a smaller model context.",
+        "answerVi": "Nó tóm tắt tương tác cũ để agent làm việc với ngữ cảnh mô hình nhỏ hơn."
+      },
+      {
+        "en": "How does token-based compaction differ from sliding-window compaction?",
+        "vi": "Nén theo token khác nén theo cửa sổ trượt thế nào?",
+        "answerEn": "Token-based compaction responds to context volume. Sliding-window compaction triggers after a configured number of invocations.",
+        "answerVi": "Nén theo token phản ứng theo khối lượng ngữ cảnh. Nén theo cửa sổ trượt kích hoạt sau số lần gọi đã cấu hình."
+      },
+      {
+        "en": "What would you preserve separately before compacting a financial analysis session?",
+        "vi": "Bạn sẽ lưu riêng điều gì trước khi nén một phiên phân tích tài chính?",
+        "answerEn": "I would preserve the source version, approved definitions, exclusions and reproducible reconciliation checks.",
+        "answerVi": "Tôi sẽ lưu phiên bản nguồn, định nghĩa đã duyệt, khoản loại trừ và phép đối soát có thể tái hiện."
+      },
+      {
+        "en": "How would you detect detail loss caused by compaction?",
+        "vi": "Bạn sẽ phát hiện mất chi tiết do nén bằng cách nào?",
+        "answerEn": "I would compare answers before and after compaction on cases that depend on old exceptions or later corrections.",
+        "answerVi": "Tôi sẽ so sánh câu trả lời trước và sau nén trên các ca phụ thuộc ngoại lệ cũ hoặc sửa đổi về sau."
+      }
+    ],
+    "vocabulary": [
+      {
+        "term": "context compaction",
+        "meaning": "nén ngữ cảnh",
+        "pos": "cụm danh từ",
+        "context": "Tóm tắt lịch sử cũ để giảm lượng ngữ cảnh gửi cho mô hình.",
+        "example": "Context compaction keeps a long-running session within budget.",
+        "reference": "Compress agent context for performance",
+        "category": "Thuật ngữ",
+        "definitionEn": "Reducing model context by summarizing older interactions."
+      },
+      {
+        "term": "processing time",
+        "meaning": "thời gian xử lý",
+        "pos": "cụm danh từ",
+        "context": "Thời lượng xử lý của hệ thống, có thể tăng khi lượng dữ liệu đầu vào lớn dần.",
+        "example": "Processing time rose after the analyst uploaded more documents.",
+        "reference": "Compress agent context for performance",
+        "category": "Cụm từ",
+        "definitionEn": "The time a system spends handling a request."
+      },
+      {
+        "term": "latency",
+        "meaning": "độ trễ",
+        "pos": "danh từ",
+        "context": "Khoảng thời gian giữa yêu cầu và phản hồi hoặc kết quả agent.",
+        "example": "Compaction can reduce latency when old tool responses are large.",
+        "reference": "Compress agent context for performance",
+        "category": "Thuật ngữ",
+        "definitionEn": "Elapsed time between a request and an observable result."
+      },
+      {
+        "term": "context window",
+        "meaning": "cửa sổ ngữ cảnh",
+        "pos": "cụm danh từ",
+        "context": "Phần thông tin mô hình có thể cân nhắc trong một lần xử lý.",
+        "example": "The context window still holds the last reconciliation request.",
+        "reference": "Compress agent context for performance",
+        "category": "Thuật ngữ",
+        "definitionEn": "The information a model can consider during a call."
+      },
+      {
+        "term": "token-based compaction",
+        "meaning": "nén theo lượng token",
+        "pos": "cụm danh từ",
+        "context": "Kích hoạt nén khi lượng token đạt ngưỡng đã cấu hình.",
+        "example": "Token-based compaction handles occasional large uploads.",
+        "reference": "Token-based compaction",
+        "category": "Thuật ngữ",
+        "definitionEn": "Context reduction triggered by a configured token limit."
+      },
+      {
+        "term": "sliding window",
+        "meaning": "cửa sổ trượt",
+        "pos": "cụm danh từ",
+        "context": "Dịch cửa sổ lịch sử theo số lượt gọi đã hoàn thành để tóm tắt theo kỳ.",
+        "example": "A sliding window works well for regular chat sessions.",
+        "reference": "Choose your strategy",
+        "category": "Thuật ngữ",
+        "definitionEn": "A moving history interval used to summarize successive batches of events."
+      },
+      {
+        "term": "token threshold",
+        "meaning": "ngưỡng token",
+        "pos": "cụm danh từ",
+        "context": "Giới hạn số token dùng để quyết định khi nào kích hoạt nén.",
+        "example": "The token threshold triggers compaction before the session grows too large.",
+        "reference": "Token-based compaction",
+        "category": "Thuật ngữ",
+        "definitionEn": "A token count at which the system triggers compaction."
+      },
+      {
+        "term": "tail retention",
+        "meaning": "giữ phần đuôi của lịch sử",
+        "pos": "cụm danh từ",
+        "context": "Giữ các sự kiện gần đây ở dạng chưa nén khi xử lý lịch sử cũ.",
+        "example": "Tail retention preserves the most recent correction verbatim.",
+        "reference": "Token-based compaction",
+        "category": "Thuật ngữ",
+        "definitionEn": "Keeping the newest history entries in their original form."
+      },
+      {
+        "term": "event retention size",
+        "meaning": "số lượng sự kiện được giữ lại",
+        "pos": "cụm danh từ",
+        "context": "Tham số event_retention_size quy định số sự kiện mới giữ ở dạng thô.",
+        "example": "The event retention size preserves the last few inputs for follow-up questions.",
+        "reference": "Token-based compaction",
+        "category": "Thuật ngữ",
+        "definitionEn": "The configured number of recent events retained without compaction."
+      },
+      {
+        "term": "invocation",
+        "meaning": "lượt gọi thực thi",
+        "pos": "danh từ",
+        "context": "Một lần gọi agent để xử lý yêu cầu, có thể là đơn vị đếm của cửa sổ trượt.",
+        "example": "The summary is updated after every third invocation.",
+        "reference": "Example of context compaction",
+        "category": "Thuật ngữ",
+        "definitionEn": "One execution of an agent for a request."
+      },
+      {
+        "term": "overlap size",
+        "meaning": "kích thước phần chồng lấn",
+        "pos": "cụm danh từ",
+        "context": "Tham số overlap_size quy định số lượt từ cửa sổ trước được đưa lại vào lần nén tiếp theo.",
+        "example": "Increasing the overlap size carries more context across summary boundaries.",
+        "reference": "Configuration settings",
+        "category": "Thuật ngữ",
+        "definitionEn": "The number of previous invocations included in the next compaction window."
+      },
+      {
+        "term": "summarizer",
+        "meaning": "bộ tóm tắt",
+        "pos": "danh từ",
+        "context": "Thành phần tạo bản tóm tắt sự kiện, có thể dùng mô hình chỉ định.",
+        "example": "We tested a custom summarizer on exception-heavy sessions.",
+        "reference": "Define a Summarizer",
+        "category": "Thuật ngữ",
+        "definitionEn": "A component that condenses events into a shorter representation."
+      }
+    ]
+  },
+  {
+    "id": "google-adk-why-evaluate-agents",
+    "module": 5,
+    "title": "Why evaluate agents",
+    "titleVi": "Vì sao cần đánh giá agent",
+    "publisher": "Google Agent Development Kit (ADK)",
+    "author": null,
+    "date": null,
+    "url": "https://adk.dev/evaluate/",
+    "verified": "2026-12-06",
+    "difficulty": "Nâng cao",
+    "topics": [
+      "Evaluation and evals",
+      "Rubrics",
+      "Acceptance criteria",
+      "Observability and tracing",
+      "Feedback loops",
+      "Tool use"
+    ],
+    "excerptHeading": "What to evaluate?",
+    "excerpt": "The trajectory is just a list of steps the agent took before it returned to the user.",
+    "notes": {
+      "problem": "Một câu trả lời trông đúng có thể che việc agent dùng sai công cụ, bỏ bước hoặc tạo kết quả thiếu căn cứ.",
+      "why": "Google ADK đề xuất đánh giá hai lớp, gồm chuỗi hành động và phản hồi cuối. Bộ dữ liệu nhiều lượt giúp phát hiện vấn đề mà một câu hỏi đơn lẻ không thể hiện.",
+      "mechanism": "ADK hỗ trợ đối chiếu đường đi công cụ, so sánh ngữ nghĩa với đáp án tham chiếu hoặc chấm theo rubric. Trace View hỗ trợ xem sự kiện, yêu cầu gửi mô hình, phản hồi và sơ đồ luồng.",
+      "tradeoffs": "Diễn giải của AI. Khớp chuỗi chính xác phù hợp với các bước bắt buộc, nhưng có thể loại đường đi hợp lệ khác. Bộ chấm mô hình đo được tiêu chí mềm và cần kiểm tra độ nhất quán bằng mẫu do người chấm.",
+      "apply": "Diễn giải của AI. Dùng kiểm tra xác định cho phép tính hoặc nguồn dữ liệu bắt buộc. Dùng rubric cho phần giải thích, rồi xem trace khi điểm và quan sát nghiệp vụ mâu thuẫn.",
+      "avoid": "Diễn giải của AI. Tránh một điểm tổng hợp duy nhất cho toàn bộ nghiệp vụ. Tách chất lượng, chi phí và độ trễ để thấy mỗi thay đổi tác động vào đâu."
+    },
+    "practice": "Tạo sáu ca đánh giá trợ lý phân tích doanh thu, gồm hai ca thiếu dữ liệu, hai ca thường và hai ca chỉnh yêu cầu ở lượt sau. Kiểm tra truy vấn đúng kỳ trước khi tính. Chấm rubric xem kết quả có nêu định nghĩa KPI và ngoại lệ hay không. So sánh với một trace của ca có điểm bất thường.",
+    "questions": [
+      {
+        "en": "Why evaluate both trajectory and final response?",
+        "vi": "Vì sao cần đánh giá cả chuỗi hành động và phản hồi cuối?",
+        "answerEn": "They answer different questions. The trajectory shows how the agent reached a result, and response evaluation checks the quality of that result.",
+        "answerVi": "Hai lớp trả lời các câu hỏi khác nhau. Chuỗi hành động cho biết agent làm thế nào, còn đánh giá phản hồi đo chất lượng kết quả."
+      },
+      {
+        "en": "When is a rubric preferable to exact trajectory matching?",
+        "vi": "Khi nào rubric phù hợp hơn so khớp chuỗi hành động chính xác?",
+        "answerEn": "A rubric fits when several paths are valid and you care about criteria such as consulting an approved source before drawing a conclusion.",
+        "answerVi": "Rubric phù hợp khi nhiều đường đi hợp lệ và bạn quan tâm tiêu chí như đã tham khảo nguồn được phê duyệt trước khi kết luận."
+      },
+      {
+        "en": "How would you evaluate an agent that prepares revenue reports?",
+        "vi": "Bạn sẽ đánh giá agent lập báo cáo doanh thu thế nào?",
+        "answerEn": "I would check required tool steps independently, compare computed totals with known values, and apply a rubric to the explanation.",
+        "answerVi": "Tôi sẽ kiểm tra riêng các bước dùng công cụ bắt buộc, đối chiếu tổng với số đã biết rồi dùng rubric cho phần giải thích."
+      },
+      {
+        "en": "What evidence would make you question a passing aggregate score?",
+        "vi": "Bằng chứng nào khiến bạn nghi ngờ một điểm tổng hợp đạt?",
+        "answerEn": "A trace might show that the agent skipped the approved source, or a small subgroup of edge cases might fail consistently.",
+        "answerVi": "Trace có thể cho thấy agent bỏ qua nguồn được duyệt hoặc một nhóm nhỏ ca biên có thể liên tục thất bại."
+      }
+    ],
+    "vocabulary": [
+      {
+        "term": "trajectory",
+        "meaning": "chuỗi hành động",
+        "pos": "danh từ",
+        "context": "Trình tự agent thực hiện trước khi đưa ra kết quả.",
+        "example": "The trace reveals a trajectory that skipped the policy lookup.",
+        "reference": "Evaluate trajectory and tool use",
+        "category": "Thuật ngữ",
+        "definitionEn": "The sequence of actions taken by an agent during a run."
+      },
+      {
+        "term": "ground truth",
+        "meaning": "giá trị tham chiếu đã xác nhận",
+        "pos": "cụm danh từ",
+        "context": "Trong đánh giá đường đi, chuỗi thao tác kỳ vọng dùng để đối chiếu với thao tác thực tế.",
+        "example": "The approved review sequence serves as ground truth for this test.",
+        "reference": "Evaluate trajectory and tool use",
+        "category": "Thuật ngữ",
+        "definitionEn": "An established reference against which an observed result is compared."
+      },
+      {
+        "term": "expected intermediate tool use trajectory",
+        "meaning": "chuỗi dùng công cụ trung gian kỳ vọng",
+        "pos": "cụm danh từ",
+        "context": "Các lời gọi công cụ dự kiến trong một ca trước khi có câu trả lời cuối.",
+        "example": "The expected intermediate tool use trajectory includes a policy lookup before calculation.",
+        "reference": "Evaluate with test files",
+        "category": "Thuật ngữ",
+        "definitionEn": "The tool-call sequence expected before the final response."
+      },
+      {
+        "term": "eval set",
+        "meaning": "tập ca đánh giá",
+        "pos": "cụm danh từ",
+        "context": "Tập tương tác mẫu dùng để kiểm tra hành vi agent theo tiêu chí xác định.",
+        "example": "The eval set covers both the normal path and missing data.",
+        "reference": "Evaluate with an Evalset File",
+        "category": "Thuật ngữ",
+        "definitionEn": "A collection of cases used to assess agent behavior."
+      },
+      {
+        "term": "conformance testing",
+        "meaning": "kiểm thử sự phù hợp",
+        "pos": "cụm danh từ",
+        "context": "So sánh luồng thực thi với baseline để phát hiện sai khác ngoài mong đợi.",
+        "example": "Conformance testing caught a change in the agent's request sequence.",
+        "reference": "How to run evaluation with ADK",
+        "category": "Thuật ngữ",
+        "definitionEn": "Testing behavior against a recorded or specified baseline."
+      },
+      {
+        "term": "regression",
+        "meaning": "lỗi hồi quy",
+        "pos": "danh từ",
+        "context": "Suy giảm một hành vi trước đây đã hoạt động, sau thay đổi.",
+        "example": "The updated prompt introduced a regression in refund handling.",
+        "reference": "How to run evaluation with ADK",
+        "category": "Thuật ngữ",
+        "definitionEn": "A behavior that previously worked and subsequently deteriorated."
+      },
+      {
+        "term": "semantic match",
+        "meaning": "khớp về ngữ nghĩa",
+        "pos": "cụm danh từ",
+        "context": "So sánh ý nghĩa với phản hồi tham chiếu, chấp nhận diễn đạt khác.",
+        "example": "Semantic match accepts a correct answer with different wording.",
+        "reference": "Evaluation criteria",
+        "category": "Thuật ngữ",
+        "definitionEn": "Agreement in meaning between a response and a reference."
+      },
+      {
+        "term": "rubric",
+        "meaning": "bộ tiêu chí chấm",
+        "pos": "danh từ",
+        "context": "Tập tiêu chí cụ thể để phán định chất lượng phản hồi hoặc hành vi.",
+        "example": "The rubric asks whether the report cites an approved source.",
+        "reference": "Evaluation criteria",
+        "category": "Thuật ngữ",
+        "definitionEn": "A set of explicit criteria used to score quality or behavior."
+      },
+      {
+        "term": "groundedness",
+        "meaning": "mức độ bám căn cứ",
+        "pos": "danh từ",
+        "context": "Mức độ phát biểu trong phản hồi phù hợp với dữ liệu agent đã nhận.",
+        "example": "Groundedness drops when the report claims a cause absent from the data.",
+        "reference": "Evaluation criteria",
+        "category": "Thuật ngữ",
+        "definitionEn": "The extent to which claims are supported by available information."
+      },
+      {
+        "term": "threshold",
+        "meaning": "ngưỡng đạt",
+        "pos": "danh từ",
+        "context": "Điểm tối thiểu một tiêu chí cần đạt để một ca được đánh giá đạt.",
+        "example": "We set a stricter threshold for mandatory review steps.",
+        "reference": "Step 3: Run the evaluation with custom metrics",
+        "category": "Thuật ngữ",
+        "definitionEn": "A cutoff used to decide whether a score passes."
+      },
+      {
+        "term": "trace",
+        "meaning": "dấu vết thực thi",
+        "pos": "danh từ",
+        "context": "Bản ghi cho phép kiểm tra các sự kiện và tương tác trong một lượt chạy.",
+        "example": "The trace shows which query supplied the revenue total.",
+        "reference": "Debugging with the Trace View",
+        "category": "Thuật ngữ",
+        "definitionEn": "A record of events and actions from an execution."
+      },
+      {
+        "term": "wall-clock seconds",
+        "meaning": "số giây thời gian thực",
+        "pos": "cụm danh từ",
+        "context": "Số giây trôi qua theo đồng hồ trong lúc agent thực thi một lượt.",
+        "example": "The evaluation reports wall-clock seconds for each invocation.",
+        "reference": "Evaluation criteria",
+        "category": "Từ vựng kỹ thuật",
+        "definitionEn": "Elapsed real time measured in seconds."
+      },
+      {
+        "term": "user simulation",
+        "meaning": "mô phỏng người dùng",
+        "pos": "cụm danh từ",
+        "context": "Dùng mô hình sinh lượt người dùng động để thử hội thoại có nhiều diễn biến.",
+        "example": "User simulation covers follow-up questions that fixed scripted inputs might miss.",
+        "reference": "User simulation",
+        "category": "Thuật ngữ",
+        "definitionEn": "Testing conversations with dynamically generated user turns."
+      }
+    ]
+  },
+  {
+    "id": "google-antigravity-model-context-protocol",
+    "module": 3,
+    "title": "Model Context Protocol (MCP)",
+    "titleVi": "Giao thức ngữ cảnh mô hình (MCP)",
+    "publisher": "Google Antigravity Docs",
+    "author": null,
+    "date": null,
+    "url": "https://antigravity.google/docs/mcp/",
+    "verified": "2026-12-06",
+    "difficulty": "Trung cấp",
+    "topics": [
+      "MCP",
+      "Tools",
+      "Context engineering",
+      "Access control",
+      "Token optimization",
+      "Progressive disclosure"
+    ],
+    "excerptHeading": "Global and workspace server configs",
+    "excerpt": "Remote MCP servers must use the Streamable HTTP transport.",
+    "notes": {
+      "problem": "Agent thường cần dữ liệu đang thay đổi hoặc chức năng có sẵn trong ứng dụng khác, ví dụ schema cơ sở dữ liệu và truy vấn tài liệu nội bộ.",
+      "why": "Google mô tả MCP như tiêu chuẩn mở để Antigravity nhận dữ liệu có cấu trúc và gọi hành động do server cung cấp. Điều này giúp tránh sao chép schema hoặc nhật ký vào từng prompt.",
+      "mechanism": "CLI hỗ trợ tiến trình stdio cục bộ và server Streamable HTTP từ xa, với cấu hình toàn cục hoặc theo workspace. Antigravity có thể giới hạn danh sách tool và tải schema khi cần hoặc đăng ký đầy đủ ngay từ đầu.",
+      "tradeoffs": "Diễn giải của AI. Lazy loading giảm phần khai báo trong ngữ cảnh mỗi lượt, đồng thời thêm bước đọc schema khi cần gọi tool. Kết nối dữ liệu trực tiếp cải thiện độ mới và đòi hỏi kiểm soát quyền, chi phí truy vấn cùng cách lưu bằng chứng.",
+      "apply": "Diễn giải của AI. Dùng MCP khi cần truy vấn có cấu trúc lặp lại, như tra cứu định nghĩa chỉ số từ data catalog chỉ đọc.",
+      "avoid": "Diễn giải của AI. Khi công việc chỉ cần phân tích một tệp cố định, nhập tệp đó có thể đơn giản hơn vận hành một kết nối mới. Hạn chế tool được công bố và quyền của tài khoản khi kết nối hệ thống thật."
+    },
+    "practice": "Thiết kế một MCP server giả định cho danh mục KPI, chỉ có thao tác tìm định nghĩa và lấy phiên bản hiện hành. Liệt kê tool, dữ liệu trả về, phạm vi quyền và cách xử lý timeout. Chọn tải lười cho tool tra cứu hiếm dùng, rồi ghi lại phiên bản định nghĩa trong báo cáo để kiểm tra lại.",
+    "questions": [
+      {
+        "en": "What capability does MCP add to an agent environment?",
+        "vi": "MCP bổ sung khả năng gì cho môi trường agent?",
+        "answerEn": "It standardizes connections through which a server can expose resources and callable tools to the agent client.",
+        "answerVi": "Nó chuẩn hóa kết nối để server có thể cung cấp tài nguyên và tool gọi được cho ứng dụng agent."
+      },
+      {
+        "en": "How does an MCP server differ from a skill?",
+        "vi": "MCP server khác skill thế nào?",
+        "answerEn": "A server exposes data or callable capabilities through a protocol. A skill packages instructions and related resources for performing a task.",
+        "answerVi": "Server cung cấp dữ liệu hoặc chức năng gọi được qua giao thức. Skill đóng gói chỉ dẫn và tài nguyên để thực hiện một tác vụ."
+      },
+      {
+        "en": "How would you connect an agent to an approved data catalog?",
+        "vi": "Bạn sẽ kết nối agent với data catalog được phê duyệt ra sao?",
+        "answerEn": "I would expose a narrow lookup tool, use read-only credentials, and include the returned definition version in the report.",
+        "answerVi": "Tôi sẽ công bố một tool tra cứu phạm vi hẹp, dùng thông tin xác thực chỉ đọc và ghi phiên bản định nghĩa trả về trong báo cáo."
+      },
+      {
+        "en": "Why might you avoid eager loading for a server with many tools?",
+        "vi": "Vì sao bạn có thể tránh tải ngay đối với server có nhiều tool?",
+        "answerEn": "Sending every schema on every turn consumes tokens even when the tools are idle. I would reserve eager loading for frequent calls that justify that cost.",
+        "answerVi": "Gửi mọi schema trong mọi lượt làm tốn token kể cả khi tool không được dùng. Tôi chỉ tải ngay các tool gọi thường xuyên khi chi phí đó có lý."
+      }
+    ],
+    "vocabulary": [
+      {
+        "term": "Model Context Protocol (MCP)",
+        "meaning": "Giao thức ngữ cảnh mô hình",
+        "pos": "tên riêng",
+        "context": "Tiêu chuẩn mở kết nối ứng dụng agent với dữ liệu và công cụ bên ngoài.",
+        "example": "The Model Context Protocol lets the agent look up current KPI definitions.",
+        "reference": "Model Context Protocol (MCP)",
+        "category": "Chữ viết tắt",
+        "definitionEn": "A standard protocol connecting agent clients to server-provided resources and tools."
+      },
+      {
+        "term": "structured context",
+        "meaning": "ngữ cảnh có cấu trúc",
+        "pos": "cụm danh từ",
+        "context": "Dữ liệu có định dạng giúp agent diễn giải đầu vào đáng tin cậy hơn.",
+        "example": "The server returns structured context with the KPI name and version.",
+        "reference": "What is MCP?",
+        "category": "Cụm từ",
+        "definitionEn": "Information organized in a predictable format for an agent to use."
+      },
+      {
+        "term": "stdio",
+        "meaning": "luồng nhập và xuất chuẩn",
+        "pos": "chữ viết tắt",
+        "context": "Cách Antigravity CLI liên lạc với tiến trình MCP cục bộ qua luồng chuẩn.",
+        "example": "The local MCP server uses stdio to communicate with the client.",
+        "reference": "Antigravity CLI",
+        "category": "Chữ viết tắt",
+        "definitionEn": "Standard input and output streams used to communicate with a local process."
+      },
+      {
+        "term": "Streamable HTTP",
+        "meaning": "HTTP hỗ trợ truyền luồng",
+        "pos": "tên riêng",
+        "context": "Cơ chế truyền thông Antigravity CLI hỗ trợ cho server MCP từ xa.",
+        "example": "Our remote catalog exposes a Streamable HTTP endpoint.",
+        "reference": "Global and workspace server configs",
+        "category": "Thuật ngữ",
+        "definitionEn": "An HTTP transport that can stream messages between an MCP client and server."
+      },
+      {
+        "term": "endpoint",
+        "meaning": "điểm truy cập",
+        "pos": "danh từ",
+        "context": "URL đích dùng để kết nối với server MCP từ xa.",
+        "example": "The endpoint points to the staging catalog service.",
+        "reference": "MCP configuration properties",
+        "category": "Thuật ngữ",
+        "definitionEn": "A network address at which a service accepts requests."
+      },
+      {
+        "term": "allowlist",
+        "meaning": "danh sách cho phép",
+        "pos": "danh từ",
+        "context": "Danh sách tên tool được công bố từ server cho agent.",
+        "example": "The allowlist exposes two read-only catalog tools.",
+        "reference": "MCP configuration properties",
+        "category": "Thuật ngữ",
+        "definitionEn": "An explicit list of items that are allowed or exposed."
+      },
+      {
+        "term": "timeout",
+        "meaning": "thời hạn chờ",
+        "pos": "danh từ",
+        "context": "Thời lượng tối đa chờ kết nối hoặc lời gọi tool trước khi trả lỗi.",
+        "example": "The timeout prevents an unavailable catalog from stalling the workflow.",
+        "reference": "MCP server timeouts",
+        "category": "Thuật ngữ",
+        "definitionEn": "The longest time a client waits before reporting an operation as failed."
+      },
+      {
+        "term": "lazy loading",
+        "meaning": "tải khi cần",
+        "pos": "cụm danh từ",
+        "context": "Antigravity cung cấp tên tool trước và đọc schema khi cần gọi.",
+        "example": "Lazy loading keeps rarely used schemas out of the initial context.",
+        "reference": "Lazy loading (default)",
+        "category": "Thuật ngữ",
+        "definitionEn": "Loading a tool's full definition only when it is needed."
+      },
+      {
+        "term": "eager loading",
+        "meaning": "tải ngay",
+        "pos": "cụm danh từ",
+        "context": "Đăng ký toàn bộ mô tả và schema của tool đã cấu hình từ đầu.",
+        "example": "Eager loading makes the core lookup tool directly callable.",
+        "reference": "Eager loading",
+        "category": "Thuật ngữ",
+        "definitionEn": "Registering a tool's full definition before it is needed."
+      },
+      {
+        "term": "token footprint",
+        "meaning": "lượng token chiếm dụng",
+        "pos": "cụm danh từ",
+        "context": "Phần không gian ngữ cảnh các khai báo tool tiêu thụ.",
+        "example": "Removing unused tool descriptions reduces the token footprint.",
+        "reference": "Eager loading",
+        "category": "Cụm từ",
+        "definitionEn": "The amount of model context that something occupies in tokens."
+      },
+      {
+        "term": "OAuth",
+        "meaning": "giao thức ủy quyền OAuth",
+        "pos": "tên riêng",
+        "context": "Cách cấp quyền truy cập server MCP từ xa theo thông tin hoặc luồng xác thực được hỗ trợ.",
+        "example": "The remote catalog uses OAuth to authorize read access.",
+        "reference": "OAuth",
+        "category": "Thuật ngữ",
+        "definitionEn": "A framework for granting an application limited access to a protected service."
+      }
+    ]
+  },
+  {
+    "id": "google-antigravity-agent-permissions",
+    "module": 3,
+    "title": "Agent permissions",
+    "titleVi": "Quyền thao tác của agent",
+    "publisher": "Google Antigravity Docs",
+    "author": null,
+    "date": null,
+    "url": "https://antigravity.google/docs/permissions/",
+    "verified": "2026-12-06",
+    "difficulty": "Trung cấp",
+    "topics": [
+      "Sandbox and permissions",
+      "Guardrails",
+      "Human-in-the-loop",
+      "MCP access control",
+      "Repository engineering"
+    ],
+    "excerptHeading": "Updated permission settings",
+    "excerpt": "The action is allowed without prompting.",
+    "notes": {
+      "problem": "Agent có thể đọc tệp, chạy lệnh và gọi dịch vụ bên ngoài. Các thao tác này cần mức kiểm soát phù hợp với quyền và tác động thực tế.",
+      "why": "Google mô tả cơ chế điều khiển quyền cho từng loại thao tác. Danh sách Deny, Ask và Allow có thứ tự ưu tiên, còn preset áp dụng các hành vi mặc định cho thao tác chưa được quy tắc riêng bao phủ.",
+      "mechanism": "Quyền có dạng action(target), chẳng hạn loại thao tác và đường dẫn hoặc tool đích. Quy tắc trùng nhau được xử lý theo thứ tự Deny, Ask, Allow. Sandbox giới hạn tài nguyên tiến trình terminal có thể tiếp cận. Chi tiết cấu hình và khả dụng thay đổi theo App, CLI, hệ điều hành và loại tài khoản.",
+      "tradeoffs": "Diễn giải của AI. Cho phép rộng làm giảm bước phê duyệt và tăng phạm vi ảnh hưởng khi agent chọn sai. Hỏi cho mọi hành động giúp người dùng nhìn thấy từng bước và có thể gây mệt mỏi vì phải phê duyệt liên tục.",
+      "apply": "Diễn giải của AI. Cho phép hoạt động thường lệ trong workspace thử nghiệm, tách bước xử lý với dữ liệu thật và yêu cầu người phụ trách xác nhận thao tác có tác động nghiệp vụ.",
+      "avoid": "Diễn giải của AI. Tránh dùng cấu hình thử nghiệm cho dữ liệu thật trước khi kiểm tra quyền thực tế của tệp, tài khoản và dịch vụ kết nối."
+    },
+    "practice": "Lập bảng quyền cho dự án dashboard. Đặt ba tình huống thử với dữ liệu giả, gồm đọc dữ liệu mẫu, sửa báo cáo nháp và yêu cầu ghi vào thư mục dữ liệu thô. Định trước kết quả mong đợi và kiểm tra hành vi trong chế độ đang dùng. Thêm một ca gọi tool chỉ đọc và một ca yêu cầu ghi để kiểm tra ranh giới với dịch vụ.",
+    "questions": [
+      {
+        "en": "What does Deny > Ask > Allow mean?",
+        "vi": "Deny > Ask > Allow có nghĩa gì?",
+        "answerEn": "If multiple rules match, denial wins first, an approval request wins next, and automatic permission has the lowest priority.",
+        "answerVi": "Nếu nhiều quy tắc cùng khớp, từ chối được ưu tiên trước, yêu cầu phê duyệt đứng sau và cho phép tự động có ưu tiên thấp nhất."
+      },
+      {
+        "en": "How does a permission rule differ from a terminal sandbox?",
+        "vi": "Quy tắc quyền khác sandbox terminal thế nào?",
+        "answerEn": "A permission rule decides whether an operation is denied, approved, or sent for review. The sandbox constrains what the terminal process can access while running.",
+        "answerVi": "Quy tắc quyền quyết định thao tác bị chặn, được phép hay cần xem xét. Sandbox giới hạn tài nguyên tiến trình terminal có thể truy cập lúc chạy."
+      },
+      {
+        "en": "How would you protect raw exports in a reporting workspace?",
+        "vi": "Bạn sẽ bảo vệ bản xuất dữ liệu thô trong workspace báo cáo thế nào?",
+        "answerEn": "I would restrict writes to the source folder, test the restriction on a synthetic export, and place generated reports in a separate writable location.",
+        "answerVi": "Tôi sẽ giới hạn quyền ghi thư mục nguồn, thử trên tệp xuất giả lập và đặt báo cáo sinh ra ở vị trí riêng có quyền ghi."
+      },
+      {
+        "en": "Why can frequent approval prompts weaken oversight in practice?",
+        "vi": "Vì sao yêu cầu phê duyệt quá thường xuyên có thể làm yếu việc giám sát?",
+        "answerEn": "People may stop scrutinizing routine prompts. I would keep routine work bounded and require review for actions with meaningful consequences.",
+        "answerVi": "Người dùng có thể giảm chú ý khi lời nhắc lặp lại. Tôi sẽ giới hạn công việc thường lệ và giữ bước xem xét cho hành động có hậu quả đáng kể."
+      }
+    ],
+    "vocabulary": [
+      {
+        "term": "fine-grained permissions",
+        "meaning": "quyền kiểm soát chi tiết",
+        "pos": "cụm danh từ",
+        "context": "Cơ chế ra quyết định theo từng loại thao tác và đích cụ thể.",
+        "example": "Fine-grained permissions let us distinguish read and write operations.",
+        "reference": "Agent permissions",
+        "category": "Thuật ngữ",
+        "definitionEn": "Access controls that apply to specific actions and targets."
+      },
+      {
+        "term": "permission resource",
+        "meaning": "đối tượng xét quyền",
+        "pos": "cụm danh từ",
+        "context": "Biểu diễn thao tác nhạy cảm bằng cặp hành động và mục tiêu.",
+        "example": "The rule matches a permission resource for the export directory.",
+        "reference": "Updated permission settings",
+        "category": "Thuật ngữ",
+        "definitionEn": "A representation of the action and target subject to a permission check."
+      },
+      {
+        "term": "access list",
+        "meaning": "danh sách quyết định truy cập",
+        "pos": "cụm danh từ",
+        "context": "Nhóm quy tắc quyền có cùng kết quả là chặn, hỏi hoặc cho phép.",
+        "example": "The deny access list covers writes to the raw-data folder.",
+        "reference": "Updated permission settings",
+        "category": "Thuật ngữ",
+        "definitionEn": "A collection of rules that share an access decision."
+      },
+      {
+        "term": "precedence rule",
+        "meaning": "quy tắc thứ tự ưu tiên",
+        "pos": "cụm danh từ",
+        "context": "Cách chọn kết quả khi nhiều quy tắc quyền cùng khớp.",
+        "example": "The precedence rule resolves overlapping approval and allow entries.",
+        "reference": "Updated permission settings",
+        "category": "Thuật ngữ",
+        "definitionEn": "An ordering that decides which matching rule takes effect."
+      },
+      {
+        "term": "permission preset",
+        "meaning": "bộ quyền thiết lập sẵn",
+        "pos": "cụm danh từ",
+        "context": "Cấu hình hành vi mặc định cho nhóm thao tác agent.",
+        "example": "The permission preset controls how commands are approved by default.",
+        "reference": "Permission presets",
+        "category": "Thuật ngữ",
+        "definitionEn": "A predefined set of default approval and access behaviors."
+      },
+      {
+        "term": "terminal sandbox",
+        "meaning": "môi trường cách ly terminal",
+        "pos": "cụm danh từ",
+        "context": "Môi trường giới hạn tài nguyên tiến trình terminal có thể truy cập.",
+        "example": "The terminal sandbox limits which files the validation can reach.",
+        "reference": "Permission presets",
+        "category": "Thuật ngữ",
+        "definitionEn": "An isolated execution environment that restricts a terminal process's access."
+      },
+      {
+        "term": "network connectivity",
+        "meaning": "khả năng kết nối mạng",
+        "pos": "cụm danh từ",
+        "context": "Khả năng chương trình liên lạc với tài nguyên qua mạng.",
+        "example": "The local validation does not need network connectivity.",
+        "reference": "Permission presets",
+        "category": "Cụm từ",
+        "definitionEn": "The ability to communicate with other services over a network."
+      },
+      {
+        "term": "host resources",
+        "meaning": "tài nguyên máy chủ chạy tiến trình",
+        "pos": "cụm danh từ",
+        "context": "Tệp, tiến trình hoặc tài nguyên khác nằm ở máy thực thi lệnh.",
+        "example": "The sandbox limits access to host resources beyond the workspace.",
+        "reference": "Permission presets",
+        "category": "Thuật ngữ",
+        "definitionEn": "Files, processes, or other resources available on the host environment."
+      },
+      {
+        "term": "explicit approval",
+        "meaning": "phê duyệt rõ ràng",
+        "pos": "cụm danh từ",
+        "context": "Xác nhận trực tiếp của người dùng trước khi thao tác được phép tiếp tục.",
+        "example": "The analyst gave explicit approval for the staging export.",
+        "reference": "Updated permission settings",
+        "category": "Cụm từ",
+        "definitionEn": "Direct user authorization for an operation."
+      },
+      {
+        "term": "default fallback",
+        "meaning": "hành vi mặc định khi không có quy tắc phù hợp",
+        "pos": "cụm danh từ",
+        "context": "Hành vi dùng cho thao tác chưa khớp quy tắc quyền rõ ràng.",
+        "example": "The default fallback asks before connecting to this remote service.",
+        "reference": "Supported CLI actions and matching rules",
+        "category": "Thuật ngữ",
+        "definitionEn": "Behavior applied when no explicit rule determines the result."
+      },
+      {
+        "term": "target format",
+        "meaning": "định dạng mục tiêu",
+        "pos": "cụm danh từ",
+        "context": "Cú pháp biểu diễn đối tượng mà hành động của agent hướng đến.",
+        "example": "The target format specifies how to reference a particular MCP tool.",
+        "reference": "Supported CLI actions and matching rules",
+        "category": "Cụm từ",
+        "definitionEn": "The syntax used to specify the object of a permission action."
+      }
+    ]
+  }
+]

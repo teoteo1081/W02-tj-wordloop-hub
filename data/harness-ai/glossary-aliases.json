@@ -1,0 +1,19 @@
+{
+  "ai agents": "ai agent",
+  "agent harness": "harness",
+  "agent skill": "skill",
+  "agent skills": "skill",
+  "compaction": "context compaction",
+  "context window size": "context window",
+  "evals": "eval",
+  "few-shot prompt": "few-shot prompting",
+  "guardrails": "guardrail",
+  "human in the loop": "human-in-the-loop",
+  "large language model (llm)": "llm",
+  "model context protocol": "mcp",
+  "model context protocol (mcp)": "mcp",
+  "orchestrator-workers": "orchestrator-worker",
+  "orchestrator-worker pattern": "orchestrator-worker",
+  "sub-agent": "subagent",
+  "subagents": "subagent"
+}

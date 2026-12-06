@@ -948,7 +948,27 @@
        hoặc bạn tự đặt lúc dán) — không tự bịa ra tiêu đề từ 1 danh sách cố
        định như trước nữa, tránh tình trạng nhiều Block trùng tiêu đề. */
     w.$("#passage-title").textContent = meta.title || "";
-    w.$("#passage-src").textContent = meta.source || "";
+    var source = w.$("#passage-src");
+    var fullReading = w.$("#full-reading");
+    var reading = meta.fullReading;
+    fullReading.hidden = !reading;
+    w.$("#full-reading-en").textContent = reading ? reading.original : "";
+    w.$("#full-reading-vi").textContent = reading ? reading.translation : "";
+    source.textContent = meta.source || "";
+    if (/^https:\/\/[^\s]+$/i.test(meta.officialUrl || "")) {
+      if (reading) fullReading.before(source);
+      else w.$("#passage").after(source);
+      var sourceLink = document.createElement("a");
+      sourceLink.href = meta.officialUrl;
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer";
+      sourceLink.textContent = "Đọc toàn văn trên website chính thức ↗";
+      if (meta.source === meta.officialUrl) source.textContent = "";
+      else if (meta.source) source.appendChild(document.createTextNode(" · "));
+      source.appendChild(sourceLink);
+    } else {
+      contentBox.prepend(source);
+    }
     var badge = w.$("#passage-ai-badge");
     if (badge) {
       /* Ghi rõ ĐÚNG nhà cung cấp (OpenAI trả phí / Gemini free) thay vì
@@ -981,7 +1001,8 @@
     /* Thống kê số từ bài đọc — để biết bài AI sinh có đủ dài không. */
     var wc = w.$("#passage-wordcount");
     if (wc) {
-      var nWords = built.plain.trim() ? built.plain.trim().split(/\s+/).length : 0;
+      var countText = reading ? reading.original : built.plain;
+      var nWords = countText.trim() ? countText.trim().split(/\s+/).length : 0;
       wc.textContent = nWords ? nWords + " từ" : "";
     }
 
