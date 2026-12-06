@@ -460,6 +460,7 @@
   }
   function applyUI() {
     document.documentElement.lang = uiLang();
+    if (window.HostI18n) HostI18n.set(uiLang());   /* khu host không có data-t -> js/hosti18n.js dịch (TJ 2026-12-07) */
     $$("[data-t]").forEach(function (el) { el.textContent = T(el.dataset.t); }); if (typeof paintTIntro === "function") setTimeout(paintTIntro, 0);
     $$("[data-tp]").forEach(function (el) { el.placeholder = T(el.dataset.tp); });
     $$("[data-tt]").forEach(function (el) { el.title = T(el.dataset.tt); });
@@ -582,10 +583,26 @@
   /* nút 🎮 Chơi game → / 🎧 Dictation → trên thẻ Block (TJ 2026-11-27): chuyển phòng chờ sang đúng loại, lấy cài đặt đã nhớ của loại đó */
   function wantMode(m) { if (m === "dict" || m === "vocab") document.dispatchEvent(new CustomEvent("tjwl-dictmode", { detail: m === "dict" })); }
   function tellDict() { try { paintDCards(); } catch (e) {} var on = !!(G.st && G.st.hub !== "test" && isDictQ(G.st.qtype)); if (on !== G._dOn) { G._dOn = on; try { document.dispatchEvent(new CustomEvent("tjwl-dictchanged", { detail: on })); } catch (e) {} } }
+  /* 🎯 "Tôi đang học" trong thẻ chọn tiếng (TJ 2026-12-07: "thiếu phần ngôn ngữ đang học"): host bấm = đổi tiếng đang học CẢ PHÒNG
+     (như ô 🎯 Ngôn ngữ đang học ở cài đặt); người chơi: Dictation không ép -> tự chọn (G.myTgt), còn lại thấy tiếng host chọn */
+  function paintTgtRow(dictOn) {
+    var row = $("#l-tgtrow"); if (!row) return;
+    row.hidden = !!dictOn || !G.st || G.view === "screen"; if (row.hidden) return;
+    var free = !G.isHost && each(), cur = G.isHost ? roomTgt() : tgt();
+    $$("#l-mytgt2 [data-mt]").forEach(function (b) { b.classList.toggle("on", b.dataset.mt === cur); b.disabled = !G.isHost && !free && b.dataset.mt !== cur; });
+    $("#l-tgtrow-n").textContent = G.isHost ? "(cả phòng)" : free ? "" : "(host chọn cho cả phòng)";
+  }
+  $("#l-mytgt2").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-mt]"); if (!b || b.disabled || !G.st) return;
+    if (G.isHost) { var sel = $("#l-target"); if (sel.value !== b.dataset.mt) { sel.value = b.dataset.mt; sel.dispatchEvent(new Event("change")); } }
+    else if (each()) { G.myTgt = b.dataset.mt; writeLS(LS_MYTGT, G.myTgt); if (G.myTgt === "zh") loadPinyin(); if (G.ch) track(); applyUI(); }
+    paintMyTgt();
+  });
   function paintMyTgt() {
     tellDict();
     var c = $("#l-tgtcard"); if (!c) return;
     var qt = G.st && G.st.qtype, on = !!G.st && G.st.phase === "lobby" && isDictQ(qt) && G.view !== "screen";
+    paintTgtRow(on);
     c.hidden = !on; $("#l-langs").hidden = on; $("#l-langs-h").hidden = on;   /* đang Dictation: chọn cả 2 tiếng trong 1 thẻ (khỏi rối) */
     if (!on) return;
     var enOnly = isDict(qt), forced = isListenQ(qt) && !!G.st.tforce, note = $("#l-tgtnote");
@@ -2315,7 +2332,8 @@
       /* TJ 2026-11-24: host gom "Người chơi (n) + Xem lại/Lịch sử" và "Âm thanh của bạn" vào CHUNG thẻ Mã phòng (gọn, nút ▶ Bắt đầu lên gần đầu); người chơi: để chỗ cũ */
       var h2 = $("#l-roomcard .g-h2row") || $("#s-lobby > .g-h2row"), sn = $("#l-roomcard .g-sndrow") || $("#s-lobby > .g-sndrow");
       if (h2 && sn) { if (G.isHost) { if (h2.parentNode !== card) { card.insertBefore(h2, pl); card.appendChild(sn); } } else if (h2.parentNode === card && pl.parentNode) { pl.parentNode.insertBefore(h2, pl); pl.parentNode.insertBefore(sn, pl); } } })();
-    $("#l-users").hidden = !(G.isHost && (isTJ() || inOwnRoom()));   /* chủ phòng riêng: người đã vào phòng của họ (TJ 2026-12-07) */
+    $("#l-users").hidden = !(G.isHost && (isTJ() || inOwnRoom()));
+    $("#l-guide").hidden = !inOwnRoom();   /* 📘 hướng dẫn cho chủ phòng riêng (TJ 2026-12-07) */   /* chủ phòng riêng: người đã vào phòng của họ (TJ 2026-12-07) */
     $("#l-rooms").hidden = !(G.isHost && isTJ());
     paintSoundBtn();
     paintSide();
@@ -5955,6 +5973,7 @@
 
   /* ---------- 👥 quản lý người chơi (chỉ TJ) ---------- */
   $("#l-users").addEventListener("click", function () { renderUsers(); });
+  $("#l-guide").addEventListener("click", function () { window.open(rmGuide((G.profile && G.profile.lang) || uiLang()), "_blank", "noopener"); });
   /* ---------- 🛠 QUẢN LÝ PHÒNG (chỉ TJ, 2026-12-06): cấp phòng riêng cố định cho 1 hồ sơ WordLoop + quy định game / Hub / Notebook ---------- */
   var RM = { rooms: [], profs: [] };
   function rmCode(name) { return String(name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "D").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); }

@@ -117,7 +117,7 @@
     <div class="g-card" id="l-roomcard" hidden>
       <div class="g-lobby-head">
         <div><div class="g-sub" data-t="room_code">Mã phòng</div><div class="g-bigcode" id="l-code"></div></div>
-        <div id="l-toprow"><button class="g-btn g-btn-soft g-btn-sm" id="l-rooms" hidden>🛠 Quản lý phòng</button><button class="g-btn g-btn-soft g-btn-sm" id="l-users" hidden>👥 Quản lý người chơi</button><div class="g-row g-row-tight" id="l-hostbtns" hidden><button class="g-btn g-btn-soft g-btn-sm" id="l-copy">🔗 Copy link mời</button></div></div>
+        <div id="l-toprow"><button class="g-btn g-btn-soft g-btn-sm" id="l-rooms" hidden>🛠 Quản lý phòng</button><button class="g-btn g-btn-soft g-btn-sm" id="l-users" hidden>👥 Quản lý người chơi</button><button class="g-btn g-btn-soft g-btn-sm" id="l-guide" hidden>📘 Hướng dẫn</button><div class="g-row g-row-tight" id="l-hostbtns" hidden><button class="g-btn g-btn-soft g-btn-sm" id="l-copy">🔗 Copy link mời</button></div></div>
       </div>
       <div class="g-sub" id="l-info"></div>
       <div class="g-players" id="l-players"></div>
@@ -125,6 +125,8 @@
     <!-- người chơi: CHỈ thẻ chào + chọn "Nghĩa hiển thị bằng" + danh sách người chơi (TJ 2026-09-30) -->
     <div class="g-card g-mecard" id="l-mecard" hidden>
       <div class="g-mehead"><span id="l-meav"></span><div><div class="g-mename" id="l-mename"></div><div class="g-sub g-waitdots" id="l-wait2" data-t="wait_host">Chờ host bắt đầu</div><button type="button" class="g-btn g-btn-soft g-btn-sm g-takehost" hidden data-t="take_host">👑 Lấy quyền host về máy này</button></div></div>
+      <div id="l-tgtrow"><div class="g-sub"><span data-t="mytgt_h">🎯 Tôi đang học</span> <span id="l-tgtrow-n"></span></div>
+      <div class="g-langs g-langs4" id="l-mytgt2"><button data-mt="en">🇺🇸 English</button><button data-mt="zh">🇨🇳 中文</button><button data-mt="es">🇪🇸 Español</button><button data-mt="vi">🇻🇳 Tiếng Việt</button></div></div>
       <div class="g-sub" id="l-langs-h" data-t="mother_h">Nghĩa hiển thị bằng (tiếng mẹ đẻ)</div>
       <div class="g-langs" id="l-langs"><button data-ml="vi">🇻🇳 Tiếng Việt</button><button data-ml="en">🇺🇸 English</button><button data-ml="es">🇪🇸 Español</button><button data-ml="zh">🇨🇳 中文</button></div>
     </div>
@@ -308,7 +310,8 @@
 <script src="js/voice.js?v=15"></script>
 <script src="js/chat.js?v=16"></script>
 <script src="js/swclass.js?v=84"></script>
-<script src="js/game.js?v=435"></script>
+<script src="js/hosti18n.js?v=1"></script>
+<script src="js/game.js?v=436"></script>
 <script src="js/learn.js?v=128"></script>
 </body>
 </html>
