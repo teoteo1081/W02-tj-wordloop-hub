@@ -2463,3 +2463,9 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 #l-mecard .g-langs button{padding:6px 2px;font-size:13px;border-width:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #l-mecard .g-langs button.on{font-weight:600}
 @media (max-width:560px){#l-mecard{grid-template-columns:1fr;gap:4px}#l-mecard .g-langs{margin-bottom:6px}#l-mecard .g-langs button{font-size:12.5px;padding:7px 2px}}
+#l-mecard #l-rlrow{display:contents}
+#l-mecard #l-rlrow[hidden],#l-mecard #l-lforce[hidden]{display:none}
+#l-mecard #l-rlrow-h{margin:0;font-size:13px;max-width:190px;line-height:1.25}
+#l-mecard #l-rlrow-h .g-sub{font-size:11.5px}
+#l-mecard .g-lforce{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
+#l-mecard .g-lforce .g-check{margin:0}

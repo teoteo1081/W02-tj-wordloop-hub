@@ -9,7 +9,7 @@
   "use strict";
   var EX = {
     "Bảng": "Board", "Ván thử": "Practice", "🎮 Từ vựng": "🎮 Vocabulary",
-    "🛠 Quản lý phòng": "🛠 Manage rooms", "👥 Quản lý người chơi": "👥 Manage players", "🔗 Copy link mời": "🔗 Copy invite link", "📘 Hướng dẫn": "📘 Guide", "☑ Chọn hết": "☑ Select all", "✖ Bỏ chọn hết": "✖ Clear all", "📦 Bài học": "📦 Lessons", "⚙ Cài đặt": "⚙ Settings", "Nhập tin nhắn…": "Type a message…", "(cả phòng)": "(whole room)", "(host chọn cho cả phòng)": "(chosen by the host for the whole room)",
+    "🛠 Quản lý phòng": "🛠 Manage rooms", "👥 Quản lý người chơi": "👥 Manage players", "🔗 Copy link mời": "🔗 Copy invite link", "📘 Hướng dẫn": "📘 Guide", "📺 Tiếng chung": "📺 Shared language", "(màn hình chung · người chưa chọn)": "(shared screen · players who haven't chosen)", "🔒 Ép cả phòng xem nghĩa bằng Tiếng chung": "🔒 Force the whole room to see meanings in the shared language", "☑ Chọn hết": "☑ Select all", "✖ Bỏ chọn hết": "✖ Clear all", "📦 Bài học": "📦 Lessons", "⚙ Cài đặt": "⚙ Settings", "Nhập tin nhắn…": "Type a message…", "(cả phòng)": "(whole room)", "(host chọn cho cả phòng)": "(chosen by the host for the whole room)",
     "🎮 Game từ vựng": "🎮 Vocabulary game", "▶ Bắt đầu": "▶ Start", "📚 Chủ đề ván này": "📚 Topic for this game", "📚 Chọn chủ đề…": "📚 Choose topic…",
     "Chưa chọn chủ đề — tích chọn ở cột 📚 Chủ đề bên trái.": "No topic yet — tick one in the Notebooks / Pages columns on the left.",
     "Cấp độ từ:": "Word level:", "Chưa gắn": "Untagged",

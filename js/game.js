@@ -605,7 +605,22 @@
     var free = !G.isHost && each(), cur = G.isHost ? roomTgt() : tgt();
     $$("#l-mytgt2 [data-mt]").forEach(function (b) { b.classList.toggle("on", b.dataset.mt === cur); b.disabled = !G.isHost && !free && b.dataset.mt !== cur; });
     $("#l-tgtrow-n").textContent = G.isHost ? "(cả phòng)" : free ? "" : "(host chọn cho cả phòng)";
+    paintRoomLangRow();
   }
+  /* 📺 Tiếng chung + 2 ô 🔒 ép (TJ 2026-12-07: dời từ Cài đặt lên thẻ ngôn ngữ — host 3 hàng, người chơi 2 hàng). Nguồn dữ liệu vẫn là #l-lang / #l-force / #l-tforce */
+  function paintRoomLangRow() {
+    var host = !!(G.isHost && G.st && G.view !== "screen");
+    $("#l-rlrow").hidden = !host; $("#l-lforce").hidden = !host;
+    if (!host) return;
+    var v = $("#l-lang").value;
+    $$("#l-rlang [data-rl]").forEach(function (b) { b.classList.toggle("on", b.dataset.rl === v); });
+  }
+  $("#l-rlang").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-rl]"); if (!b || !G.isHost) return;
+    var sel = $("#l-lang"); if (sel.value !== b.dataset.rl) { sel.value = b.dataset.rl; sel.dispatchEvent(new Event("change")); }
+    paintRoomLangRow();
+  });
+  $("#l-lang").addEventListener("change", paintRoomLangRow);
   $("#l-mytgt2").addEventListener("click", function (e) {
     var b = e.target.closest("[data-mt]"); if (!b || b.disabled || !G.st) return;
     if (G.isHost) { var sel = $("#l-target"); if (sel.value !== b.dataset.mt) { sel.value = b.dataset.mt; sel.dispatchEvent(new Event("change")); } }
