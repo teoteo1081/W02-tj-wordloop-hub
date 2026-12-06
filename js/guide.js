@@ -11,7 +11,7 @@
           "Open your personal owner link (🔑). It goes straight into the Game screen as the host 👑.",
           "If it says the host is not in the room yet, wait a few seconds or tap “👑 Take host on this device”."] },
         { h: "2. Invite players", ul: [
-          "In tab ⚙ Settings, tap “🔗 Copy invite link” and send it to your players (Zalo, Messenger, email…).",
+          "Tap “🔗 Copy invite link” and send it to your players (Zalo, Messenger, email…).",
           "Players type a name once; next time the link remembers them."] },
         { h: "3. Pick the lesson", ol: [
           "Left columns: choose a Notebook, then tick one or more Pages on the right.",
@@ -40,7 +40,7 @@
           "Mở link riêng của chủ phòng (🔑). Link vào thẳng màn Game, bạn là host 👑.",
           "Nếu báo host chưa vào phòng, chờ vài giây hoặc bấm “👑 Lấy quyền host về máy này”."] },
         { h: "2. Mời người chơi", ul: [
-          "Ở tab ⚙ Cài đặt, bấm “🔗 Copy link mời” rồi gửi cho người chơi (Zalo, Messenger, email…).",
+          "Bấm “🔗 Copy link mời” rồi gửi cho người chơi (Zalo, Messenger, email…).",
           "Người chơi gõ tên 1 lần; lần sau link tự nhớ."] },
         { h: "3. Chọn bài", ol: [
           "Cột bên trái: chọn Notebook, rồi tick 1 hay nhiều Page ở cột phải.",
@@ -69,7 +69,7 @@
           "Abre tu enlace personal de anfitrión (🔑). Entra directamente en la pantalla de Juego como anfitrión 👑.",
           "Si dice que el anfitrión aún no está en la sala, espera unos segundos o pulsa “👑 Tomar el control en este dispositivo”."] },
         { h: "2. Invita a los jugadores", ul: [
-          "En la pestaña ⚙ Ajustes, pulsa “🔗 Copiar enlace de invitación” y envíalo a tus jugadores (WhatsApp, Messenger, correo…).",
+          "Pulsa “🔗 Copiar enlace de invitación” y envíalo a tus jugadores (WhatsApp, Messenger, correo…).",
           "Los jugadores escriben su nombre una vez; la próxima vez el enlace los recuerda."] },
         { h: "3. Elige la lección", ol: [
           "Columnas de la izquierda: elige un Notebook y marca una o varias Pages a la derecha.",
@@ -98,7 +98,7 @@
           "打开你的房主专属链接（🔑），会直接进入游戏界面，你就是主持人 👑。",
           "如果提示主持人还没进房间，请等几秒，或点“👑 在此设备上接管主持”。"] },
         { h: "2. 邀请玩家", ul: [
-          "在“⚙ 设置”标签中点“🔗 复制邀请链接”，发给你的玩家（微信、Messenger、邮件等）。",
+          "点“🔗 复制邀请链接”，发给你的玩家（微信、Messenger、邮件等）。",
           "玩家只需输入一次名字，下次打开链接会自动记住。"] },
         { h: "3. 选择课程", ol: [
           "左侧栏：选择一个 Notebook，再在右侧勾选一个或多个 Page。",
