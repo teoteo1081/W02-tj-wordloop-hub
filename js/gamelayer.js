@@ -15,15 +15,16 @@
   /* chỉ coi là "chắc chắn KHÔNG phải TJ" khi kho đang Cloud và đăng nhập người khác. Mất mạng -> DB rơi về Local, Auth thành hồ sơ máy
      -> KHÔNG đóng game, không xoá dấu mở lại (QA 2026-10-04: F5 lúc mất mạng bị kẹt ở Learning) */
   /* 🏠 PHÒNG RIÊNG (TJ 2026-12-06): hồ sơ có phòng đứng tên (game_rooms.host_id) cũng có thẻ 🎮 Game như TJ — game.js tự đưa vào đúng phòng của họ */
-  var own = { uid: null, code: null, done: false };
+  var own = { uid: null, code: null, done: false, only: false };
   function curUid() { return w.Auth && w.Auth.user && !w.Auth.viewAsUserId && w.DB && w.DB.mode === "cloud" ? w.Auth.user.id : null; }
   function loadOwn() {
     var u = curUid(); if (!u || u === TJ_ID || own.uid === u || !w.DB.sb) return;
-    own.uid = u; own.code = null; own.done = false;
-    w.DB.sb.from("game_rooms").select("code").eq("host_id", u).order("created_at").limit(1).then(function (r) {
+    own.uid = u; own.code = null; own.done = false; own.only = false;
+    w.DB.sb.from("game_rooms").select("code,rules").eq("host_id", u).order("created_at").limit(1).then(function (r) {
       if (own.uid !== u) return;
       if (r && r.error) { own.uid = null; return; }   /* lỗi mạng: lần sau hỏi lại */
       own.code = r && r.data && r.data[0] ? r.data[0].code : null; own.done = !(r && r.error);
+      var ru = own.code && r.data[0].rules; own.only = !!own.code && !(ru && ru.onlyGame === false);   /* phòng riêng mặc định "Chỉ Game" (TJ 2026-12-07) */
       syncBtn();
       if (own.code) { try { if (w.App && w.App.renderBlocks) w.App.renderBlocks(); } catch (e) {} }   /* thẻ Block vẽ trước khi biết -> vẽ lại để hiện nút 🎮 / 🖤 / 🎧 */
     }, function () { if (own.uid === u) { own.uid = null; } });
@@ -32,8 +33,24 @@
   function canGame() { return isTJ() || isOwner(); }
   /* chỉ coi là "chắc chắn KHÔNG được chơi" khi kho Cloud, đăng nhập người khác VÀ đã tra xong là họ không có phòng */
   function notTJ() { var u = curUid(); return !!(u && u !== TJ_ID && own.uid === u && own.done && !own.code); }
+  /* 🔒 CHỈ GAME (TJ 2026-12-07): chủ phòng riêng chỉ thấy Game (vẫn có cột Hub / Notebook / Pages để chọn bài), không vào Learning, không sửa / xoá / thêm gì */
+  function onlyOn() { return isOwner() && own.only; }
+  (function () { var st = document.createElement("style"); st.textContent =
+    "body.only-game #btn-home,body.only-game #btn-journey,body.only-game #btn-wordset,body.only-game #btn-fixwrong,body.only-game #btn-courses,body.only-game #btn-learning," +
+    "body.only-game #btn-add-hub,body.only-game #btn-add-notebook,body.only-game #btn-add-page,body.only-game #btn-add-section,body.only-game .section-actions,body.only-game .tab-add," +
+    "body.only-game .dots,body.only-game [data-menu],body.only-game #mnav-courses,body.only-game .mobile-nav [data-m=main]," +
+    "body.only-game #mi-admin,body.only-game #mi-ai-report,body.only-game #mi-cleanup,body.only-game #mi-edit,body.only-game #mi-export,body.only-game #mi-import,body.only-game #mi-print," +
+    "body.only-game #mi-share-overview,body.only-game #mi-view-toggle,body.only-game #mi-players,body.only-game #mi-cloud,body.only-game #mi-switch{display:none!important}" +
+    " @media(max-width:860px){body.only-game .sidebar.open{z-index:960}body.only-game .drawer-backdrop{z-index:950}}";   /* điện thoại: ngăn kéo Notebook / Pages nổi TRÊN lớp game (z 900) */
+    document.head.appendChild(st); })();
+  document.addEventListener("dragstart", function (e) { if (document.body.classList.contains("only-game")) e.preventDefault(); }, true);   /* không kéo thả đổi chỗ Hub / Notebook */
+  function applyOnly() {
+    var on = onlyOn(); document.body.classList.toggle("only-game", on);
+    if (on && !isOpen()) open();
+  }
   function syncBtn() {
     loadOwn();
+    applyOnly();
     if (canGame() || notTJ()) settled = true;
     btn.hidden = !canGame() && !(isOpen() && !notTJ()); if (mbtn) mbtn.hidden = btn.hidden;
     if (notTJ() && isOpen()) { close(); kill(); }
@@ -215,7 +232,7 @@
      🎮 khi đang ở chế độ bảng: tắt bảng (cả phòng về game) rồi mở trang game; bảng phòng còn bật thì cũng tắt để trang game không bị bảng đè. */
   btn.addEventListener("click", function () {
     if (boardMode) { closeBoardMode(); leaveBoard(); open(); return; }
-    if (isOpen()) { close(); return; }
+    if (isOpen()) { if (onlyOn()) return; close(); return; }   /* Chỉ Game: không có Learning để quay về */
     if (boardOnState) closeBoardMode();
     open();
   });
@@ -381,9 +398,9 @@
   /* app.js gán onclick cho MỌI nút .mobile-nav (mở drawer theo data-m) -> nút 🎮 chặn ở pha capture (chạy trước onclick) */
   if (mbtn) mbtn.addEventListener("click", function (e) {
     e.stopImmediatePropagation(); e.preventDefault();
-    if (isOpen()) { close(); var main = w.$('.mobile-nav button[data-m="main"]'); if (main) main.classList.add("active"); } else open();
+    if (isOpen()) { if (onlyOn()) return; close(); var main = w.$('.mobile-nav button[data-m="main"]'); if (main) main.classList.add("active"); } else open();
   }, true);
-  w.$$(".mobile-nav button").forEach(function (b) { if (b !== mbtn) b.addEventListener("click", function () { if (isOpen()) close(); }, true); });
+  w.$$(".mobile-nav button").forEach(function (b) { if (b !== mbtn) b.addEventListener("click", function () { if (isOpen() && !onlyOn()) close(); }, true); });   /* Chỉ Game: Notebook / Pages mở ngăn kéo đè lên game, không đóng game */
 
   if (w.Auth && w.Auth.onChange) w.Auth.onChange(syncBtn);
   /* F5 / mất mạng tự tải lại / trình duyệt tự nạp lại tab khi đang ở Game -> MỞ LẠI GAME NGAY (TJ 2026-10-04: "bị trả về trang

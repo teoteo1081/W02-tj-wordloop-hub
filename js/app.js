@@ -3994,8 +3994,9 @@
   }
 
   function applyPins() {
-    [["left", "#sidebar-left", "#pin-left"], ["right", "#sidebar-right", "#pin-right"]]
+    [["hubs", "#sidebar-hubs", "#pin-hubs"], ["left", "#sidebar-left", "#pin-left"], ["right", "#sidebar-right", "#pin-right"]]
       .forEach(function (t) {
+        if (!w.$(t[1]) || !w.$(t[2])) return;
         var on = pins[t[0]] !== false;
         var bar = w.$(t[1]), btn = w.$(t[2]);
         bar.classList.toggle("unpinned", !on);
@@ -4007,6 +4008,7 @@
     /* cột thu lại thì nhường chỗ cho hàng tab Sections rộng ra */
     var bar = document.querySelector(".section-bar");
     bar.classList.toggle("left-off", pins.left === false);
+    bar.classList.toggle("hubs-off", pins.hubs === false);
     bar.classList.toggle("right-off", pins.right === false);
   }
 
@@ -4017,17 +4019,27 @@
   }
 
   function toggleFlyout(side) {
-    var bar = w.$(side === "left" ? "#sidebar-left" : "#sidebar-right");
-    if (!bar.classList.contains("unpinned")) return;   /* đang ghim thì thôi */
+    var bar = w.$(side === "left" ? "#sidebar-left" : side === "hubs" ? "#sidebar-hubs" : "#sidebar-right");
+    if (!bar || !bar.classList.contains("unpinned")) return;   /* đang ghim thì thôi */
     var open = bar.classList.contains("flyout");
-    w.$("#sidebar-left").classList.remove("flyout");
-    w.$("#sidebar-right").classList.remove("flyout");
+    closeFlyouts();
     if (!open) bar.classList.add("flyout");
   }
 
   function closeFlyouts() {
-    w.$("#sidebar-left").classList.remove("flyout");
-    w.$("#sidebar-right").classList.remove("flyout");
+    w.$$("#sidebar-hubs, #sidebar-left, #sidebar-right").forEach(function (x) { x.classList.remove("flyout"); });
+  }
+
+  /* 🗂 Cột Hub dọc (TJ 2026-12-07): máy tính (> 860px) dời dải Hub + nút "+" từ thanh trên cùng xuống #sidebar-hubs; điện thoại trả về chỗ cũ.
+     Chỉ DỜI node (giữ id, sự kiện, kéo thả, menu ⋯ như cũ). */
+  function placeHubs() {
+    var tabs = w.$("#hub-tabs"), add = w.$("#btn-add-hub"), slot = w.$("#hub-rail-slot"), prev = w.$("#hub-tabs-prev"), next = w.$("#hub-tabs-next");
+    if (!tabs || !slot || !prev || !next) return;
+    var rail = !w.matchMedia("(max-width:860px)").matches;
+    document.body.classList.toggle("hub-rail", rail);
+    if (rail) { if (tabs.parentNode !== slot) { slot.appendChild(tabs); if (add) slot.appendChild(add); } }
+    else if (tabs.parentNode === slot) { prev.parentNode.insertBefore(tabs, next); if (add) next.parentNode.insertBefore(add, next.nextSibling); }
+    if (updateHubTabsScroll) updateHubTabsScroll();
   }
 
   /* ══════════════ CỠ CHỮ TOÀN APP ══════════════
@@ -5185,6 +5197,10 @@
 
     /* --- ghim cột --- */
     w.$("#pin-left").onclick = function (e) { e.stopPropagation(); togglePin("left"); };
+    w.$("#pin-hubs").onclick = function (e) { e.stopPropagation(); togglePin("hubs"); };
+    w.$("#name-hubs").onclick = function (e) { e.stopPropagation(); toggleFlyout("hubs"); };
+    placeHubs();
+    try { w.matchMedia("(max-width:860px)").addEventListener("change", placeHubs); } catch (e) {}
     w.$("#pin-right").onclick = function (e) { e.stopPropagation(); togglePin("right"); };
     w.$("#name-left").onclick = function (e) { e.stopPropagation(); toggleFlyout("left"); };
     w.$("#name-right").onclick = function (e) { e.stopPropagation(); toggleFlyout("right"); };

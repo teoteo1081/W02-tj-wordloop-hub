@@ -25,7 +25,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=1">
 <link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg?v=1">
-<link rel="stylesheet" href="css/app.css?v=78">
+<link rel="stylesheet" href="css/app.css?v=79">
 </head>
 <body>
 
@@ -173,6 +173,11 @@
 <!-- ══════════════════ 2. THÂN ỨNG DỤNG ══════════════════ -->
 <!-- Hàng dưới Hub: tên cột Notebooks (có nút ghim) · tab Sections · tên cột Pages -->
 <div class="section-bar">
+  <!-- Cột Hub dọc (TJ 2026-12-07): máy tính dời dải Hub từ thanh trên cùng xuống cột riêng bên trái cột Notebook, ghim / bỏ ghim như Notebook -->
+  <div class="pane-head pane-hubs">
+    <button class="pane-name" id="name-hubs">Hubs</button>
+    <button class="pin-btn" id="pin-hubs" title="Ghim / bỏ ghim cột Hubs" aria-label="Ghim / bỏ ghim cột Hubs">📌</button>
+  </div>
   <div class="pane-head pane-left">
     <button class="pane-name" id="name-left">Notebooks</button>
     <button class="pin-btn" id="pin-left" title="Ghim / bỏ ghim cột Notebooks" aria-label="Ghim / bỏ ghim cột Notebooks">📌</button>
@@ -201,6 +206,11 @@
 </div>
 
 <div class="app-container">
+
+  <!-- ---------- CỘT HUB (máy tính; điện thoại vẫn để Hub ở thanh trên cùng — xem placeHubs trong app.js) ---------- -->
+  <aside class="sidebar sidebar-hubs" id="sidebar-hubs" aria-label="Hubs">
+    <div class="sidebar-scroll" id="hub-rail-slot"></div>
+  </aside>
 
   <!-- ---------- CỘT TRÁI: NOTEBOOK ➔ SECTION ---------- -->
   <aside class="sidebar sidebar-left" id="sidebar-left">
@@ -1256,8 +1266,8 @@ mitigate | giảm nhẹ"></textarea>
 <script src="js/journey.js?v=10"></script>
 <script src="js/home.js?v=4"></script>
 <script src="js/wordset.js?v=11"></script>
-<script src="js/app.js?v=73"></script>
-<script src="js/gamelayer.js?v=43"></script>
+<script src="js/app.js?v=74"></script>
+<script src="js/gamelayer.js?v=44"></script>
 <script src="js/hubpage.js?v=4"></script>
 </body>
 </html>

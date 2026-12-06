@@ -5983,6 +5983,7 @@
       var allNb = !ru || (!Array.isArray(ru.hubs) && !Array.isArray(ru.nbs)), gs = ru && Array.isArray(ru.games) ? ru.games : null;
       h += '<div class="g-card rm-room" data-rm="' + i + '"><div class="rm-head"><b>' + esc((p.avatar_emoji || "🐣") + " Phòng " + (p.display_name || "?")) + '</b><span class="g-chip">Mã: ' + esc(r.code) + '</span><span class="g-chip">🌐 ' + esc(p.lang || "en") + "</span></div>" +
         '<div class="rm-links"><button type="button" class="g-btn g-btn-soft g-btn-sm" data-rmcopy="' + esc(rmBase() + "?u=" + r.host_id) + '" title="Link đăng nhập riêng của chủ phòng — chỉ gửi đúng người đó">🔑 Copy link chủ phòng</button><button type="button" class="g-btn g-btn-soft g-btn-sm" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Gửi cho người chơi — vào thẳng phòng này">🔗 Copy link phòng</button><button type="button" class="g-btn g-btn-soft g-btn-sm" data-rmcopy="' + esc(rmGuide(p.lang)) + '" title="Hướng dẫn theo ngôn ngữ chủ phòng chọn">📘 Copy link hướng dẫn</button></div>' +
+        '<h3>🔒 Chế độ</h3><label class="rm-ck rm-all"><input type="checkbox" data-ronly' + (!ru || ru.onlyGame !== false ? " checked" : "") + '> Chỉ Game — chủ phòng mở link là vào thẳng Game; ẩn Trang chủ, Journey, Ôn riêng, Fix lỗi sai, Khoá học, Learning và mọi nút sửa / xoá / thêm</label>' +
         '<h3>🎮 Game được chơi</h3><div class="rm-grid">' + rmGames().map(function (x) { return '<label class="rm-ck"><input type="checkbox" data-rg="' + esc(x.k) + '"' + (!gs || gs.indexOf(x.k) >= 0 ? " checked" : "") + "> " + esc(x.t) + "</label>"; }).join("") + "</div>" +
         '<h3>📚 Từ vựng được thấy</h3><label class="rm-ck rm-all"><input type="checkbox" data-rall' + (allNb ? " checked" : "") + "> Tất cả Hub & Notebook (kể cả thêm sau này)</label>" +
         '<div class="rm-hubs"' + (allNb ? " hidden" : "") + '><div class="g-sub">Tick Hub = cả Hub · tick Notebook = cả Notebook · bấm ▸ để chọn từng Section / Page.</div>' + rmTree(ru) + "</div>" +
@@ -6029,7 +6030,8 @@
       secs.forEach(function (sid) { var s = by("sections", sid); if (s) addU(nbsAny, s.notebook_id); });
     }
     var gAll = games.length === [].slice.call(card.querySelectorAll("[data-rg]")).length;
-    var rules = gAll && allNb ? null : { games: gAll ? null : games, hubs: hubs, nbs: nbs, secs: secs, pages: pages, nbsAny: allNb ? null : nbsAny, secsAny: allNb ? null : secsAny };
+    var onlyG = !!(card.querySelector("[data-ronly]") || {}).checked;
+    var rules = gAll && allNb && onlyG ? null : { onlyGame: onlyG, games: gAll ? null : games, hubs: hubs, nbs: nbs, secs: secs, pages: pages, nbsAny: allNb ? null : nbsAny, secsAny: allNb ? null : secsAny };
     sv.disabled = true; msg.textContent = "Đang lưu…";
     var u = await sb.from("game_rooms").update({ rules: rules }).eq("id", room.id);
     sv.disabled = false; msg.textContent = u.error ? "Không lưu được: " + u.error.message : "✓ Đã lưu — chủ phòng tải lại trang là thấy.";
