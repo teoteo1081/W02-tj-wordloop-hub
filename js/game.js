@@ -744,9 +744,10 @@
     A.notebooks.forEach(function (n) { by[n.id] = n; });
     function seen(n, d) { if (!n || d > 20) return true; if (!adm && n.visibility === "restricted" && acc.indexOf(n.id) < 0) return false; return n.parent_notebook_id ? seen(by[n.parent_notebook_id], d + 1) : true; }
     function allow(n, d) { return !!n && d < 20 && (nbRuleOk(n) || (!!n.parent_notebook_id && allow(by[n.parent_notebook_id], d + 1))); }
-    var nbAny = rArr("nbsAny"), full = {};
+    var nbAny = rArr("nbsAny"), full = {}, NE = nonEmpty(A);
     TREE.notebooks = A.notebooks.filter(function (n) {
       if (String(n.id).indexOf("nb_onr_") === 0 && !(G.profile && n.id === "nb_onr_" + G.profile.id)) return false;
+      if (!NE.nbs[n.id]) return false;   /* TJ 2026-12-07: Notebook không có Block nào -> ẩn (bấm vào chỉ báo "không có gì") */
       if (!seen(n, 0)) return false;
       if (allow(n, 0)) { full[n.id] = 1; return true; }
       return nbAny.indexOf(n.id) >= 0;   /* chỉ cho vài Section / Page bên trong */
@@ -754,13 +755,26 @@
     var nbOn = {}; TREE.notebooks.forEach(function (n) { nbOn[n.id] = 1; });
     var secs = rArr("secs"), secAny = rArr("secsAny"), pgs = rArr("pages"), fullSec = {};
     TREE.sections = A.sections.filter(function (s) {
-      if (!nbOn[s.notebook_id]) return false;
+      if (!nbOn[s.notebook_id] || !NE.secs[s.id]) return false;
       if (full[s.notebook_id] || secs.indexOf(s.id) >= 0) { fullSec[s.id] = 1; return true; }
       return secAny.indexOf(s.id) >= 0;
     });
     var secOn = {}; TREE.sections.forEach(function (s) { secOn[s.id] = 1; });
-    TREE.pages = A.pages.filter(function (p) { return secOn[p.section_id] && (fullSec[p.section_id] || pgs.indexOf(p.id) >= 0); });
+    TREE.pages = A.pages.filter(function (p) { return NE.pages[p.id] && secOn[p.section_id] && (fullSec[p.section_id] || pgs.indexOf(p.id) >= 0); });
     TREE.hubs = A.hubs.filter(function (h) { return TREE.notebooks.some(function (n) { return n.hub_id === h.id; }); });
+    /* báo WordLoop (khung cha) các mục CÓ Block để cột Hub / Notebook / Section / Page của chủ phòng riêng ẩn mục rỗng */
+    try { if (window.parent !== window) window.parent.postMessage({ type: "tjwl-nonempty", hubs: TREE.hubs.map(function (h) { return h.id; }), nbs: Object.keys(NE.nbs), secs: Object.keys(NE.secs), pages: Object.keys(NE.pages) }, location.origin); } catch (e) {}
+  }
+  /* Page / Section / Notebook (kể cả Notebook cha của Notebook con) có ít nhất 1 Block */
+  function nonEmpty(A) {
+    var bp = {}, pg = {}, sec = {}, nb = {}, by = {};
+    TREE.batches.forEach(function (b) { bp[b.id] = b.page_id; });
+    TREE.blocks.forEach(function (k) { var p = bp[k.batch_id]; if (p) pg[p] = 1; });
+    A.pages.forEach(function (p) { if (pg[p.id]) sec[p.section_id] = 1; });
+    A.sections.forEach(function (s) { if (sec[s.id]) nb[s.notebook_id] = 1; });
+    A.notebooks.forEach(function (n) { by[n.id] = n; });
+    Object.keys(nb).forEach(function (id) { var n = by[id], d = 0; while (n && n.parent_notebook_id && d++ < 20) { nb[n.parent_notebook_id] = 1; n = by[n.parent_notebook_id]; } });
+    return { pages: pg, secs: sec, nbs: nb };
   }
   function applyRoomRules() {
     $$("#g-learn [data-learn]").forEach(function (b) { b.hidden = !gameAllowed(b.dataset.learn); });

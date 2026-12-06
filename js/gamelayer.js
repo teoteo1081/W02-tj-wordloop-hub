@@ -40,7 +40,8 @@
     "body.only-game #btn-add-hub,body.only-game #btn-add-notebook,body.only-game #btn-add-page,body.only-game #btn-add-section,body.only-game .section-actions,body.only-game .tab-add," +
     "body.only-game .dots,body.only-game [data-menu],body.only-game #mnav-courses,body.only-game .mobile-nav [data-m=main]," +
     "body.only-game #mi-admin,body.only-game #mi-ai-report,body.only-game #mi-cleanup,body.only-game #mi-edit,body.only-game #mi-export,body.only-game #mi-import,body.only-game #mi-print," +
-    "body.only-game #mi-share-overview,body.only-game #mi-view-toggle,body.only-game #mi-players,body.only-game #mi-cloud,body.only-game #mi-switch{display:none!important}" +
+    "body.only-game #mi-share-overview,body.only-game #mi-view-toggle,body.only-game #mi-players,body.only-game #mi-cloud,body.only-game #mi-switch," +
+    "body.only-game #btn-board,body.only-game .gl-empty{display:none!important}" +   /* TJ 2026-12-07: bỏ nút 🖤 Bảng trên cùng (mở bảng bằng nút trên thẻ Block); ẩn mục không có Block */
     " @media(max-width:860px){body.only-game .sidebar.open{z-index:960}body.only-game .drawer-backdrop{z-index:950}}";   /* điện thoại: ngăn kéo Notebook / Pages nổi TRÊN lớp game (z 900) */
     document.head.appendChild(st); })();
   document.addEventListener("dragstart", function (e) { if (document.body.classList.contains("only-game")) e.preventDefault(); }, true);   /* không kéo thả đổi chỗ Hub / Notebook */
@@ -358,7 +359,23 @@
     if (!layer.firstChild) return;
     try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-game-scope", scope: list, mode: mode || "" }, location.origin); } catch (e) {}
   }
-  setInterval(function () { pgDecorate(); applyRR(); }, 700);
+  /* 🗂 mục KHÔNG có Block (game.js tính từ cây, gửi tjwl-nonempty): chủ phòng riêng (Chỉ Game) không thấy Hub / Notebook / Section / Page rỗng */
+  var NE = null;
+  w.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || e.data.type !== "tjwl-nonempty") return;
+    var mk = function (a) { var o = {}; (a || []).forEach(function (id) { o[id] = 1; }); return o; };
+    NE = { hubs: mk(e.data.hubs), nbs: mk(e.data.nbs), secs: mk(e.data.secs), pages: mk(e.data.pages) };
+    applyNE();
+  });
+  function applyNE() {
+    var on = !!NE && document.body.classList.contains("only-game");
+    if (!on) { w.$$(".gl-empty").forEach(function (x) { x.classList.remove("gl-empty"); }); return; }
+    w.$$("#hub-tabs .hub-tab[data-hub]").forEach(function (el) { el.classList.toggle("gl-empty", !NE.hubs[el.dataset.hub]); });
+    w.$$("#sidebar-left [data-nb]").forEach(function (el) { el.classList.toggle("gl-empty", !NE.nbs[el.dataset.nb]); });
+    w.$$("[data-sec]").forEach(function (el) { if (el.dataset.nb || el.closest("#sidebar-left")) return; el.classList.toggle("gl-empty", !NE.secs[el.dataset.sec]); });
+    w.$$("#sidebar-right [data-page]").forEach(function (el) { el.classList.toggle("gl-empty", !NE.pages[el.dataset.page]); });
+  }
+  setInterval(function () { pgDecorate(); applyRR(); applyNE(); }, 700);
   function pickScope(e) {   /* TJ 2026-11-04: vào Bảng bằng nút Bảng thì gameOpened=false -> trước đây bấm Page khác lọt xuống điều hướng Learning (bảng không đổi); nay boardOnState + có bài (fitOn) cũng tính */
     if (!((gameOpened || boardOnState) && fitOn) || document.body.classList.contains("board-skin") || e.target.closest("[data-menu], .dots")) return;   /* màn danh sách Block của Bảng (board-skin): bấm Notebook/Page = DUYỆT sang mục khác bình thường để chọn Block (trước: bị chặn thành "chọn chủ đề ván" nên không đi đâu được) */
     var ck = e.target.closest(".gl-pgck");
