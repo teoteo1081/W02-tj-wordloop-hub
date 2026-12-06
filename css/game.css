@@ -2444,7 +2444,7 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 .g-ltabs button{flex:1;border:1px solid var(--line);background:transparent;color:inherit;border-radius:10px;padding:9px 10px;font:600 14.5px/1.2 inherit;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .g-ltabs button.on{background:var(--accent,#d97757);border-color:transparent;color:#fff}
 .g-ltabs button.on .g-sub{color:rgba(255,255,255,.85)}
-#s-lobby.lt-lesson #l-mecard,#s-lobby.lt-lesson #l-tgtcard,#s-lobby.lt-lesson #l-host>.g-grp,#s-lobby.lt-lesson #l-levels,#s-lobby.lt-lesson #l-dcards,#s-lobby.lt-lesson #l-teambtns,#s-lobby.lt-lesson #l-host>.g-startrow{display:none!important}
+#s-lobby.lt-lesson #l-tgtcard,#s-lobby.lt-lesson #l-host>.g-grp,#s-lobby.lt-lesson #l-levels,#s-lobby.lt-lesson #l-dcards,#s-lobby.lt-lesson #l-teambtns,#s-lobby.lt-lesson #l-host>.g-startrow{display:none!important}
 #s-lobby.lt-set #l-blocks{display:none!important}
 #s-lobby.lt-set #l-host>.g-start0{display:none!important}
 /* 📘 hướng dẫn chủ phòng trong game */
@@ -2452,3 +2452,14 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 .g-guide h3{margin:18px 0 6px}
 .g-guide ol,.g-guide ul{margin:0;padding-left:22px}
 .g-guide li{margin:4px 0}
+/* 🌐 thẻ ngôn ngữ gọn 2 dòng (TJ 2026-12-07): [nhãn | 4 nút] — cùng 1 thẻ hiện ở cả tab Bài học lẫn Cài đặt */
+#l-mecard{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;padding:10px 14px}
+#l-mecard>.g-mehead{grid-column:1/-1}
+#l-mecard .g-mehead .g-av{width:34px;height:34px;font-size:20px}
+#l-mecard #l-tgtrow{display:contents}
+#l-mecard #l-tgtrow[hidden]{display:none}
+#l-mecard #l-tgtrow-h,#l-mecard #l-langs-h{margin:0;font-size:13px;max-width:190px;line-height:1.25}
+#l-mecard .g-langs{grid-template-columns:repeat(4,1fr);gap:5px}
+#l-mecard .g-langs button{padding:6px 2px;font-size:13px;border-width:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#l-mecard .g-langs button.on{font-weight:600}
+@media (max-width:560px){#l-mecard{grid-template-columns:1fr;gap:4px}#l-mecard .g-langs{margin-bottom:6px}#l-mecard .g-langs button{font-size:12.5px;padding:7px 2px}}
