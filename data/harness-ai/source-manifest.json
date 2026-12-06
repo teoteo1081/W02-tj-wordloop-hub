@@ -486,7 +486,7 @@
     ],
     "provider": "google",
     "pageId": "45223a1b-05ed-5435-bba0-6308c4048da9",
-    "readingPolicy": "licensed English full text followed by Vietnamese translation in full_ block",
+    "readingPolicy": "licensed English full text followed by Vietnamese translation in Full block",
     "fullReading": {
       "license": "Apache-2.0",
       "licenseUrl": "https://github.com/google/adk-docs/blob/1fb25c4db054c7142e3bfa02ff0bf5d4183250b3/LICENSE",
@@ -563,7 +563,7 @@
     ],
     "provider": "google",
     "pageId": "354b49f2-b28d-5083-90cc-9022d2b6a82a",
-    "readingPolicy": "licensed English full text followed by Vietnamese translation in full_ block",
+    "readingPolicy": "licensed English full text followed by Vietnamese translation in Full block",
     "fullReading": {
       "license": "Apache-2.0",
       "licenseUrl": "https://github.com/google/adk-docs/blob/628ed49787f83414995efd1b68f927778bad673f/LICENSE",
