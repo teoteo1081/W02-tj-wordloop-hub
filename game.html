@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6X5S109XKM"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6X5S109XKM',{site:'wordloop'});</script>
 <script>window.ga4=function(n,p){try{if(window.gtag)gtag('event',n,p||{});}catch(e){}};</script>
-<link rel="stylesheet" href="css/game.css?v=307">
+<link rel="stylesheet" href="css/game.css?v=308">
 </head>
 <body>
 <!-- 🎮 Phòng game chơi chung — xem README.md "Việc còn dang dở" > PHÒNG GAME, bảng: tools/game_schema.sql.
@@ -114,6 +114,8 @@
   </section>
   <!-- 3. Phòng chờ -->
   <section class="g-screen" id="s-lobby" hidden>
+    <!-- TJ 2026-12-07: 2 tab — 📦 Bài học (chọn Block, mặc định) | ⚙ Cài đặt (nhịp chơi, tính điểm, ngôn ngữ…) -->
+    <div class="g-ltabs" id="l-tabs" role="tablist"><button type="button" role="tab" data-lt="lesson">📦 Bài học</button><button type="button" role="tab" data-lt="set">⚙ Cài đặt</button></div>
     <div class="g-card" id="l-roomcard" hidden>
       <div class="g-lobby-head">
         <div><div class="g-sub" data-t="room_code">Mã phòng</div><div class="g-bigcode" id="l-code"></div></div>
@@ -258,6 +260,11 @@
 
   <!-- 6. Lịch sử & xếp hạng -->
   <!-- 👥 Quản lý người chơi (chỉ TJ) — đổi tên, gộp tài khoản trùng (TJ#2…) về 1, xoá -->
+  <!-- 📘 Hướng dẫn cho chủ phòng — mở NGAY TRONG game (TJ 2026-12-07: "người thường đâu có Claude"), nội dung theo ngôn ngữ giao diện -->
+  <section class="g-screen" id="s-guide" hidden>
+    <div class="g-row g-xwrap" style="margin-top:0"><button type="button" class="g-xclose" data-xfor="gd-back" aria-label="Đóng" title="Đóng">✕</button><button class="g-btn g-back g-back-lobby" id="gd-back">← Về phòng chờ</button></div>
+    <div id="gd-body" class="g-guide"></div>
+  </section>
   <section class="g-screen" id="s-users" hidden>
     <!-- TJ 2026-10-08: dòng Về phòng chờ · Tải lại · số người nằm TRÊN CÙNG, trên tiêu đề -->
     <div class="g-row g-xwrap" style="margin-top:0"><button type="button" class="g-xclose" data-xfor="us-back" aria-label="Đóng" title="Đóng">✕</button><button class="g-btn g-back g-back-lobby" id="us-back">← Về phòng chờ</button><button class="g-btn g-btn-soft" id="us-reload">🔄 Tải lại</button><span class="g-sub" id="us-time"></span></div>
@@ -310,8 +317,9 @@
 <script src="js/voice.js?v=15"></script>
 <script src="js/chat.js?v=16"></script>
 <script src="js/swclass.js?v=84"></script>
-<script src="js/hosti18n.js?v=1"></script>
-<script src="js/game.js?v=440"></script>
+<script src="js/hosti18n.js?v=2"></script>
+<script src="js/guide.js?v=1"></script>
+<script src="js/game.js?v=441"></script>
 <script src="js/learn.js?v=128"></script>
 </body>
 </html>

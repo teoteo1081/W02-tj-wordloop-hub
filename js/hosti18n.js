@@ -9,7 +9,7 @@
   "use strict";
   var EX = {
     "Bảng": "Board", "Ván thử": "Practice", "🎮 Từ vựng": "🎮 Vocabulary",
-    "🛠 Quản lý phòng": "🛠 Manage rooms", "👥 Quản lý người chơi": "👥 Manage players", "🔗 Copy link mời": "🔗 Copy invite link", "📘 Hướng dẫn": "📘 Guide", "Nhập tin nhắn…": "Type a message…", "(cả phòng)": "(whole room)", "(host chọn cho cả phòng)": "(chosen by the host for the whole room)",
+    "🛠 Quản lý phòng": "🛠 Manage rooms", "👥 Quản lý người chơi": "👥 Manage players", "🔗 Copy link mời": "🔗 Copy invite link", "📘 Hướng dẫn": "📘 Guide", "☑ Chọn hết": "☑ Select all", "✖ Bỏ chọn hết": "✖ Clear all", "📦 Bài học": "📦 Lessons", "⚙ Cài đặt": "⚙ Settings", "Nhập tin nhắn…": "Type a message…", "(cả phòng)": "(whole room)", "(host chọn cho cả phòng)": "(chosen by the host for the whole room)",
     "🎮 Game từ vựng": "🎮 Vocabulary game", "▶ Bắt đầu": "▶ Start", "📚 Chủ đề ván này": "📚 Topic for this game", "📚 Chọn chủ đề…": "📚 Choose topic…",
     "Chưa chọn chủ đề — tích chọn ở cột 📚 Chủ đề bên trái.": "No topic yet — tick one in the Notebooks / Pages columns on the left.",
     "Cấp độ từ:": "Word level:", "Chưa gắn": "Untagged",
@@ -103,8 +103,8 @@
     [/^Chưa có ai vào chơi phòng (\S+)\. Gửi 🔗 Copy link mời cho người chơi nhé\.$/, "Nobody has played in room $1 yet. Send players the 🔗 invite link."]
   ];
   var FR_ZONES = ".js-volval,#l-pool,#l-autohint,#l-savednote,.g-segdesc,#us-time,#us-body>.g-sub";
-  var ROOTS = "#s-lobby,#s-users,.g-top,#g-top,header,#cb-bar";
-  var SKIP = ".g-chip-path,.g-bw,.g-bhead b,.g-bpbatch,#l-code,.g-mename,.g-pname,.g-player,.g-utable td:first-child,.g-utable td:nth-child(2),textarea,input";
+  var ROOTS = "#s-lobby,#s-users,#s-guide,.g-top,#g-top,header,#cb-bar";
+  var SKIP = "#gd-body,.g-chip-path,.g-bw,.g-bhead b,.g-bpbatch,#l-code,.g-mename,.g-pname,.g-player,.g-utable td:first-child,.g-utable td:nth-child(2),textarea,input";
   var lang = "vi", busy = false;
   function tr(s, inZone) {
     var t = s.trim(); if (!t) return null;

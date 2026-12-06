@@ -2439,3 +2439,16 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 #h-picked{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;min-width:0;overflow:hidden}
 #h-picked .g-chip-path{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #h-picked .g-chip-more{flex:none;white-space:nowrap}
+/* 📦 Bài học | ⚙ Cài đặt (TJ 2026-12-07: "phần set up ở trên quá dài rồi mới tới các block") */
+.g-ltabs{display:flex;gap:6px;margin:0 auto 10px;max-width:760px;width:100%}
+.g-ltabs button{flex:1;border:1px solid var(--line);background:transparent;color:inherit;border-radius:10px;padding:9px 10px;font:600 14.5px/1.2 inherit;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-ltabs button.on{background:var(--accent,#d97757);border-color:transparent;color:#fff}
+.g-ltabs button.on .g-sub{color:rgba(255,255,255,.85)}
+#s-lobby.lt-lesson #l-roomcard,#s-lobby.lt-lesson #l-mecard,#s-lobby.lt-lesson #l-tgtcard,#s-lobby.lt-lesson #l-host>.g-grp,#s-lobby.lt-lesson #l-levels,#s-lobby.lt-lesson #l-dcards,#s-lobby.lt-lesson #l-teambtns,#s-lobby.lt-lesson #l-host>.g-startrow{display:none!important}
+#s-lobby.lt-set #l-blocks{display:none!important}
+#s-lobby.lt-set #l-host>.g-start0{display:none!important}
+/* 📘 hướng dẫn chủ phòng trong game */
+.g-guide{max-width:760px;line-height:1.55}
+.g-guide h3{margin:18px 0 6px}
+.g-guide ol,.g-guide ul{margin:0;padding-left:22px}
+.g-guide li{margin:4px 0}

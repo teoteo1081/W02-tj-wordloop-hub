@@ -2357,7 +2357,8 @@
       var h2 = $("#l-roomcard .g-h2row") || $("#s-lobby > .g-h2row"), sn = $("#l-roomcard .g-sndrow") || $("#s-lobby > .g-sndrow");
       if (h2 && sn) { if (G.isHost) { if (h2.parentNode !== card) { card.insertBefore(h2, pl); card.appendChild(sn); } } else if (h2.parentNode === card && pl.parentNode) { pl.parentNode.insertBefore(h2, pl); pl.parentNode.insertBefore(sn, pl); } } })();
     $("#l-users").hidden = !(G.isHost && (isTJ() || inOwnRoom()));
-    $("#l-guide").hidden = !inOwnRoom();   /* 📘 hướng dẫn cho chủ phòng riêng (TJ 2026-12-07) */   /* chủ phòng riêng: người đã vào phòng của họ (TJ 2026-12-07) */
+    $("#l-guide").hidden = !inOwnRoom();
+    paintLTabs();   /* 📘 hướng dẫn cho chủ phòng riêng (TJ 2026-12-07) */   /* chủ phòng riêng: người đã vào phòng của họ (TJ 2026-12-07) */
     $("#l-rooms").hidden = !(G.isHost && isTJ());
     paintSoundBtn();
     paintSide();
@@ -6013,7 +6014,24 @@
 
   /* ---------- 👥 quản lý người chơi (chỉ TJ) ---------- */
   $("#l-users").addEventListener("click", function () { renderUsers(); });
-  $("#l-guide").addEventListener("click", function () { window.open(rmGuide((G.profile && G.profile.lang) || uiLang()), "_blank", "noopener"); });
+  /* 📦 Bài học | ⚙ Cài đặt (TJ 2026-12-07): phòng chờ của host chia 2 tab, mặc định Bài học (chọn Block); nhớ theo máy. Khu đề TOEIC giữ nguyên 1 trang */
+  var LS_LTAB = "tjwl_game_ltab_v1";
+  G.ltab = readLS(LS_LTAB) === "set" ? "set" : "lesson";
+  function paintLTabs() {
+    var on = !!(G.isHost && G.st && G.st.phase === "lobby" && G.hub !== "test"), lob = $("#s-lobby");
+    $("#l-tabs").hidden = !on;
+    lob.classList.toggle("lt-lesson", on && G.ltab === "lesson"); lob.classList.toggle("lt-set", on && G.ltab === "set");
+    $$("#l-tabs [data-lt]").forEach(function (b) { var a = b.dataset.lt === G.ltab; b.classList.toggle("on", a); b.setAttribute("aria-selected", String(a)); });
+  }
+  $("#l-tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-lt]"); if (!b) return;
+    G.ltab = b.dataset.lt; writeLS(LS_LTAB, G.ltab); paintLTabs();
+    var h = $("#l-host"); if (h && h.getBoundingClientRect().top < 0) h.scrollIntoView({ block: "start" });   /* đổi tab khi đang cuộn sâu -> về đầu khung */
+  });
+  /* 📘 Hướng dẫn mở NGAY TRONG game, theo ngôn ngữ giao diện (TJ 2026-12-07: "người thường đâu có Claude") — js/guide.js */
+  function renderGuide() { G.inHist = true; $("#gd-body").innerHTML = window.RoomGuide ? RoomGuide.html(uiLang()) : ""; show("s-guide"); window.scrollTo(0, 0); }
+  $("#l-guide").addEventListener("click", renderGuide);
+  $("#gd-back").addEventListener("click", function () { G.inHist = false; if (G.st && G.st.phase === "lobby") renderLobby(); else if (G.st) onState(G.st); else show("s-home"); });
   /* ---------- 🛠 QUẢN LÝ PHÒNG (chỉ TJ, 2026-12-06): cấp phòng riêng cố định cho 1 hồ sơ WordLoop + quy định game / Hub / Notebook ---------- */
   var RM = { rooms: [], profs: [] };
   function rmCode(name) { return String(name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "D").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); }
