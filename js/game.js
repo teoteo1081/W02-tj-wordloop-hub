@@ -152,6 +152,10 @@
       tab_me: "我的", tab_week: "本周", tab_all: "全部", h_player: "玩家", h_total: "总分", h_games: "场次", h_best: "最高分", h_acc: "正确率", h_date: "日期", h_topic: "主题", h_score: "分数", h_rank: "名次", h_rw: "对/错",
       s_games: "场", s_wins: "次 🥇", s_best: "最高分", s_streak: "最长连对", no_name: "你还没有在本设备设置名字。", no_games: "你还没有玩过。", no_week: "最近 7 天没有比赛。", no_all: "还没有比赛。", loading2: "加载中…", join_at: "加入地址", race: "🏁 自由赛跑！", ended: "🏁 结束！", q_no: "第 {n} 题", err: "错误" }
   };
+  /* 🎧 kiểu Dictation chỉ có tiếng Anh mà mình học tiếng khác -> chơi kiểu tương đương (TJ 2026-12-07) */
+  UI.vi.d_alt = "➜ Kiểu này chỉ có tiếng Anh nên bạn chơi kiểu “{k}” bằng {t}."; UI.en.d_alt = "➜ This type is English-only, so you play “{k}” in {t}.";
+  UI.es.d_alt = "➜ Este tipo es solo en inglés, así que juegas “{k}” en {t}."; UI.zh.d_alt = "➜ 此题型只有英文，你将用{t}玩“{k}”。";
+  var ALT_NAME = { vi: { dictm: "2 · Nghe từ, gợi ý nghĩa", dictv: "4 · Nghe nghĩa → gõ từ", dictn: "3 · Chỉ nghe" }, en: { dictm: "2 · Hear the word, meaning as hint", dictv: "4 · Hear the meaning → type the word", dictn: "3 · Listen only" } };
 
   var G = {
     me: null,          /* {id, name, name_no, avatar} */
@@ -403,7 +407,13 @@
   G.myTgt = (function () { var v = readLS(LS_MYTGT); return /^(en|zh|es|vi)$/.test(v) ? v : null; })();   /* null = theo tiếng chung của phòng */
   var LQ = { dictm: 1, dictn: 1, dictv: 1 };   /* nghe-gõ TỪNG TỪ, mọi tiếng (câu "recall" + q.listen): 1 gợi ý nghĩa · 3 chỉ nghe · 4 nghe nghĩa tiếng mẹ đẻ */
   function isListenQ(t) { return !!LQ[t]; }
-  function each() { return !!(G.st && !G.st.tforce && isListenQ(G.st.qtype)); }   /* TJ: "host ép thì chơi chung, không ép thì vào game dictation user được chọn" */
+  function each() { return !!(G.st && !G.st.tforce && (isListenQ(G.st.qtype) || isDict(G.st.qtype))); }   /* TJ 2026-12-07: mọi kiểu Dictation đều tự chọn tiếng (host 🔒 mới ép) */
+  /* kiểu chỉ có tiếng Anh (định nghĩa / câu tiếng Anh) mà máy này học tiếng khác -> chơi kiểu "mọi tiếng" tương đương */
+  var EN2ANY = { dictw: "dictm", dictf: "dictv", dictd: "dictn", dict: "dictn" };
+  function myQt(t) { return EN2ANY[t] && each() && tgt() !== "en" ? EN2ANY[t] : t; }
+  /* Cùng 1 câu: host gửi kèm q.alt (câu "mọi tiếng") — máy học tiếng khác hiện câu phụ, các mốc chung (qn, lộ đáp án) lấy từ câu chính */
+  function myView(q) { return q && q.alt && myQt(G.st && G.st.qtype) !== (G.st && G.st.qtype) ? Object.assign({}, q.alt, { qn: q.qn, revealed: q.revealed, grading: q.grading, limit: q.limit, lead: q.lead, _alt: 1 }) : q; }
+  function curQ() { return G.st && G.st.mode === "kahoot" ? myView(G.st.q) : G.myQ; }   /* TJ: "host ép thì chơi chung, không ép thì vào game dictation user được chọn" */
   function roomTgt() { var t = (G.st && G.st.target) || "en"; return t === "each" ? "en" : t; }   /* "each" = bản v413 (đã bỏ) */
   function tgt() { return each() && G.myTgt ? G.myTgt : roomTgt(); }
   function poolTgt() { return each() ? "en" : tgt(); }
@@ -441,7 +451,11 @@
                    es: { en: "en inglés", zh: "en chino", es: "en español", vi: "en vietnamita" },
                    zh: { en: "英文", zh: "中文", es: "西班牙文", vi: "越南文" } };
   function roomLang(st) { return (st && st.lang) || (G.room && G.room.meaning_lang) || "vi"; }
-  function uiLang() { return G.view === "screen" ? roomLang(G.st) : G.myLang && G.myLang !== "room" ? G.myLang : "vi"; }
+  /* TJ 2026-12-07 ("giao diện English thì nghĩa vẫn Vietnamese chứ"): ô 🌐 Language CHỈ đổi chữ giao diện (G.uiL, nhớ theo máy);
+     nghĩa theo hàng "Nghĩa hiển thị bằng (tiếng mẹ đẻ)" (G.myLang). Chưa chọn giao diện riêng -> theo tiếng mẹ đẻ như cũ */
+  var LS_UI = "tjwl_game_ui_v1";
+  G.uiL = (function () { var v = readLS(LS_UI); return /^(en|zh|es|vi)$/.test(v) ? v : null; })();
+  function uiLang() { return G.view === "screen" ? roomLang(G.st) : G.uiL ? G.uiL : G.myLang && G.myLang !== "room" ? G.myLang : "vi"; }
   function guessLang() { var l = (navigator.language || "").slice(0, 2).toLowerCase(); return { vi: "vi", es: "es", zh: "zh", en: "en" }[l] || "vi"; }
   /* 🔒 "Ép cả phòng" CHỈ áp cho câu dạng NGHĨA (TJ 2026-09-30) — Điền chỗ trống là câu tiếng Anh, Gõ từ vẫn
      theo tiếng riêng từng người; trộn cả 3 thì chỉ câu Nghĩa bị ép. qtype = dạng của CÂU đang hỏi. */
@@ -605,16 +619,17 @@
     paintTgtRow(on);
     c.hidden = !on; $("#l-langs").hidden = on; $("#l-langs-h").hidden = on;   /* đang Dictation: chọn cả 2 tiếng trong 1 thẻ (khỏi rối) */
     if (!on) return;
-    var enOnly = isDict(qt), forced = isListenQ(qt) && !!G.st.tforce, note = $("#l-tgtnote");
+    var enOnly = isDict(qt) && !!G.st.tforce && roomTgt() === "en", forced = (isListenQ(qt) || isDict(qt)) && !!G.st.tforce && !enOnly, note = $("#l-tgtnote");   /* chỉ khoá khi host 🔒 ép (TJ 2026-12-07) */
     var cur = enOnly ? "en" : tgt();
     $$("#l-mytgt [data-mt]").forEach(function (b) { b.classList.toggle("on", b.dataset.mt === cur); b.disabled = enOnly ? b.dataset.mt !== "en" : forced && b.dataset.mt !== cur; });
-    note.hidden = !(enOnly || forced);
-    note.textContent = enOnly ? T(G.isHost ? "d_enonly" : "d_enonly_p") : forced ? T("d_forced", { l: FLAG[cur] + " " + ((TGT_NAME[uiLang()] || TGT_NAME.vi)[cur] || cur) }) : "";
+    var altT = !enOnly && !forced && EN2ANY[qt] && cur !== "en" ? EN2ANY[qt] : null;
+    note.hidden = !(enOnly || forced || altT);
+    note.textContent = enOnly ? T(G.isHost ? "d_enonly" : "d_enonly_p") : forced ? T("d_forced", { l: FLAG[cur] + " " + ((TGT_NAME[uiLang()] || TGT_NAME.vi)[cur] || cur) }) : altT ? T("d_alt", { k: (ALT_NAME[uiLang()] || ALT_NAME.en)[altT], t: FLAG[cur] + " " + ((TGT_NAME[uiLang()] || TGT_NAME.vi)[cur] || cur) }) : "";
     var mlx = effLang(G.myLang, G.st, qt);
     $$("#l-langs2 [data-ml]").forEach(function (b) { b.disabled = b.dataset.ml === cur && cur !== "en"; b.classList.toggle("on", b.dataset.ml === mlx); });   /* nghĩa không thể cùng tiếng đang học (QA) */
     /* ➜ 1 dòng nói thẳng: nghe/gõ tiếng gì, nghĩa hiện bằng tiếng gì (TJ 2026-11-24: "chọn ngôn ngữ nên tường minh") */
     var nm = TGT_NAME[uiLang()] || TGT_NAME.vi, ml = effLang(G.myLang, G.st, qt), sm = $("#l-dsum");
-    var sk = qt === "dictv" ? "d_sum_v" : qt === "dictm" ? "d_sum" : qt === "dictw" ? "d_sum_w" : qt === "dictf" ? "d_sum_f" : qt === "dictd" ? "d_sum_d" : qt === "dict" ? "d_sum_s" : "d_sum_n";
+    qt = myQt(qt); var sk = qt === "dictv" ? "d_sum_v" : qt === "dictm" ? "d_sum" : qt === "dictw" ? "d_sum_w" : qt === "dictf" ? "d_sum_f" : qt === "dictd" ? "d_sum_d" : qt === "dict" ? "d_sum_s" : "d_sum_n";
     if (sm) sm.innerHTML = esc(T(sk, { t: "[[" + (nm[cur] || cur) + "]]", m: "[[" + (nm[ml] || ml) + "]]" })).replace(/\[\[/g, "<b>").replace(/\]\]/g, "</b>");
   }
   $("#l-mytgt").addEventListener("click", function (e) {
@@ -625,11 +640,11 @@
   });
   ["#l-langs", "#l-langs2"].forEach(function (id) { $(id).addEventListener("click", function (e) {
     var b = e.target.closest("[data-ml]"); if (!b || b.disabled) return;
-    $("#g-mylang").value = b.dataset.ml; $("#g-mylang").dispatchEvent(new Event("change")); paintMyTgt();
+    setMyLang(b.dataset.ml); paintMyTgt();
   }); });
   $("#n-langs").addEventListener("click", function (e) {
     var b = e.target.closest("[data-ml]"); if (!b || b.disabled) return;
-    G.myLang = b.dataset.ml; G.langSet = true; writeLS(LS_LANG, G.myLang); $("#g-mylang").value = G.myLang; applyUI();
+    G.myLang = b.dataset.ml; G.langSet = true; writeLS(LS_LANG, G.myLang); $("#g-mylang").value = uiLang(); applyUI();
   });
   $("#n-avatars").addEventListener("click", function (e) {
     var b = e.target.closest("[data-av]"); if (!b) return;
@@ -2448,14 +2463,18 @@
   function pub() {   /* bản công khai: giấu đáp án tới lúc lộ; thời gian gửi dạng "còn lại bao nhiêu ms" (khỏi lệch đồng hồ) */
     var s = Object.assign({}, G.st, { hid: G.me && G.me.id, htab: G.tab, hsince: G.since, on: onlineIds(), left: G.endAt ? G.endAt - Date.now() : null, qLeft: G.qUntil ? G.qUntil - Date.now() : null });
     if (s.q) {
-      var q = s.q, rev = !!q.revealed;
-      s.q = { qn: q.qn, n: q.n, wids: q.wids, word: q.word, lv: q.lv, aud: q.aud, tiles: q.tiles, sep: q.sep, reg: q.reg, ctx: q.ctx, full: q.full, optTexts: q.optTexts, type: q.type, listen: q.listen, lmode: q.lmode, tt: q.tt, hw: !rev && hintMax() > 0 && (q.type === "recall" || oneWord(q.type)) ? q.ans : undefined, texts: q.texts, sent: q.sent, opts: q.opts, len: q.len, wid: q.wid, term: q.term, text: q.text, bank: q.bank, say: q.say, def: q.def, limit: q.limit, lead: q.lead || 0, grading: !!q.grading, num: q.num, passage: q.passage, tag: rev ? q.tag : null, expl: rev ? q.expl : null, vi: rev ? q.vi : null, i18n: rev ? q.i18n : null, vocab: rev ? q.vocab : null, test: q.test, part: q.part, asrc: q.asrc, pend: q.pend, gEnd: q.gEnd, nxt: q.nxt,
+      s.q = pubQ(s.q);
+      if (G.st.q.alt) s.q.alt = pubQ(Object.assign({}, G.st.q.alt, { qn: G.st.q.qn, revealed: G.st.q.revealed, limit: G.st.q.limit, grading: false }));   /* 🎧 câu phụ cho người học tiếng khác (TJ 2026-12-07) */
+    }
+    return s;
+  }
+  function pubQ(q) {
+      var rev = !!q.revealed;
+      return { qn: q.qn, n: q.n, wids: q.wids, word: q.word, lv: q.lv, aud: q.aud, tiles: q.tiles, sep: q.sep, reg: q.reg, ctx: q.ctx, full: q.full, optTexts: q.optTexts, type: q.type, listen: q.listen, lmode: q.lmode, tt: q.tt, hw: !rev && hintMax() > 0 && (q.type === "recall" || oneWord(q.type)) ? q.ans : undefined, texts: q.texts, sent: q.sent, opts: q.opts, len: q.len, wid: q.wid, term: q.term, text: q.text, bank: q.bank, say: q.say, def: q.def, limit: q.limit, lead: q.lead || 0, grading: !!q.grading, num: q.num, passage: q.passage, tag: rev ? q.tag : null, expl: rev ? q.expl : null, vi: rev ? q.vi : null, i18n: rev ? q.i18n : null, vocab: rev ? q.vocab : null, test: q.test, part: q.part, asrc: q.asrc, pend: q.pend, gEnd: q.gEnd, nxt: q.nxt,
               subs: q.subs ? q.subs.map(function (x) { return { num: x.num, part: x.part, test: x.test, sent: x.sent, opts: x.opts, ans: rev ? x.ans : null }; }) : null,
               res: rev ? q.res : null, traps: rev ? q.traps : null, ip: rev ? q.ip : null, revealed: rev, ans: rev ? q.ans : null, cnt: Object.keys(q.got).length,
               picks: rev ? Object.keys(q.got).reduce(function (o, pid) { o[pid] = q.got[pid].c; return o; }, {}) : null,
               oks: rev ? Object.keys(q.got).filter(function (pid) { return q.got[pid].ok; }) : null, tls: rev && q.tt ? Object.keys(q.got).reduce(function (o, pid) { o[pid] = q.got[pid].tl; return o; }, {}) : null, hns: rev ? Object.keys(q.got).reduce(function (o, pid) { if (q.got[pid].hn) o[pid] = q.got[pid].hn; return o; }, {}) : null, fast: rev ? q.fast : null };
-    }
-    return s;
   }
   /* bảng / bài trên bảng do BẤT KỲ ai đặt (TJ 2026-10-08: "mọi quyền user có, host mất mạng vẫn chơi được") — bản mới nhất thắng nhờ st.bts */
   function setBoardMeta(patch) {
@@ -2739,6 +2758,9 @@
     if (G.st.qtype === "toeic" && G.st.q && (G.tIdx || 0) >= (G.tItems || []).length) return hostEnd();   /* (đếm theo câu đã ra, nhóm Part 3–4 = 3 câu) */   /* QA v100 L2: hết đoạn câu đã chọn -> kết thúc, không quay vòng */
     if (each() && roomTgts().indexOf("zh") >= 0) loadPinyin();   /* chấm pinyin cho người học tiếng Trung */
     var q = makeQ(G.st.qtype, G.st.lang, roomLangs());
+    if (EN2ANY[G.st.qtype] && each() && roomTgts().some(function (l) { return l !== "en"; })) {   /* có người học tiếng khác: thêm câu "mọi tiếng" cho họ (TJ 2026-12-07) */
+      try { var aq = makeQ(EN2ANY[G.st.qtype], G.st.lang, roomLangs()); if (aq && aq.tt) { aq.got = {}; aq.res = {}; q.alt = aq; } } catch (e) { console.warn("alt", e); }
+    }
     G.st.q = Object.assign(q, { qn: (G.st.q ? G.st.q.qn : 0) + 1, revealed: false, got: {}, fast: null, res: {} });
     G.st.q.limit = qLimit(G.st.q, G.st.qs);   /* vẫn dùng làm mốc điểm "theo tốc độ" */
     if (G.st.qtype === "toeic" && G.st.test && (G.st.test.parts || []).length > 1 && T_SEC[G.st.q.part]) G.st.q.limit = T_SEC[G.st.q.part];   /* nhiều Part: nhịp theo từng Part */
@@ -2959,7 +2981,15 @@
     }   /* câu chưa có đáp án: chỉ ghi vào phiếu, không chấm */
     if (G.st.mode === "kahoot") {
       var q = G.st.q;
-      if (!q || q.revealed || a.qn !== q.qn || (q.got[a.pid] && !isChoice(q))) return;   /* mỗi người 1 lần / câu (câu chọn đáp án: được đổi) */
+      if (!q || q.revealed || a.qn !== q.qn || (q.got[a.pid] && !isChoice(q))) return;
+      if (a.alt && q.alt) {   /* trả lời câu phụ (học tiếng khác): chấm như Gõ từ theo tiếng của người đó */
+        var aa = q.alt, qa2 = aa.tt && a.tl && aa.tt[a.tl] ? aa.tt[a.tl] : aa.ans;
+        var ok2 = typedOk(a.choice, qa2) || (a.ok === true && a.tl === "zh" && !window.pinyinPro);
+        aa.got[a.pid] = q.got[a.pid] = { ok: ok2, c: a.choice, ms: a.ms, tl: a.tl, hn: a.hn || 0 };
+        award(a.pid, ok2 ? Math.round(POINTS * hintMul(a.hn)) : 0, ok2, ok2 ? 1 : 0, ok2 ? 0 : 1, a.ms, q.limit * 1000);
+        G.answers.push({ pid: a.pid, wid: aa.wid, term: qa2, ok: ok2, ms: a.ms, c: a.choice, tl: a.tl });
+        push(); return;
+      }   /* mỗi người 1 lần / câu (câu chọn đáp án: được đổi) */
       var lim = q.limit * 1000;
       if (q.type === "sheet") {
         var ch = Array.isArray(a.choice) ? a.choice : [], k = 0;
@@ -3173,12 +3203,12 @@
   function onState(s) {
     setTimeout(paintTIntro, 0);
     if (s && s.phase !== "end") G.forceTake = false;   /* rời màn kết quả: bỏ lệnh nhận host cũ (audit vòng 3) */
-    if (s && (s.target === "zh" || (!s.tforce && isListenQ(s.qtype) && G.myTgt === "zh"))) loadPinyin();
+    if (s && (s.target === "zh" || (!s.tforce && (isListenQ(s.qtype) || isDict(s.qtype)) && G.myTgt === "zh"))) loadPinyin();
     setTimeout(paintForce, 0);
     if (G.outbox && G.outbox.length) setTimeout(flushOutbox, 300);   /* host đã quay lại -> gửi bù đáp án đang giữ */
     if (s && G.st && s.sound !== G.st.sound) setTimeout(paintSoundBtn, 0);   /* host đổi mặc định âm thanh -> nút của người chưa tự chọn đổi theo */
     G.lastState = Date.now();
-    if (!G.langSet && !isTJ() && s.lang && G.myLang !== s.lang) { G.myLang = s.lang; $("#g-mylang").value = s.lang; applyUI(); }
+    if (!G.langSet && !isTJ() && s.lang && G.myLang !== s.lang) { G.myLang = s.lang; $("#g-mylang").value = uiLang(); applyUI(); }
     var was = G.st && G.st.phase, langWas = G.st && G.st.lang;
     if (!G.isHost) G.st = s;
     if (s.exSubmitAt && G.ex && !G.ex.done && iPlay()) setTimeout(exSubmit, 0);   /* 📝 host kết thúc -> tự nộp bài */
@@ -4827,7 +4857,7 @@
 
   /* kiểu Kahoot: host gửi câu, mọi người trả lời 1 lần, hết giờ mới hiện đáp án + ai chọn gì + ai nhanh nhất */
   function paintKahoot(s) {
-    var q = s.q;
+    var q = myView(s.q);
     $("#p-reveal").hidden = !(G.isHost && untimed(s) && !q.revealed && !q.grading);   /* chỉ ván ∞ không giờ mới cần bấm hiện đáp án */
     if (!$("#p-reveal").hidden) $("#p-reveal").textContent = q.type === "toeic" ? T("next_q") : T("reveal_btn");   /* 🎧 theo audio: bấm = chốt câu này, sang câu sau */
     $("#p-next").hidden = !(G.isHost && q.revealed && (isDict(q.type) || q.listen));   /* nghe chép: host có nút Câu tiếp suốt lúc xem đáp án (audit agy) */
@@ -4916,7 +4946,7 @@
     b.disabled = n >= m || tinOff();
   }
   $("#p-hintbtn").addEventListener("click", function () {
-    var q = G.st && G.st.mode === "kahoot" ? G.st.q : G.myQ; if (!q || !hintable(q) || $("#p-typein").disabled) return;
+    var q = curQ(); if (!q || !hintable(q) || $("#p-typein").disabled) return;
     hintReset(q); if (G.hintN >= hintMax()) return;
     G.hintN++; paintHint(q);
     if (q.listen || isDict(q.type)) { var sw = sayOf(q); if (sw) sayDict(sw, sayLangOf(q)); }   /* bấm gợi ý = nghe lại phần NGHE; Gõ từ thường không đọc (đọc = lộ đáp án, audit agy) */
@@ -5206,9 +5236,10 @@
     var s = G.st;
     if (window.ga4) window.ga4("quiz_answered", { qtype: s.qtype });
     G.myChoice = choice;
-    if (isChoice(s.q)) $("#p-msg").textContent = T("picked_change");   /* KHÔNG khoá: còn giờ thì bấm ô khác để đổi */
+    var sq = myView(s.q);
+    if (isChoice(sq)) $("#p-msg").textContent = T("picked_change");   /* KHÔNG khoá: còn giờ thì bấm ô khác để đổi */
     else lockAll(T("picked"));
-    sendAns({ pid: G.me.id, qn: s.q.qn, choice: choice, ms: Date.now() - G.myQStart, tl: tgt(), hn: hintUsed(s.q), ok: s.q.type === "recall" ? typedOk(choice, ansOf(s.q)) : undefined });
+    sendAns({ pid: G.me.id, qn: sq.qn, choice: choice, ms: Date.now() - G.myQStart, tl: tgt(), hn: hintUsed(sq), ok: sq.type === "recall" ? typedOk(choice, ansOf(sq)) : undefined, alt: sq._alt ? 1 : undefined });
   }
   $("#p-opts").addEventListener("click", function (e) {
     var b = e.target.closest(".g-opt"); if (!b || b.disabled) return;
@@ -5444,7 +5475,7 @@
   });
   document.addEventListener("change", function (e) {   /* thả tay -> đọc thử để nghe mức mới (không đọc lộ đáp án) */
     if (!e.target.closest(".js-vol") || !soundOn()) return;
-    var q = G.st && G.st.phase === "play" ? (G.st.mode === "kahoot" ? G.st.q : G.myQ) : null;
+    var q = G.st && G.st.phase === "play" ? curQ() : null;
     sayIt(baseTerm(replayWord(q) || "volume"), true);
   });
   function paintVolLabel() {   /* "🔉 Âm lượng 80%" cạnh thanh kéo (TJ: thiếu thông tin) */
@@ -5500,7 +5531,7 @@
   /* 🔊 nghe lại (nút ngoài khung câu): Từ->Nghĩa = từ đang hỏi; dạng khác chỉ sau khi lộ đáp án (không lộ đáp án) */
   function replayWord(q) { if (!q) return null; if (q.type === "en2m") return q.word; if (q.listen) return sayOf(q); if (isDict(q.type)) return null; return q.revealed || q._shown ? ansOf(q) : null; }
   function paintReplay(q) { var b = $("#p-replay"); if (b) b.disabled = !replayWord(q); }   /* luôn hiện (hàng 3 nút không nhảy), chỉ mờ khi chưa nghe được */
-  $("#p-replay").addEventListener("click", function () { var q = G.st && G.st.mode === "kahoot" ? G.st.q : G.myQ, w = replayWord(q); if (w) { var rl = sayLangOf(q); if (rl) sayIt._lang = rl; sayIt(baseTerm(w), true); } });
+  $("#p-replay").addEventListener("click", function () { var q = curQ(), w = replayWord(q); if (w) { var rl = sayLangOf(q); if (rl) sayIt._lang = rl; sayIt(baseTerm(w), true); } });
   /* 🐢 TỐC ĐỘ NGHE (TJ 2026-11-22): nút cạnh 🔊 Nghe — 1× -> 0.75× -> 0.5×, RIÊNG máy này (nhớ lại), áp cho nút Nghe + lần tự phát
      (giọng máy lẫn file mp3). Không đổi tốc độ đọc ở chỗ khác. */
   var LS_DRATE = "tjwl_game_drate_v1";
@@ -5510,7 +5541,7 @@
   function dictAuto(q) {   /* tự phát 1 lần/câu (Kahoot: trạng thái gửi lại nhiều lần -> nhớ theo qn) */
     if (q.qn != null) { var k = "d:" + q.qn; if (spoke[k]) return; spoke[k] = 1; } else { if (q._dauto) return; q._dauto = 1; }
     setTimeout(function () {   /* trễ 1 nhịp: Tự do xoá #p-msg ngay sau khi vẽ câu */
-      var c = G.st && G.st.mode === "kahoot" ? G.st.q : G.myQ; if (!c || sayOf(c) !== sayOf(q) || c.revealed || c.done) return;
+      var c = curQ(); if (!c || sayOf(c) !== sayOf(q) || c.revealed || c.done) return;
       if (!soundOn()) { var m = $("#p-msg"); if (m && !m.textContent) m.textContent = T("dict_muted"); return; }
       sayDict(sayOf(q), sayLangOf(q));
     }, 400);
@@ -5518,10 +5549,10 @@
   $("#p-rate").addEventListener("click", function () {
     var r = dRate(); try { localStorage.setItem(LS_DRATE, String(r === 1 ? 0.75 : r === 0.75 ? 0.5 : 1)); } catch (e) {}
     paintRate();
-    var q = G.st && G.st.mode === "kahoot" ? G.st.q : G.myQ; if (q && sayOf(q)) sayDict(sayOf(q), sayLangOf(q));   /* đổi xong nghe thử luôn */
+    var q = curQ(); if (q && sayOf(q)) sayDict(sayOf(q), sayLangOf(q));   /* đổi xong nghe thử luôn */
   });
   $("#p-say").addEventListener("click", function () {
-    var q = G.st && G.st.mode === "kahoot" ? G.st.q : G.myQ;
+    var q = curQ();
     if (q && sayOf(q)) sayDict(sayOf(q), sayLangOf(q));
     else if (q && q.type === "en2m" && q.word) sayIt(baseTerm(q.word), true);   /* nghe lại từ tiếng Anh (luôn được, kể cả khi đang tắt tự đọc) */
   });
@@ -5702,7 +5733,7 @@
     if (Date.now() >= G.endAt) return lockAll(T("time_up"));
     if (!G.pool.length) { $("#p-vi").textContent = T("loading"); return; }
     var ml = effLang(G.myLang, G.st, "recall");
-    G.myQ = makeQ(G.st.qtype || "meaning", poolFor(ml).length >= 4 ? ml : roomLang(G.st));
+    G.myQ = makeQ(myQt(G.st.qtype || "meaning"), poolFor(ml).length >= 4 ? ml : roomLang(G.st));   /* Dictation tiếng Anh mà máy này học tiếng khác -> kiểu "mọi tiếng" */
     $("#p-res").innerHTML = "";
     G.myQStart = Date.now();
     paintQuestion(G.myQ, "#p-hint", "#p-vi", "#p-opts");
@@ -6318,14 +6349,18 @@
   }
 
   /* ---------- khởi động ---------- */
-  $("#g-mylang").addEventListener("change", function () {
-    G.myLang = this.value; G.langSet = true; writeLS(LS_LANG, G.myLang);
+  $("#g-mylang").addEventListener("change", function () {   /* 🌐 Language trên cùng = chữ giao diện */
+    G.uiL = /^(en|zh|es|vi)$/.test(this.value) ? this.value : null; writeLS(LS_UI, G.uiL || ""); applyUI();
+    if (!G.langSet) setMyLang(this.value);   /* chưa từng chọn tiếng mẹ đẻ: lần đầu chọn thì lấy luôn làm tiếng nghĩa */
+  });
+  function setMyLang(v) {   /* hàng "Nghĩa hiển thị bằng (tiếng mẹ đẻ)" */
+    G.myLang = v; G.langSet = true; writeLS(LS_LANG, G.myLang);
     applyUI();
     if (G.ch && G.me && G.view !== "screen") track();
     if (G.st && G.st.phase === "lobby") paintLobbyPlayers();
     if (G.st && G.st.phase === "play") {
       $("#p-mode").textContent = modeLine(G.st);
-      var q = G.st.mode === "kahoot" ? G.st.q : G.myQ;
+      var q = curQ();
       /* đổi tiếng mẹ đẻ giữa câu: GIỮ từ đang hỏi, chỉ dịch lại phần NGHĨA (QA 2026-10-03: đổi giữa câu Từ→Nghĩa từng
          thay chữ Hán bằng nghĩa = lộ đáp án) */
       if (q && q.type === "en2m") {
@@ -6336,7 +6371,7 @@
       }
       if (q) $("#p-hint").textContent = T(q && q.listen ? "q_" + (q.lmode || "dictm") : QHINT[q.type] || "q_meaning");
     }
-  });
+  }
   async function loadProfile() {
     /* link riêng "game.html?u=<mã hồ sơ>" (giống ?u= của web chính, auth.js): mở 1 lần trên máy mới -> máy đó nhớ hồ sơ
        (kể cả TJ = host), không phải tạo tài khoản mới. Người chơi dùng link trần, không cần ?u= */
@@ -6414,7 +6449,7 @@
     G.myLang = readLS(LS_LANG);
     G.langSet = !!(G.myLang && G.myLang !== "room");   /* đã TỰ chọn ngôn ngữ chưa (chưa -> theo tiếng chung của phòng) */
     if (!G.langSet) G.myLang = "vi";
-    $("#g-mylang").value = G.myLang;
+    $("#g-mylang").value = uiLang();
     $("#g-mylang").hidden = G.view === "screen";
     applyUI();
     G.me = readLS(LS_ME);
@@ -6433,7 +6468,7 @@
     await loadMeProfile().catch(function () {});
     /* máy đang đăng nhập hồ sơ KHÁC (vd máy TJ thử link của Son) -> lượt này là người trong link, không nhận host/tiến trình TJ */
     if (G.fromLink && G.profile && G.linkProfile !== G.profile.id) G.profile = null;
-    if (!G.langSet && isTJ()) { G.myLang = "vi"; $("#g-mylang").value = "vi"; applyUI(); }   /* máy TJ mặc định tiếng Việt */
+    if (!G.langSet && isTJ()) { G.myLang = "vi"; $("#g-mylang").value = uiLang(); applyUI(); }   /* máy TJ mặc định tiếng Việt */
     paintMe();
     if (param("usersonly") === "1") { document.body.classList.add("usersonly"); renderUsers(); return; }   /* TJ 2026-10-06: pop-up Quản lý người chơi (menu Admin của WordLoop): CHỈ màn danh sách, KHÔNG vào phòng / không tranh vai host */
     route();
