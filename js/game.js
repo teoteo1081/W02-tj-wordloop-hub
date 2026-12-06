@@ -813,7 +813,7 @@
     var ht = $('#l-hubs [data-hub="test"]'); if (ht) ht.hidden = !gameAllowed("toeic");
     if (G.isHost) { var on = $("#g-learn [data-learn].on"); if (on && on.hidden) { var f = $("#g-learn [data-learn]:not([hidden])"); if (f) f.click(); } }   /* chỉ host tự chuyển thẻ (máy người chơi bấm sẽ kích sethub) */
     try { if (window.parent !== window) window.parent.postMessage({ type: "tjwl-room-rules", rules: roomRules() }, location.origin); } catch (e) {}
-    if (TREE && TREE._all) { filterTreeByRules(); if ($("#h-tree")) paintTree(); }
+    if (TREE && !isTJ()) { filterTreeByRules(); if ($("#h-tree")) paintTree(); }   /* TJ 2026-12-07 ("hiện full cây"): cây nạp trước khi biết hồ sơ thì chưa lọc lần nào -> vẫn phải lọc */
   }
   /* 🔄 Tải lại cây (TJ 2026-10-01): đổi cấu trúc/thêm từ bên WordLoop -> game thấy ngay không cần F5.
      Giữ nhánh đang bung; mục đã chọn bị xoá bên WordLoop thì bỏ, bị đổi tên thì lấy tên mới; tải lại kho từ. */

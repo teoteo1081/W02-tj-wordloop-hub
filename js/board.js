@@ -1622,7 +1622,7 @@
     if (!sideOn) return;
     if (!$("#bd-sidebar").innerHTML) $("#bd-sidebar").innerHTML = Lib.selBar();
     Lib.selPaint();
-    if (!Lib.T) { var T = await api.tree(); if (!T) { $("#bd-sidelist").textContent = "⚠"; return; } Lib.T = T; }
+    var T = await api.tree(); if (!T) { $("#bd-sidelist").textContent = "⚠"; return; } Lib.T = T;   /* luôn lấy cây MỚI của game (đã lọc theo quy định phòng) — giữ bản cũ thì phòng riêng thấy cả cây */
     Lib.drawTree($("#bd-sideq").value, $("#bd-sidelist"));
   }
   function sideAfter() { if (!(sideOn && sidePinned() && big && window.innerWidth >= 900)) sideShow(false); }   /* ghim thì giữ cột mở, không thì tự đóng sau khi chọn */
