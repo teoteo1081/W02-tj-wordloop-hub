@@ -11,6 +11,9 @@
   "use strict";
   if (/[?&]usersonly=1/.test(location.search)) return;
   var locked = false, helloSent = false, api = null, cid = Math.random().toString(36).slice(2, 10), stream = null, annT = 0, built = false;
+  /* 🐞 nhật ký lỗi voice (TJ 2026-12-07: "ghi nhận các lỗi để cải thiện") — chỉ giữ trong bộ nhớ 40 dòng gần nhất, gửi kèm khi người dùng bấm 🐞 Báo lỗi */
+  var VLOG = [];
+  function vlog(k, d) { VLOG.push({ t: Math.round(performance.now() / 1000), k: k, d: d == null ? "" : String(d).slice(0, 120) }); if (VLOG.length > 40) VLOG.shift(); }
   var out = {}, inc = {}, talkers = {}, MAXP = 8, FULL = {};   /* out[cid] = kết nối GỬI tiếng của mình tới máy đó; inc[cid] = kết nối NHẬN tiếng từ talker đó; talkers[cid] = {n, at} */
   var $ = function (s) { return document.querySelector(s); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -151,7 +154,7 @@
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.RTCPeerConnection) { alert("Trình duyệt này không hỗ trợ nói chuyện bằng mic. Thử Chrome, Edge hoặc Safari mới."); return; }
     try { if (navigator.audioSession) navigator.audioSession.type = "play-and-record"; } catch (e) {}   /* game đặt "playback" (iPhone gạt im lặng vẫn có tiếng) -> bật mic phải đổi lại */
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: rawMode() ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } : { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false }); }
-    catch (e) { stream = null; alert((e && e.name === "NotAllowedError") ? "Bạn chưa cho phép dùng micro. Bấm vào biểu tượng ổ khoá cạnh thanh địa chỉ để cho phép, rồi bấm 🎤 lại." : "Không mở được micro: " + (e && (e.message || e.name))); paint(); return; }
+    catch (e) { stream = null; vlog("mic-err", e && (e.name + " " + e.message)); alert((e && e.name === "NotAllowedError") ? "Bạn chưa cho phép dùng micro. Bấm vào biểu tượng ổ khoá cạnh thanh địa chỉ để cho phép, rồi bấm 🎤 lại." : "Không mở được micro: " + (e && (e.message || e.name))); paint(); return; }
     stream.getAudioTracks().forEach(function (t) {
       t.onended = micOff;
       /* 2026-11-18: macOS/Safari/Chrome có thể làm track mic "muted" (app khác chiếm mic, AirPods đổi chế độ, nhận giọng chiếm mic) mà KHÔNG kết thúc track -> trước đây tiếng gửi đi im lặng mà nhãn vẫn báo 'đang gửi'.
@@ -209,7 +212,7 @@
     var i = inc[c]; if (!i) return; delete inc[c];
     try { i.pc.close(); } catch (e) {} if (i.el) { try { i.el.srcObject = null; } catch (e) {} giveEl(i.el); i.el = null; }
   }
-  function redo(c) { closeIn(c); if (talkers[c]) setTimeout(function () { if (talkers[c]) want(c); }, 400); }
+  function redo(c) { vlog("redo", c); closeIn(c); if (talkers[c]) setTimeout(function () { if (talkers[c]) want(c); }, 400); }
   function want(c) { if (inc[c] || FULL[c] > Date.now()) return; inc[c] = { pc: null, q: Promise.resolve(), pend: [], at: Date.now(), want: 1 }; send({ t: "want", to: c }); }
   function onOffer(m) {
     var i = inc[m.cid]; if (!i) return;
@@ -222,6 +225,7 @@
     pc.onicecandidate = function (e) { if (e.candidate && inc[m.cid] === i) send({ t: "ice", to: m.cid, d: "i", c: cand(e.candidate) }); };
     pc.onconnectionstatechange = function () {   /* mạng chập chờn (5G/wifi): rớt thì tự nối lại thay vì chờ — trước đây chỉ "failed" mới đóng nên tiếng có rồi mất */
       if (inc[m.cid] !== i) return; var st = pc.connectionState; clearTimeout(i.rt);
+      if (st === "failed" || st === "disconnected") vlog("in-" + st, m.cid);
       if (st === "failed") redo(m.cid);
       else if (st === "disconnected") i.rt = setTimeout(function () { if (inc[m.cid] === i && pc.connectionState !== "connected") redo(m.cid); }, 3500);
     };
@@ -251,8 +255,8 @@
   function takeEl() { for (var k = 0; k < pool.length; k++) if (!pool[k].use) { pool[k].use = 1; return pool[k].el; } var el = mkEl(); pool.push({ el: el, use: 1 }); return el; }
   function giveEl(el) { for (var k = 0; k < pool.length; k++) if (pool[k].el === el) { pool[k].use = 0; return; } try { el.remove(); } catch (e) {} }
   function tryPlay(i) {
-    if (!i || !i.el) return; var pl; try { pl = i.el.play(); } catch (e) { i.blocked = 1; return; }
-    if (pl && pl.then) pl.then(function () { i.blocked = 0; }).catch(function () { i.blocked = 1; });
+    if (!i || !i.el) return; var pl; try { pl = i.el.play(); } catch (e) { i.blocked = 1; vlog("play-blocked", e && e.name); return; }
+    if (pl && pl.then) pl.then(function () { i.blocked = 0; }).catch(function (e) { if (!i.blocked) vlog("play-blocked", e && e.name); i.blocked = 1; });
   }
   function onTouch() {
     unlock();
@@ -262,6 +266,10 @@
   ["touchend", "click", "pointerdown", "keydown"].forEach(function (ev) { document.addEventListener(ev, onTouch, true); });
 
   window.Voice = {
+    diag: function () {   /* ảnh chụp tình trạng voice cho 🐞 Báo lỗi (không có nội dung âm thanh, không có tên người) */
+      var st = function (m) { return Object.keys(m).map(function (k) { var x = m[k]; return x && x.pc ? x.pc.connectionState + (x.blocked ? "/blocked" : "") : "?"; }); };
+      return { mic: !!stream, locked: locked, raw: (function () { try { return rawMode(); } catch (e) { return null; } })(), talkers: Object.keys(talkers).length, out: st(out), inc: st(inc), turn: !!(window.APP_CONFIG && window.APP_CONFIG.TURN), log: VLOG.slice() };
+    },
     attach: function (a) { api = a; build(); send({ t: "hello" }); },
     /* TJ 2026-10-08: cả nhóm nói chuyện bên HelloTalk -> TRONG VÁN (phase "play") mic bị khoá + tự tắt mic đang mở; hết giờ (về phòng chờ / kết quả) ai cũng TỰ bật mic của mình. App không bao giờ tự mở mic. */
     onState: function (s) {

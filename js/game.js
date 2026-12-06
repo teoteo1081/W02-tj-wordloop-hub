@@ -475,6 +475,7 @@
   function applyUI() {
     document.documentElement.lang = uiLang();
     if (window.HostI18n) HostI18n.set(uiLang());   /* khu host không có data-t -> js/hosti18n.js dịch (TJ 2026-12-07) */
+    if (window.Plaza) Plaza.repaint();   /* 🏠 Sảnh đổi theo ngôn ngữ giao diện */
     $$("[data-t]").forEach(function (el) { el.textContent = T(el.dataset.t); }); if (typeof paintTIntro === "function") setTimeout(paintTIntro, 0);
     $$("[data-tp]").forEach(function (el) { el.placeholder = T(el.dataset.tp); });
     $$("[data-tt]").forEach(function (el) { el.title = T(el.dataset.tt); });
@@ -2008,6 +2009,9 @@
       if (G.view === "screen") { show("s-screen"); $("#sc-status").textContent = T("no_room", { c: code }); return; }
       show("s-home"); $("#h-err").textContent = T("no_room", { c: code }); return;
     }
+    var rr0 = r.data.rules && typeof r.data.rules === "object" ? r.data.rules : {};
+    if (rr0.plaza && G.view !== "screen" && window.Plaza) return Plaza.open(r.data);   /* 🏠 Sảnh (TJ 2026-12-07) — js/plaza.js */
+    if (rr0.parent && rr0.closed && G.view !== "screen") { show("s-home"); $("#h-err").textContent = "Phòng " + code + " đã đóng."; return joinRoom(rr0.parent); }
     G.room = r.data;
     applyRoomRules();
     /* ỨNG VIÊN host = máy đăng nhập WordLoop bằng hồ sơ TJ. Nhiều máy/cửa sổ cùng đăng nhập TJ (vd 1 trình duyệt đặt tên
@@ -2016,7 +2020,7 @@
     /* TJ 2026-10-04: "TJ là quyền cao nhất, Thảo chỉ gộp tiến trình" — máy của người khác (Thảo, Anti_TJ…) dù từng đăng nhập
        hồ sơ TJ cũng KHÔNG được làm host: chỉ người chơi tên "TJ" (trên máy hồ sơ TJ). Trước: 2 máy cùng hồ sơ TJ giành host
        -> màn hình cả phòng giật liên tục. */
-    G.cand = G.view !== "screen" && !!G.profile && G.profile.id === G.room.host_id && (isTJ() ? isTJPlayer() : isOwner());   /* TJ: người chơi tên "TJ"; chủ phòng riêng: máy đăng nhập hồ sơ đứng tên phòng */
+    G.cand = G.view !== "screen" && (roomOwnerPid() ? !!(G.me && G.me.id === roomOwnerPid()) : !!G.profile && G.profile.id === G.room.host_id && (isTJ() ? isTJPlayer() : isOwner()));   /* TJ: người chơi tên "TJ"; chủ phòng riêng: máy đăng nhập hồ sơ đứng tên phòng */
     /* tự tải lại để cập nhật bản mới thì GIỮ mốc vào phòng cũ — không thì máy để quên (vd máy tính) tự cập nhật xong thành "vào sau" và giành host */
     var ksn = "tjwl_game_since_" + code, keep = null;
     try { if (sessionStorage.getItem("tjwl_game_keep_since")) { sessionStorage.removeItem("tjwl_game_keep_since"); keep = +sessionStorage.getItem(ksn) || null; } } catch (e) {}
@@ -2065,6 +2069,7 @@
     var key = G.view === "screen" ? "screen-" + Math.random().toString(36).slice(2) : G.me.id;
     G.ch = sb.channel("game:" + G.room.code, { config: { broadcast: { self: true }, presence: { key: key } } });
     G.ch.on("presence", { event: "sync" }, onPresence);
+    G.ch.on("broadcast", { event: "closed" }, function () { var r = roomRules(); if (r && r.parent && !G.isHost) location.href = location.pathname + "?room=" + encodeURIComponent(r.parent); });   /* 🏠 chủ phòng đóng phòng -> về Sảnh */
     G.ch.on("broadcast", { event: "state" }, function (m) {
       var d = m.payload;
       if (d.relay && (G.isHost || G.st)) return;   /* bản sao do người chơi gửi khi host vắng: chỉ cho máy CHƯA có trạng thái; PHẢI chặn TRƯỚC khối nhường host (QA: host tải lại giữa ván bị hạ vai) */
@@ -2134,7 +2139,9 @@
      (vd Anti_TJ lúc còn admin) có thể vẫn gửi host:true */
   /* host có trong phòng? xét MỌI tab của mỗi người (2 máy TJ chung 1 người chơi: G.online chỉ giữ tab của mình -> trước báo nhầm "Host chưa vào phòng") */
   function hostOnline() { if ((G.online || []).some(isRoomHost)) return true; var ps = G.ch && G.ch.presenceState ? G.ch.presenceState() : {}, now = Date.now(); return Object.keys(ps).some(function (k) { return ps[k].some(function (p) { var sn = G.seen[p.tab || p.id]; return isRoomHost(p) && p.tab !== G.tab && (!sn || now - sn.at < PRESENCE_ALIVE_MS); }); }); }
-  function isRoomHost(p) { return !!(p && p.pf && G.room && p.pf === G.room.host_id && p.host); }
+  function isRoomHost(p) { return !!(p && isRoomCtrl(p) && p.host); }
+  function roomOwnerPid() { var r = roomRules(); return r && r.owner ? r.owner : null; }   /* 🏠 phòng con của Sảnh: chủ = người chơi tạo phòng */
+  function isRoomCtrl(p) { var o = roomOwnerPid(); return !!(p && G.room && (o ? p.id === o : p.pf && p.pf === G.room.host_id)); }
   function hostPlays() { var c = $("#l-hostplay"); return !c || c.checked; }
   function players() { return G.online.filter(function (p) { return p.play !== false; }); }
   /* ai THOÁT thì không hiện nữa: mỗi máy gửi nhịp "còn ở đây" 10s/lần (track lại với ts mới); máy nào 25s
@@ -2165,7 +2172,7 @@
     G.online = list;
     if (list.some(function (p) { return +p.ver > GAME_VER; })) { clearTimeout(G.verT); G.verT = setTimeout(checkVersion, 800); }   /* TJ 2026-10-06: có máy trong phòng chạy bản MỚI HƠN -> không đợi 2 phút, kiểm tra + cập nhật ngay (tránh 3 máy 3 bản khác nhau) */
     if (G.cand) {   /* nhiều máy/tab TJ: tab VÀO SAU CÙNG làm host (TJ 2026-11-22: "web nào vô sau thì ưu tiên" — trước là tab vào sớm nhất) */
-      var ctrl = cands.filter(function (p) { return p.pf === G.room.host_id; })
+      var ctrl = cands.filter(isRoomCtrl)
         .sort(function (a, b) { return (b.since || 0) - (a.since || 0) || ((a.tab || a.id) < (b.tab || b.id) ? -1 : 1); })[0];
       var want = !!(ctrl && ctrl.tab === G.tab), busy = !!(G.st && G.st.phase !== "lobby") && !(G.forceTake && G.st.phase === "end");
       paintTake();
@@ -2179,7 +2186,7 @@
       } else if (ctrl && !want && G.isHost && !busy) return setHost(false);   /* có máy TJ vào sau -> nhường (đang giữa ván thì chơi nốt ván rồi nhường) */
     }
     if (G.isHost && G.st) {
-      if (G.st.phase === "play") {   /* ai đang trong phòng mà chưa có trong ván (vào muộn / lúc bấm Bắt đầu bị lỡ) -> cho chơi luôn */
+      if (G.st.phase === "play" && !(isDuel() && Object.keys(G.st.scores || {}).length >= 2)) {   /* ai đang trong phòng mà chưa có trong ván (vào muộn / lúc bấm Bắt đầu bị lỡ) -> cho chơi luôn; ⚔ thách đấu đã đủ 2 -> người sau chỉ xem */
         list.forEach(function (p) { if (p.play !== false && !G.st.scores[p.id] && !(G.me && p.id === G.me.id && !hostPlays())) G.st.scores[p.id] = { s: 0, c: 0, w: 0, st: 0, best: 0 }; });   /* host làm MC thì không tự vào bảng */
         fillTeams();
       }
@@ -2188,6 +2195,7 @@
       push();
     }
     if (G.st && G.st.phase === "lobby" && G.view !== "screen") paintLobbyPlayers();
+    duelAutoStart(list);
     paintMyTgt();
   }
 
@@ -2374,6 +2382,7 @@
       if (h2 && sn) { if (G.isHost) { if (h2.parentNode !== card) { card.insertBefore(h2, pl); card.appendChild(sn); } } else if (h2.parentNode === card && pl.parentNode) { pl.parentNode.insertBefore(h2, pl); pl.parentNode.insertBefore(sn, pl); } } })();
     $("#l-users").hidden = !(G.isHost && (isTJ() || inOwnRoom()));
     $("#l-guide").hidden = !inOwnRoom();
+    paintPlazaBtns();
     paintLTabs();   /* 📘 hướng dẫn cho chủ phòng riêng (TJ 2026-12-07) */   /* chủ phòng riêng: người đã vào phòng của họ (TJ 2026-12-07) */
     $("#l-rooms").hidden = !(G.isHost && isTJ());
     paintSoundBtn();
@@ -2515,7 +2524,7 @@
     var S = G.st || G.bst; if (!G.ch || !S || Date.now() - (G._bmAt || 0) < 5000) return; G._bmAt = Date.now();
     G.ch.send({ type: "broadcast", event: "bmeta", payload: { bts: S.bts, board: S.board, bdoc: S.bdoc } });
   }
-  function push() { if (G.isHost && G.st && G.hub && G.st.phase === "lobby") G.st.hub = G.hub; G.lastPush = Date.now(); tellDict(); if (G.ch) G.ch.send({ type: "broadcast", event: "state", payload: pub() }); saveHost(); if (window.Board) Board.onState(G.st); }
+  function push() { if (window.Plaza && G.room && roomOwnerPid()) Plaza.roomTick(); if (G.isHost && G.st && G.hub && G.st.phase === "lobby") G.st.hub = G.hub; G.lastPush = Date.now(); tellDict(); if (G.ch) G.ch.send({ type: "broadcast", event: "state", payload: pub() }); saveHost(); if (window.Board) Board.onState(G.st); }
   /* 🖤 bảng vẽ chung (js/board.js) — host mở/đóng cho cả phòng + cấp quyền từng người (st.board / st.bperm) */
   if (window.CC) CC.attach({ ch: function () { return G.ch; }, me: function () { return G.me; } });
   if (window.SWClass) SWClass.attach({ ch: function () { return G.ch; }, me: function () { return G.me; }, isHost: function () { return !!G.isHost; }, room: function () { return G.room ? G.room.code : ""; }, players: function () { return (G.online || []).filter(function (p) { return p.play !== false; }).map(function (p) { return { id: p.id, name: p.name, avatar: p.avatar }; }); } });   /* chế độ lớp Speaking/Writing (js/swclass.js) */
@@ -6030,6 +6039,36 @@
 
   /* ---------- 👥 quản lý người chơi (chỉ TJ) ---------- */
   $("#l-users").addEventListener("click", function () { renderUsers(); });
+  /* 🏠 phòng con của Sảnh: nút về Sảnh (mọi người) + Đóng phòng (chủ phòng); ⚔ thách đấu: đua, đủ 2 người tự bắt đầu, người vào sau chỉ xem */
+  function isDuel() { var r = roomRules(); return !!(r && r.parent && r.kind === "duel"); }
+  function paintPlazaBtns() {
+    var r = roomRules(), child = !!(r && r.parent);
+    $("#l-plazabar").hidden = !child; $("#l-closeroom").hidden = !(child && G.isHost);
+    if (child && G.isHost && isDuel() && !G.duelSet && G.st && G.st.phase === "lobby") {
+      G.duelSet = true; var m = $("#l-mode"); if (m && m.value !== "race") { m.value = "race"; m.dispatchEvent(new Event("change")); }
+    }
+  }
+  function duelAutoStart(list) {
+    if (!isDuel() || !G.isHost || !G.st || G.st.phase !== "lobby" || G.duelT) return;
+    if (list.filter(function (p) { return p.play !== false; }).length < 2) return;
+    G.duelT = setTimeout(function () {
+      G.duelT = null; if (!G.st || G.st.phase !== "lobby") return;
+      var m = $("#l-mode"), mi = $("#l-min");   /* ⚔ luôn là ván ĐUA ngắn 3 phút (cài đặt nhớ trên máy có thể đã đè) */
+      if (m && m.value !== "race") { m.value = "race"; m.dispatchEvent(new Event("change")); }
+      if (mi && +mi.value !== 3) { mi.value = "3"; mi.dispatchEvent(new Event("change")); }
+      setTimeout(function () { var b = $("#l-start"); if (G.st && G.st.phase === "lobby" && b && !b.disabled) b.click(); }, 300);
+    }, 3000);
+  }
+  $("#l-bug").addEventListener("click", function () { if (window.Plaza) Plaza.report(); });
+  $("#l-toplaza").addEventListener("click", function () { var r = roomRules(); if (r && r.parent) location.href = location.pathname + "?room=" + encodeURIComponent(r.parent); });
+  $("#l-closeroom").addEventListener("click", async function () {
+    var r = roomRules(); if (!r || !r.parent || !G.isHost) return;
+    if (!confirm(uiLang() === "vi" ? "Đóng phòng này? Mọi người sẽ về Sảnh." : "Close this room? Everyone goes back to the lobby.")) return;
+    var nr = Object.assign({}, r, { closed: true });
+    await sb.from("game_rooms").update({ rules: nr }).eq("id", G.room.id);
+    if (G.ch) G.ch.send({ type: "broadcast", event: "closed", payload: {} });
+    location.href = location.pathname + "?room=" + encodeURIComponent(r.parent);
+  });
   /* 📦 Bài học | ⚙ Cài đặt (TJ 2026-12-07): phòng chờ của host chia 2 tab, mặc định Bài học (chọn Block); nhớ theo máy. Khu đề TOEIC giữ nguyên 1 trang */
   var LS_LTAB = "tjwl_game_ltab_v1";
   G.ltab = readLS(LS_LTAB) === "set" ? "set" : "lesson";
@@ -6083,15 +6122,21 @@
     var pr = await Promise.all([sb.from("profiles").select("id,display_name,avatar_emoji,lang").order("display_name"), sb.from("game_rooms").select("*").neq("host_id", HOST_PROFILE_ID).order("created_at")]);
     var er = pr[0].error || pr[1].error; if (er) { box.innerHTML = '<p class="g-err">Không tải được: ' + esc(er.message) + "</p>"; return; }
     RM.profs = pr[0].data || []; RM.rooms = pr[1].data || [];
+    var pz = await sb.from("game_rooms").select("*").eq("rules->>plaza", "true").order("created_at");   /* 🏠 Sảnh (host_id trống) */
+    RM.owned = RM.rooms.slice(); if (!pz.error && pz.data) RM.rooms = RM.rooms.concat(pz.data);
     var pById = {}; RM.profs.forEach(function (p) { pById[p.id] = p; });
     var hasCol = !RM.rooms.length || "rules" in RM.rooms[0];
-    var free = RM.profs.filter(function (p) { return p.id !== HOST_PROFILE_ID && !RM.rooms.some(function (r) { return r.host_id === p.id; }); });
+    var free = RM.profs.filter(function (p) { return p.id !== HOST_PROFILE_ID && !RM.owned.some(function (r) { return r.host_id === p.id; }); });
     var h = (hasCol ? "" : '<p class="g-err">⚠ Chưa có cột <b>rules</b> trong bảng phòng nên chưa lưu được quy định riêng — hiện mọi phòng đều được chơi hết. Cần chạy 1 lệnh SQL thêm cột (xem PLAN_MULTI_HOST.md).</p>') +
       '<div class="g-card rm-new"><b>＋ Cấp phòng riêng</b><div class="g-row"><select id="rm-prof" class="g-input">' + free.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc((p.avatar_emoji || "🐣") + " " + (p.display_name || p.id)) + "</option>"; }).join("") +
       '</select><input id="rm-code" class="g-input" maxlength="8" placeholder="MÃ PHÒNG"><button type="button" class="g-btn" id="rm-create"' + (free.length ? "" : " disabled") + '>Cấp phòng</button></div><div class="g-sub">Mã phòng cố định (tối đa 8 chữ / số, không dấu). Chủ phòng chơi y như TJ trong phòng của mình; ai được mời thì lần sau vào lại đúng phòng này.</div></div>';
+    /* 🏠 Sảnh (TJ 2026-12-07): link chung, người chơi tự tạo phòng / thách đấu theo đúng quy định của sảnh */
+    h += '<div class="g-card rm-new"><b>🏠 Tạo sảnh</b><div class="g-row"><input id="rm-pcode" class="g-input" maxlength="8" placeholder="MÃ SẢNH"><select id="rm-pfrom" class="g-input"><option value="">Chép quy định từ… (không chép)</option>' +
+      RM.owned.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.code) + "</option>"; }).join("") +
+      '</select><button type="button" class="g-btn" id="rm-pcreate">Tạo sảnh</button></div><div class="g-sub">Người chơi mở link sảnh → thấy các phòng đang chơi, bấm ＋ Tạo phòng / ⚔ Thách đấu. Tạm thời chỉ game Từ vựng.</div></div>';
     if (!RM.rooms.length) h += '<p class="g-sub">Chưa cấp phòng riêng nào.</p>';
     RM.rooms.forEach(function (r, i) {
-      var p = pById[r.host_id] || {}, ru = r.rules && typeof r.rules === "object" ? r.rules : null;
+      var ru = r.rules && typeof r.rules === "object" ? r.rules : null, isPz = !!(ru && ru.plaza), p = isPz ? { avatar_emoji: "🏠", display_name: "Sảnh", lang: "vi" } : pById[r.host_id] || {};
       var allNb = !ru || (!Array.isArray(ru.hubs) && !Array.isArray(ru.nbs)), gs = ru && Array.isArray(ru.games) ? ru.games : null;
       /* TJ 2026-12-07: 1 hàng = 1 chủ phòng (kiểu bảng Quản lý người chơi); bấm ⚙ Quy định mới bung chi tiết */
       var nG = rmGames().length, sum = [(!ru || ru.onlyGame !== false) ? "🔒 Chỉ Game" : "Đầy đủ menu", (gs ? gs.length : nG) + "/" + nG + " game",
@@ -6100,7 +6145,7 @@
         '<span class="rm-who">' + esc(p.avatar_emoji || "🐣") + " <b>" + esc(p.display_name || "?") + "</b></span>" +
         '<span class="g-chip">' + esc(r.code) + '</span><span class="g-chip" title="Ngôn ngữ chủ phòng chọn">🌐 ' + esc(p.lang || "en") + "</span>" +
         '<span class="rm-sum g-sub">' + esc(sum) + "</span>" +
-        '<span class="rm-acts"><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmBase() + "?u=" + r.host_id) + '" title="Link đăng nhập riêng của chủ phòng — chỉ gửi đúng người đó">🔑 Link chủ phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Gửi cho người chơi — vào thẳng phòng này">🔗 Link phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmGuide(p.lang)) + '" title="Hướng dẫn theo ngôn ngữ chủ phòng chọn">📘 Hướng dẫn</button>' +
+        '<span class="rm-acts">' + (isPz ? '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Gửi cho mọi người — vào Sảnh">🔗 Link sảnh</button>' : '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmBase() + "?u=" + r.host_id) + '" title="Link đăng nhập riêng của chủ phòng — chỉ gửi đúng người đó">🔑 Link chủ phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Gửi cho người chơi — vào thẳng phòng này">🔗 Link phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmGuide(p.lang)) + '" title="Hướng dẫn theo ngôn ngữ chủ phòng chọn">📘 Hướng dẫn</button>') +
         '<button type="button" class="g-btn g-btn-soft g-btn-xs rm-tog" data-rmtog aria-expanded="false">⚙ Quy định ▾</button></span></div>' +
         '<div class="rm-detail" hidden>' +
         '<h3>🔒 Chế độ</h3><label class="rm-ck rm-all"><input type="checkbox" data-ronly' + (!ru || ru.onlyGame !== false ? " checked" : "") + '> Chỉ Game — chủ phòng mở link là vào thẳng Game; ẩn Trang chủ, Journey, Ôn riêng, Fix lỗi sai, Khoá học, Learning và mọi nút sửa / xoá / thêm</label>' +
@@ -6144,6 +6189,16 @@
     if (tg) { var dt = tg.closest(".rm-room").querySelector(".rm-detail"), op = dt.hidden; dt.hidden = !op; tg.setAttribute("aria-expanded", String(op)); tg.textContent = op ? "⚙ Quy định ▴" : "⚙ Quy định ▾"; tg.closest(".rm-room").classList.toggle("open", op); return; }
     var cp = e.target.closest("[data-rmcopy]");
     if (cp) { try { await navigator.clipboard.writeText(cp.dataset.rmcopy); cp.textContent = "✓ Đã copy"; } catch (x) { window.prompt("Copy link:", cp.dataset.rmcopy); } return; }
+    if (e.target.closest("#rm-pcreate")) {
+      var pcode = rmCode($("#rm-pcode").value), src = RM.owned.find(function (x) { return x.id === $("#rm-pfrom").value; });
+      if (pcode.length < 3) { alert("Mã sảnh cần 3–8 chữ / số."); return; }
+      var base = src && src.rules && typeof src.rules === "object" ? JSON.parse(JSON.stringify(src.rules)) : { onlyGame: true };
+      base.plaza = true; base.games = ["vocab"]; delete base.owner; delete base.parent;
+      var ins = { code: pcode, host_id: null, title: src ? src.title || "" : "", scope: src ? src.scope || [] : [], mode: src ? src.mode : "kahoot", qtype: src ? src.qtype : "meaning", minutes: src ? src.minutes : 5, q_seconds: src ? src.q_seconds : 15, meaning_lang: src ? src.meaning_lang : "vi", rules: base };
+      var pr2 = await sb.from("game_rooms").insert(ins);
+      if (pr2.error) { alert(/duplicate|unique/i.test(pr2.error.message) ? "Mã " + pcode + " đã có phòng khác dùng, chọn mã khác." : "Không tạo được: " + pr2.error.message); return; }
+      renderRooms(); return;
+    }
     if (e.target.closest("#rm-create")) {
       var pid = $("#rm-prof").value, code = rmCode($("#rm-code").value);
       if (!pid || code.length < 3) { alert("Mã phòng cần 3–8 chữ / số."); return; }
@@ -6167,7 +6222,9 @@
     }
     var gAll = games.length === [].slice.call(card.querySelectorAll("[data-rg]")).length;
     var onlyG = !!(card.querySelector("[data-ronly]") || {}).checked;
-    var rules = gAll && allNb && onlyG ? null : { onlyGame: onlyG, games: gAll ? null : games, hubs: hubs, nbs: nbs, secs: secs, pages: pages, nbsAny: allNb ? null : nbsAny, secsAny: allNb ? null : secsAny };
+    var isPlaza = !!(room.rules && room.rules.plaza);
+    var rules = gAll && allNb && onlyG && !isPlaza ? null : { onlyGame: onlyG, games: gAll ? null : games, hubs: hubs, nbs: nbs, secs: secs, pages: pages, nbsAny: allNb ? null : nbsAny, secsAny: allNb ? null : secsAny };
+    if (isPlaza) rules.plaza = true;   /* giữ cờ Sảnh khi lưu quy định */
     sv.disabled = true; msg.textContent = "Đang lưu…";
     var u = await sb.from("game_rooms").update({ rules: rules }).eq("id", room.id);
     sv.disabled = false; msg.textContent = u.error ? "Không lưu được: " + u.error.message : "✓ Đã lưu — chủ phòng tải lại trang là thấy.";
@@ -6462,6 +6519,7 @@
       if (gp.data && gp.data[0]) { G.me = { id: gp.data[0].id, name: gp.data[0].name, name_no: gp.data[0].name_no, avatar: gp.data[0].avatar }; writeLS(LS_ME, G.me); }
     }
   }
+  window.GameAPI = { sb: sb, G: G, show: show, esc: esc, uiLang: uiLang, joinRoom: joinRoom, renderNameScreen: renderNameScreen, roomOwnerPid: roomOwnerPid, ver: GAME_VER };
   async function route() {
     var room = param("room"), match = param("match");
     if (match) return showMatch(match);                        /* xem lại 1 ván đã lưu (từ lịch sử) */
