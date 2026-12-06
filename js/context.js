@@ -171,6 +171,7 @@
         source: meta.source || null,
         officialUrl: meta.officialUrl || null,
         fullReading: meta.fullReading || null,
+        openReading: meta.openReading === true,
         ai: !!meta.ai,
         pasted: !!meta.pasted,
         claude: !!meta.claude,

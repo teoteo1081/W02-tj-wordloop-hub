@@ -113,10 +113,12 @@
     D.renderBatchNav();
     if (w.App && w.App.renderBatches) w.App.renderBatches();   /* chip Batch đổi sang hiện tên Block này */
     if (w.App && w.App.renderCrumb) w.App.renderCrumb();        /* đường dẫn đầu trang nối thêm tên Block */
-    if ((!tab || tab === "study") && isFullVocabBlock(b) && w.$("#passage-src a")) {
+    var readingBox = w.$("#passage-content-block");
+    var showReading = readingBox.dataset.openReading === "true" || (isFullVocabBlock(b) && w.$("#passage-src a"));
+    if ((!tab || tab === "study") && showReading) {
       w.requestAnimationFrame(function () {
         if (D.blockId === blockId && w.$("#pane-study").classList.contains("active")) {
-          w.$("#passage-content-block").scrollIntoView({ block: "start" });
+          readingBox.scrollIntoView({ block: "start" });
         }
       });
     }
@@ -957,6 +959,7 @@
     if (!raw) {
       /* Chưa có bài đọc — để trống thật sự, không tự sinh gì hết. */
       if (contentBox) contentBox.hidden = true;
+      if (contentBox) delete contentBox.dataset.openReading;
       if (readModes) readModes.hidden = true;
       w.$("#passage-glossary").innerHTML = "";
       var wc0 = w.$("#passage-wordcount");
@@ -969,6 +972,7 @@
     if (readModes) readModes.hidden = false;
 
     var meta = w.Context.parseMeta(raw);
+    if (contentBox) contentBox.dataset.openReading = String(meta.openReading);
     /* Chỉ hiện tiêu đề/nguồn khi bài đọc THẬT SỰ có (AI sinh, Claude viết,
        hoặc bạn tự đặt lúc dán) — không tự bịa ra tiêu đề từ 1 danh sách cố
        định như trước nữa, tránh tình trạng nhiều Block trùng tiêu đề. */

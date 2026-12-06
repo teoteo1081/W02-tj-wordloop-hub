@@ -960,7 +960,7 @@ body.resizing-left,body.resizing-right{cursor:col-resize;user-select:none;}
 }
 .src-tag{display:block;font-size:.72rem;color:var(--text-3);font-style:italic;margin-bottom:.5rem;}
 .src-tag a{color:var(--text-1);font-size:.85rem;font-style:normal;}
-#passage-content-block:has(.src-tag a){
+#passage-content-block[data-open-reading="true"], #passage-content-block:has(.src-tag a){
   scroll-margin-top:calc(var(--crumb-h,0px) + var(--bbar-h,0px) + var(--review-h,0px) + 3.5rem);
 }
 .full-reading h4{margin:1rem 0 .5rem;color:var(--text-1);}

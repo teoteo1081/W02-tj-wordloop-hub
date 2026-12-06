@@ -41,3 +41,7 @@ Danh mục cập nhật có 25 bài, gồm 7 Anthropic, 9 OpenAI và 9 Google. T
 
 - Anthropic phân tích kiến trúc planner–generator–evaluator, reset context, hợp đồng từng sprint và chi phí kiểm thử lại. [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps)
 - OpenAI phân tích các cách đưa Codex vào quy trình nghiệp vụ, từ CLI/SDK đến App Server, với công cụ và phê duyệt do ứng dụng quản lý. [Codex as a platform](https://developers.openai.com/blog/codex-as-a-platform)
+
+## Cấu trúc hiện tại
+
+Cả 25 Page mở bài đọc gốc trong Block 1. Từ vựng theo bài nằm trong các Block nhóm tối đa 10 từ. Hai tài liệu được phép đăng toàn văn tiếp tục hiển thị tiếng Anh rồi tiếng Việt. Kiểm tra dữ liệu xác nhận 310 mục từ theo bài và 275 mục Master Glossary.

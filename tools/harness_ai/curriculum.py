@@ -108,7 +108,7 @@ def load_sources():
 def passage(body, title, article=None, reading=None):
     meta = {"title": title}
     if article:
-        meta.update(source=article["url"], officialUrl=article["url"])
+        meta.update(source=article["url"], officialUrl=article["url"], openReading=True)
     if reading:
         meta["fullReading"] = {key: reading[key] for key in ("original", "translation")}
     return body + META_SEP + json.dumps(meta, ensure_ascii=False)
@@ -171,21 +171,14 @@ def compile_rows(sources, entries):
         rows["batches"].append({"id": batch_id, "page_id": pid, "name": "Bài đọc & luyện tập", "sort": 1})
         if a["provider"] == "anthropic" and urlsplit(a["url"]).path.rstrip("/").endswith("/" + ANCHOR_SLUG):
             anchor_id = pid
-        # Preserve the existing vocabulary block and word IDs, including learning progress.
-        full_id = stable_id(batch_id, 2)
         index_base = a["module"] * 1000000 + a["sort"] * 100
-        rows["blocks"].append({
-            "id": full_id, "batch_id": batch_id, "name": "Full", "sort": 0,
-            "global_index": index_base,
-            "context_passage": passage(a["excerpt"], a["excerptHeading"], a, a.get("fullReading")),
-        })
-        add_words(rows["words"], full_id, a["vocabulary"])
+        original = passage(a["excerpt"], a["excerptHeading"], a, a.get("fullReading"))
         for offset in range(0, len(a["vocabulary"]), 10):
             group = offset // 10 + 1
             bid = stable_id(batch_id, "practice", group)
             rows["blocks"].append({
                 "id": bid, "batch_id": batch_id, "name": f"Block {group}", "sort": group,
-                "global_index": index_base + group, "context_passage": "",
+                "global_index": index_base + group, "context_passage": original if group == 1 else "",
             })
             add_words(rows["words"], bid, a["vocabulary"][offset:offset + 10])
     if not anchor_id:
@@ -222,7 +215,7 @@ def write_artifacts(sources, entries):
     write_json(DATA / "source-manifest.json", [
         {**{k: a.get(k) for k in keys}, "pageId": stable_id("page", a["id"]),
          "readingPolicy": (
-             "licensed English full text followed by Vietnamese translation in Full block"
+             "licensed English full text followed by Vietnamese translation in Block 1"
              if "fullReading" in a else "short verbatim excerpt; full reading at official URL"),
          **({"fullReading": {key: a["fullReading"][key] for key in ("license", "licenseUrl", "sourceRevision")}}
             if "fullReading" in a else {})} for a in sources
@@ -302,7 +295,7 @@ class Cloud:
         master_blocks = {b["id"] for b in rows["blocks"] if b["batch_id"] == master_batch}
         allowed_updates = {
             "blocks": master_blocks | {
-                b["id"] for b in rows["blocks"] if b["name"] == "Full"
+                b["id"] for b in rows["blocks"] if b["name"] == "Block 1"
             },
             "words": {w["id"] for w in rows["words"] if w["block_id"] in master_blocks},
         }
