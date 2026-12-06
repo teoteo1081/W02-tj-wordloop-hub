@@ -312,7 +312,7 @@
   var LS_VOCAB_COLLAPSE = "tjwl_vocab_collapsed_v1";
   var _fullVocabOpenBlockId = null;
   function isFullVocabBlock(b) {
-    return !!(b && /^full_/i.test(String(b.name || "").trim()));
+    return !!(b && /^full(?:_|$)/i.test(String(b.name || "").trim()));
   }
   function vocabCollapsed() {
     try { return localStorage.getItem(LS_VOCAB_COLLAPSE) !== "0"; } catch (e) { return true; }

@@ -32,5 +32,5 @@ Cả hai bản song ngữ đã được mở bằng luồng Vocabulary trên Sup
 
 ## Cấu trúc Block theo bài mẫu Wordloop
 
-Mỗi Page hiện có một Block full_ chứa toàn bộ từ và bài đọc gốc, cùng các Block Vocabulary tối đa 10 từ. TJ có thể tự tạo Reading cho các nhóm từ lúc học. Master Glossary trong app chỉ gồm các Block có từ vựng. Source manifest, ghi chú, ứng dụng, câu hỏi và bảng phân biệt thuật ngữ được giữ trong repository để tra cứu.
-Đối chiếu cây Supabase sau khi nạp: 23 Page, 23 Block full_, 46 Block nhóm từ, 25 Block Master Glossary và 809 dòng Word. Cả 94 Block đều có từ vựng.
+Mỗi Page hiện có một Block Full chứa toàn bộ từ và bài đọc gốc, cùng các Block Vocabulary tối đa 10 từ. TJ có thể tự tạo Reading cho các nhóm từ lúc học. Master Glossary trong app chỉ gồm các Block có từ vựng. Source manifest, ghi chú, ứng dụng, câu hỏi và bảng phân biệt thuật ngữ được giữ trong repository để tra cứu.
+Đối chiếu cây Supabase sau khi nạp: 23 Page, 23 Block Full, 46 Block nhóm từ, 25 Block Master Glossary và 809 dòng Word. Cả 94 Block đều có từ vựng.

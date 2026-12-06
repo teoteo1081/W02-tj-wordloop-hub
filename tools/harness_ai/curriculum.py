@@ -175,7 +175,7 @@ def compile_rows(sources, entries):
         full_id = stable_id(batch_id, 2)
         index_base = a["module"] * 1000000 + a["sort"] * 100
         rows["blocks"].append({
-            "id": full_id, "batch_id": batch_id, "name": "full_" + a["id"], "sort": 0,
+            "id": full_id, "batch_id": batch_id, "name": "Full", "sort": 0,
             "global_index": index_base,
             "context_passage": passage(a["excerpt"], a["excerptHeading"], a, a.get("fullReading")),
         })
@@ -206,7 +206,7 @@ def add_master_glossary(rows, anchor_id, entries):
         order = ord(letter)
         rows["blocks"].append({
             "id": bid, "batch_id": batch_id, "sort": order, "global_index": 900000 + order,
-            "name": f"Vocabulary · {letter.upper()}",
+            "name": letter.upper(),
             "context_passage": passage(vocab_passage(words), f"Master Glossary · {letter.upper()}"),
         })
         add_words(rows["words"], bid, words)
@@ -222,7 +222,7 @@ def write_artifacts(sources, entries):
     write_json(DATA / "source-manifest.json", [
         {**{k: a.get(k) for k in keys}, "pageId": stable_id("page", a["id"]),
          "readingPolicy": (
-             "licensed English full text followed by Vietnamese translation in full_ block"
+             "licensed English full text followed by Vietnamese translation in Full block"
              if "fullReading" in a else "short verbatim excerpt; full reading at official URL"),
          **({"fullReading": {key: a["fullReading"][key] for key in ("license", "licenseUrl", "sourceRevision")}}
             if "fullReading" in a else {})} for a in sources
@@ -302,7 +302,7 @@ class Cloud:
         master_blocks = {b["id"] for b in rows["blocks"] if b["batch_id"] == master_batch}
         allowed_updates = {
             "blocks": master_blocks | {
-                b["id"] for b in rows["blocks"] if b["name"].startswith("full_")
+                b["id"] for b in rows["blocks"] if b["name"] == "Full"
             },
             "words": {w["id"] for w in rows["words"] if w["block_id"] in master_blocks},
         }
