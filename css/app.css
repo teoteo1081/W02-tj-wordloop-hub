@@ -955,6 +955,7 @@ body.resizing-left,body.resizing-right{cursor:col-resize;user-select:none;}
   background:var(--bg-soft);border:1.5px dashed var(--border-hi);border-radius:12px;padding:1rem 1.2rem;
 }
 .src-tag{display:block;font-size:.72rem;color:var(--text-3);font-style:italic;margin-bottom:.5rem;}
+.src-tag a{color:var(--text-1);font-size:.85rem;font-style:normal;}
 .piece-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:0 0 .6rem;}
 .piece{font-size:1rem;font-weight:800;color:var(--amber-l);margin:0;}
 /* Cho biết ngay bài đang xem là AI sinh hay bài mẫu có sẵn — trước đây

@@ -169,6 +169,7 @@
         vi: meta.vi || null,
         title: meta.title || null,
         source: meta.source || null,
+        officialUrl: meta.officialUrl || null,
         ai: !!meta.ai,
         pasted: !!meta.pasted,
         claude: !!meta.claude,

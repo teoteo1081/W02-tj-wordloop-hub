@@ -1,0 +1,20 @@
+# Coverage · Harness AI
+
+Danh mục ngày 2026-12-06 có **23 bài** từ Anthropic/Claude (6), OpenAI/Codex (8) và Google Antigravity/Gemini/ADK (9). Mỗi bài có sáu Block, bốn câu hỏi phỏng vấn có gợi ý Anh–Việt và bộ từ chọn theo ngữ cảnh kỹ thuật. Tổng cộng **281 mục từ theo bài**, **247 mục Master Glossary** sau khi gộp biến thể và **92 câu hỏi**.
+
+| Module | Bài đại diện | Nội dung đã học |
+| --- | --- | --- |
+| Basic | Building effective agents · A practical guide to building agents | Mô hình agentic, agent và workflow, chaining, routing, song song, tool use, guardrails, giám sát và can thiệp của con người. |
+| Context, specifications & repository | Effective context engineering for AI agents · Harness engineering · Custom instructions with AGENTS.md · Prompt design strategies · Rules | Prompt, context, context window, ưu tiên chỉ dẫn, prompt chaining, repo như nguồn tham chiếu có thẩm quyền, execution plan, acceptance criteria, ràng buộc kiến trúc, đặc tả tính năng và progressive disclosure. |
+| Skills, tools & permissions | Agent Skills của Anthropic và Google · Shell + Skills + Compaction · Model Context Protocol (MCP) · Agent permissions · Reviewing artifacts | Skill theo nhu cầu, tài nguyên đi kèm, MCP, công cụ cục bộ và từ xa, quyền theo thao tác, sandbox, phân quyền mạng, artifact và tín hiệu duyệt. |
+| Orchestration, state & recovery | How we built our multi-agent research system · Effective harnesses for long-running agents · Run long horizon tasks with Codex · Introducing the Agents API · Developer’s guide to multi-agent patterns in ADK · Compress agent context for performance · Unrolling the Codex agent loop | Orchestrator–worker, subagents, delegation, handoff, đường chạy tuần tự và song song, state bền vững, memory, compaction, checkpoint, khôi phục, agent loop, caching và chi phí token. |
+| Evaluation, evidence & observability | Demystifying evals for AI agents · Evaluation best practices · Why evaluate agents | Eval theo tiêu chí và hành trình thực thi, rubric, grader, trace, regression, feedback loop, failure analysis, human calibration và tiêu chí hoàn thành dựa trên bằng chứng. |
+
+**Mức độ bao phủ.** Anchor và execution contract xuất hiện trong ví dụ quy trình và bảng thuật ngữ. Các nguồn chính thức liên quan dùng các tên như system of record, durable plan, acceptance criteria và checkpoint. Thiết kế theo đặc tả được thực hành qua yêu cầu tính năng và execution plan. Những hướng đọc thêm gồm cách quản lý phiên bản đặc tả ở quy mô lớn, chi phí quan sát trong production, vòng đời MCP và so sánh thực nghiệm nhiều kiểu memory.
+
+**Kiểm tra nguồn.** Mỗi URL chính thức trả HTTP 200 khi đối chiếu. Tiêu đề và đề mục được xác minh trên nguồn HTML hoặc Markdown chính thức. Tất cả 23 trích đoạn khớp văn bản nguồn và dài tối đa 20 từ. Các tài liệu cập nhật liên tục chưa có ngày xuất bản hoặc tên tác giả hiển thị để trống trường tương ứng. Ví dụ, ghi chú ứng dụng và gợi ý trả lời được biên soạn riêng để học.
+
+**Kiểm tra giao diện độc lập.** Edge Chromium ở 1280px và 390px dựng được 164 Reading Block với mã Wordloop, gồm 23 trích đoạn và liên kết chính thức. Cả 528 dòng từ theo bài và Master Glossary hiển thị qua Vocabulary. Phép đo cuối ghi nhận 0 đoạn đọc tràn ngang. QA ban đầu phát hiện bảy đoạn glossary tràn do URL dài. Đã chuyển tham chiếu trong Block sang tiêu đề và đề mục trong khi giữ URL trong dữ liệu nguồn.
+
+**Kiểm tra dữ liệu cloud.** Lần nạp và lần đọc lại độc lập khớp 743 dòng nội dung được quản lý, gồm 4 Section mới, 23 Page, 24 Batch, 164 Block và 528 Word. Hub TJ, Notebook có sẵn và Section Basic được tái sử dụng theo ID. Script nạp không cập nhật quyền truy cập hoặc dữ liệu của Notebook khác.
+Kiểm tra thêm qua luồng Wordloop và dữ liệu Supabase bằng hồ sơ TJ ở 1280px và 390px: mở một Page trong mỗi module, vào Original Reading bằng nút học, đối chiếu liên kết, mở Vocabulary và tra Master Glossary. Cả hai kích thước đều đạt.

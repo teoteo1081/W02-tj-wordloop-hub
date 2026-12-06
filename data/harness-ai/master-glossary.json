@@ -1,0 +1,4933 @@
+[
+  {
+    "term": "acceptance criterion",
+    "meaning": "tiêu chí nghiệm thu",
+    "pos": "noun phrase",
+    "context": "Điều kiện quan sát được để xác định mốc đạt yêu cầu.",
+    "example": "A stable total across repeated runs is an acceptance criterion.",
+    "reference": "Plan.md (milestones + validations)",
+    "category": "Kết hợp từ",
+    "definitionEn": "An observable requirement for accepting a result.",
+    "sources": [
+      {
+        "id": "openai-long-horizon-codex",
+        "title": "Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+        "reference": "Plan.md (milestones + validations)",
+        "form": "acceptance criterion"
+      }
+    ]
+  },
+  {
+    "term": "access list",
+    "meaning": "danh sách quyết định truy cập",
+    "pos": "cụm danh từ",
+    "context": "Nhóm quy tắc quyền có cùng kết quả là chặn, hỏi hoặc cho phép.",
+    "example": "The deny access list covers writes to the raw-data folder.",
+    "reference": "Updated permission settings",
+    "category": "Thuật ngữ",
+    "definitionEn": "A collection of rules that share an access decision.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-permissions",
+        "title": "Agent permissions",
+        "url": "https://antigravity.google/docs/permissions/",
+        "reference": "Updated permission settings",
+        "form": "access list"
+      }
+    ]
+  },
+  {
+    "term": "activation",
+    "meaning": "kích hoạt",
+    "pos": "danh từ",
+    "context": "Giai đoạn agent đọc SKILL.md sau khi xác định skill phù hợp.",
+    "example": "Activation loads the detailed reconciliation instructions.",
+    "reference": "How the agent uses skills",
+    "category": "Thuật ngữ",
+    "definitionEn": "The stage when the agent loads the details of a relevant skill.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-skills",
+        "title": "Agent skills",
+        "url": "https://antigravity.google/docs/skills/",
+        "reference": "How the agent uses skills",
+        "form": "activation"
+      }
+    ]
+  },
+  {
+    "term": "activation mode",
+    "meaning": "chế độ kích hoạt",
+    "pos": "cụm danh từ",
+    "context": "Cách xác định khi nội dung quy tắc được đưa vào ngữ cảnh.",
+    "example": "The activation mode controls whether this rule is loaded on demand.",
+    "reference": "Activation modes",
+    "category": "Thuật ngữ",
+    "definitionEn": "The setting that determines when a rule is loaded.",
+    "sources": [
+      {
+        "id": "google-antigravity-rules",
+        "title": "Rules",
+        "url": "https://antigravity.google/docs/rules/",
+        "reference": "Activation modes",
+        "form": "activation mode"
+      }
+    ]
+  },
+  {
+    "term": "agent",
+    "meaning": "tác nhân AI",
+    "pos": "noun",
+    "context": "Hệ thống để mô hình điều khiển việc thực thi nhiều bước theo mục tiêu.",
+    "example": "The agent looks up policy before drafting an exception report.",
+    "reference": "What is an agent?",
+    "category": "Thuật ngữ",
+    "definitionEn": "A system that uses a model to control task execution.",
+    "sources": [
+      {
+        "id": "openai-practical-guide-agents",
+        "title": "A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "reference": "What is an agent?",
+        "form": "agent"
+      }
+    ]
+  },
+  {
+    "term": "agent legibility",
+    "meaning": "khả năng agent đọc hiểu hệ thống",
+    "pos": "noun phrase",
+    "context": "Mức độ agent có thể tìm và giải nghĩa hiện trạng từ những thứ nó truy cập được.",
+    "example": "Versioned schemas improve agent legibility.",
+    "reference": "Agent legibility is the goal",
+    "category": "Thuật ngữ",
+    "definitionEn": "How readily an agent can find and understand relevant system information.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "Agent legibility is the goal",
+        "form": "agent legibility"
+      }
+    ]
+  },
+  {
+    "term": "agent loop",
+    "meaning": "vòng lặp tác nhân",
+    "pos": "noun phrase",
+    "context": "Cơ chế gọi mô hình, thực thi công cụ và đưa kết quả vào lần gọi tiếp theo tới khi thoát.",
+    "example": "The agent loop requested a second lookup after finding a missing key.",
+    "reference": "The agent loop",
+    "category": "Thuật ngữ",
+    "definitionEn": "A loop that alternates model inference and tool use until the turn ends.",
+    "sources": [
+      {
+        "id": "openai-unrolling-codex-agent-loop",
+        "title": "Unrolling the Codex agent loop",
+        "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+        "reference": "The agent loop",
+        "form": "agent loop"
+      }
+    ]
+  },
+  {
+    "term": "agentic memory",
+    "meaning": "bộ nhớ do agent chủ động duy trì",
+    "pos": "noun phrase",
+    "context": "Ghi chú do agent lưu bên ngoài cửa sổ rồi đọc lại khi cần.",
+    "example": "Agentic memory kept the definitions available across reporting sessions.",
+    "reference": "Structured note-taking",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Persistent notes maintained by an agent and retrieved when needed.",
+    "sources": [
+      {
+        "id": "effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "reference": "Structured note-taking",
+        "form": "agentic memory"
+      }
+    ]
+  },
+  {
+    "term": "agentic system",
+    "meaning": "hệ thống có tính tác tử",
+    "pos": "noun phrase",
+    "context": "Tên bao quát Anthropic dùng cho cả workflow và agent.",
+    "example": "Our agentic system checks intermediate results before it proceeds.",
+    "reference": "What are agents?",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Architecture that delegates decisions to workflows or tool-using models.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "What are agents?",
+        "form": "agentic system"
+      }
+    ]
+  },
+  {
+    "term": "AGENTS.md",
+    "meaning": "tệp chỉ dẫn AGENTS.md",
+    "pos": "noun",
+    "context": "Tên tệp chỉ dẫn dự án được Codex tự tìm khi khởi động.",
+    "example": "Put repository-wide expectations in AGENTS.md.",
+    "reference": "How Codex discovers guidance",
+    "category": "Thuật ngữ",
+    "definitionEn": "The conventional Markdown filename used for repository instructions.",
+    "sources": [
+      {
+        "id": "openai-agents-md",
+        "title": "Custom instructions with AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "reference": "How Codex discovers guidance",
+        "form": "AGENTS.md"
+      },
+      {
+        "id": "google-antigravity-rules",
+        "title": "Rules",
+        "url": "https://antigravity.google/docs/rules/",
+        "reference": "Directory-scoped rules",
+        "form": "AGENTS.md"
+      }
+    ]
+  },
+  {
+    "term": "aggregate responses",
+    "meaning": "tổng hợp các phản hồi",
+    "pos": "cụm động từ",
+    "context": "Kết hợp đầu ra từ những tác vụ xử lý song song.",
+    "example": "We aggregate responses after each region completes its analysis.",
+    "reference": "Break down prompts into components",
+    "category": "Cụm động từ",
+    "definitionEn": "To combine outputs from separate tasks.",
+    "sources": [
+      {
+        "id": "google-prompt-design",
+        "title": "Prompt design strategies",
+        "url": "https://aistudio.google.com/docs/prompting-strategies",
+        "reference": "Break down prompts into components",
+        "form": "aggregate responses"
+      }
+    ]
+  },
+  {
+    "term": "allowlist",
+    "meaning": "danh sách cho phép",
+    "pos": "danh từ",
+    "context": "Danh sách tên tool được công bố từ server cho agent.",
+    "example": "The allowlist exposes two read-only catalog tools.",
+    "reference": "MCP configuration properties",
+    "category": "Thuật ngữ",
+    "definitionEn": "An explicit list of items that are allowed or exposed.",
+    "sources": [
+      {
+        "id": "google-antigravity-model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "url": "https://antigravity.google/docs/mcp/",
+        "reference": "MCP configuration properties",
+        "form": "allowlist"
+      }
+    ]
+  },
+  {
+    "term": "anchor",
+    "meaning": "neo vào cơ sở thực tế",
+    "pos": "verb",
+    "context": "Bám hệ thống hay quyết định vào cơ sở ổn định, chẳng hạn mã sẵn có hoặc phản hồi của người dùng thật trong bài.",
+    "example": "The team used actual reconciliation errors to anchor its automation priorities.",
+    "reference": "We started with an empty git repository",
+    "category": "Từ vựng kỹ thuật",
+    "definitionEn": "To ground a system or decision in a stable reference or real evidence.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "We started with an empty git repository",
+        "form": "anchor"
+      }
+    ]
+  },
+  {
+    "term": "architectural constraints",
+    "meaning": "ràng buộc kiến trúc",
+    "pos": "cụm danh từ",
+    "context": "Giới hạn thiết kế mô tả những cấu trúc và tương tác repository cho phép.",
+    "example": "The workspace rules document the architectural constraints for shared SQL modules.",
+    "reference": "Rules",
+    "category": "Cụm từ",
+    "definitionEn": "Design limitations that govern how a codebase may be structured or changed.",
+    "sources": [
+      {
+        "id": "google-antigravity-rules",
+        "title": "Rules",
+        "url": "https://antigravity.google/docs/rules/",
+        "reference": "Rules",
+        "form": "architectural constraints"
+      }
+    ]
+  },
+  {
+    "term": "artifact",
+    "meaning": "hiện vật đầu ra",
+    "pos": "danh từ",
+    "context": "Đầu ra có cấu trúc để người dùng xem và góp ý khi agent thực hiện tác vụ.",
+    "example": "The implementation plan is the first artifact to review.",
+    "reference": "Collaboration and co-steering",
+    "category": "Thuật ngữ",
+    "definitionEn": "An inspectable work product created or modified by an agent.",
+    "sources": [
+      {
+        "id": "google-antigravity-reviewing-artifacts",
+        "title": "Reviewing artifacts",
+        "url": "https://antigravity.google/docs/cli/artifacts/",
+        "reference": "Collaboration and co-steering",
+        "form": "artifact"
+      },
+      {
+        "id": "multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system",
+        "reference": "Production reliability and engineering challenges",
+        "form": "artifact"
+      },
+      {
+        "id": "openai-agents-api",
+        "title": "Introducing the Agents API",
+        "url": "https://openai.com/index/introducing-the-agents-api/",
+        "reference": "OpenAI hosted sandboxes",
+        "form": "artifact"
+      }
+    ]
+  },
+  {
+    "term": "assertion",
+    "meaning": "điều kiện kiểm tra",
+    "pos": "noun",
+    "context": "Mệnh đề tự động xác nhận một đặc tính bắt buộc có đúng hay không.",
+    "example": "An assertion checks that each total has a currency.",
+    "reference": "The structure of an evaluation",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "An individual condition checked by a grader.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "The structure of an evaluation",
+        "form": "assertion"
+      }
+    ]
+  },
+  {
+    "term": "asynchronous collaboration",
+    "meaning": "phối hợp không đồng thời",
+    "pos": "cụm danh từ",
+    "context": "Người dùng review đầu ra tại mốc mà không cần theo dõi liên tục từng công cụ.",
+    "example": "Artifacts support asynchronous collaboration across time zones.",
+    "reference": "Collaboration and co-steering",
+    "category": "Cụm từ",
+    "definitionEn": "Working together by reviewing outputs at different times.",
+    "sources": [
+      {
+        "id": "google-antigravity-reviewing-artifacts",
+        "title": "Reviewing artifacts",
+        "url": "https://antigravity.google/docs/cli/artifacts/",
+        "reference": "Collaboration and co-steering",
+        "form": "asynchronous collaboration"
+      }
+    ]
+  },
+  {
+    "term": "audit log",
+    "meaning": "nhật ký kiểm tra",
+    "pos": "noun phrase",
+    "context": "Bản ghi diễn biến, quyết định và trạng thái để người khác kiểm tra lại.",
+    "example": "The audit log explains why three records were excluded.",
+    "reference": "Documentation.md (status + decisions as it shipped)",
+    "category": "Thuật ngữ",
+    "definitionEn": "A record of actions, decisions, or outcomes kept for review.",
+    "sources": [
+      {
+        "id": "openai-long-horizon-codex",
+        "title": "Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+        "reference": "Documentation.md (status + decisions as it shipped)",
+        "form": "audit log"
+      }
+    ]
+  },
+  {
+    "term": "backward compatibility",
+    "meaning": "tương thích ngược",
+    "pos": "cụm danh từ",
+    "context": "Khả năng tiếp tục nhận diện định dạng hoặc đường dẫn cũ.",
+    "example": "Backward compatibility lets existing projects retain their old skill path during migration.",
+    "reference": "What are skills?",
+    "category": "Thuật ngữ",
+    "definitionEn": "Continued support for older paths, formats, or behavior.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-skills",
+        "title": "Agent skills",
+        "url": "https://antigravity.google/docs/skills/",
+        "reference": "What are skills?",
+        "form": "backward compatibility"
+      }
+    ]
+  },
+  {
+    "term": "black box",
+    "meaning": "hộp đen",
+    "pos": "cụm danh từ",
+    "context": "Script được sử dụng qua giao diện và trợ giúp của nó mà không phải nạp toàn bộ triển khai.",
+    "example": "Treat the CSV validator as a black box with documented inputs.",
+    "reference": "Use scripts as black boxes",
+    "category": "Thuật ngữ",
+    "definitionEn": "A component used through its interface without examining its internals.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-skills",
+        "title": "Agent skills",
+        "url": "https://antigravity.google/docs/skills/",
+        "reference": "Use scripts as black boxes",
+        "form": "black box"
+      }
+    ]
+  },
+  {
+    "term": "bottleneck",
+    "meaning": "nút thắt",
+    "pos": "danh từ",
+    "context": "Bước hoặc thành phần làm hạn chế tốc độ của toàn hệ thống.",
+    "example": "The slowest regional query became the reporting bottleneck.",
+    "reference": "Developer’s guide to multi-agent patterns in ADK",
+    "category": "Từ vựng kỹ thuật",
+    "definitionEn": "A step or resource that limits overall throughput.",
+    "sources": [
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "Developer’s guide to multi-agent patterns in ADK",
+        "form": "bottleneck"
+      }
+    ]
+  },
+  {
+    "term": "breadth-first query",
+    "meaning": "truy vấn ưu tiên khảo sát rộng",
+    "pos": "noun phrase",
+    "context": "Câu hỏi cần theo nhiều hướng độc lập trước khi đào sâu.",
+    "example": "A breadth-first query asks which vendors publish audit procedures.",
+    "reference": "Benefits of a multi-agent system",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A question that benefits from exploring several independent directions first.",
+    "sources": [
+      {
+        "id": "multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system",
+        "reference": "Benefits of a multi-agent system",
+        "form": "breadth-first query"
+      }
+    ]
+  },
+  {
+    "term": "break down",
+    "meaning": "phân rã",
+    "pos": "phrasal verb",
+    "context": "Tách yêu cầu lớn thành nhiệm vụ con có thể giao.",
+    "example": "Break down the reconciliation into independent checks.",
+    "reference": "Workflow: Orchestrator-workers",
+    "category": "Cụm động từ",
+    "definitionEn": "To divide a large task into smaller parts.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "Workflow: Orchestrator-workers",
+        "form": "break down"
+      }
+    ]
+  },
+  {
+    "term": "bundled resource",
+    "meaning": "tài nguyên đóng gói kèm",
+    "pos": "noun phrase",
+    "context": "Tệp bổ trợ nằm cùng skill, như tài liệu tham chiếu hoặc script.",
+    "example": "The checker reads a bundled resource with approved metric definitions.",
+    "reference": "Security considerations when using Skills",
+    "category": "Cụm từ",
+    "definitionEn": "A supporting file distributed with a skill.",
+    "sources": [
+      {
+        "id": "equipping-agents-for-the-real-world-with-agent-skills",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "reference": "Security considerations when using Skills",
+        "form": "bundled resource"
+      }
+    ]
+  },
+  {
+    "term": "cache miss",
+    "meaning": "lần không trúng bộ nhớ đệm",
+    "pos": "noun phrase",
+    "context": "Yêu cầu không tái sử dụng phần tính toán lưu sẵn phù hợp.",
+    "example": "A cache miss followed the change to the tool list.",
+    "reference": "Performance considerations",
+    "category": "Thuật ngữ",
+    "definitionEn": "A request that cannot reuse a relevant cached result.",
+    "sources": [
+      {
+        "id": "openai-unrolling-codex-agent-loop",
+        "title": "Unrolling the Codex agent loop",
+        "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+        "reference": "Performance considerations",
+        "form": "cache miss"
+      }
+    ]
+  },
+  {
+    "term": "calibrate",
+    "meaning": "hiệu chỉnh",
+    "pos": "verb",
+    "context": "Điều chỉnh bộ chấm tự động dựa trên nhận định hoặc nhãn của con người.",
+    "example": "Calibrate the grader with a sample of analyst labels.",
+    "reference": "Evals tips",
+    "category": "Thuật ngữ",
+    "definitionEn": "To adjust scoring behavior against a reference standard.",
+    "sources": [
+      {
+        "id": "openai-evaluation-best-practices",
+        "title": "Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "reference": "Evals tips",
+        "form": "calibrate"
+      }
+    ]
+  },
+  {
+    "term": "canonical example",
+    "meaning": "ví dụ mẫu tiêu biểu",
+    "pos": "noun phrase",
+    "context": "Ví dụ đại diện đủ tốt để giúp mô hình suy ra quy tắc.",
+    "example": "A canonical example shows what counts as a valid exception.",
+    "reference": "The anatomy of effective context",
+    "category": "Cụm từ",
+    "definitionEn": "A representative example that illustrates the expected behavior.",
+    "sources": [
+      {
+        "id": "effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "reference": "The anatomy of effective context",
+        "form": "canonical example"
+      }
+    ]
+  },
+  {
+    "term": "chain prompts",
+    "meaning": "nối tiếp các prompt",
+    "pos": "cụm động từ",
+    "context": "Dùng đầu ra của bước này làm đầu vào của bước kế tiếp.",
+    "example": "We chain prompts to extract requirements before classifying them.",
+    "reference": "Break down prompts into components",
+    "category": "Cụm động từ",
+    "definitionEn": "To make one prompt's output the next prompt's input.",
+    "sources": [
+      {
+        "id": "google-prompt-design",
+        "title": "Prompt design strategies",
+        "url": "https://aistudio.google.com/docs/prompting-strategies",
+        "reference": "Break down prompts into components",
+        "form": "chain prompts"
+      }
+    ]
+  },
+  {
+    "term": "chain related operations",
+    "meaning": "nối các thao tác liên quan",
+    "pos": "verb phrase",
+    "context": "Chạy thao tác theo thứ tự phụ thuộc giữa các kết quả.",
+    "example": "Chain related operations after all regional files are available.",
+    "reference": "Help agents efficiently use more tools",
+    "category": "Kết hợp từ",
+    "definitionEn": "To run dependent operations in an order that uses earlier results.",
+    "sources": [
+      {
+        "id": "openai-agents-api",
+        "title": "Introducing the Agents API",
+        "url": "https://openai.com/index/introducing-the-agents-api/",
+        "reference": "Help agents efficiently use more tools",
+        "form": "chain related operations"
+      }
+    ]
+  },
+  {
+    "term": "checkpoint",
+    "meaning": "điểm kiểm tra tiến độ",
+    "pos": "noun",
+    "context": "Mốc mà trạng thái cần đạt sẽ được đối chiếu.",
+    "example": "Verify the number of imported rows at each checkpoint.",
+    "reference": "Production reliability and engineering challenges",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "An intermediate point for validating the expected state or progress.",
+    "sources": [
+      {
+        "id": "multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system",
+        "reference": "Production reliability and engineering challenges",
+        "form": "checkpoint"
+      },
+      {
+        "id": "openai-long-horizon-codex",
+        "title": "Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+        "reference": "Plan.md (milestones + validations)",
+        "form": "checkpoint"
+      }
+    ]
+  },
+  {
+    "term": "clean state",
+    "meaning": "trạng thái sạch, sẵn sàng tiếp quản",
+    "pos": "noun phrase",
+    "context": "Trạng thái không có lỗi lớn hoặc việc dở thiếu ghi chú gây cản trở người sau.",
+    "example": "Leave the workspace in a clean state for the next reviewer.",
+    "reference": "The long-running agent problem",
+    "category": "Cụm từ",
+    "definitionEn": "A working project state suitable for the next agent or reviewer.",
+    "sources": [
+      {
+        "id": "effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "reference": "The long-running agent problem",
+        "form": "clean state"
+      }
+    ]
+  },
+  {
+    "term": "cloud agent",
+    "meaning": "tác nhân chạy trên đám mây",
+    "pos": "noun phrase",
+    "context": "Agent được vận hành từ môi trường đám mây qua API.",
+    "example": "The cloud agent prepares a draft report from uploaded files.",
+    "reference": "Build cloud agents with a single API call",
+    "category": "Thuật ngữ",
+    "definitionEn": "An agent whose execution is managed through a cloud service.",
+    "sources": [
+      {
+        "id": "openai-agents-api",
+        "title": "Introducing the Agents API",
+        "url": "https://openai.com/index/introducing-the-agents-api/",
+        "reference": "Build cloud agents with a single API call",
+        "form": "cloud agent"
+      }
+    ]
+  },
+  {
+    "term": "co-steering",
+    "meaning": "cùng điều chỉnh hướng thực hiện",
+    "pos": "danh động từ",
+    "context": "Người dùng dùng phản hồi tại mốc để đổi hướng công việc của agent.",
+    "example": "Line comments support co-steering when the plan needs a correction.",
+    "reference": "Collaboration and co-steering",
+    "category": "Thuật ngữ",
+    "definitionEn": "Collaboratively redirecting an agent through timely feedback.",
+    "sources": [
+      {
+        "id": "google-antigravity-reviewing-artifacts",
+        "title": "Reviewing artifacts",
+        "url": "https://antigravity.google/docs/cli/artifacts/",
+        "reference": "Collaboration and co-steering",
+        "form": "co-steering"
+      }
+    ]
+  },
+  {
+    "term": "code dependency",
+    "meaning": "phụ thuộc của mã",
+    "pos": "noun phrase",
+    "context": "Thành phần bên ngoài mà script cần để chạy và đội vận hành cần rà soát.",
+    "example": "Review each code dependency before installing the skill.",
+    "reference": "Security considerations when using Skills",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "External code a script needs to run.",
+    "sources": [
+      {
+        "id": "equipping-agents-for-the-real-world-with-agent-skills",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "reference": "Security considerations when using Skills",
+        "form": "code dependency"
+      }
+    ]
+  },
+  {
+    "term": "code diff",
+    "meaning": "bản chênh lệch mã",
+    "pos": "cụm danh từ",
+    "context": "Biểu diễn các dòng thêm, bỏ hoặc sửa để người review hiểu thay đổi.",
+    "example": "The code diff shows where the new date filter was added.",
+    "reference": "Collaboration and co-steering",
+    "category": "Thuật ngữ",
+    "definitionEn": "A representation of added, removed, or changed code lines.",
+    "sources": [
+      {
+        "id": "google-antigravity-reviewing-artifacts",
+        "title": "Reviewing artifacts",
+        "url": "https://antigravity.google/docs/cli/artifacts/",
+        "reference": "Collaboration and co-steering",
+        "form": "code diff"
+      }
+    ]
+  },
+  {
+    "term": "code execution",
+    "meaning": "thực thi mã",
+    "pos": "noun phrase",
+    "context": "Chạy mã để thực hiện phép xử lý có thể lặp lại.",
+    "example": "Code execution verifies the reported totals with a known formula.",
+    "reference": "Skills and code execution",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Running executable instructions through the agent's environment.",
+    "sources": [
+      {
+        "id": "equipping-agents-for-the-real-world-with-agent-skills",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "reference": "Skills and code execution",
+        "form": "code execution"
+      }
+    ]
+  },
+  {
+    "term": "coding agent",
+    "meaning": "agent lập trình",
+    "pos": "noun phrase",
+    "context": "Vai trò ở phiên sau hoàn thành một phần và bàn giao trạng thái.",
+    "example": "The coding agent verifies one report before writing its progress note.",
+    "reference": "The long-running agent problem",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "An agent role that implements and verifies code changes in later sessions.",
+    "sources": [
+      {
+        "id": "effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "reference": "The long-running agent problem",
+        "form": "coding agent"
+      }
+    ]
+  },
+  {
+    "term": "completion input",
+    "meaning": "đầu vào cần hoàn tất",
+    "pos": "cụm danh từ",
+    "context": "Phần văn bản chưa hoàn chỉnh để mô hình tiếp tục theo mẫu.",
+    "example": "The completion input ends with the next section heading.",
+    "reference": "Input",
+    "category": "Thuật ngữ",
+    "definitionEn": "An unfinished input that the model is asked to continue.",
+    "sources": [
+      {
+        "id": "google-prompt-design",
+        "title": "Prompt design strategies",
+        "url": "https://aistudio.google.com/docs/prompting-strategies",
+        "reference": "Input",
+        "form": "completion input"
+      }
+    ]
+  },
+  {
+    "term": "conformance testing",
+    "meaning": "kiểm thử sự phù hợp",
+    "pos": "cụm danh từ",
+    "context": "So sánh luồng thực thi với baseline để phát hiện sai khác ngoài mong đợi.",
+    "example": "Conformance testing caught a change in the agent's request sequence.",
+    "reference": "How to run evaluation with ADK",
+    "category": "Thuật ngữ",
+    "definitionEn": "Testing behavior against a recorded or specified baseline.",
+    "sources": [
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "How to run evaluation with ADK",
+        "form": "conformance testing"
+      }
+    ]
+  },
+  {
+    "term": "consistent formatting",
+    "meaning": "định dạng nhất quán",
+    "pos": "cụm danh từ",
+    "context": "Giữ cách trình bày ví dụ giống nhau để mô hình học đúng mẫu.",
+    "example": "Consistent formatting made the category examples easier to follow.",
+    "reference": "Consistent formatting",
+    "category": "Cụm từ",
+    "definitionEn": "The use of the same structure across examples or responses.",
+    "sources": [
+      {
+        "id": "google-prompt-design",
+        "title": "Prompt design strategies",
+        "url": "https://aistudio.google.com/docs/prompting-strategies",
+        "reference": "Consistent formatting",
+        "form": "consistent formatting"
+      }
+    ]
+  },
+  {
+    "term": "compaction",
+    "meaning": "nén ngữ cảnh",
+    "pos": "noun",
+    "context": "Rút gọn lịch sử gần đầy rồi dùng bản tóm tắt mở cửa sổ mới.",
+    "example": "Compaction preserved the unresolved currency discrepancy.",
+    "reference": "Compaction",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Summarizing an active conversation to start a fresh context window.",
+    "sources": [
+      {
+        "id": "effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "reference": "Compaction",
+        "form": "compaction"
+      },
+      {
+        "id": "openai-unrolling-codex-agent-loop",
+        "title": "Unrolling the Codex agent loop",
+        "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+        "reference": "Performance considerations",
+        "form": "compaction"
+      },
+      {
+        "id": "google-adk-context-compression",
+        "title": "Compress agent context for performance",
+        "url": "https://adk.dev/context/compaction/",
+        "reference": "Compress agent context for performance",
+        "form": "context compaction"
+      }
+    ]
+  },
+  {
+    "term": "context engineering",
+    "meaning": "kỹ thuật ngữ cảnh",
+    "pos": "noun phrase",
+    "context": "Thiết kế và duy trì tập thông tin mô hình thấy ở mỗi lượt.",
+    "example": "Context engineering determines which past decisions to reload.",
+    "reference": "Context engineering vs. prompt engineering",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Curating all the information a model receives at each inference step.",
+    "sources": [
+      {
+        "id": "effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "reference": "Context engineering vs. prompt engineering",
+        "form": "context engineering"
+      }
+    ]
+  },
+  {
+    "term": "context limit",
+    "meaning": "giới hạn ngữ cảnh",
+    "pos": "noun phrase",
+    "context": "Mức ngữ cảnh phiên có thể dùng trước khi cần nén hoặc thay thế.",
+    "example": "The agent approaches the context limit after several large tool calls.",
+    "reference": "Keep agents working across long sessions",
+    "category": "Thuật ngữ",
+    "definitionEn": "The maximum context an execution can retain or process at once.",
+    "sources": [
+      {
+        "id": "openai-agents-api",
+        "title": "Introducing the Agents API",
+        "url": "https://openai.com/index/introducing-the-agents-api/",
+        "reference": "Keep agents working across long sessions",
+        "form": "context limit"
+      }
+    ]
+  },
+  {
+    "term": "context precision",
+    "meaning": "độ chính xác ngữ cảnh truy xuất",
+    "pos": "noun phrase",
+    "context": "Mức độ ngữ cảnh truy xuất tập trung vào thông tin liên quan.",
+    "example": "Removing duplicate chunks improved context precision.",
+    "reference": "Example: Q&A over docs · 3. Define eval metrics",
+    "category": "Thuật ngữ",
+    "definitionEn": "How much of the retrieved context is relevant to the task.",
+    "sources": [
+      {
+        "id": "openai-evaluation-best-practices",
+        "title": "Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "reference": "Example: Q&A over docs · 3. Define eval metrics",
+        "form": "context precision"
+      }
+    ]
+  },
+  {
+    "term": "context recall",
+    "meaning": "độ bao phủ ngữ cảnh liên quan",
+    "pos": "noun phrase",
+    "context": "Mức độ truy xuất đủ thông tin tham chiếu cần thiết cho đáp án.",
+    "example": "The new retriever improved context recall on multi-document cases.",
+    "reference": "Example: Q&A over docs · 3. Define eval metrics",
+    "category": "Thuật ngữ",
+    "definitionEn": "How much of the relevant reference information was retrieved.",
+    "sources": [
+      {
+        "id": "openai-evaluation-best-practices",
+        "title": "Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "reference": "Example: Q&A over docs · 3. Define eval metrics",
+        "form": "context recall"
+      }
+    ]
+  },
+  {
+    "term": "context rot",
+    "meaning": "suy giảm khả năng truy hồi trong ngữ cảnh dài",
+    "pos": "noun phrase",
+    "context": "Khả năng tìm đúng thông tin giảm khi ngữ cảnh dài hơn, theo bằng chứng được bài dẫn.",
+    "example": "Adding every archived discussion increased the risk of context rot.",
+    "reference": "Why context engineering is important to building capable agents",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Declining retrieval accuracy as the model's input context grows.",
+    "sources": [
+      {
+        "id": "effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "reference": "Why context engineering is important to building capable agents",
+        "form": "context rot"
+      }
+    ]
+  },
+  {
+    "term": "context window",
+    "meaning": "cửa sổ ngữ cảnh",
+    "pos": "noun phrase",
+    "context": "Ngân sách token cho đầu vào và đầu ra của một lần suy luận.",
+    "example": "Large tool outputs consume the context window quickly.",
+    "reference": "The agent loop",
+    "category": "Thuật ngữ",
+    "definitionEn": "The token budget available to one model invocation.",
+    "sources": [
+      {
+        "id": "openai-unrolling-codex-agent-loop",
+        "title": "Unrolling the Codex agent loop",
+        "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+        "reference": "The agent loop",
+        "form": "context window"
+      },
+      {
+        "id": "google-adk-context-compression",
+        "title": "Compress agent context for performance",
+        "url": "https://adk.dev/context/compaction/",
+        "reference": "Compress agent context for performance",
+        "form": "context window"
+      }
+    ]
+  },
+  {
+    "term": "continuous evaluation",
+    "meaning": "đánh giá liên tục",
+    "pos": "noun phrase",
+    "context": "Chạy lại phép đánh giá theo thay đổi và bổ sung ca từ hệ thống thật.",
+    "example": "Continuous evaluation catches regressions after prompt edits.",
+    "reference": "Example: Q&A over docs · 5. Continuously evaluate",
+    "category": "Thuật ngữ",
+    "definitionEn": "Evaluation repeated over time and after changes.",
+    "sources": [
+      {
+        "id": "openai-evaluation-best-practices",
+        "title": "Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "reference": "Example: Q&A over docs · 5. Continuously evaluate",
+        "form": "continuous evaluation"
+      }
+    ]
+  },
+  {
+    "term": "course-correct",
+    "meaning": "điều chỉnh hướng thực hiện",
+    "pos": "verb",
+    "context": "Điều chỉnh công việc theo kết quả mà không hủy tiến độ trước đó.",
+    "example": "Course-correct after the validation reveals a missing field.",
+    "reference": "Why Codex can stay coherent on long tasks",
+    "category": "Kết hợp từ",
+    "definitionEn": "To adjust an approach in response to fresh evidence.",
+    "sources": [
+      {
+        "id": "openai-long-horizon-codex",
+        "title": "Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+        "reference": "Why Codex can stay coherent on long tasks",
+        "form": "course-correct"
+      }
+    ]
+  },
+  {
+    "term": "decentralization",
+    "meaning": "phi tập trung hóa",
+    "pos": "danh từ",
+    "context": "Phân bổ trách nhiệm qua nhiều thành phần để tránh dồn tất cả vào một agent.",
+    "example": "Decentralization lets each specialist own a smaller part of the workflow.",
+    "reference": "Developer’s guide to multi-agent patterns in ADK",
+    "category": "Từ vựng học thuật",
+    "definitionEn": "Distributing responsibility across multiple components.",
+    "sources": [
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "Developer’s guide to multi-agent patterns in ADK",
+        "form": "decentralization"
+      }
+    ]
+  },
+  {
+    "term": "decentralized pattern",
+    "meaning": "mẫu phi tập trung",
+    "pos": "noun phrase",
+    "context": "Các agent có thể chuyển quyền thực thi trực tiếp cho nhau.",
+    "example": "The decentralized pattern transfers the case to the billing specialist.",
+    "reference": "Decentralized pattern",
+    "category": "Thuật ngữ",
+    "definitionEn": "An architecture where agents can transfer control directly to peers.",
+    "sources": [
+      {
+        "id": "openai-practical-guide-agents",
+        "title": "A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "reference": "Decentralized pattern",
+        "form": "decentralized pattern"
+      }
+    ]
+  },
+  {
+    "term": "decision boundary",
+    "meaning": "ranh giới quyết định",
+    "pos": "noun phrase",
+    "context": "Ranh giới phân biệt yêu cầu nên gọi skill với yêu cầu nên xử lý cách khác.",
+    "example": "Mentioning a report title alone falls outside the decision boundary.",
+    "reference": "Tips and tricks · 1) Write skill descriptions like routing logic (not marketing copy)",
+    "category": "Thuật ngữ",
+    "definitionEn": "The dividing line between inputs assigned to different actions.",
+    "sources": [
+      {
+        "id": "openai-shell-skills-compaction",
+        "title": "Shell + Skills + Compaction: Tips for long-running agents that do real work",
+        "url": "https://developers.openai.com/blog/skills-shell-tips",
+        "reference": "Tips and tricks · 1) Write skill descriptions like routing logic (not marketing copy)",
+        "form": "decision boundary"
+      }
+    ]
+  },
+  {
+    "term": "decision tree",
+    "meaning": "cây quyết định",
+    "pos": "cụm danh từ",
+    "context": "Các nhánh quyết định giúp agent chọn bước trong quy trình có điều kiện.",
+    "example": "The decision tree tells the agent which validation checks to run.",
+    "reference": "Include decision trees",
+    "category": "Thuật ngữ",
+    "definitionEn": "A branching set of conditions used to choose the next step.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-skills",
+        "title": "Agent skills",
+        "url": "https://antigravity.google/docs/skills/",
+        "reference": "Include decision trees",
+        "form": "decision tree"
+      }
+    ]
+  },
+  {
+    "term": "default fallback",
+    "meaning": "hành vi mặc định khi không có quy tắc phù hợp",
+    "pos": "cụm danh từ",
+    "context": "Hành vi dùng cho thao tác chưa khớp quy tắc quyền rõ ràng.",
+    "example": "The default fallback asks before connecting to this remote service.",
+    "reference": "Supported CLI actions and matching rules",
+    "category": "Thuật ngữ",
+    "definitionEn": "Behavior applied when no explicit rule determines the result.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-permissions",
+        "title": "Agent permissions",
+        "url": "https://antigravity.google/docs/permissions/",
+        "reference": "Supported CLI actions and matching rules",
+        "form": "default fallback"
+      }
+    ]
+  },
+  {
+    "term": "delegate",
+    "meaning": "giao việc",
+    "pos": "verb",
+    "context": "Chuyển tác vụ con và điều kiện đầu ra cho một agent khác.",
+    "example": "Delegate each vendor review with the same evidence checklist.",
+    "reference": "Prompt engineering and evaluations for research agents",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "To assign a scoped task to an agent or worker.",
+    "sources": [
+      {
+        "id": "multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system",
+        "reference": "Prompt engineering and evaluations for research agents",
+        "form": "delegate"
+      },
+      {
+        "id": "openai-agents-api",
+        "title": "Introducing the Agents API",
+        "url": "https://openai.com/index/introducing-the-agents-api/",
+        "reference": "Let agents parallelize work with subagents",
+        "form": "delegate"
+      },
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "4. Hierarchical decomposition (aka the russian doll)",
+        "form": "delegate"
+      }
+    ]
+  },
+  {
+    "term": "deterministic reliability",
+    "meaning": "độ tin cậy từ tính xác định",
+    "pos": "noun phrase",
+    "context": "Với đầu vào và điều kiện cố định, cùng script cho kết quả nhất quán.",
+    "example": "A fixed validation script provides deterministic reliability.",
+    "reference": "Skills and code execution",
+    "category": "Cụm từ",
+    "definitionEn": "Consistency of a computation when inputs and conditions are unchanged.",
+    "sources": [
+      {
+        "id": "equipping-agents-for-the-real-world-with-agent-skills",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "reference": "Skills and code execution",
+        "form": "deterministic reliability"
+      }
+    ]
+  },
+  {
+    "term": "directory bundle",
+    "meaning": "gói dưới dạng thư mục",
+    "pos": "cụm danh từ",
+    "context": "Thư mục chứa tệp hướng dẫn và các tài nguyên đi kèm của skill.",
+    "example": "The directory bundle contains a checklist and sample CSV data.",
+    "reference": "Anatomy of a skill",
+    "category": "Thuật ngữ",
+    "definitionEn": "A folder containing a skill's main file and related resources.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-skills",
+        "title": "Agent skills",
+        "url": "https://antigravity.google/docs/skills/",
+        "reference": "Anatomy of a skill",
+        "form": "directory bundle"
+      }
+    ]
+  },
+  {
+    "term": "directory-scoped rules",
+    "meaning": "quy tắc theo phạm vi thư mục",
+    "pos": "cụm danh từ",
+    "context": "Quy tắc được tìm từ thư mục workspace và các thư mục cha theo cấu hình công cụ.",
+    "example": "Directory-scoped rules give the analysis workspace its own data conventions.",
+    "reference": "Directory-scoped rules",
+    "category": "Thuật ngữ",
+    "definitionEn": "Persistent instructions discovered within a folder-based scope.",
+    "sources": [
+      {
+        "id": "google-antigravity-rules",
+        "title": "Rules",
+        "url": "https://antigravity.google/docs/rules/",
+        "reference": "Directory-scoped rules",
+        "form": "directory-scoped rules"
+      }
+    ]
+  },
+  {
+    "term": "discovery",
+    "meaning": "khám phá",
+    "pos": "danh từ",
+    "context": "Giai đoạn agent nhận danh sách các skill sẵn có và mô tả của chúng.",
+    "example": "During discovery, the agent sees the names of the available skills.",
+    "reference": "How the agent uses skills",
+    "category": "Thuật ngữ",
+    "definitionEn": "The stage when the agent learns which skills are available.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-skills",
+        "title": "Agent skills",
+        "url": "https://antigravity.google/docs/skills/",
+        "reference": "How the agent uses skills",
+        "form": "discovery"
+      }
+    ]
+  },
+  {
+    "term": "dogfooding",
+    "meaning": "tự dùng sản phẩm mình phát triển",
+    "pos": "gerund",
+    "context": "Đội phát triển dùng agent trong chính công việc hằng ngày để phát hiện lỗi thực.",
+    "example": "Dogfooding surfaced a recurring date-filter error.",
+    "reference": "Why build evaluations?",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Using your own product in everyday work to uncover real problems.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "Why build evaluations?",
+        "form": "dogfooding"
+      }
+    ]
+  },
+  {
+    "term": "drift",
+    "meaning": "sự sai lệch dần",
+    "pos": "noun",
+    "context": "Sự lệch dần giữa quy ước, tài liệu và hành vi triển khai.",
+    "example": "Automated checks catch drift before the report is released.",
+    "reference": "Entropy and garbage collection",
+    "category": "Thuật ngữ",
+    "definitionEn": "Gradual divergence from intended behavior or documentation.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "Entropy and garbage collection",
+        "form": "drift"
+      }
+    ]
+  },
+  {
+    "term": "drill into",
+    "meaning": "đào sâu vào",
+    "pos": "phrasal verb",
+    "context": "Thu hẹp tìm kiếm để xem xét chi tiết đã phát hiện.",
+    "example": "Drill into the policy exception after mapping the overall process.",
+    "reference": "Prompt engineering and evaluations for research agents",
+    "category": "Cụm động từ",
+    "definitionEn": "To investigate a particular detail more deeply.",
+    "sources": [
+      {
+        "id": "multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system",
+        "reference": "Prompt engineering and evaluations for research agents",
+        "form": "drill into"
+      }
+    ]
+  },
+  {
+    "term": "eager loading",
+    "meaning": "tải ngay",
+    "pos": "cụm danh từ",
+    "context": "Đăng ký toàn bộ mô tả và schema của tool đã cấu hình từ đầu.",
+    "example": "Eager loading makes the core lookup tool directly callable.",
+    "reference": "Eager loading",
+    "category": "Thuật ngữ",
+    "definitionEn": "Registering a tool's full definition before it is needed.",
+    "sources": [
+      {
+        "id": "google-antigravity-model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "url": "https://antigravity.google/docs/mcp/",
+        "reference": "Eager loading",
+        "form": "eager loading"
+      }
+    ]
+  },
+  {
+    "term": "edge case",
+    "meaning": "trường hợp biên",
+    "pos": "noun phrase",
+    "context": "Tình huống ít gặp có thể bộc lộ lỗi khó thấy ở quy trình thông thường.",
+    "example": "An empty export is an edge case for the report generator.",
+    "reference": "Handle edge cases",
+    "category": "Thuật ngữ",
+    "definitionEn": "An unusual input or state near the limits of expected behavior.",
+    "sources": [
+      {
+        "id": "openai-evaluation-best-practices",
+        "title": "Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "reference": "Handle edge cases",
+        "form": "edge case"
+      }
+    ]
+  },
+  {
+    "term": "elicit",
+    "meaning": "gợi ra, thu được",
+    "pos": "động từ",
+    "context": "Dùng cách đặt yêu cầu để nhận được kiểu phản hồi mong muốn.",
+    "example": "This question elicits a reason for each classification.",
+    "reference": "Prompt design strategies",
+    "category": "Từ vựng học thuật",
+    "definitionEn": "To draw out a desired model response through a request.",
+    "sources": [
+      {
+        "id": "google-prompt-design",
+        "title": "Prompt design strategies",
+        "url": "https://aistudio.google.com/docs/prompting-strategies",
+        "reference": "Prompt design strategies",
+        "form": "elicit"
+      }
+    ]
+  },
+  {
+    "term": "end-state evaluation",
+    "meaning": "đánh giá trạng thái cuối",
+    "pos": "noun phrase",
+    "context": "Kiểm xem môi trường đạt kết quả yêu cầu dù đường đi có thể khác nhau.",
+    "example": "End-state evaluation checks that the output records are complete.",
+    "reference": "Production reliability and engineering challenges",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Checking the final state of the environment rather than requiring a particular path.",
+    "sources": [
+      {
+        "id": "multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system",
+        "reference": "Production reliability and engineering challenges",
+        "form": "end-state evaluation"
+      }
+    ]
+  },
+  {
+    "term": "end-to-end",
+    "meaning": "từ đầu đến cuối",
+    "pos": "adjective",
+    "context": "Bao phủ quá trình thực tế từ hành động người dùng tới kết quả.",
+    "example": "The end-to-end test verifies that a saved filter survives reload.",
+    "reference": "Feature list",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Covering the complete flow from an initiating action to its result.",
+    "sources": [
+      {
+        "id": "effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "reference": "Feature list",
+        "form": "end-to-end"
+      }
+    ]
+  },
+  {
+    "term": "endpoint",
+    "meaning": "điểm truy cập",
+    "pos": "danh từ",
+    "context": "URL đích dùng để kết nối với server MCP từ xa.",
+    "example": "The endpoint points to the staging catalog service.",
+    "reference": "MCP configuration properties",
+    "category": "Thuật ngữ",
+    "definitionEn": "A network address at which a service accepts requests.",
+    "sources": [
+      {
+        "id": "google-antigravity-model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "url": "https://antigravity.google/docs/mcp/",
+        "reference": "MCP configuration properties",
+        "form": "endpoint"
+      }
+    ]
+  },
+  {
+    "term": "eval",
+    "meaning": "bài kiểm thử hành vi mô hình hoặc agent",
+    "pos": "noun",
+    "context": "Thử đầu vào và áp dụng logic chấm để đo hành vi mong muốn.",
+    "example": "The eval checks whether the agent used the approved reporting period.",
+    "reference": "The structure of an evaluation",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A structured test that measures a model or agent behavior.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "The structure of an evaluation",
+        "form": "eval"
+      },
+      {
+        "id": "openai-evaluation-best-practices",
+        "title": "Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "reference": "What are evals?",
+        "form": "eval"
+      }
+    ]
+  },
+  {
+    "term": "eval set",
+    "meaning": "tập ca đánh giá",
+    "pos": "cụm danh từ",
+    "context": "Tập tương tác mẫu dùng để kiểm tra hành vi agent theo tiêu chí xác định.",
+    "example": "The eval set covers both the normal path and missing data.",
+    "reference": "Evaluate with an Evalset File",
+    "category": "Thuật ngữ",
+    "definitionEn": "A collection of cases used to assess agent behavior.",
+    "sources": [
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "Evaluate with an Evalset File",
+        "form": "eval set"
+      }
+    ]
+  },
+  {
+    "term": "eval-driven development",
+    "meaning": "phát triển dựa trên đánh giá",
+    "pos": "noun phrase",
+    "context": "Thực hành đánh giá sớm và đều khi xây dựng hệ thống.",
+    "example": "Eval-driven development made prompt regressions visible.",
+    "reference": "Evals tips",
+    "category": "Thuật ngữ",
+    "definitionEn": "Building a system by using evaluations to guide changes early and often.",
+    "sources": [
+      {
+        "id": "openai-evaluation-best-practices",
+        "title": "Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "reference": "Evals tips",
+        "form": "eval-driven development"
+      }
+    ]
+  },
+  {
+    "term": "evaluation harness",
+    "meaning": "hạ tầng chạy đánh giá",
+    "pos": "noun phrase",
+    "context": "Dàn chạy ca, ghi log, chấm và hợp nhất kết quả.",
+    "example": "The evaluation harness captures cost and end-state results.",
+    "reference": "The structure of an evaluation",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Infrastructure that executes, grades, records, and combines evaluation runs.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "The structure of an evaluation",
+        "form": "evaluation harness"
+      }
+    ]
+  },
+  {
+    "term": "evaluation suite",
+    "meaning": "bộ ca đánh giá",
+    "pos": "noun phrase",
+    "context": "Tập nhiều ca nhắm tới năng lực hoặc hành vi xác định.",
+    "example": "The evaluation suite covers currency and timezone edge cases.",
+    "reference": "The structure of an evaluation",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A collection of evaluation tasks measuring related behaviors.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "The structure of an evaluation",
+        "form": "evaluation suite"
+      }
+    ]
+  },
+  {
+    "term": "event retention size",
+    "meaning": "số lượng sự kiện được giữ lại",
+    "pos": "cụm danh từ",
+    "context": "Tham số event_retention_size quy định số sự kiện mới giữ ở dạng thô.",
+    "example": "The event retention size preserves the last few inputs for follow-up questions.",
+    "reference": "Token-based compaction",
+    "category": "Thuật ngữ",
+    "definitionEn": "The configured number of recent events retained without compaction.",
+    "sources": [
+      {
+        "id": "google-adk-context-compression",
+        "title": "Compress agent context for performance",
+        "url": "https://adk.dev/context/compaction/",
+        "reference": "Token-based compaction",
+        "form": "event retention size"
+      }
+    ]
+  },
+  {
+    "term": "exact prefix match",
+    "meaning": "khớp tiền tố chính xác",
+    "pos": "noun phrase",
+    "context": "Phần đầu các yêu cầu trùng hoàn toàn theo trình tự để đủ điều kiện dùng lại cache.",
+    "example": "Changing the order of tools broke the exact prefix match.",
+    "reference": "Performance considerations",
+    "category": "Thuật ngữ",
+    "definitionEn": "A match where the beginning of a new prompt is identical to a cached prompt prefix.",
+    "sources": [
+      {
+        "id": "openai-unrolling-codex-agent-loop",
+        "title": "Unrolling the Codex agent loop",
+        "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+        "reference": "Performance considerations",
+        "form": "exact prefix match"
+      }
+    ]
+  },
+  {
+    "term": "exit condition",
+    "meaning": "điều kiện thoát",
+    "pos": "noun phrase",
+    "context": "Tín hiệu dùng để kết thúc vòng chạy thay vì gọi mô hình thêm.",
+    "example": "A completed report is the normal exit condition.",
+    "reference": "Single-agent systems",
+    "category": "Kết hợp từ",
+    "definitionEn": "A condition that ends an execution loop.",
+    "sources": [
+      {
+        "id": "openai-practical-guide-agents",
+        "title": "A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "reference": "Single-agent systems",
+        "form": "exit condition"
+      },
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "5. Generator and critic (aka the editor's desk)",
+        "form": "exit condition"
+      }
+    ]
+  },
+  {
+    "term": "expected intermediate tool use trajectory",
+    "meaning": "chuỗi dùng công cụ trung gian kỳ vọng",
+    "pos": "cụm danh từ",
+    "context": "Các lời gọi công cụ dự kiến trong một ca trước khi có câu trả lời cuối.",
+    "example": "The expected intermediate tool use trajectory includes a policy lookup before calculation.",
+    "reference": "Evaluate with test files",
+    "category": "Thuật ngữ",
+    "definitionEn": "The tool-call sequence expected before the final response.",
+    "sources": [
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "Evaluate with test files",
+        "form": "expected intermediate tool use trajectory"
+      }
+    ]
+  },
+  {
+    "term": "explicit approval",
+    "meaning": "phê duyệt rõ ràng",
+    "pos": "cụm danh từ",
+    "context": "Xác nhận trực tiếp của người dùng trước khi thao tác được phép tiếp tục.",
+    "example": "The analyst gave explicit approval for the staging export.",
+    "reference": "Updated permission settings",
+    "category": "Cụm từ",
+    "definitionEn": "Direct user authorization for an operation.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-permissions",
+        "title": "Agent permissions",
+        "url": "https://antigravity.google/docs/permissions/",
+        "reference": "Updated permission settings",
+        "form": "explicit approval"
+      }
+    ]
+  },
+  {
+    "term": "externalized state",
+    "meaning": "trạng thái lưu bên ngoài",
+    "pos": "noun phrase",
+    "context": "Trạng thái công việc thể hiện qua hành vi kiểm được từ tệp, repo hoặc đầu ra.",
+    "example": "The next analyst reconstructed externalized state from the repository.",
+    "reference": "Why Codex can stay coherent on long tasks",
+    "category": "Thuật ngữ",
+    "definitionEn": "Progress and decisions recorded in durable outputs beyond the conversation.",
+    "sources": [
+      {
+        "id": "openai-long-horizon-codex",
+        "title": "Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+        "reference": "Why Codex can stay coherent on long tasks",
+        "form": "externalized state"
+      }
+    ]
+  },
+  {
+    "term": "failure threshold",
+    "meaning": "ngưỡng lỗi",
+    "pos": "noun phrase",
+    "context": "Mức thất bại cho phép trước khi kích hoạt bàn giao.",
+    "example": "The team set a failure threshold of two retries.",
+    "reference": "Plan for human intervention",
+    "category": "Kết hợp từ",
+    "definitionEn": "The amount of failure permitted before escalation.",
+    "sources": [
+      {
+        "id": "openai-practical-guide-agents",
+        "title": "A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "reference": "Plan for human intervention",
+        "form": "failure threshold"
+      }
+    ]
+  },
+  {
+    "term": "fallback name",
+    "meaning": "tên tệp dự phòng",
+    "pos": "noun phrase",
+    "context": "Tên tệp bổ sung được xét khi thiếu tên chỉ dẫn tiêu chuẩn.",
+    "example": "The team configured a fallback name for legacy documentation.",
+    "reference": "How Codex discovers guidance",
+    "category": "Kết hợp từ",
+    "definitionEn": "An alternative filename searched after standard instruction files.",
+    "sources": [
+      {
+        "id": "openai-agents-md",
+        "title": "Custom instructions with AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "reference": "How Codex discovers guidance",
+        "form": "fallback name"
+      }
+    ]
+  },
+  {
+    "term": "feature requirement",
+    "meaning": "yêu cầu tính năng",
+    "pos": "noun phrase",
+    "context": "Mô tả hành vi ứng dụng cần thực hiện, lưu vào danh sách có trạng thái.",
+    "example": "Each feature requirement has a user-visible condition.",
+    "reference": "Feature list",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A statement of behavior that an application is expected to deliver.",
+    "sources": [
+      {
+        "id": "effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "reference": "Feature list",
+        "form": "feature requirement"
+      }
+    ]
+  },
+  {
+    "term": "feedback loop",
+    "meaning": "vòng phản hồi",
+    "pos": "noun phrase",
+    "context": "Chuỗi quan sát kết quả rồi dùng kết quả để điều chỉnh lần thực hiện tiếp.",
+    "example": "A short feedback loop helps analysts catch missing checks.",
+    "reference": "What we’re still learning",
+    "category": "Thuật ngữ",
+    "definitionEn": "A cycle in which observed results inform the next action.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "What we’re still learning",
+        "form": "feedback loop"
+      }
+    ]
+  },
+  {
+    "term": "few-shot prompting",
+    "meaning": "hướng dẫn bằng một số ví dụ mẫu",
+    "pos": "noun phrase",
+    "context": "Cho một nhóm ví dụ điển hình để minh họa hành vi mong muốn.",
+    "example": "Few-shot prompting showed the agent how to label refunded orders.",
+    "reference": "The anatomy of effective context",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Providing a small set of examples to demonstrate desired behavior.",
+    "sources": [
+      {
+        "id": "effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "reference": "The anatomy of effective context",
+        "form": "few-shot prompting"
+      },
+      {
+        "id": "google-prompt-design",
+        "title": "Prompt design strategies",
+        "url": "https://aistudio.google.com/docs/prompting-strategies",
+        "reference": "Zero-shot vs few-shot prompts",
+        "form": "few-shot prompt"
+      }
+    ]
+  },
+  {
+    "term": "file glob pattern",
+    "meaning": "mẫu khớp đường dẫn tệp",
+    "pos": "cụm danh từ",
+    "context": "Mẫu có ký tự đại diện dùng để kích hoạt quy tắc khi thao tác trên tệp khớp.",
+    "example": "The file glob pattern targets SQL files across analysis folders.",
+    "reference": "Supported frontmatter keys",
+    "category": "Thuật ngữ",
+    "definitionEn": "A wildcard expression used to match paths.",
+    "sources": [
+      {
+        "id": "google-antigravity-rules",
+        "title": "Rules",
+        "url": "https://antigravity.google/docs/rules/",
+        "reference": "Supported frontmatter keys",
+        "form": "file glob pattern"
+      }
+    ]
+  },
+  {
+    "term": "fine-grained permissions",
+    "meaning": "quyền kiểm soát chi tiết",
+    "pos": "cụm danh từ",
+    "context": "Cơ chế ra quyết định theo từng loại thao tác và đích cụ thể.",
+    "example": "Fine-grained permissions let us distinguish read and write operations.",
+    "reference": "Agent permissions",
+    "category": "Thuật ngữ",
+    "definitionEn": "Access controls that apply to specific actions and targets.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-permissions",
+        "title": "Agent permissions",
+        "url": "https://antigravity.google/docs/permissions/",
+        "reference": "Agent permissions",
+        "form": "fine-grained permissions"
+      }
+    ]
+  },
+  {
+    "term": "first-class artifact",
+    "meaning": "hiện vật được quản lý như thành phần chính",
+    "pos": "noun phrase",
+    "context": "Đầu ra như kế hoạch thực thi được lưu và quản lý phiên bản một cách có chủ đích.",
+    "example": "The team treats the execution plan as a first-class artifact.",
+    "reference": "We made repository knowledge the system of record",
+    "category": "Kết hợp từ",
+    "definitionEn": "An output that is explicitly tracked and managed as part of the system.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "We made repository knowledge the system of record",
+        "form": "first-class artifact"
+      }
+    ]
+  },
+  {
+    "term": "frontmatter",
+    "meaning": "siêu dữ liệu ở đầu tệp",
+    "pos": "noun",
+    "context": "Khối metadata ở đầu SKILL.md, tách khỏi nội dung thủ tục.",
+    "example": "The frontmatter declares when to invoke the skill.",
+    "reference": "Skills: “Procedures” the model can load on demand",
+    "category": "Thuật ngữ",
+    "definitionEn": "Metadata placed above the main content of a document.",
+    "sources": [
+      {
+        "id": "openai-shell-skills-compaction",
+        "title": "Shell + Skills + Compaction: Tips for long-running agents that do real work",
+        "url": "https://developers.openai.com/blog/skills-shell-tips",
+        "reference": "Skills: “Procedures” the model can load on demand",
+        "form": "frontmatter"
+      }
+    ]
+  },
+  {
+    "term": "gate",
+    "meaning": "cổng kiểm tra",
+    "pos": "noun",
+    "context": "Kiểm tra trung gian để quyết định có chuyển bước hay cần sửa.",
+    "example": "A gate checks the outline against the agreed requirements.",
+    "reference": "Workflow: Prompt chaining",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A validation step that controls whether the process continues.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "Workflow: Prompt chaining",
+        "form": "gate"
+      }
+    ]
+  },
+  {
+    "term": "get one's bearings",
+    "meaning": "định vị và nắm trạng thái ban đầu",
+    "pos": "idiom",
+    "context": "Xác định đang ở đâu, dữ liệu nào đang dùng và phần nào còn dở.",
+    "example": "Run the baseline check to get your bearings before writing code.",
+    "reference": "Getting up to speed",
+    "category": "Thành ngữ",
+    "definitionEn": "To orient yourself to your environment and its current state.",
+    "sources": [
+      {
+        "id": "effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "reference": "Getting up to speed",
+        "form": "get one's bearings"
+      }
+    ]
+  },
+  {
+    "term": "get up to speed",
+    "meaning": "nhanh chóng nắm tình hình",
+    "pos": "idiom",
+    "context": "Đọc log và ghi chú, xác định thư mục rồi kiểm tra chức năng cơ bản trước khi sửa.",
+    "example": "Read the checkpoint to get up to speed on the project.",
+    "reference": "Getting up to speed",
+    "category": "Thành ngữ",
+    "definitionEn": "To quickly learn the current situation and recent progress.",
+    "sources": [
+      {
+        "id": "effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "reference": "Getting up to speed",
+        "form": "get up to speed"
+      }
+    ]
+  },
+  {
+    "term": "global scope",
+    "meaning": "phạm vi toàn cục",
+    "pos": "noun phrase",
+    "context": "Cấp chỉ dẫn cá nhân áp dụng trước ngữ cảnh cụ thể của repo.",
+    "example": "Keep personal preferences at global scope.",
+    "reference": "How Codex discovers guidance",
+    "category": "Thuật ngữ",
+    "definitionEn": "The level that holds instructions shared across repositories.",
+    "sources": [
+      {
+        "id": "openai-agents-md",
+        "title": "Custom instructions with AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "reference": "How Codex discovers guidance",
+        "form": "global scope"
+      }
+    ]
+  },
+  {
+    "term": "go off track",
+    "meaning": "đi chệch hướng",
+    "pos": "verb phrase",
+    "context": "Agent lệch khỏi quy trình hoặc mục tiêu mong muốn.",
+    "example": "Read the tool trace when the agent goes off track.",
+    "reference": "Developing and evaluating skills",
+    "category": "Cụm động từ",
+    "definitionEn": "To depart from the intended goal or procedure.",
+    "sources": [
+      {
+        "id": "equipping-agents-for-the-real-world-with-agent-skills",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "reference": "Developing and evaluating skills",
+        "form": "go off track"
+      }
+    ]
+  },
+  {
+    "term": "go off-course",
+    "meaning": "đi chệch hướng",
+    "pos": "cụm động từ",
+    "context": "Agent theo đuổi cách làm khác mục tiêu hoặc ràng buộc đã thống nhất.",
+    "example": "The agent went off-course when it used the wrong KPI definition.",
+    "reference": "Collaboration and co-steering",
+    "category": "Cụm động từ",
+    "definitionEn": "To depart from the intended goal or constraints.",
+    "sources": [
+      {
+        "id": "google-antigravity-reviewing-artifacts",
+        "title": "Reviewing artifacts",
+        "url": "https://antigravity.google/docs/cli/artifacts/",
+        "reference": "Collaboration and co-steering",
+        "form": "go off-course"
+      }
+    ]
+  },
+  {
+    "term": "grader",
+    "meaning": "bộ chấm",
+    "pos": "noun",
+    "context": "Logic cho điểm một mặt của hiệu năng agent.",
+    "example": "The grader compares the output totals with a trusted baseline.",
+    "reference": "The structure of an evaluation",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Logic or a reviewer that scores an aspect of performance.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "The structure of an evaluation",
+        "form": "grader"
+      }
+    ]
+  },
+  {
+    "term": "ground truth",
+    "meaning": "giá trị tham chiếu đã xác nhận",
+    "pos": "cụm danh từ",
+    "context": "Trong đánh giá đường đi, chuỗi thao tác kỳ vọng dùng để đối chiếu với thao tác thực tế.",
+    "example": "The approved review sequence serves as ground truth for this test.",
+    "reference": "Evaluate trajectory and tool use",
+    "category": "Thuật ngữ",
+    "definitionEn": "An established reference against which an observed result is compared.",
+    "sources": [
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "Evaluate trajectory and tool use",
+        "form": "ground truth"
+      }
+    ]
+  },
+  {
+    "term": "ground-truth label",
+    "meaning": "nhãn chuẩn tham chiếu",
+    "pos": "noun phrase",
+    "context": "Nhãn được dùng làm chuẩn đối chiếu đầu ra hoặc bộ chấm.",
+    "example": "An expert assigned a ground-truth label before grading.",
+    "reference": "LLM-as-a-judge and model graders",
+    "category": "Thuật ngữ",
+    "definitionEn": "An authoritative label used as a reference for scoring.",
+    "sources": [
+      {
+        "id": "openai-evaluation-best-practices",
+        "title": "Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "reference": "LLM-as-a-judge and model graders",
+        "form": "ground-truth label"
+      }
+    ]
+  },
+  {
+    "term": "groundedness",
+    "meaning": "mức độ bám căn cứ",
+    "pos": "danh từ",
+    "context": "Mức độ phát biểu trong phản hồi phù hợp với dữ liệu agent đã nhận.",
+    "example": "Groundedness drops when the report claims a cause absent from the data.",
+    "reference": "Evaluation criteria",
+    "category": "Thuật ngữ",
+    "definitionEn": "The extent to which claims are supported by available information.",
+    "sources": [
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "Evaluation criteria",
+        "form": "groundedness"
+      }
+    ]
+  },
+  {
+    "term": "guardrail",
+    "meaning": "cơ chế giới hạn hoặc kiểm soát",
+    "pos": "noun",
+    "context": "Lớp kiểm tra hoặc giới hạn nhằm tránh hành vi ngoài phạm vi.",
+    "example": "A guardrail requires approval before a source file is overwritten.",
+    "reference": "Workflow: Parallelization",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A control that limits behavior or enforces a constraint.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "Workflow: Parallelization",
+        "form": "guardrail"
+      },
+      {
+        "id": "openai-practical-guide-agents",
+        "title": "A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "reference": "Guardrails",
+        "form": "guardrail"
+      }
+    ]
+  },
+  {
+    "term": "hand back",
+    "meaning": "bàn giao lại",
+    "pos": "phrasal verb",
+    "context": "Chuyển quyền xử lý từ agent về người dùng.",
+    "example": "Hand control back to the analyst when the request stays ambiguous.",
+    "reference": "Plan for human intervention",
+    "category": "Cụm động từ",
+    "definitionEn": "To return responsibility for a task to its previous owner.",
+    "sources": [
+      {
+        "id": "openai-practical-guide-agents",
+        "title": "A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "reference": "Plan for human intervention",
+        "form": "hand back"
+      }
+    ]
+  },
+  {
+    "term": "hand the baton",
+    "meaning": "chuyển giao phần việc",
+    "pos": "thành ngữ",
+    "context": "Bước hiện tại hoàn thành rồi chuyển đầu ra để bước tiếp theo xử lý.",
+    "example": "The extractor hands the baton to the summarizer after validating the fields.",
+    "reference": "1. Sequential Pipeline Pattern (aka the assembly line)",
+    "category": "Cụm từ",
+    "definitionEn": "To pass work or control to the next participant.",
+    "sources": [
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "1. Sequential Pipeline Pattern (aka the assembly line)",
+        "form": "hand the baton"
+      }
+    ]
+  },
+  {
+    "term": "handoff",
+    "meaning": "sự bàn giao",
+    "pos": "noun",
+    "context": "Chuyển quyền xử lý quy trình cho specialist khác.",
+    "example": "A handoff sends the unresolved request to a specialist.",
+    "reference": "Decentralized pattern",
+    "category": "Thuật ngữ",
+    "definitionEn": "A transfer of execution control to another agent or person.",
+    "sources": [
+      {
+        "id": "openai-practical-guide-agents",
+        "title": "A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "reference": "Decentralized pattern",
+        "form": "handoff"
+      },
+      {
+        "id": "multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system",
+        "reference": "Production reliability and engineering challenges",
+        "form": "handoff"
+      }
+    ]
+  },
+  {
+    "term": "handoff boundary",
+    "meaning": "điểm bàn giao",
+    "pos": "noun phrase",
+    "context": "Vị trí quy ước nơi đầu ra được lưu để người dùng hay bước tiếp theo truy xuất.",
+    "example": "Write the approved CSV to the designated handoff boundary.",
+    "reference": "Tips and tricks · 7) Make /mnt/data your handoff boundary for artifacts",
+    "category": "Kết hợp từ",
+    "definitionEn": "A designated point where an output passes to another actor or stage.",
+    "sources": [
+      {
+        "id": "openai-shell-skills-compaction",
+        "title": "Shell + Skills + Compaction: Tips for long-running agents that do real work",
+        "url": "https://developers.openai.com/blog/skills-shell-tips",
+        "reference": "Tips and tricks · 7) Make /mnt/data your handoff boundary for artifacts",
+        "form": "handoff boundary"
+      }
+    ]
+  },
+  {
+    "term": "agent harness",
+    "meaning": "bộ khung vận hành agent",
+    "pos": "noun phrase",
+    "context": "Bao quanh mô hình bằng công cụ, cơ chế đưa ngữ cảnh và vòng thực thi.",
+    "example": "The agent harness controls how sessions recover after context resets.",
+    "reference": "The long-running agent problem",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "The surrounding software that lets a model receive context and act with tools.",
+    "sources": [
+      {
+        "id": "effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "reference": "The long-running agent problem",
+        "form": "agent harness"
+      }
+    ]
+  },
+  {
+    "term": "harness engineering",
+    "meaning": "kỹ thuật thiết kế harness",
+    "pos": "noun phrase",
+    "context": "Thiết kế môi trường, công cụ, dữ liệu và phản hồi để agent làm được việc đáng tin cậy.",
+    "example": "Harness engineering made the report reproducible from a clean checkout.",
+    "reference": "Harness engineering: leveraging Codex in an agent-first world",
+    "category": "Thuật ngữ",
+    "definitionEn": "Designing the environment, tools, and feedback around an agent.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "Harness engineering: leveraging Codex in an agent-first world",
+        "form": "harness engineering"
+      }
+    ]
+  },
+  {
+    "term": "hierarchical decomposition",
+    "meaning": "phân rã phân cấp",
+    "pos": "cụm danh từ",
+    "context": "Agent cấp cao chia mục tiêu thành tác vụ con và dùng kết quả để tiếp tục.",
+    "example": "Hierarchical decomposition lets the reporting agent delegate data collection.",
+    "reference": "4. Hierarchical decomposition (aka the russian doll)",
+    "category": "Thuật ngữ",
+    "definitionEn": "Breaking a goal into a hierarchy of tasks and subtasks.",
+    "sources": [
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "4. Hierarchical decomposition (aka the russian doll)",
+        "form": "hierarchical decomposition"
+      }
+    ]
+  },
+  {
+    "term": "host resources",
+    "meaning": "tài nguyên máy chủ chạy tiến trình",
+    "pos": "cụm danh từ",
+    "context": "Tệp, tiến trình hoặc tài nguyên khác nằm ở máy thực thi lệnh.",
+    "example": "The sandbox limits access to host resources beyond the workspace.",
+    "reference": "Permission presets",
+    "category": "Thuật ngữ",
+    "definitionEn": "Files, processes, or other resources available on the host environment.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-permissions",
+        "title": "Agent permissions",
+        "url": "https://antigravity.google/docs/permissions/",
+        "reference": "Permission presets",
+        "form": "host resources"
+      }
+    ]
+  },
+  {
+    "term": "hosted container",
+    "meaning": "container được lưu trữ và quản lý",
+    "pos": "noun phrase",
+    "context": "Môi trường thực thi do nền tảng cung cấp để chạy lệnh và ghi tệp.",
+    "example": "The hosted container stores the output until it can be retrieved.",
+    "reference": "Shell tool: “Execution” for agents",
+    "category": "Thuật ngữ",
+    "definitionEn": "A provider-managed isolated execution environment.",
+    "sources": [
+      {
+        "id": "openai-shell-skills-compaction",
+        "title": "Shell + Skills + Compaction: Tips for long-running agents that do real work",
+        "url": "https://developers.openai.com/blog/skills-shell-tips",
+        "reference": "Shell tool: “Execution” for agents",
+        "form": "hosted container"
+      }
+    ]
+  },
+  {
+    "term": "hosted sandbox",
+    "meaning": "môi trường cách ly được quản lý",
+    "pos": "noun phrase",
+    "context": "Môi trường chạy công cụ do nhà cung cấp cấp phát và quản lý.",
+    "example": "The hosted sandbox contains only the sample files needed for the task.",
+    "reference": "OpenAI hosted sandboxes",
+    "category": "Thuật ngữ",
+    "definitionEn": "An isolated execution environment operated by a provider.",
+    "sources": [
+      {
+        "id": "openai-agents-api",
+        "title": "Introducing the Agents API",
+        "url": "https://openai.com/index/introducing-the-agents-api/",
+        "reference": "OpenAI hosted sandboxes",
+        "form": "hosted sandbox"
+      }
+    ]
+  },
+  {
+    "term": "human calibration",
+    "meaning": "hiệu chuẩn bằng người đánh giá",
+    "pos": "noun phrase",
+    "context": "Đối chiếu và điều chỉnh điểm tự động dựa trên đánh giá của người.",
+    "example": "Human calibration improved agreement for subjective grading.",
+    "reference": "Why build evaluations?",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Aligning automated judgment with ratings from people.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "Why build evaluations?",
+        "form": "human calibration"
+      }
+    ]
+  },
+  {
+    "term": "human intervention",
+    "meaning": "can thiệp của con người",
+    "pos": "noun phrase",
+    "context": "Điểm chuyển cho người xử lý khi vượt ngưỡng lỗi hoặc có thao tác rủi ro.",
+    "example": "The workflow requests human intervention before publishing.",
+    "reference": "Plan for human intervention",
+    "category": "Kết hợp từ",
+    "definitionEn": "A person taking over or approving work during an automated process.",
+    "sources": [
+      {
+        "id": "openai-practical-guide-agents",
+        "title": "A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "reference": "Plan for human intervention",
+        "form": "human intervention"
+      }
+    ]
+  },
+  {
+    "term": "human-in-the-loop",
+    "meaning": "con người tham gia trong vòng xử lý",
+    "pos": "cụm danh từ",
+    "context": "Quy trình chờ hoặc nhận quyết định của người dùng tại bước quan trọng.",
+    "example": "Human-in-the-loop review is required before the report is released.",
+    "reference": "7. Human-in-the-loop (the human safety net)",
+    "category": "Thuật ngữ",
+    "definitionEn": "Human participation in a consequential workflow decision.",
+    "sources": [
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "7. Human-in-the-loop (the human safety net)",
+        "form": "human-in-the-loop"
+      }
+    ]
+  },
+  {
+    "term": "implementation plan",
+    "meaning": "kế hoạch triển khai",
+    "pos": "cụm danh từ",
+    "context": "Artifact trình bày cách agent dự định thực hiện một thay đổi.",
+    "example": "The implementation plan defines the data mapping before any edits.",
+    "reference": "Collaboration and co-steering",
+    "category": "Thuật ngữ",
+    "definitionEn": "A document describing how a proposed change will be performed.",
+    "sources": [
+      {
+        "id": "google-antigravity-reviewing-artifacts",
+        "title": "Reviewing artifacts",
+        "url": "https://antigravity.google/docs/cli/artifacts/",
+        "reference": "Collaboration and co-steering",
+        "form": "implementation plan"
+      }
+    ]
+  },
+  {
+    "term": "in-context example",
+    "meaning": "ví dụ đưa vào ngữ cảnh",
+    "pos": "noun phrase",
+    "context": "Ví dụ mẫu được cung cấp cùng yêu cầu để mô hình suy ra hành vi mong muốn.",
+    "example": "An in-context example illustrates the expected date format.",
+    "reference": "When (and when not) to use agents",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "An example supplied to the model as part of its input.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "When (and when not) to use agents",
+        "form": "in-context example"
+      }
+    ]
+  },
+  {
+    "term": "incremental progress",
+    "meaning": "tiến độ theo từng phần",
+    "pos": "noun phrase",
+    "context": "Chọn một phần có thể hoàn tất và kiểm tra trước khi chuyển tiếp.",
+    "example": "Incremental progress keeps each session reviewable.",
+    "reference": "The long-running agent problem",
+    "category": "Cụm từ",
+    "definitionEn": "Completing work in bounded, verifiable steps.",
+    "sources": [
+      {
+        "id": "effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "reference": "The long-running agent problem",
+        "form": "incremental progress"
+      }
+    ]
+  },
+  {
+    "term": "inference",
+    "meaning": "suy luận của mô hình",
+    "pos": "noun",
+    "context": "Quá trình mô hình tạo đầu ra từ tập token đầu vào hiện tại.",
+    "example": "At inference time, the model receives only the selected evidence.",
+    "reference": "Context engineering vs. prompt engineering",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Generating a model output from the current input.",
+    "sources": [
+      {
+        "id": "effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "reference": "Context engineering vs. prompt engineering",
+        "form": "inference"
+      },
+      {
+        "id": "openai-unrolling-codex-agent-loop",
+        "title": "Unrolling the Codex agent loop",
+        "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+        "reference": "The agent loop",
+        "form": "inference"
+      }
+    ]
+  },
+  {
+    "term": "initializer agent",
+    "meaning": "agent khởi tạo",
+    "pos": "noun phrase",
+    "context": "Vai trò phiên đầu chuẩn bị môi trường, danh sách việc và cách chạy.",
+    "example": "The initializer agent writes a setup script and a feature inventory.",
+    "reference": "The long-running agent problem",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "An agent role that prepares the initial project environment and shared records.",
+    "sources": [
+      {
+        "id": "effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "reference": "The long-running agent problem",
+        "form": "initializer agent"
+      }
+    ]
+  },
+  {
+    "term": "inline",
+    "meaning": "chèn trực tiếp",
+    "pos": "động từ",
+    "context": "Đưa nội dung tệp tham chiếu thẳng vào văn bản quy tắc trước khi đánh giá prompt.",
+    "example": "We inline one short definition to avoid an extra file lookup.",
+    "reference": "File includes",
+    "category": "Từ vựng kỹ thuật",
+    "definitionEn": "To insert one file's contents directly into another context.",
+    "sources": [
+      {
+        "id": "google-antigravity-rules",
+        "title": "Rules",
+        "url": "https://antigravity.google/docs/rules/",
+        "reference": "File includes",
+        "form": "inline"
+      }
+    ]
+  },
+  {
+    "term": "inline commenting",
+    "meaning": "nhận xét ngay tại dòng",
+    "pos": "cụm danh từ",
+    "context": "Gắn góp ý vào vị trí liên quan trong diff hay tài liệu được review.",
+    "example": "Inline commenting keeps the review attached to the changed formula.",
+    "reference": "Collaboration and co-steering",
+    "category": "Thuật ngữ",
+    "definitionEn": "Adding feedback directly at the relevant line or position.",
+    "sources": [
+      {
+        "id": "google-antigravity-reviewing-artifacts",
+        "title": "Reviewing artifacts",
+        "url": "https://antigravity.google/docs/cli/artifacts/",
+        "reference": "Collaboration and co-steering",
+        "form": "inline commenting"
+      }
+    ]
+  },
+  {
+    "term": "input token",
+    "meaning": "token đầu vào",
+    "pos": "noun phrase",
+    "context": "Đơn vị biểu diễn phần thông tin được đưa vào mô hình để suy luận.",
+    "example": "Every quoted log line consumes input tokens.",
+    "reference": "The agent loop",
+    "category": "Thuật ngữ",
+    "definitionEn": "A unit of information provided to the model as input.",
+    "sources": [
+      {
+        "id": "openai-unrolling-codex-agent-loop",
+        "title": "Unrolling the Codex agent loop",
+        "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+        "reference": "The agent loop",
+        "form": "input token"
+      }
+    ]
+  },
+  {
+    "term": "instruction chain",
+    "meaning": "chuỗi chỉ dẫn",
+    "pos": "noun phrase",
+    "context": "Tập chỉ dẫn được ghép từ nhiều cấp theo quy tắc khám phá.",
+    "example": "Check the instruction chain before running the task.",
+    "reference": "How Codex discovers guidance",
+    "category": "Thuật ngữ",
+    "definitionEn": "The combined sequence of instructions loaded from applicable locations.",
+    "sources": [
+      {
+        "id": "openai-agents-md",
+        "title": "Custom instructions with AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "reference": "How Codex discovers guidance",
+        "form": "instruction chain"
+      }
+    ]
+  },
+  {
+    "term": "intermediate output",
+    "meaning": "kết quả trung gian",
+    "pos": "noun phrase",
+    "context": "Tệp kết quả dùng ở bước sau của công việc nhiều bước.",
+    "example": "Keep the intermediate output available for the comparison step.",
+    "reference": "Tips and tricks · 4) Design for long runs early with container reuse and compaction",
+    "category": "Kết hợp từ",
+    "definitionEn": "A result produced for use by a later step.",
+    "sources": [
+      {
+        "id": "openai-shell-skills-compaction",
+        "title": "Shell + Skills + Compaction: Tips for long-running agents that do real work",
+        "url": "https://developers.openai.com/blog/skills-shell-tips",
+        "reference": "Tips and tricks · 4) Design for long runs early with container reuse and compaction",
+        "form": "intermediate output"
+      }
+    ]
+  },
+  {
+    "term": "invariant",
+    "meaning": "bất biến",
+    "pos": "noun",
+    "context": "Điều kiện hệ thống phải luôn giữ qua các thay đổi.",
+    "example": "Uniqueness of page identifiers is an invariant.",
+    "reference": "Entropy and garbage collection",
+    "category": "Thuật ngữ",
+    "definitionEn": "A condition required to hold across system changes.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "Entropy and garbage collection",
+        "form": "invariant"
+      },
+      {
+        "id": "google-antigravity-rules",
+        "title": "Rules",
+        "url": "https://antigravity.google/docs/rules/",
+        "reference": "Rules",
+        "form": "invariant"
+      }
+    ]
+  },
+  {
+    "term": "invocation",
+    "meaning": "lượt gọi thực thi",
+    "pos": "danh từ",
+    "context": "Một lần gọi agent để xử lý yêu cầu, có thể là đơn vị đếm của cửa sổ trượt.",
+    "example": "The summary is updated after every third invocation.",
+    "reference": "Example of context compaction",
+    "category": "Thuật ngữ",
+    "definitionEn": "One execution of an agent for a request.",
+    "sources": [
+      {
+        "id": "google-adk-context-compression",
+        "title": "Compress agent context for performance",
+        "url": "https://adk.dev/context/compaction/",
+        "reference": "Example of context compaction",
+        "form": "invocation"
+      }
+    ]
+  },
+  {
+    "term": "iterative refinement",
+    "meaning": "tinh chỉnh qua nhiều vòng",
+    "pos": "noun phrase",
+    "context": "Dùng phản hồi có tiêu chí để cải thiện kết quả ở các vòng kế tiếp.",
+    "example": "Iterative refinement improved the summary until every figure had a source.",
+    "reference": "Workflow: Evaluator-optimizer",
+    "category": "Cụm từ",
+    "definitionEn": "Repeatedly improving an output in response to evaluation.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "Workflow: Evaluator-optimizer",
+        "form": "iterative refinement"
+      }
+    ]
+  },
+  {
+    "term": "just-in-time retrieval",
+    "meaning": "truy xuất đúng lúc",
+    "pos": "noun phrase",
+    "context": "Đọc dữ liệu theo nhu cầu ở thời điểm chạy thay vì nạp tất cả từ đầu.",
+    "example": "Just-in-time retrieval loads the regional table only when required.",
+    "reference": "Context retrieval and agentic search",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Loading information when a running task actually needs it.",
+    "sources": [
+      {
+        "id": "effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "reference": "Context retrieval and agentic search",
+        "form": "just-in-time retrieval"
+      }
+    ]
+  },
+  {
+    "term": "keep diffs scoped",
+    "meaning": "giữ thay đổi đúng phạm vi",
+    "pos": "verb phrase",
+    "context": "Chỉ sửa phần cần thiết cho mốc hiện tại để dễ rà soát.",
+    "example": "Keep diffs scoped to the report export stage.",
+    "reference": "Implement.md (execution instructions referencing the plan)",
+    "category": "Kết hợp từ",
+    "definitionEn": "To limit changes to the part of the system relevant to the task.",
+    "sources": [
+      {
+        "id": "openai-long-horizon-codex",
+        "title": "Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+        "reference": "Implement.md (execution instructions referencing the plan)",
+        "form": "keep diffs scoped"
+      }
+    ]
+  },
+  {
+    "term": "latency",
+    "meaning": "độ trễ",
+    "pos": "noun",
+    "context": "Thời gian chờ để nhận kết quả, thường tăng khi gọi mô hình nhiều bước.",
+    "example": "The extra review call increases latency.",
+    "reference": "When (and when not) to use agents",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Elapsed time before a response or task is complete.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "When (and when not) to use agents",
+        "form": "latency"
+      },
+      {
+        "id": "google-adk-context-compression",
+        "title": "Compress agent context for performance",
+        "url": "https://adk.dev/context/compaction/",
+        "reference": "Compress agent context for performance",
+        "form": "latency"
+      }
+    ]
+  },
+  {
+    "term": "lazy loading",
+    "meaning": "tải khi cần",
+    "pos": "cụm danh từ",
+    "context": "Antigravity cung cấp tên tool trước và đọc schema khi cần gọi.",
+    "example": "Lazy loading keeps rarely used schemas out of the initial context.",
+    "reference": "Lazy loading (default)",
+    "category": "Thuật ngữ",
+    "definitionEn": "Loading a tool's full definition only when it is needed.",
+    "sources": [
+      {
+        "id": "google-antigravity-model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "url": "https://antigravity.google/docs/mcp/",
+        "reference": "Lazy loading (default)",
+        "form": "lazy loading"
+      }
+    ]
+  },
+  {
+    "term": "lightweight identifier",
+    "meaning": "định danh gọn",
+    "pos": "noun phrase",
+    "context": "Đường dẫn, truy vấn đã lưu hoặc URL trỏ tới thông tin lớn hơn.",
+    "example": "A file path is a lightweight identifier for the complete report.",
+    "reference": "Context retrieval and agentic search",
+    "category": "Cụm từ",
+    "definitionEn": "A compact pointer to data, such as a file path or stored query.",
+    "sources": [
+      {
+        "id": "effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "reference": "Context retrieval and agentic search",
+        "form": "lightweight identifier"
+      }
+    ]
+  },
+  {
+    "term": "load on demand",
+    "meaning": "nạp theo nhu cầu",
+    "pos": "verb phrase",
+    "context": "Chỉ đọc thủ tục đầy đủ khi skill liên quan.",
+    "example": "Load the procedure on demand to keep the initial context small.",
+    "reference": "Skills: “Procedures” the model can load on demand",
+    "category": "Kết hợp từ",
+    "definitionEn": "To retrieve instructions or data only when they become relevant.",
+    "sources": [
+      {
+        "id": "openai-shell-skills-compaction",
+        "title": "Shell + Skills + Compaction: Tips for long-running agents that do real work",
+        "url": "https://developers.openai.com/blog/skills-shell-tips",
+        "reference": "Skills: “Procedures” the model can load on demand",
+        "form": "load on demand"
+      }
+    ]
+  },
+  {
+    "term": "manager pattern",
+    "meaning": "mẫu điều phối tập trung",
+    "pos": "noun phrase",
+    "context": "Một agent quản lý gọi các agent chuyên trách như công cụ.",
+    "example": "The manager pattern keeps the final response under one owner.",
+    "reference": "Multi-agent systems",
+    "category": "Thuật ngữ",
+    "definitionEn": "An architecture where a central agent calls specialists as tools.",
+    "sources": [
+      {
+        "id": "openai-practical-guide-agents",
+        "title": "A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "reference": "Multi-agent systems",
+        "form": "manager pattern"
+      }
+    ]
+  },
+  {
+    "term": "manifest",
+    "meaning": "tệp khai báo metadata",
+    "pos": "danh từ",
+    "context": "Tệp mô tả skill, trong trường hợp này là SKILL.md.",
+    "example": "The manifest explains when the reconciliation skill applies.",
+    "reference": "Manifest format (SKILL.md)",
+    "category": "Thuật ngữ",
+    "definitionEn": "A file declaring the metadata and instructions for a package.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-skills",
+        "title": "Agent skills",
+        "url": "https://antigravity.google/docs/skills/",
+        "reference": "Manifest format (SKILL.md)",
+        "form": "manifest"
+      }
+    ]
+  },
+  {
+    "term": "Model Context Protocol (MCP)",
+    "meaning": "Giao thức ngữ cảnh mô hình",
+    "pos": "tên riêng",
+    "context": "Tiêu chuẩn mở kết nối ứng dụng agent với dữ liệu và công cụ bên ngoài.",
+    "example": "The Model Context Protocol lets the agent look up current KPI definitions.",
+    "reference": "Model Context Protocol (MCP)",
+    "category": "Chữ viết tắt",
+    "definitionEn": "A standard protocol connecting agent clients to server-provided resources and tools.",
+    "sources": [
+      {
+        "id": "google-antigravity-model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "url": "https://antigravity.google/docs/mcp/",
+        "reference": "Model Context Protocol (MCP)",
+        "form": "Model Context Protocol (MCP)"
+      },
+      {
+        "id": "openai-agents-api",
+        "title": "Introducing the Agents API",
+        "url": "https://openai.com/index/introducing-the-agents-api/",
+        "reference": "Help agents efficiently use more tools",
+        "form": "MCP"
+      }
+    ]
+  },
+  {
+    "term": "milestone",
+    "meaning": "mốc công việc",
+    "pos": "danh từ",
+    "context": "Điểm trung gian thích hợp để xem đầu ra và phản hồi.",
+    "example": "Schema approval is the first milestone in this project.",
+    "reference": "Collaboration and co-steering",
+    "category": "Từ vựng công việc",
+    "definitionEn": "A significant point at which progress or decisions are reviewed.",
+    "sources": [
+      {
+        "id": "google-antigravity-reviewing-artifacts",
+        "title": "Reviewing artifacts",
+        "url": "https://antigravity.google/docs/cli/artifacts/",
+        "reference": "Collaboration and co-steering",
+        "form": "milestone"
+      }
+    ]
+  },
+  {
+    "term": "multi-agent system",
+    "meaning": "hệ thống đa agent",
+    "pos": "cụm danh từ",
+    "context": "Hệ thống phân công các vai trò cụ thể cho nhiều agent phối hợp.",
+    "example": "The multi-agent system assigns separate roles for extraction and review.",
+    "reference": "Developer’s guide to multi-agent patterns in ADK",
+    "category": "Thuật ngữ",
+    "definitionEn": "A system where several agents perform distinct cooperating roles.",
+    "sources": [
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "Developer’s guide to multi-agent patterns in ADK",
+        "form": "multi-agent system"
+      }
+    ]
+  },
+  {
+    "term": "negative example",
+    "meaning": "ví dụ phủ định",
+    "pos": "noun phrase",
+    "context": "Ví dụ mô tả lúc không gọi skill và cách xử lý thay thế.",
+    "example": "Add a negative example for a request that only defines KPI terms.",
+    "reference": "Tips and tricks · 2) Add negative examples and edge cases to reduce misfires",
+    "category": "Kết hợp từ",
+    "definitionEn": "An example of a case where a procedure should not be used.",
+    "sources": [
+      {
+        "id": "openai-shell-skills-compaction",
+        "title": "Shell + Skills + Compaction: Tips for long-running agents that do real work",
+        "url": "https://developers.openai.com/blog/skills-shell-tips",
+        "reference": "Tips and tricks · 2) Add negative examples and edge cases to reduce misfires",
+        "form": "negative example"
+      }
+    ]
+  },
+  {
+    "term": "negative trigger",
+    "meaning": "điều kiện loại trừ kích hoạt",
+    "pos": "cụm danh từ",
+    "context": "Mô tả tình huống gần giống nhưng nằm ngoài phạm vi skill.",
+    "example": "A negative trigger prevents the revenue skill from handling refund reviews.",
+    "reference": "Add negative triggers",
+    "category": "Thuật ngữ",
+    "definitionEn": "A documented condition that rules out activation.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-skills",
+        "title": "Agent skills",
+        "url": "https://antigravity.google/docs/skills/",
+        "reference": "Add negative triggers",
+        "form": "negative trigger"
+      }
+    ]
+  },
+  {
+    "term": "nested directory",
+    "meaning": "thư mục lồng",
+    "pos": "noun phrase",
+    "context": "Thư mục con có thể chứa chỉ dẫn chuyên biệt.",
+    "example": "Add a nested directory rule for the export scripts.",
+    "reference": "Layer project instructions",
+    "category": "Kết hợp từ",
+    "definitionEn": "A directory contained within another directory.",
+    "sources": [
+      {
+        "id": "openai-agents-md",
+        "title": "Custom instructions with AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "reference": "Layer project instructions",
+        "form": "nested directory"
+      }
+    ]
+  },
+  {
+    "term": "network allowlist",
+    "meaning": "danh sách cho phép truy cập mạng",
+    "pos": "noun phrase",
+    "context": "Tập đích mạng đã được cho phép trong môi trường thực thi.",
+    "example": "The network allowlist permits only the internal catalog service.",
+    "reference": "Tips and tricks · 8) Understand allowlists as a two-layer system (org-level and request-level)",
+    "category": "Thuật ngữ",
+    "definitionEn": "An explicit list of permitted network destinations.",
+    "sources": [
+      {
+        "id": "openai-shell-skills-compaction",
+        "title": "Shell + Skills + Compaction: Tips for long-running agents that do real work",
+        "url": "https://developers.openai.com/blog/skills-shell-tips",
+        "reference": "Tips and tricks · 8) Understand allowlists as a two-layer system (org-level and request-level)",
+        "form": "network allowlist"
+      }
+    ]
+  },
+  {
+    "term": "network connectivity",
+    "meaning": "khả năng kết nối mạng",
+    "pos": "cụm danh từ",
+    "context": "Khả năng chương trình liên lạc với tài nguyên qua mạng.",
+    "example": "The local validation does not need network connectivity.",
+    "reference": "Permission presets",
+    "category": "Cụm từ",
+    "definitionEn": "The ability to communicate with other services over a network.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-permissions",
+        "title": "Agent permissions",
+        "url": "https://antigravity.google/docs/permissions/",
+        "reference": "Permission presets",
+        "form": "network connectivity"
+      }
+    ]
+  },
+  {
+    "term": "nondeterminism",
+    "meaning": "tính bất định",
+    "pos": "noun",
+    "context": "Khả năng nhận nhiều đầu ra khác nhau từ cùng đầu vào hoặc cấu hình.",
+    "example": "Repeated runs reveal nondeterminism in tool selection.",
+    "reference": "Identify where you need evals",
+    "category": "Thuật ngữ",
+    "definitionEn": "Variation in results under the same input or conditions.",
+    "sources": [
+      {
+        "id": "openai-evaluation-best-practices",
+        "title": "Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "reference": "Identify where you need evals",
+        "form": "nondeterminism"
+      }
+    ]
+  },
+  {
+    "term": "OAuth",
+    "meaning": "giao thức ủy quyền OAuth",
+    "pos": "tên riêng",
+    "context": "Cách cấp quyền truy cập server MCP từ xa theo thông tin hoặc luồng xác thực được hỗ trợ.",
+    "example": "The remote catalog uses OAuth to authorize read access.",
+    "reference": "OAuth",
+    "category": "Thuật ngữ",
+    "definitionEn": "A framework for granting an application limited access to a protected service.",
+    "sources": [
+      {
+        "id": "google-antigravity-model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "url": "https://antigravity.google/docs/mcp/",
+        "reference": "OAuth",
+        "form": "OAuth"
+      }
+    ]
+  },
+  {
+    "term": "observability",
+    "meaning": "khả năng quan sát hệ thống",
+    "pos": "noun",
+    "context": "Khả năng suy ra trạng thái hệ thống qua dữ liệu như log, metrics và traces.",
+    "example": "Observability helped the reviewer trace the slow startup.",
+    "reference": "Increasing application legibility",
+    "category": "Thuật ngữ",
+    "definitionEn": "The ability to infer system behavior from signals such as logs or traces.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "Increasing application legibility",
+        "form": "observability"
+      }
+    ]
+  },
+  {
+    "term": "open standard",
+    "meaning": "tiêu chuẩn mở",
+    "pos": "cụm danh từ",
+    "context": "Đặc tả được công khai để nhiều công cụ có thể triển khai định dạng skill.",
+    "example": "An open standard makes the skill easier to move between tools.",
+    "reference": "Agent skills",
+    "category": "Thuật ngữ",
+    "definitionEn": "A publicly documented specification other tools can implement.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-skills",
+        "title": "Agent skills",
+        "url": "https://antigravity.google/docs/skills/",
+        "reference": "Agent skills",
+        "form": "open standard"
+      }
+    ]
+  },
+  {
+    "term": "orchestration",
+    "meaning": "điều phối",
+    "pos": "noun",
+    "context": "Tổ chức các bước và quyết định ai hay công cụ nào thực thi.",
+    "example": "Put orchestration rules where the team can review them.",
+    "reference": "Orchestration",
+    "category": "Thuật ngữ",
+    "definitionEn": "Coordination of agents, tools, and workflow steps.",
+    "sources": [
+      {
+        "id": "openai-practical-guide-agents",
+        "title": "A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "reference": "Orchestration",
+        "form": "orchestration"
+      },
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "1. Sequential Pipeline Pattern (aka the assembly line)",
+        "form": "orchestration"
+      }
+    ]
+  },
+  {
+    "term": "orchestrator-workers",
+    "meaning": "mẫu bộ điều phối và worker",
+    "pos": "noun phrase",
+    "context": "Mô hình trung tâm phân rã công việc, giao việc và tổng hợp kết quả.",
+    "example": "The orchestrator-workers pattern suits investigations with unpredictable subtasks.",
+    "reference": "Workflow: Orchestrator-workers",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A central model that assigns dynamic subtasks to workers and combines their results.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "Workflow: Orchestrator-workers",
+        "form": "orchestrator-workers"
+      }
+    ]
+  },
+  {
+    "term": "oscillation",
+    "meaning": "dao động qua lại",
+    "pos": "noun",
+    "context": "Việc agent lặp lại hoặc đảo qua lại giữa các quyết định nếu lý do không được ghi.",
+    "example": "A decision log reduces oscillation over the data source.",
+    "reference": "Plan.md (milestones + validations)",
+    "category": "Thuật ngữ",
+    "definitionEn": "Repeated changes back and forth between alternative decisions.",
+    "sources": [
+      {
+        "id": "openai-long-horizon-codex",
+        "title": "Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+        "reference": "Plan.md (milestones + validations)",
+        "form": "oscillation"
+      }
+    ]
+  },
+  {
+    "term": "outcome",
+    "meaning": "kết quả quan sát trong môi trường",
+    "pos": "noun",
+    "context": "Trạng thái cuối cùng thực tế, cần đối chiếu độc lập với nội dung mô hình báo.",
+    "example": "The outcome is a verified row in the output table.",
+    "reference": "The structure of an evaluation",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "The final environmental state after a trial.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "The structure of an evaluation",
+        "form": "outcome"
+      }
+    ]
+  },
+  {
+    "term": "overfit",
+    "meaning": "quá khớp",
+    "pos": "động từ",
+    "context": "Trong hướng dẫn này, mô hình bám quá sát các ví dụ trong prompt.",
+    "example": "Repeated examples may cause the response to overfit the template.",
+    "reference": "Optimal number of examples",
+    "category": "Thuật ngữ",
+    "definitionEn": "To follow the supplied examples too narrowly to handle new inputs well.",
+    "sources": [
+      {
+        "id": "google-prompt-design",
+        "title": "Prompt design strategies",
+        "url": "https://aistudio.google.com/docs/prompting-strategies",
+        "reference": "Optimal number of examples",
+        "form": "overfit"
+      }
+    ]
+  },
+  {
+    "term": "overlap size",
+    "meaning": "kích thước phần chồng lấn",
+    "pos": "cụm danh từ",
+    "context": "Tham số overlap_size quy định số lượt từ cửa sổ trước được đưa lại vào lần nén tiếp theo.",
+    "example": "Increasing the overlap size carries more context across summary boundaries.",
+    "reference": "Configuration settings",
+    "category": "Thuật ngữ",
+    "definitionEn": "The number of previous invocations included in the next compaction window.",
+    "sources": [
+      {
+        "id": "google-adk-context-compression",
+        "title": "Compress agent context for performance",
+        "url": "https://adk.dev/context/compaction/",
+        "reference": "Configuration settings",
+        "form": "overlap size"
+      }
+    ]
+  },
+  {
+    "term": "override",
+    "meaning": "ghi đè",
+    "pos": "verb",
+    "context": "Cho chỉ dẫn cụ thể hơn được ưu tiên hơn chỉ dẫn đã ghép trước đó.",
+    "example": "Reporting instructions override the general example commands.",
+    "reference": "How Codex discovers guidance",
+    "category": "Thuật ngữ",
+    "definitionEn": "To give a more specific instruction priority over an earlier one.",
+    "sources": [
+      {
+        "id": "openai-agents-md",
+        "title": "Custom instructions with AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "reference": "How Codex discovers guidance",
+        "form": "override"
+      }
+    ]
+  },
+  {
+    "term": "pairwise comparison",
+    "meaning": "so sánh từng cặp",
+    "pos": "noun phrase",
+    "context": "Xác định đáp án tốt hơn trong hai lựa chọn dựa trên tiêu chí phù hợp.",
+    "example": "Use pairwise comparison to compare equally concise summaries.",
+    "reference": "LLM-as-a-judge and model graders",
+    "category": "Thuật ngữ",
+    "definitionEn": "Judging two candidate outputs against each other.",
+    "sources": [
+      {
+        "id": "openai-evaluation-best-practices",
+        "title": "Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "reference": "LLM-as-a-judge and model graders",
+        "form": "pairwise comparison"
+      }
+    ]
+  },
+  {
+    "term": "parallel fan-out/gather",
+    "meaning": "phân nhánh song song rồi tập hợp",
+    "pos": "cụm danh từ",
+    "context": "Chạy nhiều việc độc lập đồng thời rồi tập hợp đầu ra.",
+    "example": "Parallel fan-out/gather combines the regional checks into one review.",
+    "reference": "3. Parallel Fan-Out/Gather Pattern (aka the octopus)",
+    "category": "Thuật ngữ",
+    "definitionEn": "Running independent workers concurrently and combining their outputs.",
+    "sources": [
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "3. Parallel Fan-Out/Gather Pattern (aka the octopus)",
+        "form": "parallel fan-out/gather"
+      }
+    ]
+  },
+  {
+    "term": "parallel tool calling",
+    "meaning": "gọi công cụ song song",
+    "pos": "noun phrase",
+    "context": "Gọi nhiều công cụ độc lập cùng lúc để giảm thời gian chờ.",
+    "example": "Parallel tool calling fetched three approved reports at once.",
+    "reference": "Prompt engineering and evaluations for research agents",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Issuing independent tool requests concurrently.",
+    "sources": [
+      {
+        "id": "multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system",
+        "reference": "Prompt engineering and evaluations for research agents",
+        "form": "parallel tool calling"
+      }
+    ]
+  },
+  {
+    "term": "parallelize",
+    "meaning": "song song hóa",
+    "pos": "verb",
+    "context": "Chạy các phần độc lập cùng lúc thay vì đợi từng phần xong.",
+    "example": "Parallelize the independent reconciliation checks.",
+    "reference": "Let agents parallelize work with subagents",
+    "category": "Thuật ngữ",
+    "definitionEn": "To arrange independent work so it can run concurrently.",
+    "sources": [
+      {
+        "id": "openai-agents-api",
+        "title": "Introducing the Agents API",
+        "url": "https://openai.com/index/introducing-the-agents-api/",
+        "reference": "Let agents parallelize work with subagents",
+        "form": "parallelize"
+      }
+    ]
+  },
+  {
+    "term": "path dependency",
+    "meaning": "sự phụ thuộc vào đường khảo sát trước đó",
+    "pos": "noun phrase",
+    "context": "Hướng tìm tiếp theo thay đổi theo các phát hiện ở bước trước.",
+    "example": "Path dependency makes open-ended research hard to predefine.",
+    "reference": "Benefits of a multi-agent system",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A situation where earlier findings influence the next direction explored.",
+    "sources": [
+      {
+        "id": "multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system",
+        "reference": "Benefits of a multi-agent system",
+        "form": "path dependency"
+      }
+    ]
+  },
+  {
+    "term": "permission preset",
+    "meaning": "bộ quyền thiết lập sẵn",
+    "pos": "cụm danh từ",
+    "context": "Cấu hình hành vi mặc định cho nhóm thao tác agent.",
+    "example": "The permission preset controls how commands are approved by default.",
+    "reference": "Permission presets",
+    "category": "Thuật ngữ",
+    "definitionEn": "A predefined set of default approval and access behaviors.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-permissions",
+        "title": "Agent permissions",
+        "url": "https://antigravity.google/docs/permissions/",
+        "reference": "Permission presets",
+        "form": "permission preset"
+      }
+    ]
+  },
+  {
+    "term": "permission resource",
+    "meaning": "đối tượng xét quyền",
+    "pos": "cụm danh từ",
+    "context": "Biểu diễn thao tác nhạy cảm bằng cặp hành động và mục tiêu.",
+    "example": "The rule matches a permission resource for the export directory.",
+    "reference": "Updated permission settings",
+    "category": "Thuật ngữ",
+    "definitionEn": "A representation of the action and target subject to a permission check.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-permissions",
+        "title": "Agent permissions",
+        "url": "https://antigravity.google/docs/permissions/",
+        "reference": "Updated permission settings",
+        "form": "permission resource"
+      }
+    ]
+  },
+  {
+    "term": "persistent instructions",
+    "meaning": "chỉ dẫn bền vững",
+    "pos": "cụm danh từ",
+    "context": "Chỉ dẫn được lưu ngoài hội thoại và có thể nạp lại trong nhiều phiên.",
+    "example": "Persistent instructions tell each agent where approved KPI definitions live.",
+    "reference": "Rules",
+    "category": "Thuật ngữ",
+    "definitionEn": "Instructions stored for use across multiple conversations.",
+    "sources": [
+      {
+        "id": "google-antigravity-rules",
+        "title": "Rules",
+        "url": "https://antigravity.google/docs/rules/",
+        "reference": "Rules",
+        "form": "persistent instructions"
+      }
+    ]
+  },
+  {
+    "term": "pick up on patterns",
+    "meaning": "nhận ra các mẫu",
+    "pos": "cụm động từ",
+    "context": "Mô hình nhận dạng quy luật trong các ví dụ để áp dụng khi sinh phản hồi.",
+    "example": "The model picked up on patterns in the severity labels.",
+    "reference": "Optimal number of examples",
+    "category": "Cụm động từ",
+    "definitionEn": "To recognize recurring features in examples.",
+    "sources": [
+      {
+        "id": "google-prompt-design",
+        "title": "Prompt design strategies",
+        "url": "https://aistudio.google.com/docs/prompting-strategies",
+        "reference": "Optimal number of examples",
+        "form": "pick up on patterns"
+      }
+    ]
+  },
+  {
+    "term": "precedence order",
+    "meaning": "thứ tự ưu tiên",
+    "pos": "noun phrase",
+    "context": "Thứ tự xác định tệp và mức ưu tiên của chỉ dẫn.",
+    "example": "The precedence order resolves competing instruction files.",
+    "reference": "How Codex discovers guidance",
+    "category": "Kết hợp từ",
+    "definitionEn": "The ordering rules used to determine which instruction takes priority.",
+    "sources": [
+      {
+        "id": "openai-agents-md",
+        "title": "Custom instructions with AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "reference": "How Codex discovers guidance",
+        "form": "precedence order"
+      }
+    ]
+  },
+  {
+    "term": "precedence rule",
+    "meaning": "quy tắc thứ tự ưu tiên",
+    "pos": "cụm danh từ",
+    "context": "Cách chọn kết quả khi nhiều quy tắc quyền cùng khớp.",
+    "example": "The precedence rule resolves overlapping approval and allow entries.",
+    "reference": "Updated permission settings",
+    "category": "Thuật ngữ",
+    "definitionEn": "An ordering that decides which matching rule takes effect.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-permissions",
+        "title": "Agent permissions",
+        "url": "https://antigravity.google/docs/permissions/",
+        "reference": "Updated permission settings",
+        "form": "precedence rule"
+      }
+    ]
+  },
+  {
+    "term": "precision",
+    "meaning": "độ chính xác của thông tin được giữ",
+    "pos": "noun",
+    "context": "Mức độ phần được giữ thực sự liên quan, đối chiếu với việc lưu thừa.",
+    "example": "Higher precision removes tool output nobody needs again.",
+    "reference": "Compaction",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "The share of retained information that is relevant.",
+    "sources": [
+      {
+        "id": "effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "reference": "Compaction",
+        "form": "precision"
+      }
+    ]
+  },
+  {
+    "term": "predefined code path",
+    "meaning": "đường thực thi được định sẵn",
+    "pos": "noun phrase",
+    "context": "Luồng do chương trình quyết định trước.",
+    "example": "The refund request follows a predefined code path.",
+    "reference": "What are agents?",
+    "category": "Cụm từ",
+    "definitionEn": "Execution route fixed by program logic before a request is run.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "What are agents?",
+        "form": "predefined code path"
+      }
+    ]
+  },
+  {
+    "term": "processing time",
+    "meaning": "thời gian xử lý",
+    "pos": "cụm danh từ",
+    "context": "Thời lượng xử lý của hệ thống, có thể tăng khi lượng dữ liệu đầu vào lớn dần.",
+    "example": "Processing time rose after the analyst uploaded more documents.",
+    "reference": "Compress agent context for performance",
+    "category": "Cụm từ",
+    "definitionEn": "The time a system spends handling a request.",
+    "sources": [
+      {
+        "id": "google-adk-context-compression",
+        "title": "Compress agent context for performance",
+        "url": "https://adk.dev/context/compaction/",
+        "reference": "Compress agent context for performance",
+        "form": "processing time"
+      }
+    ]
+  },
+  {
+    "term": "programmatic tool calling",
+    "meaning": "gọi công cụ qua mã",
+    "pos": "noun phrase",
+    "context": "Gọi, nối và lọc thao tác công cụ bằng mã để giảm dữ liệu cần đưa lại vào ngữ cảnh.",
+    "example": "Programmatic tool calling returns only the failed checks.",
+    "reference": "Help agents efficiently use more tools",
+    "category": "Thuật ngữ",
+    "definitionEn": "Executing and coordinating calls to tools through code.",
+    "sources": [
+      {
+        "id": "openai-agents-api",
+        "title": "Introducing the Agents API",
+        "url": "https://openai.com/index/introducing-the-agents-api/",
+        "reference": "Help agents efficiently use more tools",
+        "form": "programmatic tool calling"
+      }
+    ]
+  },
+  {
+    "term": "progressive disclosure",
+    "meaning": "tiết lộ thông tin từng lớp",
+    "pos": "noun phrase",
+    "context": "Bắt đầu bằng chỉ dẫn ngắn và truy cập tài liệu sâu theo nhu cầu.",
+    "example": "Progressive disclosure keeps detailed templates outside the initial prompt.",
+    "reference": "We made repository knowledge the system of record",
+    "category": "Thuật ngữ",
+    "definitionEn": "Exposing more detail only as it becomes relevant.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "We made repository knowledge the system of record",
+        "form": "progressive disclosure"
+      },
+      {
+        "id": "google-antigravity-rules",
+        "title": "Rules",
+        "url": "https://antigravity.google/docs/rules/",
+        "reference": "Activation modes",
+        "form": "progressive disclosure"
+      },
+      {
+        "id": "equipping-agents-for-the-real-world-with-agent-skills",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "reference": "The anatomy of a skill",
+        "form": "progressive disclosure"
+      },
+      {
+        "id": "google-antigravity-agent-skills",
+        "title": "Agent skills",
+        "url": "https://antigravity.google/docs/skills/",
+        "reference": "How the agent uses skills",
+        "form": "progressive disclosure"
+      }
+    ]
+  },
+  {
+    "term": "project root",
+    "meaning": "thư mục gốc dự án",
+    "pos": "noun phrase",
+    "context": "Điểm bắt đầu tìm chỉ dẫn trong project, thường là gốc Git.",
+    "example": "Start the audit from the project root.",
+    "reference": "How Codex discovers guidance",
+    "category": "Thuật ngữ",
+    "definitionEn": "The starting directory for repository instruction discovery.",
+    "sources": [
+      {
+        "id": "openai-agents-md",
+        "title": "Custom instructions with AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "reference": "How Codex discovers guidance",
+        "form": "project root"
+      }
+    ]
+  },
+  {
+    "term": "project scope",
+    "meaning": "phạm vi dự án",
+    "pos": "noun phrase",
+    "context": "Cấp chỉ dẫn được khám phá theo cây thư mục dự án.",
+    "example": "Validation conventions belong at project scope.",
+    "reference": "How Codex discovers guidance",
+    "category": "Thuật ngữ",
+    "definitionEn": "The level containing instructions for the current project.",
+    "sources": [
+      {
+        "id": "openai-agents-md",
+        "title": "Custom instructions with AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "reference": "How Codex discovers guidance",
+        "form": "project scope"
+      }
+    ]
+  },
+  {
+    "term": "prompt caching",
+    "meaning": "bộ nhớ đệm prompt",
+    "pos": "noun phrase",
+    "context": "Tái sử dụng tính toán trên phần đầu giống hệt của lời nhắc.",
+    "example": "Prompt caching reduces repeated computation for stable policy instructions.",
+    "reference": "Performance considerations",
+    "category": "Thuật ngữ",
+    "definitionEn": "Reusing model computation from an unchanged prefix in a subsequent request.",
+    "sources": [
+      {
+        "id": "openai-unrolling-codex-agent-loop",
+        "title": "Unrolling the Codex agent loop",
+        "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+        "reference": "Performance considerations",
+        "form": "prompt caching"
+      }
+    ]
+  },
+  {
+    "term": "prompt chaining",
+    "meaning": "nối chuỗi prompt",
+    "pos": "noun phrase",
+    "context": "Kết quả của lần gọi trước là đầu vào cho lần gọi sau.",
+    "example": "Prompt chaining keeps drafting and translation in separate stages.",
+    "reference": "Workflow: Prompt chaining",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Passing one model call's output into the next call.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "Workflow: Prompt chaining",
+        "form": "prompt chaining"
+      }
+    ]
+  },
+  {
+    "term": "prompt engineering",
+    "meaning": "kỹ thuật thiết kế prompt",
+    "pos": "noun phrase",
+    "context": "Viết và sắp xếp chỉ dẫn sao cho mô hình tạo đầu ra mong muốn.",
+    "example": "Prompt engineering made the requested answer format explicit.",
+    "reference": "Context engineering vs. prompt engineering",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Designing model instructions to elicit a desired behavior.",
+    "sources": [
+      {
+        "id": "effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "reference": "Context engineering vs. prompt engineering",
+        "form": "prompt engineering"
+      },
+      {
+        "id": "google-prompt-design",
+        "title": "Prompt design strategies",
+        "url": "https://aistudio.google.com/docs/prompting-strategies",
+        "reference": "Prompt design strategies",
+        "form": "prompt engineering"
+      }
+    ]
+  },
+  {
+    "term": "provision",
+    "meaning": "cấp phát",
+    "pos": "verb",
+    "context": "Tạo và chuẩn bị môi trường tính toán để agent sử dụng.",
+    "example": "The platform provisions an environment for the session.",
+    "reference": "OpenAI hosted sandboxes",
+    "category": "Thuật ngữ",
+    "definitionEn": "To allocate and prepare computing resources for execution.",
+    "sources": [
+      {
+        "id": "openai-agents-api",
+        "title": "Introducing the Agents API",
+        "url": "https://openai.com/index/introducing-the-agents-api/",
+        "reference": "OpenAI hosted sandboxes",
+        "form": "provision"
+      }
+    ]
+  },
+  {
+    "term": "quality gate",
+    "meaning": "điều kiện kiểm soát chất lượng",
+    "pos": "cụm danh từ",
+    "context": "Điều kiện một đầu ra phải thỏa trước khi được chuyển sang bước tiếp theo.",
+    "example": "The quality gate rejects reports with unreconciled totals.",
+    "reference": "5. Generator and critic (aka the editor's desk)",
+    "category": "Thuật ngữ",
+    "definitionEn": "A check that must pass before work proceeds.",
+    "sources": [
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "5. Generator and critic (aka the editor's desk)",
+        "form": "quality gate"
+      }
+    ]
+  },
+  {
+    "term": "race condition",
+    "meaning": "điều kiện tranh chấp",
+    "pos": "cụm danh từ",
+    "context": "Kết quả phụ thuộc thứ tự các thao tác ghi hoặc đọc diễn ra đồng thời.",
+    "example": "Separate output keys prevent a race condition when reviewers finish together.",
+    "reference": "3. Parallel Fan-Out/Gather Pattern (aka the octopus)",
+    "category": "Thuật ngữ",
+    "definitionEn": "A bug in which results depend on the timing of concurrent operations.",
+    "sources": [
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "3. Parallel Fan-Out/Gather Pattern (aka the octopus)",
+        "form": "race condition"
+      }
+    ]
+  },
+  {
+    "term": "recall",
+    "meaning": "độ bao phủ thông tin cần giữ",
+    "pos": "noun",
+    "context": "Tỷ lệ các chi tiết thực sự liên quan được bản nén giữ lại.",
+    "example": "Evaluate recall before trimming an agent’s checkpoint.",
+    "reference": "Compaction",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "The share of relevant information retained after selecting or compressing context.",
+    "sources": [
+      {
+        "id": "effective-context-engineering-for-ai-agents",
+        "title": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "reference": "Compaction",
+        "form": "recall"
+      }
+    ]
+  },
+  {
+    "term": "regression",
+    "meaning": "lỗi hồi quy",
+    "pos": "danh từ",
+    "context": "Suy giảm một hành vi trước đây đã hoạt động, sau thay đổi.",
+    "example": "The updated prompt introduced a regression in refund handling.",
+    "reference": "How to run evaluation with ADK",
+    "category": "Thuật ngữ",
+    "definitionEn": "A behavior that previously worked and subsequently deteriorated.",
+    "sources": [
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "How to run evaluation with ADK",
+        "form": "regression"
+      }
+    ]
+  },
+  {
+    "term": "regression testing",
+    "meaning": "kiểm thử hồi quy",
+    "pos": "noun phrase",
+    "context": "Kiểm hành vi trước đây đạt còn đạt sau thay đổi hay không.",
+    "example": "Regression testing caught a drop in source citation accuracy.",
+    "reference": "Why build evaluations?",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Verifying that a change has not broken previously working behavior.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "Why build evaluations?",
+        "form": "regression testing"
+      }
+    ]
+  },
+  {
+    "term": "representative task",
+    "meaning": "tác vụ có tính đại diện",
+    "pos": "noun phrase",
+    "context": "Ca tương tự công việc thật dùng để tìm lỗ hổng và kiểm chứng skill.",
+    "example": "Run a representative task from the month-end review.",
+    "reference": "Developing and evaluating skills",
+    "category": "Cụm từ",
+    "definitionEn": "A realistic test case that reflects typical work.",
+    "sources": [
+      {
+        "id": "equipping-agents-for-the-real-world-with-agent-skills",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "reference": "Developing and evaluating skills",
+        "form": "representative task"
+      }
+    ]
+  },
+  {
+    "term": "response prefix",
+    "meaning": "tiền tố phản hồi",
+    "pos": "cụm danh từ",
+    "context": "Đoạn mở đầu cung cấp mẫu mà mô hình tiếp tục.",
+    "example": "A response prefix helps the model start in the expected format.",
+    "reference": "Partial input completion",
+    "category": "Thuật ngữ",
+    "definitionEn": "Opening response text that establishes a pattern for the model to continue.",
+    "sources": [
+      {
+        "id": "google-prompt-design",
+        "title": "Prompt design strategies",
+        "url": "https://aistudio.google.com/docs/prompting-strategies",
+        "reference": "Partial input completion",
+        "form": "response prefix"
+      }
+    ]
+  },
+  {
+    "term": "revert",
+    "meaning": "hoàn tác",
+    "pos": "verb",
+    "context": "Khôi phục trạng thái trước khi thay đổi có lỗi.",
+    "example": "With approval, the team can revert a failed migration.",
+    "reference": "Incremental progress",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "To undo a change and restore an earlier state.",
+    "sources": [
+      {
+        "id": "effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "reference": "Incremental progress",
+        "form": "revert"
+      }
+    ]
+  },
+  {
+    "term": "routing",
+    "meaning": "định tuyến",
+    "pos": "noun",
+    "context": "Phân loại đầu vào và gửi tới nhánh xử lý phù hợp.",
+    "example": "Routing sends data-access requests to the permissions team.",
+    "reference": "Workflow: Routing",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Selecting a specialized processing branch based on the input.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "Workflow: Routing",
+        "form": "routing"
+      },
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "2. Coordinator/Dispatcher Pattern (aka the concierge)",
+        "form": "routing"
+      }
+    ]
+  },
+  {
+    "term": "routing logic",
+    "meaning": "logic điều hướng",
+    "pos": "noun phrase",
+    "context": "Tiêu chí agent dùng để chọn skill phù hợp với yêu cầu.",
+    "example": "The routing logic excludes requests for a plain definition.",
+    "reference": "Tips and tricks · 1) Write skill descriptions like routing logic (not marketing copy)",
+    "category": "Kết hợp từ",
+    "definitionEn": "Criteria that determine which skill handles a request.",
+    "sources": [
+      {
+        "id": "openai-shell-skills-compaction",
+        "title": "Shell + Skills + Compaction: Tips for long-running agents that do real work",
+        "url": "https://developers.openai.com/blog/skills-shell-tips",
+        "reference": "Tips and tricks · 1) Write skill descriptions like routing logic (not marketing copy)",
+        "form": "routing logic"
+      }
+    ]
+  },
+  {
+    "term": "rubric",
+    "meaning": "bộ tiêu chí và mức chấm",
+    "pos": "noun",
+    "context": "Mô tả phẩm chất cần đo và cách được điểm, hữu ích khi đầu ra có nhiều dạng đúng.",
+    "example": "The rubric separates factual grounding from clarity.",
+    "reference": "Going from zero to one: a roadmap to great evals for agents",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A set of grading criteria and descriptions of performance levels.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "Going from zero to one: a roadmap to great evals for agents",
+        "form": "rubric"
+      },
+      {
+        "id": "openai-evaluation-best-practices",
+        "title": "Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "reference": "LLM-as-a-judge and model graders",
+        "form": "rubric"
+      },
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "Evaluation criteria",
+        "form": "rubric"
+      }
+    ]
+  },
+  {
+    "term": "run out of context",
+    "meaning": "cạn dung lượng ngữ cảnh",
+    "pos": "verb phrase",
+    "context": "Lịch sử và công việc vượt khả năng chứa của cửa sổ hiện tại.",
+    "example": "The agent may run out of context halfway through a large migration.",
+    "reference": "The long-running agent problem",
+    "category": "Cụm từ",
+    "definitionEn": "To exceed the available capacity for information in the current model context.",
+    "sources": [
+      {
+        "id": "effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "reference": "The long-running agent problem",
+        "form": "run out of context"
+      }
+    ]
+  },
+  {
+    "term": "runbook",
+    "meaning": "sổ hướng dẫn vận hành",
+    "pos": "noun",
+    "context": "Tài liệu chỉ cách thực hiện, xác minh và xử lý lỗi của kế hoạch.",
+    "example": "The runbook specifies which checks must pass at each milestone.",
+    "reference": "Implement.md (execution instructions referencing the plan)",
+    "category": "Thuật ngữ",
+    "definitionEn": "An operating guide for executing and verifying a process.",
+    "sources": [
+      {
+        "id": "openai-long-horizon-codex",
+        "title": "Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+        "reference": "Implement.md (execution instructions referencing the plan)",
+        "form": "runbook"
+      }
+    ]
+  },
+  {
+    "term": "scaffold",
+    "meaning": "bộ khung hỗ trợ",
+    "pos": "noun",
+    "context": "Trong bài, từ thay thế cho agent harness, hệ thống giúp mô hình nhận đầu vào và hành động.",
+    "example": "The scaffold routes tool responses back into the model context.",
+    "reference": "The structure of an evaluation",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Supporting software around a model that makes agent behavior possible.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "The structure of an evaluation",
+        "form": "scaffold"
+      }
+    ]
+  },
+  {
+    "term": "scaffolding",
+    "meaning": "cấu trúc hỗ trợ",
+    "pos": "noun",
+    "context": "Cấu trúc kỹ thuật bao quanh công việc của agent, như kiểm tra và tài liệu định hướng.",
+    "example": "The team improved its scaffolding after a repeated validation failure.",
+    "reference": "Redefining the role of the engineer",
+    "category": "Thuật ngữ",
+    "definitionEn": "Supporting structures that make reliable agent work possible.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "Redefining the role of the engineer",
+        "form": "scaffolding"
+      },
+      {
+        "id": "effective-harnesses-for-long-running-agents",
+        "title": "Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+        "reference": "Incremental progress",
+        "form": "scaffolding"
+      }
+    ]
+  },
+  {
+    "term": "scale effort",
+    "meaning": "điều chỉnh công sức theo độ phức tạp",
+    "pos": "verb phrase",
+    "context": "Cân số agent và lượt gọi công cụ theo độ khó truy vấn.",
+    "example": "Scale effort to the business impact of the decision.",
+    "reference": "Prompt engineering and evaluations for research agents",
+    "category": "Cụm từ",
+    "definitionEn": "To adjust the number of agents and calls to the difficulty of the task.",
+    "sources": [
+      {
+        "id": "multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system",
+        "reference": "Prompt engineering and evaluations for research agents",
+        "form": "scale effort"
+      }
+    ]
+  },
+  {
+    "term": "sectioning",
+    "meaning": "chia phần độc lập",
+    "pos": "noun",
+    "context": "Chia việc thành phần con có thể xử lý đồng thời.",
+    "example": "Sectioning lets each worker audit a different region.",
+    "reference": "Workflow: Parallelization",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Splitting work into independent pieces that can run together.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "Workflow: Parallelization",
+        "form": "sectioning"
+      }
+    ]
+  },
+  {
+    "term": "semantic match",
+    "meaning": "khớp về ngữ nghĩa",
+    "pos": "cụm danh từ",
+    "context": "So sánh ý nghĩa với phản hồi tham chiếu, chấp nhận diễn đạt khác.",
+    "example": "Semantic match accepts a correct answer with different wording.",
+    "reference": "Evaluation criteria",
+    "category": "Thuật ngữ",
+    "definitionEn": "Agreement in meaning between a response and a reference.",
+    "sources": [
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "Evaluation criteria",
+        "form": "semantic match"
+      }
+    ]
+  },
+  {
+    "term": "separation of concerns",
+    "meaning": "phân tách trách nhiệm",
+    "pos": "noun phrase",
+    "context": "Mỗi agent con có hướng tìm, công cụ hoặc prompt riêng.",
+    "example": "Separation of concerns keeps pricing research independent from policy review.",
+    "reference": "Benefits of a multi-agent system",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Keeping distinct responsibilities or work scopes independent.",
+    "sources": [
+      {
+        "id": "multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system",
+        "reference": "Benefits of a multi-agent system",
+        "form": "separation of concerns"
+      }
+    ]
+  },
+  {
+    "term": "sequential pipeline",
+    "meaning": "chuỗi xử lý tuần tự",
+    "pos": "cụm danh từ",
+    "context": "Các bước chạy theo thứ tự khi bước sau phụ thuộc đầu ra của bước trước.",
+    "example": "The sequential pipeline validates the file before extracting the totals.",
+    "reference": "1. Sequential Pipeline Pattern (aka the assembly line)",
+    "category": "Thuật ngữ",
+    "definitionEn": "A workflow where each dependent stage runs after the preceding stage.",
+    "sources": [
+      {
+        "id": "google-adk-multi-agent-patterns",
+        "title": "Developer’s guide to multi-agent patterns in ADK",
+        "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
+        "reference": "1. Sequential Pipeline Pattern (aka the assembly line)",
+        "form": "sequential pipeline"
+      }
+    ]
+  },
+  {
+    "term": "server-side compaction",
+    "meaning": "nén ngữ cảnh phía máy chủ",
+    "pos": "noun phrase",
+    "context": "Cơ chế nén lịch sử hội thoại tự động phía máy chủ tại ngưỡng đã đặt.",
+    "example": "Server-side compaction lets the analysis continue across context limits.",
+    "reference": "Compaction: Keep long runs moving",
+    "category": "Thuật ngữ",
+    "definitionEn": "Automatic compression of conversation context by the platform.",
+    "sources": [
+      {
+        "id": "openai-shell-skills-compaction",
+        "title": "Shell + Skills + Compaction: Tips for long-running agents that do real work",
+        "url": "https://developers.openai.com/blog/skills-shell-tips",
+        "reference": "Compaction: Keep long runs moving",
+        "form": "server-side compaction"
+      }
+    ]
+  },
+  {
+    "term": "shell tool",
+    "meaning": "công cụ dòng lệnh",
+    "pos": "noun phrase",
+    "context": "Công cụ gọi môi trường terminal để chạy lệnh thực tế.",
+    "example": "The shell tool counts invalid rows in the sample.",
+    "reference": "Shell tool: “Execution” for agents",
+    "category": "Thuật ngữ",
+    "definitionEn": "A tool through which an agent executes terminal commands.",
+    "sources": [
+      {
+        "id": "openai-shell-skills-compaction",
+        "title": "Shell + Skills + Compaction: Tips for long-running agents that do real work",
+        "url": "https://developers.openai.com/blog/skills-shell-tips",
+        "reference": "Shell tool: “Execution” for agents",
+        "form": "shell tool"
+      }
+    ]
+  },
+  {
+    "term": "Agent Skills",
+    "meaning": "gói kỹ năng cho agent",
+    "pos": "proper noun",
+    "context": "Tên định dạng đóng gói hướng dẫn, script và tài nguyên mà agent có thể nạp theo nhu cầu.",
+    "example": "Agent Skills capture the procedures used on our reporting projects.",
+    "reference": "The anatomy of a skill",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A packaged set of instructions, scripts, and resources an agent can discover and load.",
+    "sources": [
+      {
+        "id": "equipping-agents-for-the-real-world-with-agent-skills",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "reference": "The anatomy of a skill",
+        "form": "Agent Skills"
+      },
+      {
+        "id": "openai-shell-skills-compaction",
+        "title": "Shell + Skills + Compaction: Tips for long-running agents that do real work",
+        "url": "https://developers.openai.com/blog/skills-shell-tips",
+        "reference": "Skills: “Procedures” the model can load on demand",
+        "form": "skill"
+      },
+      {
+        "id": "google-antigravity-agent-skills",
+        "title": "Agent skills",
+        "url": "https://antigravity.google/docs/skills/",
+        "reference": "Agent skills",
+        "form": "agent skill"
+      }
+    ]
+  },
+  {
+    "term": "SKILL.md",
+    "meaning": "tệp chỉ dẫn chính của skill",
+    "pos": "filename",
+    "context": "Tệp có phần siêu dữ liệu và nội dung hướng dẫn.",
+    "example": "SKILL.md points to the detailed reconciliation steps.",
+    "reference": "The anatomy of a skill",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "The primary file in a skill directory containing metadata and procedures.",
+    "sources": [
+      {
+        "id": "equipping-agents-for-the-real-world-with-agent-skills",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "reference": "The anatomy of a skill",
+        "form": "SKILL.md"
+      }
+    ]
+  },
+  {
+    "term": "sliding window",
+    "meaning": "cửa sổ trượt",
+    "pos": "cụm danh từ",
+    "context": "Dịch cửa sổ lịch sử theo số lượt gọi đã hoàn thành để tóm tắt theo kỳ.",
+    "example": "A sliding window works well for regular chat sessions.",
+    "reference": "Choose your strategy",
+    "category": "Thuật ngữ",
+    "definitionEn": "A moving history interval used to summarize successive batches of events.",
+    "sources": [
+      {
+        "id": "google-adk-context-compression",
+        "title": "Compress agent context for performance",
+        "url": "https://adk.dev/context/compaction/",
+        "reference": "Choose your strategy",
+        "form": "sliding window"
+      }
+    ]
+  },
+  {
+    "term": "smoke test",
+    "meaning": "phép kiểm tra nhanh chức năng thiết yếu",
+    "pos": "noun phrase",
+    "context": "Kiểm tra ngắn cho biết các đường sử dụng quan trọng còn hoạt động.",
+    "example": "Run a smoke test before handing off the updated dashboard.",
+    "reference": "Documentation.md (status + decisions as it shipped)",
+    "category": "Thuật ngữ",
+    "definitionEn": "A quick test of basic functionality.",
+    "sources": [
+      {
+        "id": "openai-long-horizon-codex",
+        "title": "Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+        "reference": "Documentation.md (status + decisions as it shipped)",
+        "form": "smoke test"
+      }
+    ]
+  },
+  {
+    "term": "source of truth",
+    "meaning": "nguồn thông tin chuẩn",
+    "pos": "noun phrase",
+    "context": "Tài liệu hoặc dữ liệu dùng để quyết định thông tin nào có hiệu lực.",
+    "example": "The schema is the source of truth for field names.",
+    "reference": "We made repository knowledge the system of record",
+    "category": "Thuật ngữ",
+    "definitionEn": "The authoritative version of a fact, rule, or dataset.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "We made repository knowledge the system of record",
+        "form": "source of truth"
+      }
+    ]
+  },
+  {
+    "term": "stateless request",
+    "meaning": "yêu cầu không giữ trạng thái phía máy chủ",
+    "pos": "noun phrase",
+    "context": "Lần gọi cung cấp ngữ cảnh cần thiết cho xử lý thay vì dựa trên trạng thái lưu trước đó ở máy chủ.",
+    "example": "A stateless request carries the input needed for the current call.",
+    "reference": "Performance considerations",
+    "category": "Thuật ngữ",
+    "definitionEn": "A request that carries its needed context without depending on stored conversational state.",
+    "sources": [
+      {
+        "id": "openai-unrolling-codex-agent-loop",
+        "title": "Unrolling the Codex agent loop",
+        "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+        "reference": "Performance considerations",
+        "form": "stateless request"
+      }
+    ]
+  },
+  {
+    "term": "stay coherent",
+    "meaning": "giữ nhất quán",
+    "pos": "verb phrase",
+    "context": "Giữ mạch và mục tiêu trong quá trình làm nhiều bước.",
+    "example": "Use checkpoints to help the agent stay coherent.",
+    "reference": "Why Codex can stay coherent on long tasks",
+    "category": "Kết hợp từ",
+    "definitionEn": "To maintain a consistent understanding and direction over time.",
+    "sources": [
+      {
+        "id": "openai-long-horizon-codex",
+        "title": "Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+        "reference": "Why Codex can stay coherent on long tasks",
+        "form": "stay coherent"
+      }
+    ]
+  },
+  {
+    "term": "stdio",
+    "meaning": "luồng nhập và xuất chuẩn",
+    "pos": "chữ viết tắt",
+    "context": "Cách Antigravity CLI liên lạc với tiến trình MCP cục bộ qua luồng chuẩn.",
+    "example": "The local MCP server uses stdio to communicate with the client.",
+    "reference": "Antigravity CLI",
+    "category": "Chữ viết tắt",
+    "definitionEn": "Standard input and output streams used to communicate with a local process.",
+    "sources": [
+      {
+        "id": "google-antigravity-model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "url": "https://antigravity.google/docs/mcp/",
+        "reference": "Antigravity CLI",
+        "form": "stdio"
+      }
+    ]
+  },
+  {
+    "term": "Streamable HTTP",
+    "meaning": "HTTP hỗ trợ truyền luồng",
+    "pos": "tên riêng",
+    "context": "Cơ chế truyền thông Antigravity CLI hỗ trợ cho server MCP từ xa.",
+    "example": "Our remote catalog exposes a Streamable HTTP endpoint.",
+    "reference": "Global and workspace server configs",
+    "category": "Thuật ngữ",
+    "definitionEn": "An HTTP transport that can stream messages between an MCP client and server.",
+    "sources": [
+      {
+        "id": "google-antigravity-model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "url": "https://antigravity.google/docs/mcp/",
+        "reference": "Global and workspace server configs",
+        "form": "Streamable HTTP"
+      }
+    ]
+  },
+  {
+    "term": "structured context",
+    "meaning": "ngữ cảnh có cấu trúc",
+    "pos": "cụm danh từ",
+    "context": "Dữ liệu có định dạng giúp agent diễn giải đầu vào đáng tin cậy hơn.",
+    "example": "The server returns structured context with the KPI name and version.",
+    "reference": "What is MCP?",
+    "category": "Cụm từ",
+    "definitionEn": "Information organized in a predictable format for an agent to use.",
+    "sources": [
+      {
+        "id": "google-antigravity-model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "url": "https://antigravity.google/docs/mcp/",
+        "reference": "What is MCP?",
+        "form": "structured context"
+      },
+      {
+        "id": "openai-long-horizon-codex",
+        "title": "Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+        "reference": "Why Codex can stay coherent on long tasks",
+        "form": "structured context"
+      }
+    ]
+  },
+  {
+    "term": "structured deliverable",
+    "meaning": "đầu ra bàn giao có cấu trúc",
+    "pos": "cụm danh từ",
+    "context": "Đầu ra được tổ chức để người nhận có thể kiểm tra và dùng tiếp.",
+    "example": "The reconciliation workbook is a structured deliverable with explicit checks.",
+    "reference": "Collaboration and co-steering",
+    "category": "Cụm từ",
+    "definitionEn": "A work product organized for review or further use.",
+    "sources": [
+      {
+        "id": "google-antigravity-reviewing-artifacts",
+        "title": "Reviewing artifacts",
+        "url": "https://antigravity.google/docs/cli/artifacts/",
+        "reference": "Collaboration and co-steering",
+        "form": "structured deliverable"
+      }
+    ]
+  },
+  {
+    "term": "structured output",
+    "meaning": "đầu ra có cấu trúc",
+    "pos": "cụm danh từ",
+    "context": "Phản hồi tuân theo một cấu trúc khai báo cho ứng dụng xử lý.",
+    "example": "We request structured output before importing the results.",
+    "reference": "Partial input completion",
+    "category": "Thuật ngữ",
+    "definitionEn": "A model response produced in a declared machine-readable structure.",
+    "sources": [
+      {
+        "id": "google-prompt-design",
+        "title": "Prompt design strategies",
+        "url": "https://aistudio.google.com/docs/prompting-strategies",
+        "reference": "Partial input completion",
+        "form": "structured output"
+      }
+    ]
+  },
+  {
+    "term": "subagent",
+    "meaning": "agent con",
+    "pos": "noun",
+    "context": "Agent có phạm vi riêng do agent chính phân công.",
+    "example": "Each subagent records evidence for one business unit.",
+    "reference": "Benefits of a multi-agent system",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "An agent assigned a focused task by another agent.",
+    "sources": [
+      {
+        "id": "multi-agent-research-system",
+        "title": "How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/research/multi-agent-research-system",
+        "reference": "Benefits of a multi-agent system",
+        "form": "subagent"
+      },
+      {
+        "id": "openai-agents-api",
+        "title": "Introducing the Agents API",
+        "url": "https://openai.com/index/introducing-the-agents-api/",
+        "reference": "Let agents parallelize work with subagents",
+        "form": "subagent"
+      }
+    ]
+  },
+  {
+    "term": "success criteria",
+    "meaning": "tiêu chí thành công",
+    "pos": "noun phrase",
+    "context": "Điều kiện quan sát được để kết luận một ca đạt.",
+    "example": "The success criteria require matching totals and a valid source link.",
+    "reference": "The structure of an evaluation",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Observable conditions that determine whether a task succeeds.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "The structure of an evaluation",
+        "form": "success criteria"
+      }
+    ]
+  },
+  {
+    "term": "summarizer",
+    "meaning": "bộ tóm tắt",
+    "pos": "danh từ",
+    "context": "Thành phần tạo bản tóm tắt sự kiện, có thể dùng mô hình chỉ định.",
+    "example": "We tested a custom summarizer on exception-heavy sessions.",
+    "reference": "Define a Summarizer",
+    "category": "Thuật ngữ",
+    "definitionEn": "A component that condenses events into a shorter representation.",
+    "sources": [
+      {
+        "id": "google-adk-context-compression",
+        "title": "Compress agent context for performance",
+        "url": "https://adk.dev/context/compaction/",
+        "reference": "Define a Summarizer",
+        "form": "summarizer"
+      }
+    ]
+  },
+  {
+    "term": "syntax highlighting",
+    "meaning": "tô màu cú pháp",
+    "pos": "cụm danh từ",
+    "context": "Hiển thị thành phần cú pháp bằng định dạng trực quan để đọc mã dễ hơn.",
+    "example": "Syntax highlighting helps me spot the changed SQL predicate.",
+    "reference": "Collaboration and co-steering",
+    "category": "Thuật ngữ",
+    "definitionEn": "Visual formatting that distinguishes elements of a programming language.",
+    "sources": [
+      {
+        "id": "google-antigravity-reviewing-artifacts",
+        "title": "Reviewing artifacts",
+        "url": "https://antigravity.google/docs/cli/artifacts/",
+        "reference": "Collaboration and co-steering",
+        "form": "syntax highlighting"
+      }
+    ]
+  },
+  {
+    "term": "system of record",
+    "meaning": "hệ thống lưu bản chuẩn",
+    "pos": "noun phrase",
+    "context": "Nơi được xem là bản ghi có thẩm quyền, trong bài là kho tài liệu trong repo.",
+    "example": "The versioned catalog is the system of record for KPI definitions.",
+    "reference": "We made repository knowledge the system of record",
+    "category": "Thuật ngữ",
+    "definitionEn": "A designated authoritative record for a class of information.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "We made repository knowledge the system of record",
+        "form": "system of record"
+      }
+    ]
+  },
+  {
+    "term": "system prompt",
+    "meaning": "prompt hệ thống",
+    "pos": "noun phrase",
+    "context": "Lớp chỉ dẫn ban đầu chứa thông tin giúp agent phát hiện skill theo mô tả bài.",
+    "example": "The system prompt includes enough metadata to discover the skill.",
+    "reference": "Skills and the context window",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "The system-level instructions initially supplied to the model.",
+    "sources": [
+      {
+        "id": "equipping-agents-for-the-real-world-with-agent-skills",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "reference": "Skills and the context window",
+        "form": "system prompt"
+      }
+    ]
+  },
+  {
+    "term": "tail retention",
+    "meaning": "giữ phần đuôi của lịch sử",
+    "pos": "cụm danh từ",
+    "context": "Giữ các sự kiện gần đây ở dạng chưa nén khi xử lý lịch sử cũ.",
+    "example": "Tail retention preserves the most recent correction verbatim.",
+    "reference": "Token-based compaction",
+    "category": "Thuật ngữ",
+    "definitionEn": "Keeping the newest history entries in their original form.",
+    "sources": [
+      {
+        "id": "google-adk-context-compression",
+        "title": "Compress agent context for performance",
+        "url": "https://adk.dev/context/compaction/",
+        "reference": "Token-based compaction",
+        "form": "tail retention"
+      }
+    ]
+  },
+  {
+    "term": "target format",
+    "meaning": "định dạng mục tiêu",
+    "pos": "cụm danh từ",
+    "context": "Cú pháp biểu diễn đối tượng mà hành động của agent hướng đến.",
+    "example": "The target format specifies how to reference a particular MCP tool.",
+    "reference": "Supported CLI actions and matching rules",
+    "category": "Cụm từ",
+    "definitionEn": "The syntax used to specify the object of a permission action.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-permissions",
+        "title": "Agent permissions",
+        "url": "https://antigravity.google/docs/permissions/",
+        "reference": "Supported CLI actions and matching rules",
+        "form": "target format"
+      }
+    ]
+  },
+  {
+    "term": "technical debt",
+    "meaning": "nợ kỹ thuật",
+    "pos": "noun phrase",
+    "context": "Chi phí tương lai do các quyết định hoặc thiếu sót kỹ thuật tích lũy.",
+    "example": "The audit uncovered technical debt in shared reporting scripts.",
+    "reference": "Entropy and garbage collection",
+    "category": "Thuật ngữ",
+    "definitionEn": "Future work created by technical shortcuts or accumulated maintenance gaps.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "Entropy and garbage collection",
+        "form": "technical debt"
+      }
+    ]
+  },
+  {
+    "term": "terminal sandbox",
+    "meaning": "môi trường cách ly terminal",
+    "pos": "cụm danh từ",
+    "context": "Môi trường giới hạn tài nguyên tiến trình terminal có thể truy cập.",
+    "example": "The terminal sandbox limits which files the validation can reach.",
+    "reference": "Permission presets",
+    "category": "Thuật ngữ",
+    "definitionEn": "An isolated execution environment that restricts a terminal process's access.",
+    "sources": [
+      {
+        "id": "google-antigravity-agent-permissions",
+        "title": "Agent permissions",
+        "url": "https://antigravity.google/docs/permissions/",
+        "reference": "Permission presets",
+        "form": "terminal sandbox"
+      }
+    ]
+  },
+  {
+    "term": "termination state",
+    "meaning": "trạng thái kết thúc",
+    "pos": "noun phrase",
+    "context": "Trạng thái báo vòng lặp của lượt đã dừng và quyền về người dùng.",
+    "example": "The assistant message signals the termination state.",
+    "reference": "The agent loop",
+    "category": "Thuật ngữ",
+    "definitionEn": "A state in which the execution loop has ended.",
+    "sources": [
+      {
+        "id": "openai-unrolling-codex-agent-loop",
+        "title": "Unrolling the Codex agent loop",
+        "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+        "reference": "The agent loop",
+        "form": "termination state"
+      }
+    ]
+  },
+  {
+    "term": "threshold",
+    "meaning": "ngưỡng đạt",
+    "pos": "danh từ",
+    "context": "Điểm tối thiểu một tiêu chí cần đạt để một ca được đánh giá đạt.",
+    "example": "We set a stricter threshold for mandatory review steps.",
+    "reference": "Step 3: Run the evaluation with custom metrics",
+    "category": "Thuật ngữ",
+    "definitionEn": "A cutoff used to decide whether a score passes.",
+    "sources": [
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "Step 3: Run the evaluation with custom metrics",
+        "form": "threshold"
+      }
+    ]
+  },
+  {
+    "term": "throughput",
+    "meaning": "thông lượng",
+    "pos": "noun",
+    "context": "Lượng công việc hoàn thành trên một đơn vị thời gian.",
+    "example": "Higher throughput put more pressure on reviewers.",
+    "reference": "Throughput changes the merge philosophy",
+    "category": "Thuật ngữ",
+    "definitionEn": "The amount of work completed per unit of time.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "Throughput changes the merge philosophy",
+        "form": "throughput"
+      }
+    ]
+  },
+  {
+    "term": "time horizon",
+    "meaning": "chân trời thời gian",
+    "pos": "noun phrase",
+    "context": "Khoảng thời gian nhiệm vụ mà agent có thể theo đuổi một cách đáng tin cậy, tùy phép đo.",
+    "example": "The task’s time horizon exceeds a single working session.",
+    "reference": "The real shift is time horizon",
+    "category": "Thuật ngữ",
+    "definitionEn": "The task duration an agent can handle at a given reliability level.",
+    "sources": [
+      {
+        "id": "openai-long-horizon-codex",
+        "title": "Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+        "reference": "The real shift is time horizon",
+        "form": "time horizon"
+      }
+    ]
+  },
+  {
+    "term": "timeout",
+    "meaning": "thời hạn chờ",
+    "pos": "danh từ",
+    "context": "Thời lượng tối đa chờ kết nối hoặc lời gọi tool trước khi trả lỗi.",
+    "example": "The timeout prevents an unavailable catalog from stalling the workflow.",
+    "reference": "MCP server timeouts",
+    "category": "Thuật ngữ",
+    "definitionEn": "The longest time a client waits before reporting an operation as failed.",
+    "sources": [
+      {
+        "id": "google-antigravity-model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "url": "https://antigravity.google/docs/mcp/",
+        "reference": "MCP server timeouts",
+        "form": "timeout"
+      }
+    ]
+  },
+  {
+    "term": "token budget",
+    "meaning": "ngân sách token",
+    "pos": "cụm danh từ",
+    "context": "Hạn mức token dành cho quy tắc được tải vào ngữ cảnh.",
+    "example": "A short policy leaves more of the token budget for the report itself.",
+    "reference": "Size limits and token budgets",
+    "category": "Thuật ngữ",
+    "definitionEn": "A limit on the tokens available for a defined purpose.",
+    "sources": [
+      {
+        "id": "google-antigravity-rules",
+        "title": "Rules",
+        "url": "https://antigravity.google/docs/rules/",
+        "reference": "Size limits and token budgets",
+        "form": "token budget"
+      },
+      {
+        "id": "google-antigravity-agent-skills",
+        "title": "Agent skills",
+        "url": "https://antigravity.google/docs/skills/",
+        "reference": "Size limits and token budgets",
+        "form": "token budget"
+      }
+    ]
+  },
+  {
+    "term": "token footprint",
+    "meaning": "lượng token chiếm dụng",
+    "pos": "cụm danh từ",
+    "context": "Phần không gian ngữ cảnh các khai báo tool tiêu thụ.",
+    "example": "Removing unused tool descriptions reduces the token footprint.",
+    "reference": "Eager loading",
+    "category": "Cụm từ",
+    "definitionEn": "The amount of model context that something occupies in tokens.",
+    "sources": [
+      {
+        "id": "google-antigravity-model-context-protocol",
+        "title": "Model Context Protocol (MCP)",
+        "url": "https://antigravity.google/docs/mcp/",
+        "reference": "Eager loading",
+        "form": "token footprint"
+      }
+    ]
+  },
+  {
+    "term": "token threshold",
+    "meaning": "ngưỡng token",
+    "pos": "cụm danh từ",
+    "context": "Giới hạn số token dùng để quyết định khi nào kích hoạt nén.",
+    "example": "The token threshold triggers compaction before the session grows too large.",
+    "reference": "Token-based compaction",
+    "category": "Thuật ngữ",
+    "definitionEn": "A token count at which the system triggers compaction.",
+    "sources": [
+      {
+        "id": "google-adk-context-compression",
+        "title": "Compress agent context for performance",
+        "url": "https://adk.dev/context/compaction/",
+        "reference": "Token-based compaction",
+        "form": "token threshold"
+      }
+    ]
+  },
+  {
+    "term": "token-based compaction",
+    "meaning": "nén theo lượng token",
+    "pos": "cụm danh từ",
+    "context": "Kích hoạt nén khi lượng token đạt ngưỡng đã cấu hình.",
+    "example": "Token-based compaction handles occasional large uploads.",
+    "reference": "Token-based compaction",
+    "category": "Thuật ngữ",
+    "definitionEn": "Context reduction triggered by a configured token limit.",
+    "sources": [
+      {
+        "id": "google-adk-context-compression",
+        "title": "Compress agent context for performance",
+        "url": "https://adk.dev/context/compaction/",
+        "reference": "Token-based compaction",
+        "form": "token-based compaction"
+      }
+    ]
+  },
+  {
+    "term": "tool call",
+    "meaning": "lời gọi công cụ",
+    "pos": "noun phrase",
+    "context": "Yêu cầu có cấu trúc từ mô hình để runtime thực thi một thao tác.",
+    "example": "The tool call specifies the dataset and period.",
+    "reference": "The agent loop",
+    "category": "Thuật ngữ",
+    "definitionEn": "A structured request for the runtime to invoke a tool.",
+    "sources": [
+      {
+        "id": "openai-unrolling-codex-agent-loop",
+        "title": "Unrolling the Codex agent loop",
+        "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+        "reference": "The agent loop",
+        "form": "tool call"
+      }
+    ]
+  },
+  {
+    "term": "tool search",
+    "meaning": "tìm kiếm công cụ",
+    "pos": "noun phrase",
+    "context": "Tìm và nạp định nghĩa công cụ liên quan theo nhu cầu truy vấn.",
+    "example": "Tool search exposes the catalog lookup only when needed.",
+    "reference": "Help agents efficiently use more tools",
+    "category": "Thuật ngữ",
+    "definitionEn": "Discovery and on-demand loading of relevant tool definitions.",
+    "sources": [
+      {
+        "id": "openai-agents-api",
+        "title": "Introducing the Agents API",
+        "url": "https://openai.com/index/introducing-the-agents-api/",
+        "reference": "Help agents efficiently use more tools",
+        "form": "tool search"
+      }
+    ]
+  },
+  {
+    "term": "trace",
+    "meaning": "bản ghi thực thi",
+    "pos": "noun",
+    "context": "Chuỗi sự kiện, kết quả trung gian và công cụ khi agent chạy.",
+    "example": "The trace shows where the agent chose the wrong source.",
+    "reference": "The structure of an evaluation",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "The recorded sequence of interactions and tool calls in a run.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "The structure of an evaluation",
+        "form": "trace"
+      },
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "Debugging with the Trace View",
+        "form": "trace"
+      }
+    ]
+  },
+  {
+    "term": "trajectory",
+    "meaning": "chuỗi hành động",
+    "pos": "danh từ",
+    "context": "Trình tự agent thực hiện trước khi đưa ra kết quả.",
+    "example": "The trace reveals a trajectory that skipped the policy lookup.",
+    "reference": "Evaluate trajectory and tool use",
+    "category": "Thuật ngữ",
+    "definitionEn": "The sequence of actions taken by an agent during a run.",
+    "sources": [
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "Evaluate trajectory and tool use",
+        "form": "trajectory"
+      }
+    ]
+  },
+  {
+    "term": "trial",
+    "meaning": "lần chạy thử",
+    "pos": "noun",
+    "context": "Một lần thực hiện task, có thể lặp lại để đo biến động.",
+    "example": "Run three trials on each reconciliation case.",
+    "reference": "The structure of an evaluation",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "One execution of a defined evaluation task.",
+    "sources": [
+      {
+        "id": "demystifying-evals-for-ai-agents",
+        "title": "Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "reference": "The structure of an evaluation",
+        "form": "trial"
+      }
+    ]
+  },
+  {
+    "term": "trigger",
+    "meaning": "kích hoạt",
+    "pos": "verb",
+    "context": "Nhận ra skill liên quan và bắt đầu nạp nội dung để dùng.",
+    "example": "A request for a KPI audit should trigger the dashboard review skill.",
+    "reference": "Skills and the context window",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "To activate a skill because it fits the task.",
+    "sources": [
+      {
+        "id": "equipping-agents-for-the-real-world-with-agent-skills",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "reference": "Skills and the context window",
+        "form": "trigger"
+      }
+    ]
+  },
+  {
+    "term": "truncation",
+    "meaning": "sự cắt bớt",
+    "pos": "noun",
+    "context": "Việc ngừng thêm thông tin khi tổng kích thước chỉ dẫn chạm giới hạn.",
+    "example": "A shorter entry point prevents instruction truncation.",
+    "reference": "Customize fallback filenames",
+    "category": "Thuật ngữ",
+    "definitionEn": "Stopping additional instruction loading when a size limit is reached.",
+    "sources": [
+      {
+        "id": "openai-agents-md",
+        "title": "Custom instructions with AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "reference": "Customize fallback filenames",
+        "form": "truncation"
+      }
+    ]
+  },
+  {
+    "term": "TUI",
+    "meaning": "giao diện người dùng dạng văn bản",
+    "pos": "chữ viết tắt",
+    "context": "Giao diện trong terminal dùng để chọn, xem và phản hồi về artifact.",
+    "example": "The TUI opens the proposal in a dedicated panel.",
+    "reference": "Collaboration and co-steering",
+    "category": "Chữ viết tắt",
+    "definitionEn": "A text user interface operated in a terminal.",
+    "sources": [
+      {
+        "id": "google-antigravity-reviewing-artifacts",
+        "title": "Reviewing artifacts",
+        "url": "https://antigravity.google/docs/cli/artifacts/",
+        "reference": "Collaboration and co-steering",
+        "form": "TUI"
+      }
+    ]
+  },
+  {
+    "term": "unstructured data",
+    "meaning": "dữ liệu phi cấu trúc",
+    "pos": "noun phrase",
+    "context": "Thông tin như văn bản tự do mà phân tích bằng quy tắc cứng có thể khó.",
+    "example": "The ticket queue contains unstructured data from customers.",
+    "reference": "When should you build an agent?",
+    "category": "Thuật ngữ",
+    "definitionEn": "Data without a fixed tabular or field structure.",
+    "sources": [
+      {
+        "id": "openai-practical-guide-agents",
+        "title": "A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "reference": "When should you build an agent?",
+        "form": "unstructured data"
+      }
+    ]
+  },
+  {
+    "term": "user simulation",
+    "meaning": "mô phỏng người dùng",
+    "pos": "cụm danh từ",
+    "context": "Dùng mô hình sinh lượt người dùng động để thử hội thoại có nhiều diễn biến.",
+    "example": "User simulation covers follow-up questions that fixed scripted inputs might miss.",
+    "reference": "User simulation",
+    "category": "Thuật ngữ",
+    "definitionEn": "Testing conversations with dynamically generated user turns.",
+    "sources": [
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "User simulation",
+        "form": "user simulation"
+      }
+    ]
+  },
+  {
+    "term": "verbosity bias",
+    "meaning": "thiên lệch ưu tiên câu dài",
+    "pos": "noun phrase",
+    "context": "Xu hướng bộ chấm thích văn bản dài ngay cả khi chất lượng thực tế không hơn.",
+    "example": "Control response length when testing verbosity bias.",
+    "reference": "LLM-as-a-judge and model graders",
+    "category": "Thuật ngữ",
+    "definitionEn": "A tendency to favor longer text independently of its quality.",
+    "sources": [
+      {
+        "id": "openai-evaluation-best-practices",
+        "title": "Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "reference": "LLM-as-a-judge and model graders",
+        "form": "verbosity bias"
+      }
+    ]
+  },
+  {
+    "term": "voting",
+    "meaning": "bỏ phiếu giữa các lần chạy",
+    "pos": "noun",
+    "context": "Chạy lại cùng một nhiệm vụ để thu nhiều kết quả và tổng hợp.",
+    "example": "Voting revealed that two reviewers flagged the same discrepancy.",
+    "reference": "Workflow: Parallelization",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Selecting or combining results from repeated attempts at one task.",
+    "sources": [
+      {
+        "id": "building-effective-agents",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "reference": "Workflow: Parallelization",
+        "form": "voting"
+      }
+    ]
+  },
+  {
+    "term": "wall-clock seconds",
+    "meaning": "số giây thời gian thực",
+    "pos": "cụm danh từ",
+    "context": "Số giây trôi qua theo đồng hồ trong lúc agent thực thi một lượt.",
+    "example": "The evaluation reports wall-clock seconds for each invocation.",
+    "reference": "Evaluation criteria",
+    "category": "Từ vựng kỹ thuật",
+    "definitionEn": "Elapsed real time measured in seconds.",
+    "sources": [
+      {
+        "id": "google-adk-why-evaluate-agents",
+        "title": "Why evaluate agents",
+        "url": "https://adk.dev/evaluate/",
+        "reference": "Evaluation criteria",
+        "form": "wall-clock seconds"
+      }
+    ]
+  },
+  {
+    "term": "workflow",
+    "meaning": "quy trình công việc",
+    "pos": "noun",
+    "context": "Chuỗi bước cần thực hiện để đạt mục tiêu.",
+    "example": "The workflow ends after the analyst approves the draft.",
+    "reference": "What is an agent?",
+    "category": "Thuật ngữ",
+    "definitionEn": "A sequence of steps used to accomplish a goal.",
+    "sources": [
+      {
+        "id": "openai-practical-guide-agents",
+        "title": "A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "reference": "What is an agent?",
+        "form": "workflow"
+      }
+    ]
+  },
+  {
+    "term": "working directory",
+    "meaning": "thư mục làm việc",
+    "pos": "noun phrase",
+    "context": "Thư mục hiện tại đặt điểm dừng khám phá chỉ dẫn dự án.",
+    "example": "Change the working directory to reports before starting Codex.",
+    "reference": "How Codex discovers guidance",
+    "category": "Thuật ngữ",
+    "definitionEn": "The active directory used to resolve local context and instructions.",
+    "sources": [
+      {
+        "id": "openai-agents-md",
+        "title": "Custom instructions with AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "reference": "How Codex discovers guidance",
+        "form": "working directory"
+      }
+    ]
+  },
+  {
+    "term": "workspace scope",
+    "meaning": "phạm vi workspace",
+    "pos": "cụm danh từ",
+    "context": "Khu vực dự án mà Antigravity dùng để phát hiện và áp dụng quy tắc.",
+    "example": "The workspace scope includes the reporting repository.",
+    "reference": "Where rules are stored",
+    "category": "Thuật ngữ",
+    "definitionEn": "The set of project folders governed by a configuration.",
+    "sources": [
+      {
+        "id": "google-antigravity-rules",
+        "title": "Rules",
+        "url": "https://antigravity.google/docs/rules/",
+        "reference": "Where rules are stored",
+        "form": "workspace scope"
+      }
+    ]
+  },
+  {
+    "term": "worktree",
+    "meaning": "cây làm việc Git",
+    "pos": "noun",
+    "context": "Thư mục Git làm việc có thể dùng để chạy các thay đổi cô lập.",
+    "example": "The QA run started in a separate worktree.",
+    "reference": "Increasing application legibility",
+    "category": "Thuật ngữ",
+    "definitionEn": "A working directory linked to a Git repository.",
+    "sources": [
+      {
+        "id": "openai-harness-engineering",
+        "title": "Harness engineering: leveraging Codex in an agent-first world",
+        "url": "https://openai.com/index/harness-engineering/",
+        "reference": "Increasing application legibility",
+        "form": "worktree"
+      }
+    ]
+  },
+  {
+    "term": "YAML frontmatter",
+    "meaning": "khối metadata YAML đầu tệp",
+    "pos": "cụm danh từ",
+    "context": "Khối đầu tệp khai báo trigger và các tùy chọn của tệp quy tắc mô-đun.",
+    "example": "The YAML frontmatter sets the trigger for this rule.",
+    "reference": "YAML frontmatter and activation modes",
+    "category": "Thuật ngữ",
+    "definitionEn": "A YAML metadata block at the start of a document.",
+    "sources": [
+      {
+        "id": "google-antigravity-rules",
+        "title": "Rules",
+        "url": "https://antigravity.google/docs/rules/",
+        "reference": "YAML frontmatter and activation modes",
+        "form": "YAML frontmatter"
+      },
+      {
+        "id": "equipping-agents-for-the-real-world-with-agent-skills",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+        "reference": "The anatomy of a skill",
+        "form": "YAML frontmatter"
+      }
+    ]
+  },
+  {
+    "term": "ZDR",
+    "meaning": "không lưu giữ dữ liệu",
+    "pos": "acronym",
+    "context": "Zero Data Retention, tùy chọn giữ dữ liệu theo điều khoản và khả năng API áp dụng.",
+    "example": "The team verified that its chosen request path supports ZDR.",
+    "reference": "Performance considerations",
+    "category": "Viết tắt",
+    "definitionEn": "A data retention configuration for supported OpenAI API use cases.",
+    "sources": [
+      {
+        "id": "openai-unrolling-codex-agent-loop",
+        "title": "Unrolling the Codex agent loop",
+        "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+        "reference": "Performance considerations",
+        "form": "ZDR"
+      }
+    ]
+  },
+  {
+    "term": "zero-shot prompt",
+    "meaning": "prompt không kèm ví dụ",
+    "pos": "cụm danh từ",
+    "context": "Yêu cầu nhiệm vụ mà không đưa mẫu đầu vào và đầu ra.",
+    "example": "We used a zero-shot prompt as the first baseline.",
+    "reference": "Zero-shot vs few-shot prompts",
+    "category": "Thuật ngữ",
+    "definitionEn": "A request that contains no worked examples.",
+    "sources": [
+      {
+        "id": "google-prompt-design",
+        "title": "Prompt design strategies",
+        "url": "https://aistudio.google.com/docs/prompting-strategies",
+        "reference": "Zero-shot vs few-shot prompts",
+        "form": "zero-shot prompt"
+      }
+    ]
+  }
+]

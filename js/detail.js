@@ -948,7 +948,21 @@
        hoặc bạn tự đặt lúc dán) — không tự bịa ra tiêu đề từ 1 danh sách cố
        định như trước nữa, tránh tình trạng nhiều Block trùng tiêu đề. */
     w.$("#passage-title").textContent = meta.title || "";
-    w.$("#passage-src").textContent = meta.source || "";
+    var source = w.$("#passage-src");
+    source.textContent = meta.source || "";
+    if (/^https:\/\/[^\s]+$/i.test(meta.officialUrl || "")) {
+      w.$("#passage").after(source);
+      var sourceLink = document.createElement("a");
+      sourceLink.href = meta.officialUrl;
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer";
+      sourceLink.textContent = "Đọc toàn văn trên website chính thức ↗";
+      if (meta.source === meta.officialUrl) source.textContent = "";
+      else if (meta.source) source.appendChild(document.createTextNode(" · "));
+      source.appendChild(sourceLink);
+    } else {
+      contentBox.prepend(source);
+    }
     var badge = w.$("#passage-ai-badge");
     if (badge) {
       /* Ghi rõ ĐÚNG nhà cung cấp (OpenAI trả phí / Gemini free) thay vì
