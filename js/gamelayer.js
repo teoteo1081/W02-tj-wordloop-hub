@@ -41,12 +41,18 @@
     "body.only-game .dots,body.only-game [data-menu],body.only-game #mnav-courses,body.only-game .mobile-nav [data-m=main]," +
     "body.only-game #mi-admin,body.only-game #mi-ai-report,body.only-game #mi-cleanup,body.only-game #mi-edit,body.only-game #mi-export,body.only-game #mi-import,body.only-game #mi-print," +
     "body.only-game #mi-share-overview,body.only-game #mi-view-toggle,body.only-game #mi-players,body.only-game #mi-cloud,body.only-game #mi-switch," +
-    "body.only-game #btn-board,body.only-game .gl-empty{display:none!important}" +   /* TJ 2026-12-07: bỏ nút 🖤 Bảng trên cùng (mở bảng bằng nút trên thẻ Block); ẩn mục không có Block */
+    "body.only-game #btn-board,body.only-game .gl-empty{display:none!important}" +
+    /* TJ 2026-12-07: người chơi không cần số liệu học (bộ đếm từ, Cloud, Admin, chu kỳ Tony Buzan); thanh trên 1 hàng, nút dồn sang PHẢI */
+    "body.only-game #word-counter,body.only-game #mode-pill,body.only-game #role-badge,body.only-game .sidebar-foot{display:none!important}" +
+    " @media(min-width:861px){body.only-game{--topbar-h:52px}body.only-game .topbar{flex-wrap:nowrap;height:calc(var(--topbar-h) + env(safe-area-inset-top))}" +
+    "body.only-game .topbar-right{order:0;flex:0 1 auto;margin-left:auto;justify-content:flex-end;overflow:visible}body.only-game .topbar-right>*{flex:0 0 auto}}" +   /* TJ 2026-12-07: bỏ nút 🖤 Bảng trên cùng (mở bảng bằng nút trên thẻ Block); ẩn mục không có Block */
     " @media(max-width:860px){body.only-game .sidebar.open{z-index:960}body.only-game .drawer-backdrop{z-index:950}}";   /* điện thoại: ngăn kéo Notebook / Pages nổi TRÊN lớp game (z 900) */
     document.head.appendChild(st); })();
   document.addEventListener("dragstart", function (e) { if (document.body.classList.contains("only-game")) e.preventDefault(); }, true);   /* không kéo thả đổi chỗ Hub / Notebook */
   function applyOnly() {
-    var on = onlyOn(); document.body.classList.toggle("only-game", on);
+    var on = onlyOn(), was = document.body.classList.contains("only-game");
+    document.body.classList.toggle("only-game", on);
+    if (on !== was) refreshLb();   /* ô Ranking đổi sang xếp hạng người chơi game */
     if (on && !isOpen()) open();
   }
   function syncBtn() {

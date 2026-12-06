@@ -2578,3 +2578,5 @@ body.hub-rail .sidebar-hubs.unpinned + .resizer-hubs{display:none;}
 body.resizing{cursor:col-resize;user-select:none;-webkit-user-select:none;}
 body.resizing iframe{pointer-events:none;}
 .resizer{touch-action:none;}
+/* cột Hub dọc: dải Hub rời thanh trên -> đẩy cụm nút sang PHẢI (trước dồn hết sát logo bên trái) */
+body.hub-rail .topbar-right{margin-left:auto;}

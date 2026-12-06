@@ -1516,7 +1516,7 @@
         var a = agg[x.player_id] || (agg[x.player_id] = { p: x.game_players || {}, c: 0, wr: 0, g: 0 });
         a.c += x.correct || 0; a.wr += x.wrong || 0; a.g++;
       });
-      var rows = Object.keys(agg).map(function (k) { return agg[k]; }).sort(function (a, b) { return b.c - a.c || a.wr - b.wr; }).slice(0, 8);
+      var rows = Object.keys(agg).map(function (k) { return agg[k]; }).filter(function (a) { return a.c + a.wr > 0; }).sort(function (a, b) { return b.c - a.c || a.wr - b.wr; }).slice(0, 8);   /* không trả lời câu nào -> không xếp hạng (TJ 2026-12-07) */
       if (!rows.length) { body.innerHTML = '<div class="sb-lb-empty">Chưa có ván game nào.</div>'; return; }
       var medal = ["🥇", "🥈", "🥉"];
       body.innerHTML = '<div class="sb-lb-empty" style="padding:0 0 4px">Người chơi game · mọi thời gian</div>' + rows.map(function (a, i) {
@@ -1528,7 +1528,7 @@
     var box = w.$("#sidebar-lb-mini");
     var body = w.$("#sidebar-lb-mini-body");
     if (!box || !body) return;
-    if (document.body.classList.contains("board-mode")) return App.renderSidebarGameLb();
+    if (document.body.classList.contains("board-mode") || document.body.classList.contains("only-game")) return App.renderSidebarGameLb();   /* Chỉ Game (TJ 2026-12-07): Ranking = người chơi game mọi phòng, mọi thời gian */
     if (w.DB.mode !== "cloud" || !S.notebookId) { box.hidden = true; return; }
     var nb = S.notebooks.find(function (n) { return n.id === S.notebookId; });
     if (!nb) { box.hidden = true; return; }

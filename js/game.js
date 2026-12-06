@@ -6159,7 +6159,7 @@
         var a = agg[x.player_id] || (agg[x.player_id] = { p: x.game_players || {}, games: 0, wins: 0, c: 0, w: 0 });
         a.games++; if (x.rank === 1) a.wins++; a.c += x.correct; a.w += x.wrong;
       });
-      var rows = Object.keys(agg).map(function (k) { return Object.assign({ id: k }, agg[k]); }).sort(function (a, b) { return b.c - a.c || a.w - b.w; });
+      var rows = Object.keys(agg).map(function (k) { return Object.assign({ id: k }, agg[k]); }).filter(function (a) { return a.c + a.w > 0; }).sort(function (a, b) { return b.c - a.c || a.w - b.w; });   /* TJ 2026-12-07: vào phòng mà không trả lời câu nào -> không xếp hạng */
       $("#hi-body").innerHTML = rows.length ? '<table class="g-table"><thead><tr><th>#</th><th>' + T("h_player") + "</th><th>" + T("h_right") + "</th><th>" + T("h_wrong") + "</th><th>" + T("h_games") + "</th><th>🥇</th><th>" + T("h_acc") + "</th></tr></thead><tbody>" +
         rows.map(function (a, i) {
           return '<tr class="' + (G.me && a.id === G.me.id ? "me" : "") + '"><td>' + (i + 1) + "</td><td>" + avatar(a.p.avatar, "g-av-sm") + " " + label({ name: a.p.name, no: a.p.name_no }) + "</td><td><b class=\"g-ok\">" + a.c + '</b></td><td class="g-bad">' + a.w + "</td><td>" + a.games + "</td><td>" + a.wins + "</td><td>" + (a.c + a.w ? Math.round(a.c / (a.c + a.w) * 100) + "%" : "—") + "</td></tr>";
