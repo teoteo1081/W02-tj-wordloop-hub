@@ -949,9 +949,15 @@
        định như trước nữa, tránh tình trạng nhiều Block trùng tiêu đề. */
     w.$("#passage-title").textContent = meta.title || "";
     var source = w.$("#passage-src");
+    var fullReading = w.$("#full-reading");
+    var reading = meta.fullReading;
+    fullReading.hidden = !reading;
+    w.$("#full-reading-en").textContent = reading ? reading.original : "";
+    w.$("#full-reading-vi").textContent = reading ? reading.translation : "";
     source.textContent = meta.source || "";
     if (/^https:\/\/[^\s]+$/i.test(meta.officialUrl || "")) {
-      w.$("#passage").after(source);
+      if (reading) fullReading.before(source);
+      else w.$("#passage").after(source);
       var sourceLink = document.createElement("a");
       sourceLink.href = meta.officialUrl;
       sourceLink.target = "_blank";
@@ -995,7 +1001,8 @@
     /* Thống kê số từ bài đọc — để biết bài AI sinh có đủ dài không. */
     var wc = w.$("#passage-wordcount");
     if (wc) {
-      var nWords = built.plain.trim() ? built.plain.trim().split(/\s+/).length : 0;
+      var countText = reading ? reading.original : built.plain;
+      var nWords = countText.trim() ? countText.trim().split(/\s+/).length : 0;
       wc.textContent = nWords ? nWords + " từ" : "";
     }
 

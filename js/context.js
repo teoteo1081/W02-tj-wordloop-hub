@@ -170,6 +170,7 @@
         title: meta.title || null,
         source: meta.source || null,
         officialUrl: meta.officialUrl || null,
+        fullReading: meta.fullReading || null,
         ai: !!meta.ai,
         pasted: !!meta.pasted,
         claude: !!meta.claude,

@@ -18,3 +18,14 @@ Danh mục ngày 2026-12-06 có **23 bài** từ Anthropic/Claude (6), OpenAI/Co
 
 **Kiểm tra dữ liệu cloud.** Lần nạp và lần đọc lại độc lập khớp 743 dòng nội dung được quản lý, gồm 4 Section mới, 23 Page, 24 Batch, 164 Block và 528 Word. Hub TJ, Notebook có sẵn và Section Basic được tái sử dụng theo ID. Script nạp không cập nhật quyền truy cập hoặc dữ liệu của Notebook khác.
 Kiểm tra thêm qua luồng Wordloop và dữ liệu Supabase bằng hồ sơ TJ ở 1280px và 390px: mở một Page trong mỗi module, vào Original Reading bằng nút học, đối chiếu liên kết, mở Vocabulary và tra Master Glossary. Cả hai kích thước đều đạt.
+
+## Toàn văn và bản dịch trong Vocabulary
+
+Bản cập nhật đưa hai tài liệu [Compress agent context for performance](https://adk.dev/context/compaction/) và [Why evaluate agents](https://adk.dev/evaluate/) vào đúng Block **02 · Vocabulary** của từng Page. Mỗi tài liệu có toàn văn tiếng Anh trước, bản dịch tiếng Việt ở dưới. Các khối mã giữ nguyên trong hai bản. Đợt kiểm tra đối chiếu nội dung và thứ tự trên web nguồn với bản đã ghim. Hình được giữ dưới dạng chú thích và tham chiếu.
+
+- [Nguồn đã ghim của Context compression](https://github.com/google/adk-docs/blob/1fb25c4db054c7142e3bfa02ff0bf5d4183250b3/docs/context/compaction.md)
+- [Nguồn đã ghim của Why evaluate agents](https://github.com/google/adk-docs/blob/628ed49787f83414995efd1b68f927778bad673f/docs/evaluate/index.md)
+- [Giấy phép Apache 2.0 đi kèm](readings/LICENSE-ADK.txt)
+
+Các bộ 10 từ giữ nguyên. Với 21 bài chưa xác minh được giấy phép đăng toàn văn, phần xem trước giữ trích đoạn và liên kết nguồn. Quyền phát hành của hai văn bản ADK được xác minh theo kho tài liệu chính thức.
+Cả hai bản song ngữ đã được mở bằng luồng Vocabulary trên Supabase ở 1280px và 390px. Kiểm tra so khớp toàn bộ nội dung hiển thị với dữ liệu đã kiểm nguồn, thứ tự Anh–Việt, liên kết nguồn và phạm vi hiển thị theo Block.

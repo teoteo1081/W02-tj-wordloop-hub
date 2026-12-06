@@ -37,6 +37,7 @@ NOTE_TOPICS = {
 QUESTION_TYPES = ("Conceptual understanding", "Comparison", "Practical application", "Critical thinking")
 META_SEP = "\n<<<TJWL_META>>>\n"
 ANCHOR_SLUG = "building-effective-agents"
+FULL_READING_IDS = {"google-adk-context-compression", "google-adk-why-evaluate-agents"}
 TABLES = ("sections", "pages", "batches", "blocks", "words")
 ALLOWED_HOSTS = {
     "anthropic": {"anthropic.com", "www.anthropic.com", "code.claude.com", "platform.claude.com", "docs.anthropic.com", "docs.claude.com"},
@@ -98,15 +99,27 @@ def load_sources():
                 terms.add(key)
             if not terms:
                 raise ValueError(f"No vocabulary: {article['id']}")
+            if article["id"] in FULL_READING_IDS:
+                path = DATA / "readings" / (article["id"] + ".json")
+                if path.exists():
+                    reading = json.loads(path.read_text(encoding="utf-8-sig"))
+                    required(reading, "license", "licenseUrl", "sourceRevision", "original", "translation")
+                    if reading["license"] != "Apache-2.0" or not article["url"].startswith("https://adk.dev/"):
+                        raise ValueError(f"Full reading license must match the Google ADK source: {path}")
+                    if reading["original"] == reading["translation"]:
+                        raise ValueError(f"Original and translation must be distinct: {path}")
+                    article["fullReading"] = reading
             article.update(provider=provider, sort=provider_index * 1000 + position)
             sources.append(article)
     return sorted(sources, key=lambda a: (a["module"], a["sort"]))
 
 
-def passage(body, title, article=None):
+def passage(body, title, article=None, reading=None):
     meta = {"title": title}
     if article:
         meta.update(source=article["url"], officialUrl=article["url"])
+    if reading:
+        meta["fullReading"] = {key: reading[key] for key in ("original", "translation")}
     return body + META_SEP + json.dumps(meta, ensure_ascii=False)
 
 
@@ -199,7 +212,7 @@ def compile_rows(sources, entries):
             rows["blocks"].append({
                 "id": bid, "batch_id": batch_id, "name": f"{index:02d} · {heading}", "sort": index,
                 "global_index": a["module"] * 100000 + a["sort"] * 10 + index,
-                "context_passage": passage(body, title, official),
+                "context_passage": passage(body, title, official, a.get("fullReading") if index == 2 else None),
             })
             if index == 2:
                 add_words(rows["words"], bid, a["vocabulary"])
@@ -242,7 +255,11 @@ def write_artifacts(sources, entries):
             "excerptHeading", "difficulty", "topics", "provider")
     write_json(DATA / "source-manifest.json", [
         {**{k: a.get(k) for k in keys}, "pageId": stable_id("page", a["id"]),
-         "readingPolicy": "short verbatim excerpt; full reading at official URL"} for a in sources
+         "readingPolicy": (
+             "short excerpt in Original Reading; licensed English full text followed by Vietnamese translation in Vocabulary"
+             if "fullReading" in a else "short verbatim excerpt; full reading at official URL"),
+         **({"fullReading": {key: a["fullReading"][key] for key in ("license", "licenseUrl", "sourceRevision")}}
+            if "fullReading" in a else {})} for a in sources
     ])
     write_json(DATA / "master-glossary.json", entries)
 
@@ -291,7 +308,10 @@ class Cloud:
         master_batch = stable_id("master-glossary")
         master_blocks = {b["id"] for b in rows["blocks"] if b["batch_id"] == master_batch}
         allowed_updates = {
-            "blocks": master_blocks,
+            "blocks": master_blocks | {
+                b["id"] for b in rows["blocks"] if b["name"] == "02 · Vocabulary"
+                and "fullReading" in json.loads(b["context_passage"].split(META_SEP, 1)[1])
+            },
             "words": {w["id"] for w in rows["words"] if w["block_id"] in master_blocks},
         }
         prior_rows = {table: {r["id"]: r for r in table_rows}
@@ -322,14 +342,14 @@ class Cloud:
             if merge:
                 found = self.find(table, chunk)
                 if any(found.get(row["id"]) != prior_rows[table][row["id"]] for row in chunk):
-                    raise RuntimeError(f"Glossary changed during install: {table}")
+                    raise RuntimeError(f"Managed content changed during install: {table}")
             self.request(table, {"on_conflict": "id"}, chunk, merge=merge)
             found = self.find(table, chunk)
             if any(found.get(row["id"]) != row for row in chunk):
                 raise RuntimeError(f"Readback incomplete for {table}")
         print(f"Cloud verified {sum(map(len, rows.values()))} managed rows; "
               f"inserted {sum(len(chunk) for _, chunk, merge in writes if not merge)}; "
-              f"updated {sum(len(chunk) for _, chunk, merge in writes if merge)} glossary rows.")
+              f"updated {sum(len(chunk) for _, chunk, merge in writes if merge)} managed content rows.")
 
 
 def main():
@@ -337,7 +357,7 @@ def main():
     parser.add_argument("--write-artifacts", action="store_true")
     parser.add_argument("--fixture", type=Path, help="Write compiled native rows for local QA.")
     parser.add_argument("--previous-fixture", type=Path,
-                        help="Allow managed Glossary updates only where cloud still matches this pre-edit fixture.")
+                        help="Allow Glossary and licensed Reading updates only where cloud matches this pre-edit fixture.")
     cloud = parser.add_mutually_exclusive_group()
     cloud.add_argument("--install", action="store_true")
     cloud.add_argument("--verify-cloud", action="store_true")
