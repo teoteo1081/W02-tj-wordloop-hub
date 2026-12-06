@@ -1107,5 +1107,216 @@
         "definitionEn": "A set of grading criteria and descriptions of performance levels."
       }
     ]
+  },
+  {
+    "id": "harness-design-long-running-apps",
+    "module": 4,
+    "title": "Harness design for long-running application development",
+    "titleVi": "Thiết kế harness cho quá trình phát triển ứng dụng kéo dài",
+    "publisher": "Anthropic",
+    "author": "Prithvi Rajasekaran",
+    "date": "2026-03-24",
+    "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+    "verified": "2026-12-06",
+    "difficulty": "Nâng cao",
+    "topics": [
+      "Harness engineering",
+      "Planner–generator–evaluator",
+      "Sprint contract",
+      "Acceptance criteria",
+      "Feedback loops",
+      "Verification",
+      "Context reset",
+      "Context compaction"
+    ],
+    "excerptHeading": "Why naive implementations fall short",
+    "excerpt": "This solves the core issue, but adds orchestration complexity, token overhead, and latency to each harness run.",
+    "notes": {
+      "problem": "Các agent làm việc lâu có thể mất mạch hoặc kết thúc sớm. Khi được hỏi tự chấm, agent có xu hướng dễ dãi với sản phẩm của mình, đặc biệt ở mặt chất lượng khó đo như thiết kế giao diện.",
+      "why": "Một màn hình trông hoàn thiện vẫn có thể che chức năng chưa hoạt động. Khi đầu ra đi qua nhiều phiên và bước triển khai, sai sót ở một phần có thể lan sang phần tiếp theo.",
+      "mechanism": "Tác giả tách vai trò lập đặc tả, triển khai và đánh giá. Trong cấu hình theo sprint, hai vai trò sau thống nhất hành vi có thể kiểm tra trước khi viết mã. Evaluator thao tác trên ứng dụng đang chạy, kiểm đầu ra theo ngưỡng từng tiêu chí và đưa lỗi có thể tái hiện về cho generator. Tác giả cũng thử bỏ từng thành phần khi đổi mô hình để xem thành phần nào thực sự giữ chất lượng.",
+      "tradeoffs": "Bản bàn giao rõ giúp đặt lại ngữ cảnh nhưng tăng chi phí điều phối. Mỗi vòng đánh giá qua trình duyệt cần thêm thời gian, token và công hiệu chỉnh. Với mô hình có thể xử lý nhiều hơn trong một phiên, một phần việc theo sprint có thể bỏ được. Đây là kết quả từ các thử nghiệm cụ thể của tác giả.",
+      "apply": "Áp dụng thử khi một lỗi đầu cuối có chi phí cao hoặc generator thường tự cho qua điểm yếu. Chốt đầu ra cần đạt, thu bằng chứng trực tiếp và so kết quả khi giữ hoặc bỏ từng bước kiểm tra.",
+      "avoid": "Với thao tác nhỏ và kết quả kiểm bằng quy tắc xác định, ưu tiên phép kiểm trực tiếp. Chỉ dùng điểm thẩm mỹ để ra quyết định khi tiêu chí và ví dụ hiệu chuẩn phù hợp đối tượng sử dụng."
+    },
+    "practice": "TJ dùng mẫu này để làm mới dashboard KPI với Claude Code. Planner viết đầu ra mong muốn và xác định bảng số liệu chuẩn. Generator đề xuất thỏa thuận cho sprint đầu, gồm ba thao tác như đổi kỳ, đổi đơn vị và xuất CSV. Evaluator dùng dữ liệu giả lập để thao tác trên dashboard, so giá trị với bảng chuẩn và ghi lỗi kèm đường dẫn tái hiện. TJ tự phê duyệt thay đổi định nghĩa KPI hoặc việc đưa dữ liệu thật vào môi trường kiểm thử.",
+    "questions": [
+      {
+        "en": "What problem does a separate evaluator address?",
+        "vi": "Evaluator riêng giải quyết vấn đề gì?",
+        "answerEn": "Generators tend to grade their own outputs leniently. A separately tuned evaluator can test observed behavior and return specific feedback.",
+        "answerVi": "Generator có xu hướng chấm dễ cho chính sản phẩm của mình. Evaluator được hiệu chỉnh riêng có thể kiểm hành vi quan sát được và trả phản hồi cụ thể."
+      },
+      {
+        "en": "How does a context reset differ from compaction?",
+        "vi": "Đặt lại ngữ cảnh khác nén ngữ cảnh thế nào?",
+        "answerEn": "A reset opens a clean context and depends on a handoff to restore state. Compaction condenses the current conversation so it can continue.",
+        "answerVi": "Reset mở ngữ cảnh mới và dựa vào bàn giao để khôi phục trạng thái. Compaction rút gọn cuộc hội thoại hiện tại để tiếp tục."
+      },
+      {
+        "en": "What should a sprint contract for a new report filter contain?",
+        "vi": "Một sprint contract cho bộ lọc báo cáo mới cần những gì?",
+        "answerEn": "Specify the visible filter behavior, an input dataset, expected totals, and the evidence the evaluator should collect.",
+        "answerVi": "Nêu hành vi bộ lọc cần thấy, tập dữ liệu đầu vào, tổng số kỳ vọng và bằng chứng evaluator cần thu."
+      },
+      {
+        "en": "How would you decide whether to keep an evaluator after upgrading to a stronger model?",
+        "vi": "Sau khi đổi sang mô hình mạnh hơn, bạn quyết định có giữ evaluator thế nào?",
+        "answerEn": "Compare runs with and without the evaluator on representative cases. Measure missed defects, time, and cost before deciding.",
+        "answerVi": "So sánh lượt có và thiếu evaluator trên ca đại diện. Đo lỗi lọt, thời gian và chi phí trước khi quyết định."
+      }
+    ],
+    "vocabulary": [
+      {
+        "term": "context anxiety",
+        "meaning": "lo gần hết cửa sổ ngữ cảnh",
+        "pos": "noun phrase",
+        "context": "Tên tác giả dùng cho xu hướng vội kết thúc khi mô hình cho rằng sắp hết ngữ cảnh.",
+        "example": "The reviewer detected context anxiety when the agent tried to close two unfinished checks.",
+        "reference": "Why naive implementations fall short",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "A tendency to wrap up prematurely when a model believes its context limit is near."
+      },
+      {
+        "term": "context reset",
+        "meaning": "đặt lại ngữ cảnh",
+        "pos": "noun phrase",
+        "context": "Mở context mới và truyền trạng thái qua bản bàn giao có cấu trúc.",
+        "example": "A context reset let the next agent resume from the verified checkpoint.",
+        "reference": "Why naive implementations fall short",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "Starting a fresh agent context and restoring needed state through a handoff."
+      },
+      {
+        "term": "structured handoff",
+        "meaning": "bàn giao có cấu trúc",
+        "pos": "noun phrase",
+        "context": "Bản bàn giao có trường rõ ràng cho trạng thái, kết quả và bước kế tiếp.",
+        "example": "The structured handoff identifies the report version and the unresolved variance.",
+        "reference": "Why naive implementations fall short",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "A state transfer organized around what was done, what remains, and where to resume."
+      },
+      {
+        "term": "self-evaluation",
+        "meaning": "tự đánh giá",
+        "pos": "noun",
+        "context": "Agent chấm chính đầu ra của mình, điều có thể khiến nó bỏ qua lỗi đã thấy.",
+        "example": "Self-evaluation flagged the issue but rated it too generously.",
+        "reference": "Why naive implementations fall short",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "Assessment of an output by the same agent that produced it."
+      },
+      {
+        "term": "orchestration complexity",
+        "meaning": "độ phức tạp điều phối",
+        "pos": "noun phrase",
+        "context": "Chi phí phối hợp khi thêm vai trò, chu kỳ xử lý hoặc chuyển giao trạng thái.",
+        "example": "Extra handoffs increased orchestration complexity without improving the calculation.",
+        "reference": "Why naive implementations fall short",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "Coordination difficulty introduced by extra agents, steps, or state transfers."
+      },
+      {
+        "term": "grading criterion",
+        "meaning": "tiêu chí chấm",
+        "pos": "noun phrase",
+        "context": "Điều kiện mô tả một mặt chất lượng để người hoặc agent chấm có nhất quán hơn.",
+        "example": "Our grading criterion rewards a dashboard that shows the period and source clearly.",
+        "reference": "Frontend design: making subjective quality gradable",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "A defined dimension or rule used to assess output quality."
+      },
+      {
+        "term": "score drift",
+        "meaning": "độ lệch điểm theo thời gian hoặc vòng chấm",
+        "pos": "noun phrase",
+        "context": "Bộ chấm có thể đổi chuẩn chấm qua các vòng dù tiêu chí vẫn giữ nguyên.",
+        "example": "Anchor examples reduced score drift between reviewers.",
+        "reference": "Frontend design: making subjective quality gradable",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "Unintended movement in scoring standards across evaluations."
+      },
+      {
+        "term": "wall-clock time",
+        "meaning": "thời gian thực đã trôi qua",
+        "pos": "noun phrase",
+        "context": "Tổng thời gian chờ tính theo đồng hồ, kể cả lúc công cụ đang chạy.",
+        "example": "Browser-based tests doubled wall-clock time in one evaluation batch.",
+        "reference": "Frontend design: making subjective quality gradable",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "Elapsed real time from start to completion, including waiting."
+      },
+      {
+        "term": "planner",
+        "meaning": "agent lập kế hoạch",
+        "pos": "noun",
+        "context": "Vai trò phát triển prompt ngắn thành đặc tả đủ dùng để định hướng triển khai.",
+        "example": "The planner turned a one-line dashboard request into measurable deliverables.",
+        "reference": "The architecture",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "An agent role that expands a request into a specification and plan."
+      },
+      {
+        "term": "generator",
+        "meaning": "agent tạo đầu ra",
+        "pos": "noun",
+        "context": "Vai trò xây dựng tính năng dựa trên đặc tả và phản hồi từ bên chấm.",
+        "example": "The generator corrected the date filter after reviewing the evaluator's evidence.",
+        "reference": "The architecture",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "An agent role that builds or revises the work product."
+      },
+      {
+        "term": "evaluator",
+        "meaning": "agent đánh giá",
+        "pos": "noun",
+        "context": "Vai trò kiểm ứng dụng đang chạy và chấm theo tiêu chí đã thống nhất.",
+        "example": "The evaluator checked the totals after the export actually completed.",
+        "reference": "The architecture",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "An agent role that tests and judges work against agreed criteria."
+      },
+      {
+        "term": "hard threshold",
+        "meaning": "ngưỡng đạt bắt buộc",
+        "pos": "noun phrase",
+        "context": "Tiêu chí dưới ngưỡng có thể làm cả sprint trượt dù các điểm khác cao.",
+        "example": "A hard threshold of zero mismatched totals applied to the release check.",
+        "reference": "The architecture",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "A cutoff that must be met for the evaluated work to pass."
+      },
+      {
+        "term": "sprint contract",
+        "meaning": "thỏa thuận nghiệm thu cho một sprint",
+        "pos": "noun phrase",
+        "context": "Trong thử nghiệm của bài, generator và evaluator thống nhất hành vi cần đạt và cách chứng minh trước khi viết mã.",
+        "example": "The sprint contract defines what a user should see after clearing filters.",
+        "reference": "The architecture",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "A pre-implementation agreement on a sprint's deliverables and verification criteria."
+      },
+      {
+        "term": "load-bearing",
+        "meaning": "thiết yếu để giữ chất lượng",
+        "pos": "adjective",
+        "context": "Chỉ thành phần mà việc bỏ nó làm giảm khả năng đạt yêu cầu.",
+        "example": "The external QA check proved load-bearing for the most complex scenario.",
+        "reference": "Iterating on the harness",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "Essential to maintaining an outcome when other parts of a system stay fixed."
+      },
+      {
+        "term": "overhead",
+        "meaning": "chi phí vận hành bổ sung",
+        "pos": "noun",
+        "context": "Thêm thời gian, token hoặc lượt kiểm tra khi năng lực sẵn có của mô hình đã đủ.",
+        "example": "A full evaluator pass added overhead to a two-line fix.",
+        "reference": "Removing the sprint construct",
+        "category": "Thuật ngữ kỹ thuật",
+        "definitionEn": "Additional cost imposed by supporting processes or controls."
+      }
+    ]
   }
 ]

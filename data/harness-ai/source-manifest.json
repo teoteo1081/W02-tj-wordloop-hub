@@ -363,6 +363,32 @@
     "readingPolicy": "short verbatim excerpt; full reading at official URL"
   },
   {
+    "id": "harness-design-long-running-apps",
+    "module": 4,
+    "title": "Harness design for long-running application development",
+    "titleVi": "Thiết kế harness cho quá trình phát triển ứng dụng kéo dài",
+    "publisher": "Anthropic",
+    "author": "Prithvi Rajasekaran",
+    "date": "2026-03-24",
+    "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+    "verified": "2026-12-06",
+    "excerptHeading": "Why naive implementations fall short",
+    "difficulty": "Nâng cao",
+    "topics": [
+      "Harness engineering",
+      "Planner–generator–evaluator",
+      "Sprint contract",
+      "Acceptance criteria",
+      "Feedback loops",
+      "Verification",
+      "Context reset",
+      "Context compaction"
+    ],
+    "provider": "anthropic",
+    "pageId": "e3472348-5f7f-5729-b2a6-4f625eaaa1e5",
+    "readingPolicy": "short verbatim excerpt; full reading at official URL"
+  },
+  {
     "id": "openai-long-horizon-codex",
     "module": 4,
     "title": "Run long horizon tasks with Codex",
@@ -438,6 +464,32 @@
     ],
     "provider": "openai",
     "pageId": "8a314ed7-4d4f-5058-88e9-b3242f1f3798",
+    "readingPolicy": "short verbatim excerpt; full reading at official URL"
+  },
+  {
+    "id": "openai-codex-as-a-platform",
+    "module": 4,
+    "title": "Codex as a platform: build on the open agent harness",
+    "titleVi": "Codex như một nền tảng: xây dựng trên harness tác nhân mã nguồn mở",
+    "publisher": "OpenAI Developers",
+    "author": "Nicolas Bonamy, Derrick Choi",
+    "date": "2026-08-19",
+    "url": "https://developers.openai.com/blog/codex-as-a-platform",
+    "verified": "2026-12-06",
+    "excerptHeading": "The reusable part is the agent loop",
+    "difficulty": "Nâng cao",
+    "topics": [
+      "Harness engineering",
+      "Codex CLI",
+      "Codex SDK",
+      "App Server",
+      "MCP",
+      "Human-in-the-loop",
+      "Memory and state management",
+      "Sandbox and permissions"
+    ],
+    "provider": "openai",
+    "pageId": "ea3608c1-7d22-5090-a6bb-4300eec4e005",
     "readingPolicy": "short verbatim excerpt; full reading at official URL"
   },
   {

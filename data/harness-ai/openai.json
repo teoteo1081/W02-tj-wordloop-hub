@@ -1459,5 +1459,206 @@
         "definitionEn": "Compressing conversation state to free capacity for later model calls."
       }
     ]
+  },
+  {
+    "id": "openai-codex-as-a-platform",
+    "module": 4,
+    "title": "Codex as a platform: build on the open agent harness",
+    "titleVi": "Codex như một nền tảng: xây dựng trên harness tác nhân mã nguồn mở",
+    "publisher": "OpenAI Developers",
+    "author": "Nicolas Bonamy, Derrick Choi",
+    "date": "2026-08-19",
+    "url": "https://developers.openai.com/blog/codex-as-a-platform",
+    "verified": "2026-12-06",
+    "difficulty": "Nâng cao",
+    "topics": [
+      "Harness engineering",
+      "Codex CLI",
+      "Codex SDK",
+      "App Server",
+      "MCP",
+      "Human-in-the-loop",
+      "Memory and state management",
+      "Sandbox and permissions"
+    ],
+    "excerptHeading": "The reusable part is the agent loop",
+    "excerpt": "That surrounding execution system is the harness.",
+    "notes": {
+      "problem": "Nhóm sản phẩm muốn đưa agent vào giao diện nghiệp vụ đang dùng và cần xác định phần việc nào do ứng dụng giữ, phần nào giao cho harness.",
+      "why": "Bài viết giải thích cách dùng lại vòng lặp thực thi trong khi vẫn giữ dữ liệu, quy tắc và quyết định phê duyệt ở nơi người dùng đang làm việc.",
+      "mechanism": "Nguồn phân biệt codex exec cho tác vụ hữu hạn, SDK cho gọi bằng mã và app-server cho vòng đời tương tác. Trong ví dụ Relay, ứng dụng cung cấp ngữ cảnh và công cụ MCP, còn harness quản lý lượt, trạng thái hội thoại và sự kiện.",
+      "tradeoffs": "Diễn giải cho TJ: tích hợp sâu cho phép người dùng theo dõi, ngắt hoặc phê duyệt theo hồ sơ đang mở. Đổi lại, ứng dụng phải xử lý nhiều trạng thái và kiểm tra quyền thật tại nơi ghi.",
+      "apply": "Diễn giải cho TJ: dùng app-server khi bộ phận phân tích cần làm việc qua nhiều lượt ngay trong bảng theo dõi, với phê duyệt cho thay đổi ảnh hưởng nghiệp vụ.",
+      "avoid": "Diễn giải cho TJ: nếu chỉ cần kiểm một tệp theo lịch rồi trả kết quả có cấu trúc, ưu tiên thử cách chạy không tương tác trước khi xây giao diện và quản lý luồng sự kiện."
+    },
+    "practice": "Phác thảo bảng theo dõi sai lệch KPI với hồ sơ mẫu. Chọn một dòng và gọi hành động So sánh nguyên nhân, bố trí công cụ chỉ đọc, màn hình giải thích và quyết định của TJ trước khi sửa bản ghi. Mô tả giao diện phản hồi khi chấp thuận, từ chối hoặc nguồn thay đổi giữa lúc xem và lúc duyệt.",
+    "questions": [
+      {
+        "en": "What does the reusable harness handle in the Relay example?",
+        "vi": "Harness dùng lại xử lý phần nào trong ví dụ Relay?",
+        "answerEn": "It manages the agent loop, conversation state, streamed activity and interaction with tools while the application owns its business records and controls.",
+        "answerVi": "Nó quản lý vòng lặp tác nhân, trạng thái hội thoại, luồng hoạt động và tương tác công cụ. Ứng dụng giữ bản ghi nghiệp vụ và cơ chế kiểm soát."
+      },
+      {
+        "en": "When would you choose codex exec, the SDK, or app-server?",
+        "vi": "Khi nào bạn chọn codex exec, SDK hay app-server?",
+        "answerEn": "Use exec for bounded jobs, the SDK for routine programmatic control, and app-server when a product needs interactive threads, events and approval handling.",
+        "answerVi": "Dùng exec cho tác vụ hữu hạn, SDK cho điều khiển thường gặp bằng mã và app-server khi sản phẩm cần luồng làm việc tương tác, sự kiện và xử lý phê duyệt."
+      },
+      {
+        "en": "How would you apply Relay’s design to a KPI exception queue?",
+        "vi": "Bạn áp dụng thiết kế Relay vào hàng đợi ngoại lệ KPI ra sao?",
+        "answerEn": "Pass the selected KPI record and read-only data tools to the agent, show its proposal in the queue, and let the owner approve before writing.",
+        "answerVi": "Đưa bản ghi KPI được chọn và công cụ chỉ đọc cho agent, hiện đề xuất trong hàng đợi và để người sở hữu duyệt trước khi ghi."
+      },
+      {
+        "en": "What should the application do if the record changes before the user approves?",
+        "vi": "Ứng dụng nên làm gì nếu bản ghi thay đổi trước khi người dùng phê duyệt?",
+        "answerEn": "Recheck the current record, invalidate a stale proposal, and request approval for the updated action if it is still warranted.",
+        "answerVi": "Kiểm tra lại bản ghi hiện tại, vô hiệu đề xuất đã lỗi thời và xin duyệt thao tác cập nhật nếu vẫn cần."
+      }
+    ],
+    "vocabulary": [
+      {
+        "term": "integration surface",
+        "meaning": "bề mặt tích hợp",
+        "pos": "noun phrase",
+        "context": "Các điểm giao tiếp mà sản phẩm dùng để kết nối với harness.",
+        "example": "The team documented the integration surface before choosing a client.",
+        "reference": "An open harness developers can inspect and adapt",
+        "category": "Thuật ngữ",
+        "definitionEn": "The points through which a product connects to a reusable agent runtime."
+      },
+      {
+        "term": "operational boundary",
+        "meaning": "ranh giới vận hành",
+        "pos": "noun phrase",
+        "context": "Giới hạn nơi agent chạy, dữ liệu được dùng và hành động được phép.",
+        "example": "Write access stays inside the workflow’s operational boundary.",
+        "reference": "An open harness developers can inspect and adapt",
+        "category": "Thuật ngữ",
+        "definitionEn": "The limits on agent execution, access, and permitted actions."
+      },
+      {
+        "term": "application-owned MCP service",
+        "meaning": "dịch vụ MCP do ứng dụng quản lý",
+        "pos": "noun phrase",
+        "context": "Dịch vụ do ứng dụng kiểm soát để cung cấp dữ liệu hay thao tác nghiệp vụ qua MCP.",
+        "example": "An application-owned MCP service returns the selected KPI record.",
+        "reference": "An open harness developers can inspect and adapt",
+        "category": "Thuật ngữ",
+        "definitionEn": "An application-managed MCP service exposing selected business data or actions."
+      },
+      {
+        "term": "host application",
+        "meaning": "ứng dụng chủ",
+        "pos": "noun phrase",
+        "context": "Sản phẩm nhận ngữ cảnh người dùng và nhúng khả năng của agent vào quy trình hiện có.",
+        "example": "The host application chooses which records the agent can read.",
+        "reference": "An open harness developers can inspect and adapt",
+        "category": "Thuật ngữ",
+        "definitionEn": "The product that embeds an agent and supplies its business context."
+      },
+      {
+        "term": "client protocol",
+        "meaning": "giao thức phía ứng dụng khách",
+        "pos": "noun phrase",
+        "context": "Giao ước để ứng dụng mở thread, bắt đầu lượt, nhận sự kiện và xử lý yêu cầu phê duyệt.",
+        "example": "The client protocol lets the queue display live agent progress.",
+        "reference": "The reusable part is the agent loop",
+        "category": "Thuật ngữ",
+        "definitionEn": "The message contract used by a client to operate an agent runtime."
+      },
+      {
+        "term": "approval request",
+        "meaning": "yêu cầu phê duyệt",
+        "pos": "noun phrase",
+        "context": "Yêu cầu để người có quyền quyết định trước thao tác được kiểm soát.",
+        "example": "The approval request shows the proposed change and record version.",
+        "reference": "The reusable part is the agent loop",
+        "category": "Kết hợp từ",
+        "definitionEn": "A request for an authorized person to confirm a controlled action."
+      },
+      {
+        "term": "bounded agent workflow",
+        "meaning": "quy trình tác nhân có phạm vi hữu hạn",
+        "pos": "noun phrase",
+        "context": "Tác vụ được giới hạn đầu vào và mục tiêu, phù hợp với chạy không tương tác.",
+        "example": "A bounded agent workflow checks one monthly export.",
+        "reference": "Choose the right integration layer",
+        "category": "Thuật ngữ",
+        "definitionEn": "An agent workflow with a clearly limited scope and outcome."
+      },
+      {
+        "term": "structured output",
+        "meaning": "đầu ra có cấu trúc",
+        "pos": "noun phrase",
+        "context": "Kết quả theo định dạng để chương trình đọc và sử dụng tiếp.",
+        "example": "Structured output lets the job store each error category separately.",
+        "reference": "Choose the right integration layer",
+        "category": "Thuật ngữ",
+        "definitionEn": "A result formatted so another program can parse and use it."
+      },
+      {
+        "term": "programmatic interface",
+        "meaning": "giao diện gọi bằng mã",
+        "pos": "noun phrase",
+        "context": "Bề mặt cho chương trình bắt đầu, tiếp tục hoặc theo dõi tác vụ Codex.",
+        "example": "A programmatic interface lets the reporting service start an analysis.",
+        "reference": "Choose the right integration layer",
+        "category": "Thuật ngữ",
+        "definitionEn": "A way for software code to invoke and control an operation."
+      },
+      {
+        "term": "stream events",
+        "meaning": "truyền sự kiện theo luồng",
+        "pos": "verb phrase",
+        "context": "Gửi sự kiện khi xuất hiện để ứng dụng hiển thị tiến độ và trạng thái.",
+        "example": "Stream events so the analyst can see when the comparison is ready.",
+        "reference": "Choose the right integration layer",
+        "category": "Kết hợp từ",
+        "definitionEn": "To deliver events incrementally as they occur."
+      },
+      {
+        "term": "sandboxed execution",
+        "meaning": "thực thi trong môi trường cách ly",
+        "pos": "noun phrase",
+        "context": "Việc chạy agent với giới hạn truy cập và thao tác được định cấu hình.",
+        "example": "Sandboxed execution limits the files visible to the analysis run.",
+        "reference": "Build software around the workflow",
+        "category": "Thuật ngữ",
+        "definitionEn": "Running work in a restricted execution environment."
+      },
+      {
+        "term": "seeded data",
+        "meaning": "dữ liệu mẫu nạp sẵn",
+        "pos": "noun phrase",
+        "context": "Dữ liệu chuẩn bị trước để mô phỏng quy trình có thể lặp lại.",
+        "example": "Seeded data lets the team test an approval without editing production records.",
+        "reference": "Example: Relay",
+        "category": "Thuật ngữ",
+        "definitionEn": "Data initialized in advance for a demonstration or test."
+      },
+      {
+        "term": "consequential write",
+        "meaning": "thao tác ghi có hệ quả",
+        "pos": "noun phrase",
+        "context": "Thay đổi bản ghi chính thức có ảnh hưởng nghiệp vụ và cần quyết định có thẩm quyền.",
+        "example": "Updating the source KPI definition is a consequential write.",
+        "reference": "Example: Relay",
+        "category": "Kết hợp từ",
+        "definitionEn": "A write that changes authoritative business data or has other significant effects."
+      },
+      {
+        "term": "carry work across turns",
+        "meaning": "tiếp tục công việc qua nhiều lượt",
+        "pos": "verb phrase",
+        "context": "Duy trì đủ trạng thái để tiến trình tiếp tục khi bắt đầu lượt sau.",
+        "example": "The harness can carry work across turns while the analyst checks a figure.",
+        "reference": "The reusable part is the agent loop",
+        "category": "Kết hợp từ",
+        "definitionEn": "To maintain enough progress and state to continue across conversation turns."
+      }
+    ]
   }
 ]

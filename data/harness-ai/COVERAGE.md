@@ -1,6 +1,6 @@
 # Coverage · Harness AI
 
-Danh mục ngày 2026-12-06 có **23 bài** từ Anthropic/Claude (6), OpenAI/Codex (8) và Google Antigravity/Gemini/ADK (9). Mỗi bài có sáu Block, bốn câu hỏi phỏng vấn có gợi ý Anh–Việt và bộ từ chọn theo ngữ cảnh kỹ thuật. Tổng cộng **281 mục từ theo bài**, **247 mục Master Glossary** sau khi gộp biến thể và **92 câu hỏi**.
+Đợt đầu ngày 2026-12-06 có **23 bài** từ Anthropic/Claude (6), OpenAI/Codex (8) và Google Antigravity/Gemini/ADK (9). Mỗi bài có sáu Block, bốn câu hỏi phỏng vấn có gợi ý Anh–Việt và bộ từ chọn theo ngữ cảnh kỹ thuật. Tổng cộng **281 mục từ theo bài**, **247 mục Master Glossary** sau khi gộp biến thể và **92 câu hỏi**.
 
 | Module | Bài đại diện | Nội dung đã học |
 | --- | --- | --- |
@@ -34,3 +34,10 @@ Cả hai bản song ngữ đã được mở bằng luồng Vocabulary trên Sup
 
 Mỗi Page hiện có một Block Full chứa toàn bộ từ và bài đọc gốc, cùng các Block Vocabulary tối đa 10 từ. TJ có thể tự tạo Reading cho các nhóm từ lúc học. Master Glossary trong app chỉ gồm các Block có từ vựng. Source manifest, ghi chú, ứng dụng, câu hỏi và bảng phân biệt thuật ngữ được giữ trong repository để tra cứu.
 Đối chiếu cây Supabase sau khi nạp: 23 Page, 23 Block Full, 46 Block nhóm từ, 25 Block Master Glossary và 809 dòng Word. Cả 94 Block đều có từ vựng.
+
+## Bổ sung bài trọng tâm của Anthropic và OpenAI
+
+Danh mục cập nhật có 25 bài, gồm 7 Anthropic, 9 OpenAI và 9 Google. Tổng cộng 310 mục từ theo bài và 275 mục Master Glossary. Hai bài mới dùng cấu trúc Full, Block 1 và Block 2 của Wordloop, với trích đoạn nguyên văn và liên kết tới toàn văn.
+
+- Anthropic phân tích kiến trúc planner–generator–evaluator, reset context, hợp đồng từng sprint và chi phí kiểm thử lại. [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps)
+- OpenAI phân tích các cách đưa Codex vào quy trình nghiệp vụ, từ CLI/SDK đến App Server, với công cụ và phê duyệt do ứng dụng quản lý. [Codex as a platform](https://developers.openai.com/blog/codex-as-a-platform)

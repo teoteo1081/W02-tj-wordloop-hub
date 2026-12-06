@@ -254,6 +254,44 @@
     ]
   },
   {
+    "term": "application-owned MCP service",
+    "meaning": "dịch vụ MCP do ứng dụng quản lý",
+    "pos": "noun phrase",
+    "context": "Dịch vụ do ứng dụng kiểm soát để cung cấp dữ liệu hay thao tác nghiệp vụ qua MCP.",
+    "example": "An application-owned MCP service returns the selected KPI record.",
+    "reference": "An open harness developers can inspect and adapt",
+    "category": "Thuật ngữ",
+    "definitionEn": "An application-managed MCP service exposing selected business data or actions.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "An open harness developers can inspect and adapt",
+        "form": "application-owned MCP service"
+      }
+    ]
+  },
+  {
+    "term": "approval request",
+    "meaning": "yêu cầu phê duyệt",
+    "pos": "noun phrase",
+    "context": "Yêu cầu để người có quyền quyết định trước thao tác được kiểm soát.",
+    "example": "The approval request shows the proposed change and record version.",
+    "reference": "The reusable part is the agent loop",
+    "category": "Kết hợp từ",
+    "definitionEn": "A request for an authorized person to confirm a controlled action.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "The reusable part is the agent loop",
+        "form": "approval request"
+      }
+    ]
+  },
+  {
     "term": "architectural constraints",
     "meaning": "ràng buộc kiến trúc",
     "pos": "cụm danh từ",
@@ -420,6 +458,25 @@
     ]
   },
   {
+    "term": "bounded agent workflow",
+    "meaning": "quy trình tác nhân có phạm vi hữu hạn",
+    "pos": "noun phrase",
+    "context": "Tác vụ được giới hạn đầu vào và mục tiêu, phù hợp với chạy không tương tác.",
+    "example": "A bounded agent workflow checks one monthly export.",
+    "reference": "Choose the right integration layer",
+    "category": "Thuật ngữ",
+    "definitionEn": "An agent workflow with a clearly limited scope and outcome.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "Choose the right integration layer",
+        "form": "bounded agent workflow"
+      }
+    ]
+  },
+  {
     "term": "breadth-first query",
     "meaning": "truy vấn ưu tiên khảo sát rộng",
     "pos": "noun phrase",
@@ -534,6 +591,25 @@
     ]
   },
   {
+    "term": "carry work across turns",
+    "meaning": "tiếp tục công việc qua nhiều lượt",
+    "pos": "verb phrase",
+    "context": "Duy trì đủ trạng thái để tiến trình tiếp tục khi bắt đầu lượt sau.",
+    "example": "The harness can carry work across turns while the analyst checks a figure.",
+    "reference": "The reusable part is the agent loop",
+    "category": "Kết hợp từ",
+    "definitionEn": "To maintain enough progress and state to continue across conversation turns.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "The reusable part is the agent loop",
+        "form": "carry work across turns"
+      }
+    ]
+  },
+  {
     "term": "chain prompts",
     "meaning": "nối tiếp các prompt",
     "pos": "cụm động từ",
@@ -613,6 +689,25 @@
         "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
         "reference": "The long-running agent problem",
         "form": "clean state"
+      }
+    ]
+  },
+  {
+    "term": "client protocol",
+    "meaning": "giao thức phía ứng dụng khách",
+    "pos": "noun phrase",
+    "context": "Giao ước để ứng dụng mở thread, bắt đầu lượt, nhận sự kiện và xử lý yêu cầu phê duyệt.",
+    "example": "The client protocol lets the queue display live agent progress.",
+    "reference": "The reusable part is the agent loop",
+    "category": "Thuật ngữ",
+    "definitionEn": "The message contract used by a client to operate an agent runtime.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "The reusable part is the agent loop",
+        "form": "client protocol"
       }
     ]
   },
@@ -769,6 +864,25 @@
     ]
   },
   {
+    "term": "consequential write",
+    "meaning": "thao tác ghi có hệ quả",
+    "pos": "noun phrase",
+    "context": "Thay đổi bản ghi chính thức có ảnh hưởng nghiệp vụ và cần quyết định có thẩm quyền.",
+    "example": "Updating the source KPI definition is a consequential write.",
+    "reference": "Example: Relay",
+    "category": "Kết hợp từ",
+    "definitionEn": "A write that changes authoritative business data or has other significant effects.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "Example: Relay",
+        "form": "consequential write"
+      }
+    ]
+  },
+  {
     "term": "consistent formatting",
     "meaning": "định dạng nhất quán",
     "pos": "cụm danh từ",
@@ -784,6 +898,25 @@
         "url": "https://aistudio.google.com/docs/prompting-strategies",
         "reference": "Consistent formatting",
         "form": "consistent formatting"
+      }
+    ]
+  },
+  {
+    "term": "context anxiety",
+    "meaning": "lo gần hết cửa sổ ngữ cảnh",
+    "pos": "noun phrase",
+    "context": "Tên tác giả dùng cho xu hướng vội kết thúc khi mô hình cho rằng sắp hết ngữ cảnh.",
+    "example": "The reviewer detected context anxiety when the agent tried to close two unfinished checks.",
+    "reference": "Why naive implementations fall short",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A tendency to wrap up prematurely when a model believes its context limit is near.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "Why naive implementations fall short",
+        "form": "context anxiety"
       }
     ]
   },
@@ -893,6 +1026,25 @@
         "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
         "reference": "Example: Q&A over docs · 3. Define eval metrics",
         "form": "context recall"
+      }
+    ]
+  },
+  {
+    "term": "context reset",
+    "meaning": "đặt lại ngữ cảnh",
+    "pos": "noun phrase",
+    "context": "Mở context mới và truyền trạng thái qua bản bàn giao có cấu trúc.",
+    "example": "A context reset let the next agent resume from the verified checkpoint.",
+    "reference": "Why naive implementations fall short",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Starting a fresh agent context and restoring needed state through a handoff.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "Why naive implementations fall short",
+        "form": "context reset"
       }
     ]
   },
@@ -1457,6 +1609,25 @@
     ]
   },
   {
+    "term": "evaluator",
+    "meaning": "agent đánh giá",
+    "pos": "noun",
+    "context": "Vai trò kiểm ứng dụng đang chạy và chấm theo tiêu chí đã thống nhất.",
+    "example": "The evaluator checked the totals after the export actually completed.",
+    "reference": "The architecture",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "An agent role that tests and judges work against agreed criteria.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "The architecture",
+        "form": "evaluator"
+      }
+    ]
+  },
+  {
     "term": "event retention size",
     "meaning": "số lượng sự kiện được giữ lại",
     "pos": "cụm danh từ",
@@ -1775,6 +1946,25 @@
     ]
   },
   {
+    "term": "generator",
+    "meaning": "agent tạo đầu ra",
+    "pos": "noun",
+    "context": "Vai trò xây dựng tính năng dựa trên đặc tả và phản hồi từ bên chấm.",
+    "example": "The generator corrected the date filter after reviewing the evaluator's evidence.",
+    "reference": "The architecture",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "An agent role that builds or revises the work product.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "The architecture",
+        "form": "generator"
+      }
+    ]
+  },
+  {
     "term": "get one's bearings",
     "meaning": "định vị và nắm trạng thái ban đầu",
     "pos": "idiom",
@@ -1885,6 +2075,25 @@
         "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
         "reference": "The structure of an evaluation",
         "form": "grader"
+      }
+    ]
+  },
+  {
+    "term": "grading criterion",
+    "meaning": "tiêu chí chấm",
+    "pos": "noun phrase",
+    "context": "Điều kiện mô tả một mặt chất lượng để người hoặc agent chấm có nhất quán hơn.",
+    "example": "Our grading criterion rewards a dashboard that shows the period and source clearly.",
+    "reference": "Frontend design: making subjective quality gradable",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A defined dimension or rule used to assess output quality.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "Frontend design: making subjective quality gradable",
+        "form": "grading criterion"
       }
     ]
   },
@@ -2055,6 +2264,25 @@
     ]
   },
   {
+    "term": "hard threshold",
+    "meaning": "ngưỡng đạt bắt buộc",
+    "pos": "noun phrase",
+    "context": "Tiêu chí dưới ngưỡng có thể làm cả sprint trượt dù các điểm khác cao.",
+    "example": "A hard threshold of zero mismatched totals applied to the release check.",
+    "reference": "The architecture",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A cutoff that must be met for the evaluated work to pass.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "The architecture",
+        "form": "hard threshold"
+      }
+    ]
+  },
+  {
     "term": "agent harness",
     "meaning": "bộ khung vận hành agent",
     "pos": "noun phrase",
@@ -2108,6 +2336,25 @@
         "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
         "reference": "4. Hierarchical decomposition (aka the russian doll)",
         "form": "hierarchical decomposition"
+      }
+    ]
+  },
+  {
+    "term": "host application",
+    "meaning": "ứng dụng chủ",
+    "pos": "noun phrase",
+    "context": "Sản phẩm nhận ngữ cảnh người dùng và nhúng khả năng của agent vào quy trình hiện có.",
+    "example": "The host application chooses which records the agent can read.",
+    "reference": "An open harness developers can inspect and adapt",
+    "category": "Thuật ngữ",
+    "definitionEn": "The product that embeds an agent and supplies its business context.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "An open harness developers can inspect and adapt",
+        "form": "host application"
       }
     ]
   },
@@ -2404,6 +2651,25 @@
     ]
   },
   {
+    "term": "integration surface",
+    "meaning": "bề mặt tích hợp",
+    "pos": "noun phrase",
+    "context": "Các điểm giao tiếp mà sản phẩm dùng để kết nối với harness.",
+    "example": "The team documented the integration surface before choosing a client.",
+    "reference": "An open harness developers can inspect and adapt",
+    "category": "Thuật ngữ",
+    "definitionEn": "The points through which a product connects to a reusable agent runtime.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "An open harness developers can inspect and adapt",
+        "form": "integration surface"
+      }
+    ]
+  },
+  {
     "term": "intermediate output",
     "meaning": "kết quả trung gian",
     "pos": "noun phrase",
@@ -2604,6 +2870,25 @@
         "url": "https://developers.openai.com/blog/skills-shell-tips",
         "reference": "Skills: “Procedures” the model can load on demand",
         "form": "load on demand"
+      }
+    ]
+  },
+  {
+    "term": "load-bearing",
+    "meaning": "thiết yếu để giữ chất lượng",
+    "pos": "adjective",
+    "context": "Chỉ thành phần mà việc bỏ nó làm giảm khả năng đạt yêu cầu.",
+    "example": "The external QA check proved load-bearing for the most complex scenario.",
+    "reference": "Iterating on the harness",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Essential to maintaining an outcome when other parts of a system stay fixed.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "Iterating on the harness",
+        "form": "load-bearing"
       }
     ]
   },
@@ -2881,6 +3166,25 @@
     ]
   },
   {
+    "term": "operational boundary",
+    "meaning": "ranh giới vận hành",
+    "pos": "noun phrase",
+    "context": "Giới hạn nơi agent chạy, dữ liệu được dùng và hành động được phép.",
+    "example": "Write access stays inside the workflow’s operational boundary.",
+    "reference": "An open harness developers can inspect and adapt",
+    "category": "Thuật ngữ",
+    "definitionEn": "The limits on agent execution, access, and permitted actions.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "An open harness developers can inspect and adapt",
+        "form": "operational boundary"
+      }
+    ]
+  },
+  {
     "term": "orchestration",
     "meaning": "điều phối",
     "pos": "noun",
@@ -2903,6 +3207,25 @@
         "url": "https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/",
         "reference": "1. Sequential Pipeline Pattern (aka the assembly line)",
         "form": "orchestration"
+      }
+    ]
+  },
+  {
+    "term": "orchestration complexity",
+    "meaning": "độ phức tạp điều phối",
+    "pos": "noun phrase",
+    "context": "Chi phí phối hợp khi thêm vai trò, chu kỳ xử lý hoặc chuyển giao trạng thái.",
+    "example": "Extra handoffs increased orchestration complexity without improving the calculation.",
+    "reference": "Why naive implementations fall short",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Coordination difficulty introduced by extra agents, steps, or state transfers.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "Why naive implementations fall short",
+        "form": "orchestration complexity"
       }
     ]
   },
@@ -2979,6 +3302,25 @@
         "url": "https://aistudio.google.com/docs/prompting-strategies",
         "reference": "Optimal number of examples",
         "form": "overfit"
+      }
+    ]
+  },
+  {
+    "term": "overhead",
+    "meaning": "chi phí vận hành bổ sung",
+    "pos": "noun",
+    "context": "Thêm thời gian, token hoặc lượt kiểm tra khi năng lực sẵn có của mô hình đã đủ.",
+    "example": "A full evaluator pass added overhead to a two-line fix.",
+    "reference": "Removing the sprint construct",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Additional cost imposed by supporting processes or controls.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "Removing the sprint construct",
+        "form": "overhead"
       }
     ]
   },
@@ -3192,6 +3534,25 @@
     ]
   },
   {
+    "term": "planner",
+    "meaning": "agent lập kế hoạch",
+    "pos": "noun",
+    "context": "Vai trò phát triển prompt ngắn thành đặc tả đủ dùng để định hướng triển khai.",
+    "example": "The planner turned a one-line dashboard request into measurable deliverables.",
+    "reference": "The architecture",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "An agent role that expands a request into a specification and plan.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "The architecture",
+        "form": "planner"
+      }
+    ]
+  },
+  {
     "term": "precedence order",
     "meaning": "thứ tự ưu tiên",
     "pos": "noun phrase",
@@ -3283,6 +3644,25 @@
         "url": "https://adk.dev/context/compaction/",
         "reference": "Compress agent context for performance",
         "form": "processing time"
+      }
+    ]
+  },
+  {
+    "term": "programmatic interface",
+    "meaning": "giao diện gọi bằng mã",
+    "pos": "noun phrase",
+    "context": "Bề mặt cho chương trình bắt đầu, tiếp tục hoặc theo dõi tác vụ Codex.",
+    "example": "A programmatic interface lets the reporting service start an analysis.",
+    "reference": "Choose the right integration layer",
+    "category": "Thuật ngữ",
+    "definitionEn": "A way for software code to invoke and control an operation.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "Choose the right integration layer",
+        "form": "programmatic interface"
       }
     ]
   },
@@ -3735,6 +4115,25 @@
     ]
   },
   {
+    "term": "sandboxed execution",
+    "meaning": "thực thi trong môi trường cách ly",
+    "pos": "noun phrase",
+    "context": "Việc chạy agent với giới hạn truy cập và thao tác được định cấu hình.",
+    "example": "Sandboxed execution limits the files visible to the analysis run.",
+    "reference": "Build software around the workflow",
+    "category": "Thuật ngữ",
+    "definitionEn": "Running work in a restricted execution environment.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "Build software around the workflow",
+        "form": "sandboxed execution"
+      }
+    ]
+  },
+  {
     "term": "scaffold",
     "meaning": "bộ khung hỗ trợ",
     "pos": "noun",
@@ -3799,6 +4198,25 @@
     ]
   },
   {
+    "term": "score drift",
+    "meaning": "độ lệch điểm theo thời gian hoặc vòng chấm",
+    "pos": "noun phrase",
+    "context": "Bộ chấm có thể đổi chuẩn chấm qua các vòng dù tiêu chí vẫn giữ nguyên.",
+    "example": "Anchor examples reduced score drift between reviewers.",
+    "reference": "Frontend design: making subjective quality gradable",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Unintended movement in scoring standards across evaluations.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "Frontend design: making subjective quality gradable",
+        "form": "score drift"
+      }
+    ]
+  },
+  {
     "term": "sectioning",
     "meaning": "chia phần độc lập",
     "pos": "noun",
@@ -3814,6 +4232,44 @@
         "url": "https://www.anthropic.com/research/building-effective-agents",
         "reference": "Workflow: Parallelization",
         "form": "sectioning"
+      }
+    ]
+  },
+  {
+    "term": "seeded data",
+    "meaning": "dữ liệu mẫu nạp sẵn",
+    "pos": "noun phrase",
+    "context": "Dữ liệu chuẩn bị trước để mô phỏng quy trình có thể lặp lại.",
+    "example": "Seeded data lets the team test an approval without editing production records.",
+    "reference": "Example: Relay",
+    "category": "Thuật ngữ",
+    "definitionEn": "Data initialized in advance for a demonstration or test.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "Example: Relay",
+        "form": "seeded data"
+      }
+    ]
+  },
+  {
+    "term": "self-evaluation",
+    "meaning": "tự đánh giá",
+    "pos": "noun",
+    "context": "Agent chấm chính đầu ra của mình, điều có thể khiến nó bỏ qua lỗi đã thấy.",
+    "example": "Self-evaluation flagged the issue but rated it too generously.",
+    "reference": "Why naive implementations fall short",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Assessment of an output by the same agent that produced it.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "Why naive implementations fall short",
+        "form": "self-evaluation"
       }
     ]
   },
@@ -4022,6 +4478,25 @@
     ]
   },
   {
+    "term": "sprint contract",
+    "meaning": "thỏa thuận nghiệm thu cho một sprint",
+    "pos": "noun phrase",
+    "context": "Trong thử nghiệm của bài, generator và evaluator thống nhất hành vi cần đạt và cách chứng minh trước khi viết mã.",
+    "example": "The sprint contract defines what a user should see after clearing filters.",
+    "reference": "The architecture",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A pre-implementation agreement on a sprint's deliverables and verification criteria.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "The architecture",
+        "form": "sprint contract"
+      }
+    ]
+  },
+  {
     "term": "stateless request",
     "meaning": "yêu cầu không giữ trạng thái phía máy chủ",
     "pos": "noun phrase",
@@ -4075,6 +4550,25 @@
         "url": "https://antigravity.google/docs/mcp/",
         "reference": "Antigravity CLI",
         "form": "stdio"
+      }
+    ]
+  },
+  {
+    "term": "stream events",
+    "meaning": "truyền sự kiện theo luồng",
+    "pos": "verb phrase",
+    "context": "Gửi sự kiện khi xuất hiện để ứng dụng hiển thị tiến độ và trạng thái.",
+    "example": "Stream events so the analyst can see when the comparison is ready.",
+    "reference": "Choose the right integration layer",
+    "category": "Kết hợp từ",
+    "definitionEn": "To deliver events incrementally as they occur.",
+    "sources": [
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "Choose the right integration layer",
+        "form": "stream events"
       }
     ]
   },
@@ -4143,6 +4637,25 @@
     ]
   },
   {
+    "term": "structured handoff",
+    "meaning": "bàn giao có cấu trúc",
+    "pos": "noun phrase",
+    "context": "Bản bàn giao có trường rõ ràng cho trạng thái, kết quả và bước kế tiếp.",
+    "example": "The structured handoff identifies the report version and the unresolved variance.",
+    "reference": "Why naive implementations fall short",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "A state transfer organized around what was done, what remains, and where to resume.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "Why naive implementations fall short",
+        "form": "structured handoff"
+      }
+    ]
+  },
+  {
     "term": "structured output",
     "meaning": "đầu ra có cấu trúc",
     "pos": "cụm danh từ",
@@ -4157,6 +4670,13 @@
         "title": "Prompt design strategies",
         "url": "https://aistudio.google.com/docs/prompting-strategies",
         "reference": "Partial input completion",
+        "form": "structured output"
+      },
+      {
+        "id": "openai-codex-as-a-platform",
+        "title": "Codex as a platform: build on the open agent harness",
+        "url": "https://developers.openai.com/blog/codex-as-a-platform",
+        "reference": "Choose the right integration layer",
         "form": "structured output"
       }
     ]
@@ -4787,6 +5307,25 @@
         "url": "https://adk.dev/evaluate/",
         "reference": "Evaluation criteria",
         "form": "wall-clock seconds"
+      }
+    ]
+  },
+  {
+    "term": "wall-clock time",
+    "meaning": "thời gian thực đã trôi qua",
+    "pos": "noun phrase",
+    "context": "Tổng thời gian chờ tính theo đồng hồ, kể cả lúc công cụ đang chạy.",
+    "example": "Browser-based tests doubled wall-clock time in one evaluation batch.",
+    "reference": "Frontend design: making subjective quality gradable",
+    "category": "Thuật ngữ kỹ thuật",
+    "definitionEn": "Elapsed real time from start to completion, including waiting.",
+    "sources": [
+      {
+        "id": "harness-design-long-running-apps",
+        "title": "Harness design for long-running application development",
+        "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "reference": "Frontend design: making subjective quality gradable",
+        "form": "wall-clock time"
       }
     ]
   },
