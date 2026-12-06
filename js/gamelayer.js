@@ -15,15 +15,15 @@
   /* chỉ coi là "chắc chắn KHÔNG phải TJ" khi kho đang Cloud và đăng nhập người khác. Mất mạng -> DB rơi về Local, Auth thành hồ sơ máy
      -> KHÔNG đóng game, không xoá dấu mở lại (QA 2026-10-04: F5 lúc mất mạng bị kẹt ở Learning) */
   /* 🏠 PHÒNG RIÊNG (TJ 2026-12-06): hồ sơ có phòng đứng tên (game_rooms.host_id) cũng có thẻ 🎮 Game như TJ — game.js tự đưa vào đúng phòng của họ */
-  var own = { uid: null, code: null, done: false, only: false };
+  var own = { uid: null, code: null, rid: null, done: false, only: false };
   function curUid() { return w.Auth && w.Auth.user && !w.Auth.viewAsUserId && w.DB && w.DB.mode === "cloud" ? w.Auth.user.id : null; }
   function loadOwn() {
     var u = curUid(); if (!u || u === TJ_ID || own.uid === u || !w.DB.sb) return;
     own.uid = u; own.code = null; own.done = false; own.only = false;
-    w.DB.sb.from("game_rooms").select("code,rules").eq("host_id", u).order("created_at").limit(1).then(function (r) {
+    w.DB.sb.from("game_rooms").select("id,code,rules").eq("host_id", u).order("created_at").limit(1).then(function (r) {
       if (own.uid !== u) return;
       if (r && r.error) { own.uid = null; return; }   /* lỗi mạng: lần sau hỏi lại */
-      own.code = r && r.data && r.data[0] ? r.data[0].code : null; own.done = !(r && r.error);
+      own.code = r && r.data && r.data[0] ? r.data[0].code : null; own.rid = own.code ? r.data[0].id : null; own.done = !(r && r.error);
       var ru = own.code && r.data[0].rules; own.only = !!own.code && !(ru && ru.onlyGame === false);   /* phòng riêng mặc định "Chỉ Game" (TJ 2026-12-07) */
       syncBtn();
       if (own.code) { try { if (w.App && w.App.renderBlocks) w.App.renderBlocks(); } catch (e) {} }   /* thẻ Block vẽ trước khi biết -> vẽ lại để hiện nút 🎮 / 🖤 / 🎧 */
@@ -43,7 +43,7 @@
     "body.only-game #mi-share-overview,body.only-game #mi-view-toggle,body.only-game #mi-players,body.only-game #mi-cloud,body.only-game #mi-switch," +
     "body.only-game #btn-board,body.only-game .gl-empty{display:none!important}" +
     /* TJ 2026-12-07: người chơi không cần số liệu học (bộ đếm từ, Cloud, Admin, chu kỳ Tony Buzan); thanh trên 1 hàng, nút dồn sang PHẢI */
-    "body.only-game #word-counter,body.only-game #mode-pill,body.only-game #role-badge,body.only-game .sidebar-foot{display:none!important}" +
+    "body.only-game #word-counter,body.only-game #mode-pill,body.only-game #role-badge,body.only-game .sidebar-foot,body.only-game #sidebar-lb-mini{display:none!important}body.only-game .sidebar-left>.sidebar-scroll{max-height:none}" +   /* TJ 2026-12-07: phòng riêng không cần ô Ranking cột trái (xếp hạng xem trong game, theo phòng) */
     " @media(min-width:861px){body.only-game{--topbar-h:52px}body.only-game .topbar{flex-wrap:nowrap;height:calc(var(--topbar-h) + env(safe-area-inset-top))}" +
     "body.only-game .topbar-right{order:0;flex:0 1 auto;margin-left:auto;justify-content:flex-end;overflow:visible}body.only-game .topbar-right>*{flex:0 0 auto}}" +   /* TJ 2026-12-07: bỏ nút 🖤 Bảng trên cùng (mở bảng bằng nút trên thẻ Block); ẩn mục không có Block */
     " @media(max-width:860px){body.only-game .sidebar.open{z-index:960}body.only-game .drawer-backdrop{z-index:950}}";   /* điện thoại: ngăn kéo Notebook / Pages nổi TRÊN lớp game (z 900) */
@@ -459,5 +459,5 @@
       history.replaceState(null, "", location.pathname);
     }
   } catch (e) {}
-  w.GameLayer = { open: open, close: close, isOpen: isOpen, openScope: openScope, openBoard: openBoard, openUsers: openUsers, canGame: canGame, isTJ: isTJ };
+  w.GameLayer = { open: open, close: close, isOpen: isOpen, openScope: openScope, openBoard: openBoard, openUsers: openUsers, canGame: canGame, isTJ: isTJ, ownRoom: function () { return onlyOn() ? { id: own.rid, code: own.code } : null; } };
 })(window);

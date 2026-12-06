@@ -2422,3 +2422,12 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 .rm-sec{margin:6px 0 0 26px}
 .rm-pgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px;margin:4px 0 0 18px}
 .rm-pgs .rm-ck{padding:5px 8px;font-size:13px}
+/* 🛠 Quản lý phòng dạng bảng: 1 hàng = 1 chủ phòng, ⚙ Quy định bung chi tiết (TJ 2026-12-07) */
+.rm-room{border-bottom:1px solid var(--line);padding:10px 4px}
+.rm-room.open{background:var(--raise);border-radius:10px;border-bottom-color:transparent;margin:6px 0}
+.rm-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rm-who{min-width:130px;font-size:15px}
+.rm-sum{flex:1;min-width:160px}
+.rm-acts{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.rm-detail{padding:4px 6px 6px}
+.rm-detail h3:first-child{margin-top:8px}

@@ -1509,7 +1509,10 @@
     box.hidden = false; box.onclick = null;
     body.innerHTML = '<div class="sb-lb-empty">⏳ Đang tải…</div>';
     try {
-      var r = await w.DB.sb.from("game_results").select("player_id,rank,correct,wrong,game_players(name,name_no)").limit(5000);
+      var own = w.GameLayer && w.GameLayer.ownRoom ? w.GameLayer.ownRoom() : null;   /* Chỉ Game: chỉ người chơi PHÒNG CỦA MÌNH (TJ 2026-12-07) */
+      var q0 = w.DB.sb.from("game_results").select("player_id,rank,correct,wrong,game_players(name,name_no)").limit(5000);
+      if (own && own.id) q0 = q0.eq("room_id", own.id);
+      var r = await q0;
       if (r.error) throw r.error;
       var agg = {};
       (r.data || []).forEach(function (x) {
@@ -1517,9 +1520,9 @@
         a.c += x.correct || 0; a.wr += x.wrong || 0; a.g++;
       });
       var rows = Object.keys(agg).map(function (k) { return agg[k]; }).filter(function (a) { return a.c + a.wr > 0; }).sort(function (a, b) { return b.c - a.c || a.wr - b.wr; }).slice(0, 8);   /* không trả lời câu nào -> không xếp hạng (TJ 2026-12-07) */
-      if (!rows.length) { body.innerHTML = '<div class="sb-lb-empty">Chưa có ván game nào.</div>'; return; }
+      if (!rows.length) { body.innerHTML = '<div class="sb-lb-empty">Chưa có ván game nào' + (own ? ' trong phòng ' + w.esc(own.code) : '') + '.</div>'; return; }
       var medal = ["🥇", "🥈", "🥉"];
-      body.innerHTML = '<div class="sb-lb-empty" style="padding:0 0 4px">Người chơi game · mọi thời gian</div>' + rows.map(function (a, i) {
+      body.innerHTML = '<div class="sb-lb-empty" style="padding:0 0 4px">' + (own ? 'Người chơi phòng ' + w.esc(own.code) : 'Người chơi game') + ' · mọi thời gian</div>' + rows.map(function (a, i) {
         return '<div class="sb-lb-row"><span class="sb-lb-rank">' + (i + 1) + (medal[i] ? " " + medal[i] : "") + '</span><span class="sb-lb-name">' + w.esc((a.p.name || "?") + (a.p.name_no ? " #" + a.p.name_no : "")) + '</span><span class="sb-lb-score" title="' + a.g + ' ván · sai ' + a.wr + '">' + a.c + "</span></div>";
       }).join("");
     } catch (e) { body.innerHTML = '<div class="sb-lb-empty">Không tải được xếp hạng game.</div>'; }

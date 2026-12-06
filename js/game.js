@@ -1940,6 +1940,7 @@
   /* ---------- 3. vào phòng ---------- */
   async function joinRoom(code) {
     code = code.toUpperCase();
+    G.joinAt = Date.now();   /* mốc VÀO PHÒNG lần này (G.since có thể là mốc cũ nhớ qua F5) */
     if (G.view !== "screen" && !G.asleep && !G.room && !(await claimTab(false))) return;
     var r = await sb.from("game_rooms").select("*").eq("code", code).maybeSingle();
     if (r.error && G.view !== "screen") {   /* lỗi MẠNG (không phải "không có phòng") -> thử lại, không đá về màn hình chính (QA 2026-10-04) */
@@ -2113,7 +2114,9 @@
       paintTake();
       if (ctrl && want && !G.isHost) {
         /* vừa vào, chưa nhận trạng thái của host cũ -> đợi chút (giành ngay khi chưa biết phòng đang chơi = cả phòng bị kéo về phòng chờ) */
-        if (!G.st && (now - G.since < 4000 || hostOnline())) { clearTimeout(G.candT); G.candT = setTimeout(onPresence, 4200); }   /* host cũ còn trong phòng mà mình chưa nhận trạng thái -> đợi, không dựng phòng chờ đè ván (audit) */
+        /* TJ 2026-12-07 ("Host chưa vào phòng" mãi): tab host cũ vừa đóng / F5 còn "bóng" trong danh sách tới 90 giây -> chỉ chờ tối đa ~11 giây kể từ lúc vào;
+           host thật còn sống gửi trạng thái mỗi 3 giây, quá lâu không nhận được gì = host cũ đã đi -> nhận quyền */
+        if (!G.st && (now - G.since < 4000 || (hostOnline() && now - (G.joinAt || 0) < HOST_LOST_MS + 4000))) { clearTimeout(G.candT); G.candT = setTimeout(onPresence, 4200); }   /* host cũ còn trong phòng mà mình chưa nhận trạng thái -> đợi, không dựng phòng chờ đè ván (audit) */
         /* giữa ván mà host cũ VẪN gửi trạng thái -> không giành; hết ván mới nhận quyền */
         else if (!(busy && now - G.lastState < HOST_LOST_MS)) return setHost(true);
       } else if (ctrl && !want && G.isHost && !busy) return setHost(false);   /* có máy TJ vào sau -> nhường (đang giữa ván thì chơi nốt ván rồi nhường) */
@@ -2312,11 +2315,12 @@
       /* TJ 2026-11-24: host gom "Người chơi (n) + Xem lại/Lịch sử" và "Âm thanh của bạn" vào CHUNG thẻ Mã phòng (gọn, nút ▶ Bắt đầu lên gần đầu); người chơi: để chỗ cũ */
       var h2 = $("#l-roomcard .g-h2row") || $("#s-lobby > .g-h2row"), sn = $("#l-roomcard .g-sndrow") || $("#s-lobby > .g-sndrow");
       if (h2 && sn) { if (G.isHost) { if (h2.parentNode !== card) { card.insertBefore(h2, pl); card.appendChild(sn); } } else if (h2.parentNode === card && pl.parentNode) { pl.parentNode.insertBefore(h2, pl); pl.parentNode.insertBefore(sn, pl); } } })();
-    $("#l-users").hidden = !(G.isHost && isTJ());
+    $("#l-users").hidden = !(G.isHost && (isTJ() || inOwnRoom()));   /* chủ phòng riêng: người đã vào phòng của họ (TJ 2026-12-07) */
     $("#l-rooms").hidden = !(G.isHost && isTJ());
     paintSoundBtn();
     paintSide();
-    $("#l-mecard").hidden = G.isHost; $("#l-wait").hidden = true;
+    $("#l-mecard").hidden = false; $("#l-wait").hidden = true;   /* TJ 2026-12-07: thẻ "Nghĩa hiển thị bằng (tiếng mẹ đẻ)" hiện cho MỌI người — cả host TJ lẫn chủ phòng riêng */
+    $("#l-wait2").hidden = G.isHost;   /* host thì không "chờ host" */
     if (!G.isHost && G.me) { $("#l-meav").innerHTML = avatar(G.me.avatar); $("#l-mename").innerHTML = label({ name: G.me.name, no: G.me.name_no }); }
     if (G.isHost) {
       var st = G.st || {};
@@ -5960,11 +5964,11 @@
   var GUIDE_URL = { en: "https://claude.ai/artifact/ED3xtiZR2eN1KG8fhoVyrx", vi: "https://claude.ai/artifact/ED3xtiZR2eN1KG8fhoVyrx" };
   function rmGuide(lang) { return GUIDE_URL[lang] || GUIDE_URL.en; }
   function rmKids(list, key, id) { return TREE[list].filter(function (x) { return x[key] === id; }); }
-  function rmTree(ru) {   /* ô tick 4 cấp; mục cha đã tick -> con tự tính, khoá lại */
+  function rmTree(ru, all) {   /* ô tick 4 cấp; mục cha đã tick -> con tự tính, khoá lại */
     var has = function (k, id) { return !!ru && Array.isArray(ru[k]) && ru[k].indexOf(id) >= 0; };
     function ck(attr, id, name, on, dis, extra) { return '<label class="rm-ck' + (extra || "") + '"><input type="checkbox" ' + attr + '="' + esc(id) + '"' + (on ? " checked" : "") + (dis ? " disabled" : "") + "> " + esc(name) + "</label>"; }
     return TREE.hubs.map(function (hb) {
-      var hOn = has("hubs", hb.id);
+      var hOn = !!all || has("hubs", hb.id);   /* "Tất cả" = mọi Hub tick sẵn; bỏ tick 1 Hub để hạn chế (TJ 2026-12-07) */
       return '<div class="rm-hub">' + ck("data-rh", hb.id, hb.name + " (cả Hub)", hOn, false, " rm-hubck") + '<div class="rm-nbs">' +
         rmKids("notebooks", "hub_id", hb.id).filter(function (n) { return !n.parent_notebook_id; }).map(function (n) {
           var nOn = hOn || has("nbs", n.id), secs = rmKids("sections", "notebook_id", n.id);
@@ -5995,13 +5999,21 @@
     RM.rooms.forEach(function (r, i) {
       var p = pById[r.host_id] || {}, ru = r.rules && typeof r.rules === "object" ? r.rules : null;
       var allNb = !ru || (!Array.isArray(ru.hubs) && !Array.isArray(ru.nbs)), gs = ru && Array.isArray(ru.games) ? ru.games : null;
-      h += '<div class="g-card rm-room" data-rm="' + i + '"><div class="rm-head"><b>' + esc((p.avatar_emoji || "🐣") + " Phòng " + (p.display_name || "?")) + '</b><span class="g-chip">Mã: ' + esc(r.code) + '</span><span class="g-chip">🌐 ' + esc(p.lang || "en") + "</span></div>" +
-        '<div class="rm-links"><button type="button" class="g-btn g-btn-soft g-btn-sm" data-rmcopy="' + esc(rmBase() + "?u=" + r.host_id) + '" title="Link đăng nhập riêng của chủ phòng — chỉ gửi đúng người đó">🔑 Copy link chủ phòng</button><button type="button" class="g-btn g-btn-soft g-btn-sm" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Gửi cho người chơi — vào thẳng phòng này">🔗 Copy link phòng</button><button type="button" class="g-btn g-btn-soft g-btn-sm" data-rmcopy="' + esc(rmGuide(p.lang)) + '" title="Hướng dẫn theo ngôn ngữ chủ phòng chọn">📘 Copy link hướng dẫn</button></div>' +
+      /* TJ 2026-12-07: 1 hàng = 1 chủ phòng (kiểu bảng Quản lý người chơi); bấm ⚙ Quy định mới bung chi tiết */
+      var nG = rmGames().length, sum = [(!ru || ru.onlyGame !== false) ? "🔒 Chỉ Game" : "Đầy đủ menu", (gs ? gs.length : nG) + "/" + nG + " game",
+        allNb ? "Tất cả Hub" : ["hubs", "nbs", "secs", "pages"].map(function (k) { var n = (ru[k] || []).length; return n ? n + " " + { hubs: "Hub", nbs: "Notebook", secs: "Section", pages: "Page" }[k] : ""; }).filter(Boolean).join(", ")].join(" · ");
+      h += '<div class="rm-room" data-rm="' + i + '"><div class="rm-line">' +
+        '<span class="rm-who">' + esc(p.avatar_emoji || "🐣") + " <b>" + esc(p.display_name || "?") + "</b></span>" +
+        '<span class="g-chip">' + esc(r.code) + '</span><span class="g-chip" title="Ngôn ngữ chủ phòng chọn">🌐 ' + esc(p.lang || "en") + "</span>" +
+        '<span class="rm-sum g-sub">' + esc(sum) + "</span>" +
+        '<span class="rm-acts"><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmBase() + "?u=" + r.host_id) + '" title="Link đăng nhập riêng của chủ phòng — chỉ gửi đúng người đó">🔑 Link chủ phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Gửi cho người chơi — vào thẳng phòng này">🔗 Link phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmGuide(p.lang)) + '" title="Hướng dẫn theo ngôn ngữ chủ phòng chọn">📘 Hướng dẫn</button>' +
+        '<button type="button" class="g-btn g-btn-soft g-btn-xs rm-tog" data-rmtog aria-expanded="false">⚙ Quy định ▾</button></span></div>' +
+        '<div class="rm-detail" hidden>' +
         '<h3>🔒 Chế độ</h3><label class="rm-ck rm-all"><input type="checkbox" data-ronly' + (!ru || ru.onlyGame !== false ? " checked" : "") + '> Chỉ Game — chủ phòng mở link là vào thẳng Game; ẩn Trang chủ, Journey, Ôn riêng, Fix lỗi sai, Khoá học, Learning và mọi nút sửa / xoá / thêm</label>' +
         '<h3>🎮 Game được chơi</h3><div class="rm-grid">' + rmGames().map(function (x) { return '<label class="rm-ck"><input type="checkbox" data-rg="' + esc(x.k) + '"' + (!gs || gs.indexOf(x.k) >= 0 ? " checked" : "") + "> " + esc(x.t) + "</label>"; }).join("") + "</div>" +
         '<h3>📚 Từ vựng được thấy</h3><label class="rm-ck rm-all"><input type="checkbox" data-rall' + (allNb ? " checked" : "") + "> Tất cả Hub & Notebook (kể cả thêm sau này)</label>" +
-        '<div class="rm-hubs"' + (allNb ? " hidden" : "") + '><div class="g-sub">Tick Hub = cả Hub · tick Notebook = cả Notebook · bấm ▸ để chọn từng Section / Page.</div>' + rmTree(ru) + "</div>" +
-        '<div class="g-row"><button type="button" class="g-btn" data-rmsave="' + i + '"' + (hasCol ? "" : " disabled") + '>💾 Lưu quy định</button><span class="g-sub" data-rmmsg></span></div></div>';
+        '<div class="rm-hubs"><div class="g-sub">Bỏ tick Hub nào = phòng này không thấy Hub đó · tick Notebook = cả Notebook · bấm ▸ để chọn từng Section / Page.</div>' + rmTree(ru, allNb) + "</div>" +
+        '<div class="g-row"><button type="button" class="g-btn" data-rmsave="' + i + '"' + (hasCol ? "" : " disabled") + '>💾 Lưu quy định</button><span class="g-sub" data-rmmsg></span></div></div></div>';
     });
     box.innerHTML = h;
     var pf = $("#rm-prof"); if (pf) { var fill = function () { var p = pById[pf.value]; $("#rm-code").value = rmCode(p && p.display_name); }; pf.addEventListener("change", fill); fill(); }
@@ -6011,15 +6023,19 @@
   $("#rm-reload").addEventListener("click", function () { renderRooms(); });
   $("#rm-body").addEventListener("change", function (e) {
     var card = e.target.closest("[data-rm]"); if (!card) return;
-    if (e.target.matches("[data-rall]")) card.querySelector(".rm-hubs").hidden = e.target.checked;
+    if (e.target.matches("[data-rall]")) card.querySelectorAll(".rm-hubs input[type=checkbox]").forEach(function (c) { c.checked = e.target.checked; c.disabled = e.target.checked && !c.hasAttribute("data-rh"); });   /* Tất cả <-> tick / bỏ tick mọi Hub */
     var sc = { "data-rh": ".rm-hub", "data-rn": ".rm-nb", "data-rs": ".rm-sec" };
     Object.keys(sc).forEach(function (a) {   /* tick mục cha -> mọi mục con tick + khoá; bỏ tick -> mở khoá (giữ nguyên tick con của chính chúng) */
       if (!e.target.hasAttribute(a)) return;
       var box = e.target.closest(sc[a]); if (!box) return;
-      box.querySelectorAll("input[type=checkbox]").forEach(function (c) { if (c === e.target) return; c.disabled = e.target.checked; if (e.target.checked) c.checked = true; });
+      box.querySelectorAll("input[type=checkbox]").forEach(function (c) { if (c === e.target) return; c.disabled = e.target.checked; c.checked = e.target.checked; });   /* bỏ tick mục cha = bỏ luôn mục con */
     });
+    var ra = card.querySelector("[data-rall]"), hs = [].slice.call(card.querySelectorAll("[data-rh]"));
+    if (ra && !e.target.matches("[data-rall]")) ra.checked = hs.length > 0 && hs.every(function (c) { return c.checked; });   /* đủ mọi Hub = Tất cả */
   });
   $("#rm-body").addEventListener("click", async function (e) {
+    var tg = e.target.closest("[data-rmtog]");
+    if (tg) { var dt = tg.closest(".rm-room").querySelector(".rm-detail"), op = dt.hidden; dt.hidden = !op; tg.setAttribute("aria-expanded", String(op)); tg.textContent = op ? "⚙ Quy định ▴" : "⚙ Quy định ▾"; tg.closest(".rm-room").classList.toggle("open", op); return; }
     var cp = e.target.closest("[data-rmcopy]");
     if (cp) { try { await navigator.clipboard.writeText(cp.dataset.rmcopy); cp.textContent = "✓ Đã copy"; } catch (x) { window.prompt("Copy link:", cp.dataset.rmcopy); } return; }
     if (e.target.closest("#rm-create")) {
@@ -6059,24 +6075,45 @@
      Nay: 🔄 Tải lại · 10 giây/lần khi đang mở màn · ngay khi có người vào/ra phòng (onPresence). */
   $("#us-reload").addEventListener("click", function () { renderUsers(true); });
   setInterval(function () { if (!$("#s-users").hidden && !document.hidden) renderUsers(true); }, 10000);
+  /* chủ phòng riêng: chỉ người ĐÃ CHƠI ở phòng này (game_results của các ván phòng này) + người đang ở trong phòng.
+     Người chơi dùng chung mọi phòng -> ai còn ván ở phòng khác / gắn hồ sơ WordLoop thì KHÔNG đổi tên / gộp / xoá được (tránh xoá lịch sử phòng khác) */
+  async function ownRoomPlayers() {
+    var ids = {}, games = {}, ext = {};
+    (G.online || []).forEach(function (p) { if (p && p.id) ids[p.id] = 1; });
+    var r = await sb.from("game_results").select("player_id").eq("room_id", G.room.id).limit(10000); if (r.error) throw r.error;
+    (r.data || []).forEach(function (x) { ids[x.player_id] = 1; games[x.player_id] = (games[x.player_id] || 0) + 1; });
+    var pids = Object.keys(ids); if (!pids.length) return { list: [], games: games, ext: ext };
+    var pl = await sb.from("game_players").select("id,name,name_no,avatar,profile_id,created_at").in("id", pids).order("name").order("name_no"); if (pl.error) throw pl.error;
+    var all = await sb.from("game_results").select("player_id,room_id").in("player_id", pids).neq("room_id", G.room.id).limit(10000);
+    (all.data || []).forEach(function (x) { ext[x.player_id] = (ext[x.player_id] || 0) + 1; });
+    return { list: pl.data || [], games: games, ext: ext };
+  }
   async function renderUsers(quiet) {
-    if (!isTJ()) return;
+    var own = !isTJ() && inOwnRoom();
+    if (!isTJ() && !own) return;
     G.inHist = true;   /* như 📜: trạng thái phòng không kéo khỏi màn này */
     show("s-users");
     var box = $("#us-body");
     if (!quiet || !box.querySelector(".g-utable")) box.innerHTML = '<p class="g-sub">Đang tải…</p>';
-    var pr = await Promise.all([
+    G.usersOwn = own; G.usersExt = {};
+    var pr;
+    if (own) {
+      try { var o = await ownRoomPlayers(); G.usersExt = o.ext; pr = [{ data: o.list }, { data: [] }, await sb.from("profiles").select("id,display_name")]; pr.games = o.games; }
+      catch (er) { box.innerHTML = '<p class="g-err">' + esc(er.message || er) + "</p>"; return; }
+    } else pr = await Promise.all([
       sb.from("game_players").select("id,name,name_no,avatar,profile_id,created_at").order("name").order("name_no"),
       sb.from("game_results").select("player_id").limit(10000),
       sb.from("profiles").select("id,display_name")
     ]);
     if (pr[0].error) { box.innerHTML = '<p class="g-err">' + esc(pr[0].error.message) + "</p>"; return; }
-    var games = {}; (pr[1].data || []).forEach(function (r) { games[r.player_id] = (games[r.player_id] || 0) + 1; });
+    var games = pr.games || {}; if (!pr.games) (pr[1].data || []).forEach(function (r) { games[r.player_id] = (games[r.player_id] || 0) + 1; });
+    var lock = function (u) { return own && (u.id === (G.me && G.me.id) || !!u.profile_id || !!G.usersExt[u.id]); };   /* chủ phòng: chỉ sửa người CHỈ chơi ở phòng mình */
     var pname = {}; (pr[2].data || []).forEach(function (p) { pname[p.id] = p.display_name; });
     var list = pr[0].data || [];
     G.usersList = list;
-    $("#us-time").textContent = list.length + " người · cập nhật " + new Date().toLocaleTimeString("vi-VN");
-    box.innerHTML = '<table class="g-utable"><thead><tr><th>Người chơi</th><th>Hồ sơ WordLoop</th><th>Ván</th><th>Tạo lúc</th><th></th></tr></thead><tbody>' +
+    $("#us-time").textContent = list.length + " người" + (own ? " đã vào phòng " + G.room.code : "") + " · cập nhật " + new Date().toLocaleTimeString("vi-VN");
+    if (own && !list.length) { box.innerHTML = '<p class="g-sub">Chưa có ai vào chơi phòng ' + esc(G.room.code) + ". Gửi 🔗 Copy link mời cho người chơi nhé.</p>"; return; }
+    box.innerHTML = (own ? '<p class="g-sub">🔒 = người này còn chơi ở phòng khác (hoặc là bạn / có hồ sơ WordLoop) nên chỉ copy link được, không đổi tên / gộp / xoá.</p>' : "") + '<table class="g-utable"><thead><tr><th>Người chơi</th><th>Hồ sơ WordLoop</th><th>Ván</th><th>Tạo lúc</th><th></th></tr></thead><tbody>' +
       list.map(function (u) {
         var dupOf = u.name_no > 1 && list.some(function (x) { return x.id !== u.id && norm(x.name) === norm(u.name); });
         return '<tr class="' + (dupOf ? "dup" : "") + '" data-uid="' + esc(u.id) + '"><td>' + avatar(u.avatar) + " " + label({ name: u.name, no: u.name_no }) +
@@ -6084,8 +6121,10 @@
           "<td>" + (u.profile_id ? esc(pname[u.profile_id] || u.profile_id.slice(0, 8)) : '<span class="g-sub">—</span>') + "</td>" +
           '<td class="num">' + (games[u.id] || 0) + "</td>" +
           '<td class="g-sub">' + esc(new Date(u.created_at).toLocaleDateString("vi-VN")) + "</td>" +
-          '<td class="acts"><button class="g-btn g-btn-soft g-btn-xs" data-uact="link" title="Link riêng: mở là vào game đúng tài khoản này, không cần gõ tên">🔗 Copy link</button><button class="g-btn g-btn-soft g-btn-xs" data-uact="ren">✏️ Đổi tên</button><button class="g-btn g-btn-soft g-btn-xs" data-uact="merge">🔀 Gộp vào…</button>' +
-          (u.id === (G.me && G.me.id) ? "" : '<button class="g-btn g-btn-soft g-btn-xs" data-uact="del">🗑</button>') + "</td></tr>";
+          '<td class="acts"><button class="g-btn g-btn-soft g-btn-xs" data-uact="link" title="Link riêng: mở là vào game đúng tài khoản này, không cần gõ tên">🔗 Copy link</button>' +
+          (lock(u) ? '<span class="g-sub" title="Còn chơi ở phòng khác / là bạn / có hồ sơ WordLoop">🔒</span>' :
+            '<button class="g-btn g-btn-soft g-btn-xs" data-uact="ren">✏️ Đổi tên</button><button class="g-btn g-btn-soft g-btn-xs" data-uact="merge">🔀 Gộp vào…</button>' +
+            (u.id === (G.me && G.me.id) ? "" : '<button class="g-btn g-btn-soft g-btn-xs" data-uact="del">🗑</button>')) + "</td></tr>";
       }).join("") + "</tbody></table>";
   }
   /* chuyển lịch sử ván + câu trả lời của "from" sang "to" rồi xoá "from" (ván trùng -> giữ kết quả của "to") */
@@ -6106,6 +6145,7 @@
     var b = e.target.closest("[data-uact]"); if (!b) return;
     var id = b.closest("tr").dataset.uid, list = G.usersList || [], u = list.find(function (x) { return x.id === id; }); if (!u) return;
     var nm = u.name + (u.name_no > 1 ? " #" + u.name_no : "");
+    if (G.usersOwn && b.dataset.uact !== "link" && (u.id === (G.me && G.me.id) || u.profile_id || (G.usersExt || {})[u.id])) return;   /* chủ phòng: không sửa người còn chơi phòng khác */
     if (b.dataset.uact === "link") {
       var link = location.origin + location.pathname + "?p=" + id;   /* pathname = …/game.html (kể cả khi chạy trong thẻ 🎮 của WordLoop) */
       var done = function () { var t = b.textContent; b.textContent = "✓ Đã copy"; setTimeout(function () { b.textContent = t; }, 1500); };
@@ -6153,6 +6193,7 @@
       if (tab === "me") return await histMine();
       var q = sb.from("game_results").select("player_id,score,rank,correct,wrong,created_at,game_players(name,name_no,avatar)").order("created_at", { ascending: false }).limit(5000);
       if (tab === "week") q = q.gte("created_at", new Date(Date.now() - 7 * 864e5).toISOString());
+      if (G.room && G.room.id && G.room.host_id !== HOST_PROFILE_ID) q = q.eq("room_id", G.room.id);   /* phòng riêng (TJ 2026-12-07): chỉ xếp hạng người chơi của PHÒNG NÀY; phòng TJ tính chung */
       var r = await q; if (r.error) throw r.error;
       var agg = {};
       r.data.forEach(function (x) {
