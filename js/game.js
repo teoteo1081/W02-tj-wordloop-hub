@@ -1093,9 +1093,10 @@
   }
   function bpExplicit() { return picked.length > 0 && picked.every(function (p) { return p.table === "blocks"; }); }   /* đã tick riêng từng Block (không tick = chơi cả chủ đề) */
   function bpAllIds(R) { var a = []; (R || bpGroups() || { groups: [] }).groups.forEach(function (g2) { g2.blocks.forEach(function (b2) { a.push(b2.id); }); }); return a; }
+  function bpT(vi, en) { return uiLang() === "vi" ? vi : en; }   /* khung chọn Block nằm trong iframe riêng -> hosti18n không với tới, dịch tại chỗ */
   function bpToolsHtml(R, cls) {
     var tot = bpAllIds(R).length, n = bpExplicit() ? picked.length : 0;
-    return '<div class="' + cls + '"><button type="button" data-bpall>☑ Chọn hết</button><button type="button" data-bpnone>✖ Bỏ chọn hết</button><span data-bpcount>' + (n ? "Đã tick " + n + " / " + tot + " Block" : "Chưa tick Block nào → chơi tất cả " + tot + " Block") + "</span></div>";
+    return '<div class="' + cls + '"><button type="button" data-bpall>' + bpT("☑ Chọn hết", "☑ Select all") + '</button><button type="button" data-bpnone>' + bpT("✖ Bỏ chọn hết", "✖ Clear all") + '</button><span data-bpcount>' + (n ? bpT("Đã tick ", "Ticked ") + n + " / " + tot + " Block" : bpT("Chưa tick Block nào → chơi tất cả " + tot + " Block", "No Block ticked → all " + tot + " Blocks are played")) + "</span></div>";
   }
   function bpSel() { var s = {}; picked.forEach(function (p) { if (p.table === "blocks") s[p.id] = 1; else blocksUnder(p.table, p.id, true).forEach(function (x) { s[x[0]] = 1; }); }); return s; }
   /* dữ liệu chi tiết của từng Block (từ, cấp độ, ⭐/❌ và trạng thái chu kỳ của TJ) — tải 1 lần rồi nhớ */
@@ -1137,7 +1138,7 @@
       var byId = {}; res.cards.forEach(function (c) { byId[c.id] = c.html; });
       var body = R.groups.map(function (g) {
         var all = explicit && g.blocks.every(function (b) { return sel[b.id]; });
-        return '<div class="bp-batchrow"><button type="button" class="bp-batch' + (all ? " on" : "") + '" data-bt="' + esc(g.batch.id) + '">' + esc(g.batch.name) + '</button><button type="button" class="bp-lnk" data-btall="' + esc(g.batch.id) + '">chọn hết</button><button type="button" class="bp-lnk" data-btnone="' + esc(g.batch.id) + '">bỏ hết</button></div>' +
+        return '<div class="bp-batchrow"><button type="button" class="bp-batch' + (all ? " on" : "") + '" data-bt="' + esc(g.batch.id) + '">' + esc(g.batch.name) + '</button><button type="button" class="bp-lnk" data-btall="' + esc(g.batch.id) + '">' + bpT("chọn hết", "all") + '</button><button type="button" class="bp-lnk" data-btnone="' + esc(g.batch.id) + '">' + bpT("bỏ hết", "none") + '</button></div>' +
           g.blocks.map(function (b) { return '<div class="bp-wrap"><input type="checkbox" class="bp-ck" data-ck="' + esc(b.id) + '"' + (explicit && sel[b.id] ? " checked" : "") + ' aria-label="Chọn ' + esc(b.name) + '">' + (byId[b.id] || "") + "</div>"; }).join("");
       }).join("");
       body = bpToolsHtml(R, "bp-tools") + body;
@@ -1179,7 +1180,7 @@
     h += bpToolsHtml(R, "g-bptools");
     R.groups.forEach(function (g) {
       var all = g.blocks.every(function (b) { return sel[b.id]; });
-      h += '<div class="g-bpb"><button type="button" class="g-bpbatch' + (all ? " on" : "") + '" data-bt="' + esc(g.batch.id) + '">' + esc(g.batch.name) + '</button><button type="button" class="g-bplnk" data-btall="' + esc(g.batch.id) + '">chọn hết</button><button type="button" class="g-bplnk" data-btnone="' + esc(g.batch.id) + '">bỏ hết</button>';
+      h += '<div class="g-bpb"><button type="button" class="g-bpbatch' + (all ? " on" : "") + '" data-bt="' + esc(g.batch.id) + '">' + esc(g.batch.name) + '</button><button type="button" class="g-bplnk" data-btall="' + esc(g.batch.id) + '">' + bpT("chọn hết", "all") + '</button><button type="button" class="g-bplnk" data-btnone="' + esc(g.batch.id) + '">' + bpT("bỏ hết", "none") + '</button>';
       g.blocks.forEach(function (b) {
         ids.push(b.id);
         var ws = BPD.words[b.id] || [], lv = {}; ws.forEach(function (w) { var k = lvKey(w.level); lv[k] = (lv[k] || 0) + 1; });
