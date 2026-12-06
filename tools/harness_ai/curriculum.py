@@ -26,15 +26,6 @@ MODULES = {
     4: "Orchestration, state & recovery",
     5: "Evaluation, evidence & observability",
 }
-HEADINGS = (
-    "Source Information", "Vocabulary", "Original Reading",
-    "Knowledge Notes", "Practical Application", "Self-Assessment",
-)
-NOTE_TOPICS = {
-    "problem": "Vấn đề", "why": "Vì sao quan trọng", "mechanism": "Cơ chế trong bài",
-    "tradeoffs": "Đánh đổi", "apply": "Khi nên áp dụng", "avoid": "Khi nên tránh",
-}
-QUESTION_TYPES = ("Conceptual understanding", "Comparison", "Practical application", "Critical thinking")
 META_SEP = "\n<<<TJWL_META>>>\n"
 ANCHOR_SLUG = "building-effective-agents"
 FULL_READING_IDS = {"google-adk-context-compression", "google-adk-why-evaluate-agents"}
@@ -85,9 +76,9 @@ def load_sources():
                 raise ValueError(f"Missing module or topics: {article['id']}")
             if not 1 <= len(article["excerpt"].split()) <= 20 or "[" in article["excerpt"]:
                 raise ValueError(f"Excerpt must be short and compatible with Reading: {article['id']}")
-            if len(article["questions"]) != len(QUESTION_TYPES):
+            if len(article["questions"]) != 4:
                 raise ValueError(f"Expected four interview questions: {article['id']}")
-            required(article["notes"], *NOTE_TOPICS)
+            required(article["notes"], "problem", "why", "mechanism", "tradeoffs", "apply", "avoid")
             for question in article["questions"]:
                 required(question, "en", "vi", "answerEn", "answerVi")
             terms = set()
@@ -127,17 +118,6 @@ def paragraphs(entries):
     return "\n\n".join(f"**{label}**\n\n{value}" for label, value in entries)
 
 
-def source_information(a):
-    return paragraphs((
-        ("Original title", a["title"]), ("Tiêu đề tiếng Việt", a["titleVi"]),
-        ("Nhà xuất bản", a["publisher"]), ("Tác giả", a.get("author") or "Nguồn không ghi tên tác giả"),
-        ("Ngày xuất bản", a.get("date") or "Nguồn không ghi ngày xuất bản"),
-        ("Xác minh lần gần nhất", a["verified"]), ("Độ khó", a["difficulty"]),
-        ("Chủ đề liên quan", " · ".join(a["topics"])),
-        ("Original Reading", "Đoạn trích nguyên văn ngắn. Mở liên kết nguồn để đọc đầy đủ."),
-    ))
-
-
 def vocab_passage(entries):
     return paragraphs((
         w["term"],
@@ -146,14 +126,6 @@ def vocab_passage(entries):
         f'Ví dụ — {w["example"]}\n\n'
         f'Tham chiếu — {w["reference"]}',
     ) for w in entries)
-
-
-def assessment(questions):
-    entries = []
-    for category, q in zip(QUESTION_TYPES, questions, strict=True):
-        entries.append((category, f'{q["en"]}\n\n{q["vi"]}\n\n'
-                        f'**Answer guide** — {q["answerEn"]}\n\n**Gợi ý trả lời** — {q["answerVi"]}'))
-    return paragraphs(entries)
 
 
 def add_words(rows, bid, entries):
@@ -199,23 +171,23 @@ def compile_rows(sources, entries):
         rows["batches"].append({"id": batch_id, "page_id": pid, "name": "Bài đọc & luyện tập", "sort": 1})
         if a["provider"] == "anthropic" and urlsplit(a["url"]).path.rstrip("/").endswith("/" + ANCHOR_SLUG):
             anchor_id = pid
-        notes = "**Nội dung nguồn · Tóm lược tiếng Việt**\n\n"
-        notes += paragraphs((NOTE_TOPICS[key], a["notes"][key]) for key in ("problem", "why", "mechanism"))
-        notes += "\n\n**Phân tích và hướng dẫn áp dụng · AI**\n\n"
-        notes += paragraphs((NOTE_TOPICS[key], a["notes"][key]) for key in ("tradeoffs", "apply", "avoid"))
-        bodies = (source_information(a), vocab_passage(a["vocabulary"]), a["excerpt"],
-                  notes, "**Bài tập cho TJ**\n\n" + a["practice"], assessment(a["questions"]))
-        for index, (heading, body) in enumerate(zip(HEADINGS, bodies, strict=True), 1):
-            bid = stable_id(batch_id, index)
-            official = a if index in (1, 2, 3, 4) else None
-            title = a["excerptHeading"] if index == 3 else heading
+        # Preserve the existing vocabulary block and word IDs, including learning progress.
+        full_id = stable_id(batch_id, 2)
+        index_base = a["module"] * 1000000 + a["sort"] * 100
+        rows["blocks"].append({
+            "id": full_id, "batch_id": batch_id, "name": "full_" + a["id"], "sort": 0,
+            "global_index": index_base,
+            "context_passage": passage(a["excerpt"], a["excerptHeading"], a, a.get("fullReading")),
+        })
+        add_words(rows["words"], full_id, a["vocabulary"])
+        for offset in range(0, len(a["vocabulary"]), 10):
+            group = offset // 10 + 1
+            bid = stable_id(batch_id, "practice", group)
             rows["blocks"].append({
-                "id": bid, "batch_id": batch_id, "name": f"{index:02d} · {heading}", "sort": index,
-                "global_index": a["module"] * 100000 + a["sort"] * 10 + index,
-                "context_passage": passage(body, title, official, a.get("fullReading") if index == 2 else None),
+                "id": bid, "batch_id": batch_id, "name": f"Block {group}", "sort": group,
+                "global_index": index_base + group, "context_passage": "",
             })
-            if index == 2:
-                add_words(rows["words"], bid, a["vocabulary"])
+            add_words(rows["words"], bid, a["vocabulary"][offset:offset + 10])
     if not anchor_id:
         raise ValueError(f"Missing glossary anchor article: {ANCHOR_SLUG}")
     add_master_glossary(rows, anchor_id, entries)
@@ -225,12 +197,6 @@ def compile_rows(sources, entries):
 def add_master_glossary(rows, anchor_id, entries):
     batch_id = stable_id("master-glossary")
     rows["batches"].append({"id": batch_id, "page_id": anchor_id, "name": "Master Glossary", "sort": 2})
-    comparisons = json.loads((DATA / "glossary-comparisons.json").read_text(encoding="utf-8"))
-    rows["blocks"].append({
-        "id": stable_id(batch_id, "comparisons"), "batch_id": batch_id, "sort": 0,
-        "global_index": 900000, "name": "Các thuật ngữ dễ nhầm",
-        "context_passage": passage(paragraphs(comparisons.items()), "Đối chiếu thuật ngữ"),
-    })
     by_letter = defaultdict(list)
     for word in entries:
         refs = "\n\n".join(f'{ref["title"]} — {ref["reference"]}' for ref in word["sources"])
@@ -256,7 +222,7 @@ def write_artifacts(sources, entries):
     write_json(DATA / "source-manifest.json", [
         {**{k: a.get(k) for k in keys}, "pageId": stable_id("page", a["id"]),
          "readingPolicy": (
-             "short excerpt in Original Reading; licensed English full text followed by Vietnamese translation in Vocabulary"
+             "licensed English full text followed by Vietnamese translation in full_ block"
              if "fullReading" in a else "short verbatim excerpt; full reading at official URL"),
          **({"fullReading": {key: a["fullReading"][key] for key in ("license", "licenseUrl", "sourceRevision")}}
             if "fullReading" in a else {})} for a in sources
@@ -272,7 +238,7 @@ class Cloud:
             for field in ("SUPABASE_URL", "SUPABASE_ANON_KEY")
         )
 
-    def request(self, table, query, rows=None, merge=False):
+    def request(self, table, query, rows=None, merge=False, method=None):
         url = f"{self.url}/rest/v1/{table}?{urlencode(query)}"
         headers = {"apikey": self.key, "Authorization": "Bearer " + self.key}
         body = None
@@ -281,7 +247,7 @@ class Cloud:
             headers.update({"Content-Type": "application/json", "Prefer": f"resolution={resolution},return=minimal"})
             body = json.dumps(rows, ensure_ascii=False).encode("utf-8")
         try:
-            with urlopen(Request(url, headers=headers, data=body), timeout=35) as response:
+            with urlopen(Request(url, headers=headers, data=body, method=method), timeout=35) as response:
                 data = response.read()
         except HTTPError as exc:
             raise RuntimeError(f"Supabase {table}: HTTP {exc.code} {exc.read().decode('utf-8', 'replace')}") from None
@@ -302,15 +268,41 @@ class Cloud:
         })
         return {row["id"]: row for row in found}
 
-    def sync(self, rows, install, previous=None):
+    def retired_blocks(self, rows, previous):
+        current_ids = {block["id"] for block in rows["blocks"]}
+        retired = [block for block in previous["blocks"] if block["id"] not in current_ids]
+        previously_populated = {word["block_id"] for word in previous["words"]}
+        if any(block["batch_id"] not in {batch["id"] for batch in rows["batches"]}
+               or block["id"] in previously_populated for block in retired):
+            raise RuntimeError("Retirement can only remove former managed text-only blocks")
+        yield from retired
+
+    def check_retired(self, retired):
+        ready = []
+        for offset in range(0, len(retired), 25):
+            chunk = retired[offset:offset + 25]
+            found = self.find("blocks", chunk)
+            existing = [block for block in chunk if block["id"] in found]
+            if any(found[block["id"]] != block for block in existing):
+                raise RuntimeError("A retired block was edited after the checkpoint")
+            if existing:
+                ids = f"in.({','.join(block['id'] for block in existing)})"
+                for table in ("words", "block_progress", "ai_usage_daily"):
+                    if self.request(table, {"block_id": ids, "select": "block_id", "limit": 1}):
+                        raise RuntimeError(f"A retired block has dependent data in {table}")
+                ready.append(ids)
+        return ready
+
+    def sync(self, rows, install, previous=None, retire=False):
         self.assert_target()
         writes = []
+        retired = list(self.retired_blocks(rows, previous)) if retire else []
+        retire_filters = self.check_retired(retired)
         master_batch = stable_id("master-glossary")
         master_blocks = {b["id"] for b in rows["blocks"] if b["batch_id"] == master_batch}
         allowed_updates = {
             "blocks": master_blocks | {
-                b["id"] for b in rows["blocks"] if b["name"] == "02 · Vocabulary"
-                and "fullReading" in json.loads(b["context_passage"].split(META_SEP, 1)[1])
+                b["id"] for b in rows["blocks"] if b["name"].startswith("full_")
             },
             "words": {w["id"] for w in rows["words"] if w["block_id"] in master_blocks},
         }
@@ -347,6 +339,10 @@ class Cloud:
             found = self.find(table, chunk)
             if any(found.get(row["id"]) != row for row in chunk):
                 raise RuntimeError(f"Readback incomplete for {table}")
+        for ids in retire_filters:
+            self.request("blocks", {"id": ids}, method="DELETE")
+            if self.request("blocks", {"id": ids, "select": "id", "limit": 1}):
+                raise RuntimeError("Retired block is still present")
         print(f"Cloud verified {sum(map(len, rows.values()))} managed rows; "
               f"inserted {sum(len(chunk) for _, chunk, merge in writes if not merge)}; "
               f"updated {sum(len(chunk) for _, chunk, merge in writes if merge)} managed content rows.")
@@ -356,12 +352,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-artifacts", action="store_true")
     parser.add_argument("--fixture", type=Path, help="Write compiled native rows for local QA.")
+    parser.add_argument("--retire-empty-blocks", action="store_true",
+                        help="Retire previous text-only curriculum rows after dependency and content checks.")
     parser.add_argument("--previous-fixture", type=Path,
                         help="Allow Glossary and licensed Reading updates only where cloud matches this pre-edit fixture.")
     cloud = parser.add_mutually_exclusive_group()
     cloud.add_argument("--install", action="store_true")
     cloud.add_argument("--verify-cloud", action="store_true")
     args = parser.parse_args()
+    if args.retire_empty_blocks and not args.previous_fixture:
+        parser.error("--retire-empty-blocks requires --previous-fixture")
     if args.previous_fixture and not args.install:
         parser.error("--previous-fixture requires --install")
     sources = load_sources()
@@ -375,7 +375,7 @@ def main():
           f"{len(entries)} glossary entries. Rows: {', '.join(f'{k}={len(v)}' for k, v in rows.items())}.")
     if args.install or args.verify_cloud:
         previous = json.loads(args.previous_fixture.read_text(encoding="utf-8")) if args.previous_fixture else None
-        Cloud().sync(rows, args.install, previous)
+        Cloud().sync(rows, args.install, previous, args.retire_empty_blocks)
 
 
 if __name__ == "__main__":

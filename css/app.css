@@ -962,6 +962,7 @@ body.resizing-left,body.resizing-right{cursor:col-resize;user-select:none;}
 .full-reading h4{margin:1rem 0 .5rem;color:var(--text-1);}
 .full-reading pre{margin:0;color:var(--text-1);font:inherit;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;}
 .full-reading a{color:var(--text-1);}
+.full-reading:not([hidden]) ~ .passage, .full-reading:not([hidden]) ~ .read-nav{display:none;}
 .piece-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:0 0 .6rem;}
 .piece{font-size:1rem;font-weight:800;color:var(--amber-l);margin:0;}
 /* Cho biết ngay bài đang xem là AI sinh hay bài mẫu có sẵn — trước đây
