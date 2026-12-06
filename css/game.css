@@ -2413,3 +2413,12 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 .rm-hub{margin-top:10px}
 .rm-hubck{border:0;background:none;padding:4px 0;font-weight:700}
 .rm-new .g-row{gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.rm-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rm-nbs{display:flex;flex-direction:column;gap:4px;margin:4px 0 0 18px}
+.rm-nb>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.rm-nb>summary::before{content:"▸";color:var(--text-2);width:12px;flex:none}
+.rm-nb[open]>summary::before{content:"▾"}
+.rm-nb>summary .rm-ck{flex:1}
+.rm-sec{margin:6px 0 0 26px}
+.rm-pgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px;margin:4px 0 0 18px}
+.rm-pgs .rm-ck{padding:5px 8px;font-size:13px}

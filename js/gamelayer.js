@@ -301,13 +301,15 @@
     if (RR && !nbAll && w.DB && w.DB.getAllNotebooksLite) w.DB.getAllNotebooksLite().then(function (a) { nbAll = a || []; applyRR(); }, function () {});
     applyRR();
   });
-  function rrOn() { return !!(RR && (Array.isArray(RR.hubs) || Array.isArray(RR.nbs)) && gameOpened && isOpen()); }
-  function nbOk(n, list, d) {
+  function rrOn() { return !!(RR && ["hubs", "nbs", "secs", "pages"].some(function (k) { return Array.isArray(RR[k]); }) && gameOpened && isOpen()); }
+  function rin(k, id) { return Array.isArray(RR[k]) && RR[k].indexOf(id) >= 0; }
+  function nbFull(n, list, d) {   /* cho NGUYÊN Notebook (chính nó, Hub của nó hoặc Notebook cha) */
     if (!n || d > 20) return false;
-    if ((RR.hubs || []).indexOf(n.hub_id) >= 0 || (RR.nbs || []).indexOf(n.id) >= 0) return true;
+    if (rin("hubs", n.hub_id) || rin("nbs", n.id)) return true;
     var p = n.parent_notebook_id && list.find(function (x) { return x.id === n.parent_notebook_id; });
-    return !!p && nbOk(p, list, d + 1);
+    return !!p && nbFull(p, list, d + 1);
   }
+  function nbOk(n, list, d) { return nbFull(n, list, d) || (!!n && rin("nbsAny", n.id)); }   /* thấy được (nguyên hoặc 1 phần) */
   function applyRR() {
     var on = rrOn();
     if (!on) { w.$$(".gl-deny").forEach(function (x) { x.classList.remove("gl-deny"); }); return; }
@@ -315,8 +317,10 @@
     w.$$("#sidebar-left [data-nb]").forEach(function (el) { var n = list.find(function (x) { return x.id === el.dataset.nb; }); el.classList.toggle("gl-deny", !!n && !nbOk(n, list, 0)); });
     if (nbAll) w.$$("#hub-tabs .hub-tab[data-hub]").forEach(function (el) { var id = el.dataset.hub; el.classList.toggle("gl-deny", !nbAll.some(function (n) { return n.hub_id === id && nbOk(n, nbAll, 0); })); });
     var cur = w.S && w.S.notebookId && list.find(function (x) { return x.id === w.S.notebookId; });
-    var deny = !!cur && !nbOk(cur, list, 0);
-    w.$$("#sidebar-right [data-page], #sidebar-right [data-sec]").forEach(function (el) { el.classList.toggle("gl-deny", deny); });
+    var full = !!cur && nbFull(cur, list, 0), part = !!cur && nbOk(cur, list, 0), secs = (w.S && w.S.sections) || [], pgs = (w.S && w.S.pages) || [];
+    var secFull = function (id) { return full || rin("secs", id); };
+    w.$$("[data-sec]").forEach(function (el) { if (el.closest("#sidebar-left") && el.dataset.nb) return; var id = el.dataset.sec; el.classList.toggle("gl-deny", !!cur && !(secFull(id) || (part && rin("secsAny", id)))); });
+    w.$$("#sidebar-right [data-page]").forEach(function (el) { var p = pgs.find(function (x) { return x.id === el.dataset.page; }); el.classList.toggle("gl-deny", !!cur && !(full || (p && secFull(p.section_id)) || rin("pages", el.dataset.page))); });
   }
   /* ☑ tick nhiều Page (TJ 2026-12-06): đang ở thẻ Game, mỗi Page ở cột phải có ô tick. Bấm tên Page = chỉ Page đó; tick thêm = gộp nhiều Page;
      bỏ tick hết = cả Notebook đang mở. Bấm Notebook / Section = bỏ hết tick. */
