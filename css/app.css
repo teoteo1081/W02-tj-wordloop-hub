@@ -919,6 +919,10 @@ body.resizing-left,body.resizing-right{cursor:col-resize;user-select:none;}
   content:"";position:absolute;left:0;right:0;bottom:0;height:2.2rem;
   background:linear-gradient(to bottom, transparent, var(--bg-card));pointer-events:none;
 }
+/* Block full_...: đóng hẳn bảng từ vựng để nhìn thẳng vào bài đọc ngay (TJ 2026-12-06). */
+.table-wrap.collapsed-full{display:none;}
+.card.vocab-card-compact{padding:.65rem 1rem;}
+.card.vocab-card-compact .card-title-row{margin-bottom:0;}
 .vocab-table{width:100%;border-collapse:collapse;font-size:.8rem;text-align:left;min-width:520px;}
 .vocab-table th{background:var(--bg-soft);color:var(--text-2);padding:.5rem .55rem;font-size:.7rem;border-bottom:1px solid var(--border);font-weight:700;text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0;z-index:1;}
 .vocab-table td{padding:.5rem .55rem;border-bottom:1px solid var(--border-soft);color:var(--text-1);vertical-align:top;}

@@ -306,14 +306,32 @@
   }
 
   /* Thu gọn bảng từ vựng còn ~3 dòng để nhường chỗ cho bài đọc — nhớ lựa
-     chọn qua các lần mở app (mặc định: thu gọn). */
+     chọn qua các lần mở app (mặc định: thu gọn). Riêng Block "full_..."
+     (toàn bộ từ của bài dài): mặc định ĐÓNG HẲN bảng để nhìn thẳng vào
+     bài đọc ngay, tách riêng khỏi trạng thái của các Block 10 từ. */
   var LS_VOCAB_COLLAPSE = "tjwl_vocab_collapsed_v1";
+  var _fullVocabOpenBlockId = null;
+  function isFullVocabBlock(b) {
+    return !!(b && /^full_/i.test(String(b.name || "").trim()));
+  }
   function vocabCollapsed() {
     try { return localStorage.getItem(LS_VOCAB_COLLAPSE) !== "0"; } catch (e) { return true; }
   }
   function applyVocabCollapse() {
     var wrap = w.$("#vocab-wrap"), btn = w.$("#btn-toggle-vocab");
     if (!wrap) return;
+    var b = block();
+    var card = wrap.closest ? wrap.closest(".card") : null;
+    if (isFullVocabBlock(b)) {
+      var isOpen = (_fullVocabOpenBlockId === b.id);
+      wrap.classList.remove("collapsed");
+      wrap.classList.toggle("collapsed-full", !isOpen);
+      if (card) card.classList.toggle("vocab-card-compact", !isOpen);
+      if (btn) btn.textContent = isOpen ? "▾ Thu gọn" : "▸ Mở rộng";
+      return;
+    }
+    wrap.classList.remove("collapsed-full");
+    if (card) card.classList.remove("vocab-card-compact");
     var collapsed = vocabCollapsed();
     wrap.classList.toggle("collapsed", collapsed);
     if (btn) btn.textContent = collapsed ? "▸ Mở rộng" : "▾ Thu gọn";
@@ -2719,6 +2737,12 @@
       w.$("#regen-prompt").value = w.Context.DEFAULT_PROMPT_TEMPLATE;
     };
     w.$("#btn-toggle-vocab").onclick = function () {
+      var b = block();
+      if (isFullVocabBlock(b)) {
+        _fullVocabOpenBlockId = (_fullVocabOpenBlockId === b.id) ? null : b.id;
+        applyVocabCollapse();
+        return;
+      }
       try { localStorage.setItem(LS_VOCAB_COLLAPSE, vocabCollapsed() ? "0" : "1"); } catch (e) {}
       applyVocabCollapse();
     };
