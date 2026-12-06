@@ -4162,12 +4162,14 @@
   function readWidths() {
     try {
       var v = JSON.parse(localStorage.getItem(LS_WIDTH)) || {};
-      return { left: v.left || SW_DEFAULT, right: v.right || SW_DEFAULT };
-    } catch (e) { return { left: SW_DEFAULT, right: SW_DEFAULT }; }
+      return { left: v.left || SW_DEFAULT, right: v.right || SW_DEFAULT, hubs: v.hubs || HUB_W_DEFAULT };
+    } catch (e) { return { left: SW_DEFAULT, right: SW_DEFAULT, hubs: HUB_W_DEFAULT }; }
   }
+  var HUB_W_DEFAULT = 158, HUB_W_MIN = 110, HUB_W_MAX = 360;   /* cột Hub dọc (TJ 2026-12-07: "kéo dãn được") */
   var widths = readWidths();
 
   function applyWidths() {
+    document.documentElement.style.setProperty("--sidebar-w-hubs", widths.hubs + "px");
     document.documentElement.style.setProperty("--sidebar-w-left", widths.left + "px");
     document.documentElement.style.setProperty("--sidebar-w-right", widths.right + "px");
   }
@@ -4188,8 +4190,8 @@
 
       function onMove(ev) {
         var dx = ev.clientX - startX;
-        var next = side === "left" ? startW + dx : startW - dx;
-        widths[side] = Math.max(SW_MIN, Math.min(SW_MAX, next));
+        var next = side === "right" ? startW - dx : startW + dx;
+        widths[side] = side === "hubs" ? Math.max(HUB_W_MIN, Math.min(HUB_W_MAX, next)) : Math.max(SW_MIN, Math.min(SW_MAX, next));
         applyWidths();
       }
       function onUp() {
@@ -4204,7 +4206,7 @@
     });
 
     el.addEventListener("dblclick", function () {
-      widths[side] = SW_DEFAULT;
+      widths[side] = side === "hubs" ? HUB_W_DEFAULT : SW_DEFAULT;
       applyWidths();
       saveWidths();
     });
@@ -5207,6 +5209,7 @@
 
     /* --- kéo giãn độ rộng cột --- */
     applyWidths();
+    bindResizer("#resizer-hubs", "hubs");
     bindResizer("#resizer-left", "left");
     bindResizer("#resizer-right", "right");
 

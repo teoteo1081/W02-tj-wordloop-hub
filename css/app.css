@@ -2572,3 +2572,6 @@ body.hub-rail #hub-tabs-prev,body.hub-rail #hub-tabs-next{display:none!important
 body.hub-rail .sidebar-hubs.unpinned{width:0;border:none;overflow:hidden;}
 body.hub-rail .sidebar-hubs.unpinned.flyout{left:0;width:var(--sidebar-w-hubs);border:1px solid var(--border);overflow:visible;}
 body.hub-rail .sidebar-hubs:not(.unpinned) ~ .sidebar-left.unpinned.flyout{left:var(--sidebar-w-hubs);}
+.resizer-hubs{display:none;}
+body.hub-rail .resizer-hubs{display:block;}
+body.hub-rail .sidebar-hubs.unpinned + .resizer-hubs{display:none;}
