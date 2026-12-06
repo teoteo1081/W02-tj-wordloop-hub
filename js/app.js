@@ -4182,27 +4182,37 @@
     var el = w.$(id);
     if (!el) return;
 
-    el.addEventListener("mousedown", function (e) {
+    /* TJ 2026-12-07 "kéo bị dính, ăn chậm": dùng pointer + setPointerCapture (chuột lướt qua khung game / iframe vẫn nhận),
+       body.resizing tắt chuột của iframe + khoá bôi đen chữ, cập nhật theo requestAnimationFrame (1 lần / khung hình) */
+    el.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
       e.preventDefault();
-      var startX = e.clientX, startW = widths[side];
+      var startX = e.clientX, startW = widths[side], lastX = startX, raf = 0;
+      try { el.setPointerCapture(e.pointerId); } catch (er) {}
       el.classList.add("dragging");
-      document.body.classList.add("resizing-" + side);
+      document.body.classList.add("resizing", "resizing-" + side);
 
-      function onMove(ev) {
-        var dx = ev.clientX - startX;
+      function paint() {
+        raf = 0;
+        var dx = lastX - startX;
         var next = side === "right" ? startW - dx : startW + dx;
         widths[side] = side === "hubs" ? Math.max(HUB_W_MIN, Math.min(HUB_W_MAX, next)) : Math.max(SW_MIN, Math.min(SW_MAX, next));
         applyWidths();
       }
+      function onMove(ev) { lastX = ev.clientX; if (!raf) raf = w.requestAnimationFrame(paint); }
       function onUp() {
+        if (raf) { w.cancelAnimationFrame(raf); paint(); }
         el.classList.remove("dragging");
-        document.body.classList.remove("resizing-" + side);
-        document.removeEventListener("mousemove", onMove);
-        document.removeEventListener("mouseup", onUp);
+        document.body.classList.remove("resizing", "resizing-" + side);
+        el.removeEventListener("pointermove", onMove);
+        el.removeEventListener("pointerup", onUp);
+        el.removeEventListener("pointercancel", onUp);
+        try { el.releasePointerCapture(e.pointerId); } catch (er) {}
         saveWidths();
       }
-      document.addEventListener("mousemove", onMove);
-      document.addEventListener("mouseup", onUp);
+      el.addEventListener("pointermove", onMove);
+      el.addEventListener("pointerup", onUp);
+      el.addEventListener("pointercancel", onUp);
     });
 
     el.addEventListener("dblclick", function () {

@@ -2575,3 +2575,6 @@ body.hub-rail .sidebar-hubs:not(.unpinned) ~ .sidebar-left.unpinned.flyout{left:
 .resizer-hubs{display:none;}
 body.hub-rail .resizer-hubs{display:block;}
 body.hub-rail .sidebar-hubs.unpinned + .resizer-hubs{display:none;}
+body.resizing{cursor:col-resize;user-select:none;-webkit-user-select:none;}
+body.resizing iframe{pointer-events:none;}
+.resizer{touch-action:none;}
