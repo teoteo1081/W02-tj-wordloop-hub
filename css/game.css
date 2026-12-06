@@ -2395,3 +2395,21 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 .g-startrow{justify-content:center} .g-startrow .g-btn{min-width:60%}   /* nút dính giống nút trên cùng */
 #l-langs2 button:disabled{opacity:.3;cursor:not-allowed}
 @media (max-width:420px){ .g-dcc i{display:inline-block;min-width:38px} }
+
+/* 🏠 phòng riêng + 🛠 Quản lý phòng (2026-12-06) */
+.g-bptools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}
+.g-bptools button{border:1px solid var(--line);background:var(--raise);color:var(--text);border-radius:8px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer}
+.g-bptools span{font-size:13px;color:var(--text-2)}
+.g-bplnk{background:none;border:0;color:var(--text-2);text-decoration:underline;cursor:pointer;font-size:13px;margin-left:6px}
+.g-bck{width:18px;height:18px;margin:0 6px 0 0;accent-color:var(--green);pointer-events:none;vertical-align:-3px}
+#s-rooms .g-card{margin:12px 0}
+.rm-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rm-head b{font-size:17px;margin-right:4px}
+#s-rooms h3{margin:14px 0 6px;font-size:15px}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.rm-ck{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--deep);cursor:pointer;font-size:14px}
+.rm-ck input{width:17px;height:17px;accent-color:var(--accent);flex:none}
+.rm-all{margin-bottom:8px;font-weight:600}
+.rm-hub{margin-top:10px}
+.rm-hubck{border:0;background:none;padding:4px 0;font-weight:700}
+.rm-new .g-row{gap:8px;flex-wrap:wrap;margin:8px 0 4px}

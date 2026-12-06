@@ -923,8 +923,9 @@
   ];
   /* 🎮 nút tím "Chơi game →" cuối hàng icon của Block card (TJ 2026-10-01) — CHỈ hồ sơ TJ (host game), mở thẻ 🎮 Game
      với chủ đề = đúng Block này (js/gamelayer.js GameLayer.openScope). */
+  function canGameW() { return !!(w.GameLayer && w.GameLayer.canGame && w.GameLayer.canGame()); }
   function gameBtnHtml(b) {
-    if (!(w.DB.mode === "cloud" && w.Auth.user && w.Auth.user.id === "f3fd95c9-06e8-4d39-b6f2-efc113d436cf" && !w.Auth.viewAsUserId)) return "";
+    if (!canGameW()) return "";   /* hồ sơ TJ hoặc chủ phòng riêng (js/gamelayer.js GameLayer.canGame) */
     return '<button class="btn-board-block" data-boardblock="' + b.id + '" data-title="' + w.esc(b.name || "") + '" title="Mở bảng chung với Block này (bài đọc + bảng từ), người chơi cùng xem và vẽ">🖤 Mở bảng</button>' +
       '<button class="btn-game-block" data-gameblock="' + b.id + '" data-title="' + w.esc(b.name || "") + '" title="Chơi game với Block này (đạt ≥ 80% là pass, vào chu kỳ Tony Buzan)">🎮 Chơi game →</button>' +
       '<button class="btn-dict-block" data-dictblock="' + b.id + '" data-title="' + w.esc(b.name || "") + '" title="🎧 Dictation với Block này (nghe rồi gõ lại), dùng cài đặt Dictation đã nhớ">🎧 Dictation →</button>';   /* TJ 2026-11-27: thêm Dictation, dồn bên phải */
@@ -2611,8 +2612,8 @@
     /* 🎮 Phòng game chơi chung (2026-09-30) — tạm thời CHỈ admin mở phòng (TJ chốt),
        mở game.html ở tab mới với phạm vi = đúng mục đang bấm. Xem js/game.js. */
     if (table !== "words") items.push({ act: "newtab", icon: "↗", text: "Mở ở tab mới" });   /* TJ 2026-10-14: dò bài ở tab khác, không ảnh hưởng tab Game đang mở */
-    if (w.DB.mode === "cloud" && w.Auth.user && w.Auth.user.id === "f3fd95c9-06e8-4d39-b6f2-efc113d436cf" && !w.Auth.viewAsUserId) items.push({ act: "game", icon: "🎮", text: "Mở phòng game" });   /* CHỈ hồ sơ TJ (không phải mọi admin) — khớp HOST_PROFILE_ID trong js/game.js */
-    if (w.DB.mode === "cloud" && w.Auth.user && w.Auth.user.id === "f3fd95c9-06e8-4d39-b6f2-efc113d436cf" && !w.Auth.viewAsUserId) items.push({ act: "board", icon: "🖤", text: "Mở bảng" });   /* TJ 2026-10-05: mở bảng chung (bài đọc + bảng từ) cho mọi Block trong mục này */
+    if (canGameW()) items.push({ act: "game", icon: "🎮", text: "Mở phòng game" });   /* CHỈ hồ sơ TJ (không phải mọi admin) — khớp HOST_PROFILE_ID trong js/game.js */
+    if (canGameW()) items.push({ act: "board", icon: "🖤", text: "Mở bảng" });   /* TJ 2026-10-05: mở bảng chung (bài đọc + bảng từ) cho mọi Block trong mục này */
     /* "🧪 Kiểm tra tất cả" (2026-09-27, TJ yêu cầu) — ôn liên tiếp MỌI Block
        trong phạm vi này (kể cả Notebook con lồng bên trong, xuyên nhiều
        Notebook/Hub với "notebooks"/"hubs"), đủ cả 5 hình thức (Nghĩa/Active

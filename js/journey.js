@@ -378,7 +378,7 @@
         '<span class="jrow-name">' + w.esc(row.name) + "</span>" +
         '<span class="jrow-status">' + (done ? "✓ Done" : "Chưa xong") + "</span>" +
         /* 🎮 nút tím giống Block card (TJ 2026-10-01) — chỉ hồ sơ TJ, mở thẻ 🎮 Game với Block này (js/gamelayer.js) */
-        (w.GameLayer && w.DB.mode === "cloud" && w.Auth.user && w.Auth.user.id === "f3fd95c9-06e8-4d39-b6f2-efc113d436cf" && !w.Auth.viewAsUserId
+        (w.GameLayer && w.GameLayer.canGame && w.GameLayer.canGame()
           ? '<button class="btn-game-block jrow-game" data-act="game" title="Chơi game với Block này">🎮 Chơi game →</button>' : "") +
         '<button class="jrow-open" data-act="open" title="Mở bài học" aria-label="Mở bài học ' + w.esc(row.name) + '">↗</button>' +
         '<button class="jrow-dots" data-act="menu" title="Thao tác" aria-label="Thao tác với ' + w.esc(row.name) + '">⋯</button>' +

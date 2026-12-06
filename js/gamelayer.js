@@ -14,10 +14,27 @@
   var settled = false;   /* chưa biết chắc là ai (đang đăng nhập / mạng chậm) -> KHÔNG đóng game vừa mở lại */
   /* chỉ coi là "chắc chắn KHÔNG phải TJ" khi kho đang Cloud và đăng nhập người khác. Mất mạng -> DB rơi về Local, Auth thành hồ sơ máy
      -> KHÔNG đóng game, không xoá dấu mở lại (QA 2026-10-04: F5 lúc mất mạng bị kẹt ở Learning) */
-  function notTJ() { return !!(w.Auth && w.Auth.user && w.Auth.user.id !== TJ_ID && w.DB && w.DB.mode === "cloud" && !w.Auth.viewAsUserId); }
+  /* 🏠 PHÒNG RIÊNG (TJ 2026-12-06): hồ sơ có phòng đứng tên (game_rooms.host_id) cũng có thẻ 🎮 Game như TJ — game.js tự đưa vào đúng phòng của họ */
+  var own = { uid: null, code: null, done: false };
+  function curUid() { return w.Auth && w.Auth.user && !w.Auth.viewAsUserId && w.DB && w.DB.mode === "cloud" ? w.Auth.user.id : null; }
+  function loadOwn() {
+    var u = curUid(); if (!u || u === TJ_ID || own.uid === u || !w.DB.sb) return;
+    own.uid = u; own.code = null; own.done = false;
+    w.DB.sb.from("game_rooms").select("code").eq("host_id", u).limit(1).then(function (r) {
+      if (own.uid !== u) return;
+      own.code = r && r.data && r.data[0] ? r.data[0].code : null; own.done = !(r && r.error);
+      syncBtn();
+      if (own.code) { try { if (w.App && w.App.renderBlocks) w.App.renderBlocks(); } catch (e) {} }   /* thẻ Block vẽ trước khi biết -> vẽ lại để hiện nút 🎮 / 🖤 / 🎧 */
+    }, function () { if (own.uid === u) { own.uid = null; } });
+  }
+  function isOwner() { var u = curUid(); return !!(u && u !== TJ_ID && own.uid === u && own.code); }
+  function canGame() { return isTJ() || isOwner(); }
+  /* chỉ coi là "chắc chắn KHÔNG được chơi" khi kho Cloud, đăng nhập người khác VÀ đã tra xong là họ không có phòng */
+  function notTJ() { var u = curUid(); return !!(u && u !== TJ_ID && own.uid === u && own.done && !own.code); }
   function syncBtn() {
-    if (isTJ() || notTJ()) settled = true;
-    btn.hidden = !isTJ() && !(isOpen() && !notTJ()); if (mbtn) mbtn.hidden = btn.hidden;
+    loadOwn();
+    if (canGame() || notTJ()) settled = true;
+    btn.hidden = !canGame() && !(isOpen() && !notTJ()); if (mbtn) mbtn.hidden = btn.hidden;
     if (notTJ() && isOpen()) { close(); kill(); }
   }
   function kill() { while (layer.firstChild) layer.removeChild(layer.firstChild); }   /* không phải TJ -> bỏ hẳn iframe: trước chỉ ẩn, game vẫn chạy & ngồi trong phòng TJ như "người chơi ma" */
@@ -104,7 +121,7 @@
     if (ws.firstChild !== top) ws.insertBefore(top, ws.firstChild);
     if (ws.lastChild !== bot) ws.appendChild(bot);
     var m = d.me;
-    top.innerHTML = m ? '<span class="lbd-ring">' + lbdAv(m.avatar) + (m.host ? "<i>👑</i>" : "") + "</span><b>" + w.esc(m.name || "") + '</b>' + (isTJ() ? '<button type="button" class="lbd-users" id="lbd-users" title="Mở thẻ Quản lý người chơi (pop-up)">👥 Quản lý người chơi</button><button type="button" class="lbd-users" id="lbd-file" title="Mở file (PDF, ảnh, Word/Excel…) lên bảng ngay, không cần chọn Block">📁 Mở file</button>' : "") + '<span class="lbd-hint">Chọn 1 Block để mở lên bảng cho cả phòng</span><button type="button" class="lbd-close" id="lbd-close" title="Đóng Bảng, về phòng chờ (Esc)">← Về phòng chờ</button>' : "";
+    top.innerHTML = m ? '<span class="lbd-ring">' + lbdAv(m.avatar) + (m.host ? "<i>👑</i>" : "") + "</span><b>" + w.esc(m.name || "") + '</b>' + (isTJ() ? '<button type="button" class="lbd-users" id="lbd-users" title="Mở thẻ Quản lý người chơi (pop-up)">👥 Quản lý người chơi</button>' : "") + (canGame() ? '<button type="button" class="lbd-users" id="lbd-file" title="Mở file (PDF, ảnh, Word/Excel…) lên bảng ngay, không cần chọn Block">📁 Mở file</button>' : "") + '<span class="lbd-hint">Chọn 1 Block để mở lên bảng cho cả phòng</span><button type="button" class="lbd-close" id="lbd-close" title="Đóng Bảng, về phòng chờ (Esc)">← Về phòng chờ</button>' : "";
     var L = (d.people || []).slice().sort(function (a, b) { return (b.id === d.mine) - (a.id === d.mine) || (!!b.host - !!a.host) || String(a.name || "").localeCompare(String(b.name || "")); });
     bot.innerHTML = L.map(function (p) { return '<div class="lbd-p' + (p.id === d.mine ? " me" : "") + '" title="' + w.esc(p.name || "") + '"><span class="lbd-ring">' + lbdAv(p.avatar) + (p.host ? "<i>👑</i>" : "") + (LFLAG[p.lang] ? "<u>" + LFLAG[p.lang] + "</u>" : "") + "</span><b>" + w.esc(p.name || "?") + "</b></div>"; }).join("");
   }
@@ -275,9 +292,65 @@
 
   /* TJ 2026-10-06: thẻ Game có 2 cột Notebooks (trái) + Pages (phải) y như Bảng, thay cho "Mở cây chủ đề"/📚 trong game.
      Đang ở thẻ Game: bấm 1 Notebook / Section / Page = chọn làm chủ đề ván (không chuyển trang Learning bên dưới). */
+  /* 🛠 quy định của phòng (game.js gửi tjwl-room-rules khi vào phòng): đang ở thẻ Game thì ẩn Hub / Notebook không được phép trong 2 cột của WordLoop */
+  var RR = null, nbAll = null;
+  (function () { var st = document.createElement("style"); st.textContent = ".gl-deny{display:none!important} .gl-pgck{width:16px;height:16px;margin:0 8px 0 0;vertical-align:-3px;accent-color:#d97757;cursor:pointer;flex:none}"; document.head.appendChild(st); })();
+  w.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || e.data.type !== "tjwl-room-rules") return;
+    RR = e.data.rules || null;
+    if (RR && !nbAll && w.DB && w.DB.getAllNotebooksLite) w.DB.getAllNotebooksLite().then(function (a) { nbAll = a || []; applyRR(); }, function () {});
+    applyRR();
+  });
+  function rrOn() { return !!(RR && (Array.isArray(RR.hubs) || Array.isArray(RR.nbs)) && gameOpened && isOpen()); }
+  function nbOk(n, list, d) {
+    if (!n || d > 20) return false;
+    if ((RR.hubs || []).indexOf(n.hub_id) >= 0 || (RR.nbs || []).indexOf(n.id) >= 0) return true;
+    var p = n.parent_notebook_id && list.find(function (x) { return x.id === n.parent_notebook_id; });
+    return !!p && nbOk(p, list, d + 1);
+  }
+  function applyRR() {
+    var on = rrOn();
+    if (!on) { w.$$(".gl-deny").forEach(function (x) { x.classList.remove("gl-deny"); }); return; }
+    var list = nbAll || ((w.S && w.S.notebooks) || []);
+    w.$$("#sidebar-left [data-nb]").forEach(function (el) { var n = list.find(function (x) { return x.id === el.dataset.nb; }); el.classList.toggle("gl-deny", !!n && !nbOk(n, list, 0)); });
+    if (nbAll) w.$$("#hub-tabs .hub-tab[data-hub]").forEach(function (el) { var id = el.dataset.hub; el.classList.toggle("gl-deny", !nbAll.some(function (n) { return n.hub_id === id && nbOk(n, nbAll, 0); })); });
+    var cur = w.S && w.S.notebookId && list.find(function (x) { return x.id === w.S.notebookId; });
+    var deny = !!cur && !nbOk(cur, list, 0);
+    w.$$("#sidebar-right [data-page], #sidebar-right [data-sec]").forEach(function (el) { el.classList.toggle("gl-deny", deny); });
+  }
+  /* ☑ tick nhiều Page (TJ 2026-12-06): đang ở thẻ Game, mỗi Page ở cột phải có ô tick. Bấm tên Page = chỉ Page đó; tick thêm = gộp nhiều Page;
+     bỏ tick hết = cả Notebook đang mở. Bấm Notebook / Section = bỏ hết tick. */
+  var pgSet = [], pgNb = null;
+  function pgDecorate() {
+    var on = gameOpened && fitOn && isOpen() && !document.body.classList.contains("board-skin");
+    if (!on) { w.$$(".gl-pgck").forEach(function (c) { c.remove(); }); return; }
+    var nbId = w.S && w.S.notebookId; if (nbId !== pgNb) { pgNb = nbId; pgSet = []; }
+    w.$$("#sidebar-right [data-page]").forEach(function (el) {
+      var c = el.querySelector(".gl-pgck");
+      if (!c) { c = document.createElement("input"); c.type = "checkbox"; c.className = "gl-pgck"; c.setAttribute("aria-label", "Chọn Page này cho ván"); el.insertBefore(c, el.firstChild); }
+      c.checked = pgSet.some(function (p) { return p.id === el.dataset.page; });
+    });
+  }
+  function pgName(el) { var c = el.cloneNode(true); c.querySelectorAll("button, input, .dots").forEach(function (x) { x.remove(); }); return String(c.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60); }
+  function sendScope(list, mode) {
+    if (!layer.firstChild) return;
+    try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-game-scope", scope: list, mode: mode || "" }, location.origin); } catch (e) {}
+  }
+  setInterval(function () { pgDecorate(); applyRR(); }, 700);
   function pickScope(e) {   /* TJ 2026-11-04: vào Bảng bằng nút Bảng thì gameOpened=false -> trước đây bấm Page khác lọt xuống điều hướng Learning (bảng không đổi); nay boardOnState + có bài (fitOn) cũng tính */
     if (!((gameOpened || boardOnState) && fitOn) || document.body.classList.contains("board-skin") || e.target.closest("[data-menu], .dots")) return;   /* màn danh sách Block của Bảng (board-skin): bấm Notebook/Page = DUYỆT sang mục khác bình thường để chọn Block (trước: bị chặn thành "chọn chủ đề ván" nên không đi đâu được) */
+    var ck = e.target.closest(".gl-pgck");
+    if (ck && !boardOnState) {   /* ☑ tick / bỏ tick 1 Page (không chuyển trang) */
+      e.stopImmediatePropagation();
+      var pe = ck.closest("[data-page]"), pid = pe && pe.dataset.page; if (!pid) return;
+      var at = pgSet.findIndex(function (p) { return p.id === pid; });
+      if (at >= 0) pgSet.splice(at, 1); else pgSet.push({ table: "pages", id: pid, title: pgName(pe) });
+      if (pgSet.length) sendScope(pgSet.slice());
+      else if (w.S && w.S.notebookId) { var nb0 = (w.S.notebooks || []).find(function (x) { return x.id === w.S.notebookId; }); sendScope([{ table: "notebooks", id: w.S.notebookId, title: nb0 ? nb0.name : "" }]); }
+      pgDecorate(); return;
+    }
     var el = e.target.closest("[data-nb],[data-sec],[data-page]"); if (!el) return;
+    pgSet = el.dataset.page ? [{ table: "pages", id: el.dataset.page, title: pgName(el) }] : [];   /* bấm tên Page = chỉ Page đó; Notebook / Section = bỏ tick */
     var t = el.dataset.nb ? "notebooks" : el.dataset.sec ? "sections" : "pages", id = el.dataset.nb || el.dataset.sec || el.dataset.page;
     var nm = String(el.getAttribute("title") || el.textContent || "").replace(/[⋯s]+$/g, "").replace(/s+/g, " ").trim().slice(0, 60);
     e.stopImmediatePropagation(); e.preventDefault();
@@ -341,5 +414,5 @@
       history.replaceState(null, "", location.pathname);
     }
   } catch (e) {}
-  w.GameLayer = { open: open, close: close, isOpen: isOpen, openScope: openScope, openBoard: openBoard, openUsers: openUsers };
+  w.GameLayer = { open: open, close: close, isOpen: isOpen, openScope: openScope, openBoard: openBoard, openUsers: openUsers, canGame: canGame, isTJ: isTJ };
 })(window);

@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6X5S109XKM"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6X5S109XKM',{site:'wordloop'});</script>
 <script>window.ga4=function(n,p){try{if(window.gtag)gtag('event',n,p||{});}catch(e){}};</script>
-<link rel="stylesheet" href="css/game.css?v=303">
+<link rel="stylesheet" href="css/game.css?v=304">
 </head>
 <body>
 <!-- 🎮 Phòng game chơi chung — xem README.md "Việc còn dang dở" > PHÒNG GAME, bảng: tools/game_schema.sql.
@@ -91,7 +91,7 @@
   <section class="g-screen" id="s-home" hidden>
     <div class="g-card" id="h-join">
       <h2 data-t="join_h">Vào phòng</h2>
-      <div class="g-row"><input id="h-code" class="g-input g-code" maxlength="5" data-tp="code_ph" placeholder="MÃ PHÒNG"><button class="g-btn" id="h-go" data-t="go">Vào</button></div>
+      <div class="g-row"><input id="h-code" class="g-input g-code" maxlength="8" data-tp="code_ph" placeholder="MÃ PHÒNG"><button class="g-btn" id="h-go" data-t="go">Vào</button></div>
       <p class="g-err" id="h-err"></p>
     </div>
     <button class="g-btn g-btn-soft g-wide" id="h-hist" data-t="hist_btn">📜 Lịch sử & Xếp hạng</button>
@@ -105,12 +105,19 @@
     </div>
   </section>
 
+  <!-- 🛠 Quản lý phòng (chỉ TJ) — cấp phòng riêng cố định + quy định game / Hub / Notebook -->
+  <section class="g-screen" id="s-rooms" hidden>
+    <div class="g-row g-xwrap" style="margin-top:0"><button class="g-btn g-back g-back-lobby" id="rm-back">← Về phòng chờ</button><button class="g-btn g-btn-soft" id="rm-reload">🔄 Tải lại</button></div>
+    <h1>🛠 Quản lý phòng</h1>
+    <p class="g-sub">Mỗi phòng riêng đứng tên 1 tài khoản WordLoop, mã cố định. Chọn cho từng phòng: được chơi game nào, thấy Hub / Notebook nào.</p>
+    <div id="rm-body"></div>
+  </section>
   <!-- 3. Phòng chờ -->
   <section class="g-screen" id="s-lobby" hidden>
     <div class="g-card" id="l-roomcard" hidden>
       <div class="g-lobby-head">
         <div><div class="g-sub" data-t="room_code">Mã phòng</div><div class="g-bigcode" id="l-code"></div></div>
-        <div id="l-toprow"><button class="g-btn g-btn-soft g-btn-sm" id="l-users" hidden>👥 Quản lý người chơi</button><div class="g-row g-row-tight" id="l-hostbtns" hidden><button class="g-btn g-btn-soft g-btn-sm" id="l-copy">🔗 Copy link mời</button></div></div>
+        <div id="l-toprow"><button class="g-btn g-btn-soft g-btn-sm" id="l-rooms" hidden>🛠 Quản lý phòng</button><button class="g-btn g-btn-soft g-btn-sm" id="l-users" hidden>👥 Quản lý người chơi</button><div class="g-row g-row-tight" id="l-hostbtns" hidden><button class="g-btn g-btn-soft g-btn-sm" id="l-copy">🔗 Copy link mời</button></div></div>
       </div>
       <div class="g-sub" id="l-info"></div>
       <div class="g-players" id="l-players"></div>
@@ -301,7 +308,7 @@
 <script src="js/voice.js?v=15"></script>
 <script src="js/chat.js?v=16"></script>
 <script src="js/swclass.js?v=84"></script>
-<script src="js/game.js?v=430"></script>
+<script src="js/game.js?v=431"></script>
 <script src="js/learn.js?v=128"></script>
 </body>
 </html>
