@@ -1069,7 +1069,8 @@
   function paintPicked() {
     paintDue();
     try { paintBlockPicker(); } catch (e) {}
-    $("#h-picked").innerHTML = picked.length ? picked.map(function (p) { return '<span class="g-chip g-chip-path">' + esc(pathOf(p)) + "</span>"; }).join("") : '<span class="g-sub">Chưa chọn chủ đề — tích chọn ở cột 📚 Chủ đề bên trái.</span>';
+    /* TJ 2026-12-07 ("chọn Block trang giật"): chọn nhiều mục thì gộp 1 nhãn + "+N" (rê chuột xem đủ) — dòng luôn 1 hàng, không đẩy khung Block lên xuống */
+    $("#h-picked").innerHTML = picked.length ? '<span class="g-chip g-chip-path" title="' + esc(picked.map(pathOf).join("\n")) + '">' + esc(pathOf(picked[0])) + "</span>" + (picked.length > 1 ? '<span class="g-chip g-chip-more" title="' + esc(picked.map(pathOf).join("\n")) + '">+' + (picked.length - 1) + (picked.every(function (p) { return p.table === "blocks"; }) ? " Block" : "") + "</span>" : "") : '<span class="g-sub">Chưa chọn chủ đề — tích chọn ở cột 📚 Chủ đề bên trái.</span>';
   }
 
   /* 📦 CHỌN BATCH / BLOCK NGAY TRONG PHÒNG CHỜ (TJ 2026-10-15: "tab từ vựng cho các Block hiện ở dưới nút Bắt đầu, chọn Block được luôn"):
@@ -1259,7 +1260,7 @@
     sb.from("game_rooms").update({ scope: G.st.scope, title: G.st.title }).eq("id", G.room.id).then(function () {});
     push(); applyUI();
     clearTimeout(scopeTimer);
-    $("#l-pool").textContent = G.st.scope.length ? "Đang tải từ vựng…" : "";
+    poolLoading(G.st.scope.length);
     scopeTimer = setTimeout(async function () { await ensurePool(G.st.scope); if (G.st.phase === "lobby") paintPoolInfo(); if (wantsGap(G.st.qtype)) aiGaps(); }, 400);
   }
   function scopeKey(scope) { return JSON.stringify((scope || []).map(function (p) { return p.table + ":" + p.id; }).sort()) + "|" + levelsOf().join(",") + "|" + poolTgt(); }
@@ -1388,7 +1389,15 @@
     var b = e.target.closest("[data-dh]"); if (!b || !G.isHost || !G.st) return;
     G.st.dhold = +b.dataset.dh; vocabSave(); push(); paintAutoTime();
   });
+  /* TJ 2026-12-07 ("bấm chọn Block trang giật"): đang tải lại kho từ thì GIỮ dòng số liệu cũ (làm mờ), không thay bằng 1 dòng ngắn
+     "Đang tải…" -> chiều cao phía trên khung Block không co / giãn, trang không nhảy */
+  function poolLoading(on) {
+    var el = $("#l-pool"); if (!el) return;
+    if (!on) { el.textContent = ""; el.classList.remove("g-dim"); return; }
+    if (!el.textContent) el.textContent = "Đang tải từ vựng…"; else el.classList.add("g-dim");
+  }
   function paintPoolInfo() {
+    $("#l-pool").classList.remove("g-dim");
     paintLevels(); paintAutoTime(); paintQtypes(); G.dcKey = null; try { paintDCards(); } catch (e) {}
     if (G.st && G.st.scope && G.st.scope.length && chunkMode()) {
       $("#l-pool").textContent = "🕵️ " + G.pool.length + " câu (4 ngôn ngữ) · 🔀 ghép mảnh " + chunkPool("order").length + " · 🧩 chunk " + chunkPool("chunk").length + " · 🎧 nghe " + chunkPool("listen").length + " · 🎭 lịch sự " + chunkPool("polite").length;
@@ -2426,7 +2435,7 @@
     G.st.target = this.value; paintForce(); if (this.value === "zh") loadPinyin();
     if (this.value !== "en" && EN_ONLY[G.st.qtype]) { var fq = isDictQ(G.st.qtype) ? "dictm" : "meaning"; G.st.qtype = fq; $("#l-qtype").value = fq; sb.from("game_rooms").update({ qtype: fq }).eq("id", G.room.id).then(function () {}); }   /* Dictation chỉ-tiếng-Anh -> vẫn ở Dictation (kiểu mọi tiếng) */
     vocabSave(); push(); applyUI(); paintMyTgt();
-    G.poolKey = null; $("#l-pool").textContent = "Đang tải từ vựng…";
+    G.poolKey = null; poolLoading(true);
     await ensurePool(G.st.scope); paintPoolInfo(); paintAutoTime && paintAutoTime();
   });
   ["#l-mode", "#l-qtype", "#l-min", "#l-qs", "#l-lang", "#l-teamn", "#l-hostplay", "#l-force", "#l-scoring", "#l-gapsrc", "#l-auto", "#l-sound", "#l-tforce"].forEach(function (s) {

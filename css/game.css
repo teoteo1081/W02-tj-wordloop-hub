@@ -2434,3 +2434,8 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 .rm-hubrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rm-sa{display:inline-flex;gap:4px;margin-left:8px;font-size:12px;font-weight:400}
 .rm-sec>.rm-sa{margin:2px 0 2px 26px}
+/* đang tải lại kho từ: giữ dòng cũ, làm mờ (không đổi chiều cao) — TJ 2026-12-07 */
+#l-pool.g-dim{opacity:.45;transition:opacity .2s}
+#h-picked{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;min-width:0;overflow:hidden}
+#h-picked .g-chip-path{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#h-picked .g-chip-more{flex:none;white-space:nowrap}
