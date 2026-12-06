@@ -221,6 +221,7 @@
     document.body.classList.add("game-on");
     gameOpened = true;
     setFit(true);
+    pgDecorate();   /* ô tick Page có ngay lúc mở game (không đợi vòng 0,7 giây) */
   }
   function close() {
     try { sessionStorage.removeItem("tjwl_board_mode"); } catch (e) {}
@@ -382,11 +383,18 @@
     w.$$("#sidebar-right [data-page]").forEach(function (el) { el.classList.toggle("gl-empty", !NE.pages[el.dataset.page]); });
   }
   setInterval(function () { pgDecorate(); applyRR(); applyNE(); }, 700);
+  /* TJ 2026-12-07 ("lúc đầu không có ô rồi nhảy giật hiện ô"): cột Pages vừa vẽ lại là gắn ô tick NGAY (MutationObserver chạy trước khi trình duyệt vẽ),
+     vòng 0,7 giây ở trên chỉ còn là dự phòng. Gắn ô không tạo vòng lặp: ô đã có thì không chèn thêm. */
+  (function () {
+    var sr = document.getElementById("sidebar-right"); if (!sr || !w.MutationObserver) return;
+    var busy = false;
+    new MutationObserver(function () { if (busy) return; busy = true; try { pgDecorate(); applyRR(); applyNE(); } finally { busy = false; } }).observe(sr, { childList: true, subtree: true });
+  })();
   function pickScope(e) {   /* TJ 2026-11-04: vào Bảng bằng nút Bảng thì gameOpened=false -> trước đây bấm Page khác lọt xuống điều hướng Learning (bảng không đổi); nay boardOnState + có bài (fitOn) cũng tính */
     if (!((gameOpened || boardOnState) && fitOn) || document.body.classList.contains("board-skin") || e.target.closest("[data-menu], .dots")) return;   /* màn danh sách Block của Bảng (board-skin): bấm Notebook/Page = DUYỆT sang mục khác bình thường để chọn Block (trước: bị chặn thành "chọn chủ đề ván" nên không đi đâu được) */
-    var ck = e.target.closest(".gl-pgck");
+    var ck = e.target.closest(".gl-pgck") || (!boardOnState && e.target.closest("#sidebar-right [data-page]") && e.target.closest("#sidebar-right [data-page]").querySelector(".gl-pgck"));   /* TJ 2026-12-07 ("chọn nhiều cái xong chọn cái tiếp nó mất hết"): bấm TÊN Page cũng là tick / bỏ tick cộng dồn (trước: bấm tên = chỉ Page đó, xoá hết tick) */
     if (ck && !boardOnState) {   /* ☑ tick / bỏ tick 1 Page (không chuyển trang) */
-      e.stopImmediatePropagation();
+      e.stopImmediatePropagation(); if (!e.target.closest(".gl-pgck")) e.preventDefault();   /* bấm chữ: không mở Page; bấm đúng ô: để trình duyệt tự đổi dấu tick */
       var pe = ck.closest("[data-page]"), pid = pe && pe.dataset.page; if (!pid) return;
       var at = pgSet.findIndex(function (p) { return p.id === pid; });
       if (at >= 0) pgSet.splice(at, 1); else pgSet.push({ table: "pages", id: pid, title: pgName(pe) });
