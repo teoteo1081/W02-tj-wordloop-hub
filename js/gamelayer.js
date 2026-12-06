@@ -20,8 +20,9 @@
   function loadOwn() {
     var u = curUid(); if (!u || u === TJ_ID || own.uid === u || !w.DB.sb) return;
     own.uid = u; own.code = null; own.done = false;
-    w.DB.sb.from("game_rooms").select("code").eq("host_id", u).limit(1).then(function (r) {
+    w.DB.sb.from("game_rooms").select("code").eq("host_id", u).order("created_at").limit(1).then(function (r) {
       if (own.uid !== u) return;
+      if (r && r.error) { own.uid = null; return; }   /* lỗi mạng: lần sau hỏi lại */
       own.code = r && r.data && r.data[0] ? r.data[0].code : null; own.done = !(r && r.error);
       syncBtn();
       if (own.code) { try { if (w.App && w.App.renderBlocks) w.App.renderBlocks(); } catch (e) {} }   /* thẻ Block vẽ trước khi biết -> vẽ lại để hiện nút 🎮 / 🖤 / 🎧 */
@@ -356,7 +357,7 @@
     var el = e.target.closest("[data-nb],[data-sec],[data-page]"); if (!el) return;
     pgSet = el.dataset.page ? [{ table: "pages", id: el.dataset.page, title: pgName(el) }] : [];   /* bấm tên Page = chỉ Page đó; Notebook / Section = bỏ tick */
     var t = el.dataset.nb ? "notebooks" : el.dataset.sec ? "sections" : "pages", id = el.dataset.nb || el.dataset.sec || el.dataset.page;
-    var nm = String(el.getAttribute("title") || el.textContent || "").replace(/[⋯s]+$/g, "").replace(/s+/g, " ").trim().slice(0, 60);
+    var nm = String(el.getAttribute("title") || el.textContent || "").replace(/[⋯\s]+$/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
     e.stopImmediatePropagation(); e.preventDefault();
     if (boardOnState) { openBoard(t, id, nm); try { if (w.App && w.App.navTo) w.App.navTo(t, id); } catch (er) {} return; }   /* TJ 2026-10-14: bảng đang mở -> bấm Notebook/Section/Page = đưa mục đó lên bảng (không chỉ chọn chủ đề ván) */
     openScope(t, id, nm);

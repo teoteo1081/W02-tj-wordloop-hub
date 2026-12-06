@@ -1040,7 +1040,7 @@
     }
     var batches, blocks;
     if (page) { batches = BT.filter(function (x) { return x.page_id === page.id; }); blocks = B; }
-    else { var u = []; root.forEach(function (p) { u = u.concat(blocksUnder(p.table, p.id)); }); blocks = u.map(function (x) { return bpById(B, x[0]); }).filter(Boolean); batches = BT.filter(function (x) { return blocks.some(function (b2) { return b2.batch_id === x.id; }); }); }
+    else { var u = []; root.forEach(function (p) { u = u.concat(blocksUnder(p.table, p.id, true)); }); blocks = u.map(function (x) { return bpById(B, x[0]); }).filter(Boolean); batches = BT.filter(function (x) { return blocks.some(function (b2) { return b2.batch_id === x.id; }); }); }
     var groups = batches.map(function (x) { return { batch: x, blocks: blocks.filter(function (b2) { return b2.batch_id === x.id; }) }; }).filter(function (g) { return g.blocks.length; });
     return { page: page, groups: groups };
   }
@@ -1050,7 +1050,7 @@
     var tot = bpAllIds(R).length, n = bpExplicit() ? picked.length : 0;
     return '<div class="' + cls + '"><button type="button" data-bpall>☑ Chọn hết</button><button type="button" data-bpnone>✖ Bỏ chọn hết</button><span data-bpcount>' + (n ? "Đã tick " + n + " / " + tot + " Block" : "Chưa tick Block nào → chơi tất cả " + tot + " Block") + "</span></div>";
   }
-  function bpSel() { var s = {}; picked.forEach(function (p) { if (p.table === "blocks") s[p.id] = 1; else blocksUnder(p.table, p.id).forEach(function (x) { s[x[0]] = 1; }); }); return s; }
+  function bpSel() { var s = {}; picked.forEach(function (p) { if (p.table === "blocks") s[p.id] = 1; else blocksUnder(p.table, p.id, true).forEach(function (x) { s[x[0]] = 1; }); }); return s; }
   /* dữ liệu chi tiết của từng Block (từ, cấp độ, ⭐/❌ và trạng thái chu kỳ của TJ) — tải 1 lần rồi nhớ */
   var BPD = { words: {}, star: {}, wrong: {}, prog: {}, loaded: {} };
   async function bpLoad(ids) {
@@ -1089,7 +1089,7 @@
       G.bpKey = key; if (res.missing.length || !res.cards.length) return false;   /* chỉ tô khi host CHỌN RIÊNG từng Block (chọn cả Page/Batch thì không tô thẻ nào) */
       var byId = {}; res.cards.forEach(function (c) { byId[c.id] = c.html; });
       var body = R.groups.map(function (g) {
-        var all = g.blocks.every(function (b) { return sel[b.id]; });
+        var all = explicit && g.blocks.every(function (b) { return sel[b.id]; });
         return '<div class="bp-batchrow"><button type="button" class="bp-batch' + (all ? " on" : "") + '" data-bt="' + esc(g.batch.id) + '">' + esc(g.batch.name) + '</button><button type="button" class="bp-lnk" data-btall="' + esc(g.batch.id) + '">chọn hết</button><button type="button" class="bp-lnk" data-btnone="' + esc(g.batch.id) + '">bỏ hết</button></div>' +
           g.blocks.map(function (b) { return '<div class="bp-wrap"><input type="checkbox" class="bp-ck" data-ck="' + esc(b.id) + '"' + (explicit && sel[b.id] ? " checked" : "") + ' aria-label="Chọn ' + esc(b.name) + '">' + (byId[b.id] || "") + "</div>"; }).join("");
       }).join("");
@@ -1101,7 +1101,7 @@
         '.bp-wrap{display:flex;gap:10px;align-items:flex-start} .bp-wrap>.block-card{flex:1;min-width:0} .bp-ck{width:22px;height:22px;margin-top:18px;flex:none;accent-color:#4fae82;cursor:pointer} ' +
         '.bp-lnk{background:none;border:0;color:inherit;opacity:.7;text-decoration:underline;cursor:pointer;font:13px system-ui,sans-serif;margin-left:8px} .bp-batchrow{display:flex;align-items:center;flex-wrap:wrap} ' +
         '.bp-batchrow{margin:12px 0 2px} .bp-batch{border:0;border-radius:999px;padding:6px 14px;background:#d9684b;color:#fff;font:700 14px/1 system-ui,sans-serif;cursor:pointer} .bp-batch.on{box-shadow:0 0 0 2px rgba(217,104,75,.55)}</style></head><body class="' + esc(d.body.className) + '">' + body +
-        '<script>document.addEventListener("click",function(e){var ck=e.target.closest("[data-ck]");if(ck){e.preventDefault();parent.__tjBp("bk",ck.dataset.ck);return;}var ta=e.target.closest("[data-bpall],[data-bpnone]");if(ta){parent.__tjBp(ta.hasAttribute("data-bpall")?"all":"none","");return;}var tb=e.target.closest("[data-btall],[data-btnone]");if(tb){parent.__tjBp(tb.dataset.btall?"btall":"btnone",tb.dataset.btall||tb.dataset.btnone);return;}var q=e.target.closest("[data-quicktab]");if(q){parent.__tjBpQuick(q.dataset.open,q.dataset.quicktab);return;}var dc=e.target.closest("[data-dictblock]");if(dc){parent.__tjBp("dict",dc.dataset.dictblock);return;}var g=e.target.closest("[data-gameblock]"),m=e.target.closest("[data-boardblock]"),t=e.target.closest("[data-bt]"),k=e.target.closest(".block-card[data-block]");if(g)parent.__tjBp("play",g.dataset.gameblock);else if(m)parent.__tjBp("board",m.dataset.boardblock);else if(t)parent.__tjBp("bt",t.dataset.bt);else if(k)parent.__tjBp("bk",k.dataset.block);});' +
+        '<script>document.addEventListener("click",function(e){var ck=e.target.closest("[data-ck]");if(ck){parent.__tjBp("bk",ck.dataset.ck);return;}var ta=e.target.closest("[data-bpall],[data-bpnone]");if(ta){parent.__tjBp(ta.hasAttribute("data-bpall")?"all":"none","");return;}var tb=e.target.closest("[data-btall],[data-btnone]");if(tb){parent.__tjBp(tb.dataset.btall?"btall":"btnone",tb.dataset.btall||tb.dataset.btnone);return;}var q=e.target.closest("[data-quicktab]");if(q){parent.__tjBpQuick(q.dataset.open,q.dataset.quicktab);return;}var dc=e.target.closest("[data-dictblock]");if(dc){parent.__tjBp("dict",dc.dataset.dictblock);return;}var g=e.target.closest("[data-gameblock]"),m=e.target.closest("[data-boardblock]"),t=e.target.closest("[data-bt]"),k=e.target.closest(".block-card[data-block]");if(g)parent.__tjBp("play",g.dataset.gameblock);else if(m)parent.__tjBp("board",m.dataset.boardblock);else if(t)parent.__tjBp("bt",t.dataset.bt);else if(k)parent.__tjBp("bk",k.dataset.block);});' +
         'function rep(){parent.__tjBpH&&parent.__tjBpH(document.documentElement.scrollHeight);}new ResizeObserver(rep).observe(document.body);setTimeout(rep,300);setTimeout(rep,1200);<\/script></body></html>';
       box.innerHTML = '<h3 class="g-bph">📦 Chọn Batch / Block <span class="g-sub">(🎮 Chơi game → = game Từ vựng · 🎧 Dictation → = nghe rồi gõ lại — vào chơi ngay, mỗi loại dùng cài đặt đã nhớ của nó)</span></h3><iframe id="l-bpframe" class="g-bpframe" title="Chọn Batch / Block" scrolling="no"></iframe>';
       var fr = $("#l-bpframe"); fr.srcdoc = doc; box.hidden = false;
@@ -1114,7 +1114,7 @@
       var d = fr.contentDocument; if (!d || !d.body || !d.querySelector(".bp-tools")) return false;
       var ex = bpExplicit();
       d.querySelectorAll("[data-ck]").forEach(function (c) { var on = ex && !!sel[c.dataset.ck]; c.checked = on; var card = c.parentNode.querySelector(".block-card"); if (card) card.classList.toggle("sel", on); });
-      R.groups.forEach(function (g2) { var bb = d.querySelector('.bp-batch[data-bt="' + g2.batch.id + '"]'); if (bb) bb.classList.toggle("on", g2.blocks.every(function (b2) { return sel[b2.id]; })); });
+      R.groups.forEach(function (g2) { var bb = d.querySelector('.bp-batch[data-bt="' + g2.batch.id + '"]'); if (bb) bb.classList.toggle("on", ex && g2.blocks.every(function (b2) { return sel[b2.id]; })); });
       var t = d.createElement("div"); t.innerHTML = bpToolsHtml(R, "bp-tools"); var cnt = d.querySelector("[data-bpcount]"); if (cnt) cnt.textContent = t.querySelector("[data-bpcount]").textContent;
       return true;
     } catch (e) { return false; }
@@ -2129,6 +2129,7 @@
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".g-takehost")) takeHost(); });
   function setHost(on) {
     G.isHost = on; paintTake();
+    if (on) { try { applyRoomRules(); } catch (e) {} }   /* vừa thành host -> tự chuyển sang thẻ game được phép */
     $("#g-room-badge").hidden = !on;
     paintSide();
     track();
@@ -2209,7 +2210,7 @@
     hostSetScope(); wantMode(e.data.mode);
   });
   /* 🖤 các Block nằm dưới 1 mục của cây (Hub/Notebook/Section/Page/Batch/Block) — tối đa 60 (giới hạn của bảng) */
-  function blocksUnder(table, id) {
+  function blocksUnder(table, id, all) {   /* all = lấy HẾT (khung chọn Block); mặc định 60 (bảng) */
     if (!TREE) return [];
     var kids = function (list, key, v) { return TREE[list].filter(function (r) { return r[key] === v; }); }, out = [];
     var addBatch = function (b) { kids("blocks", "batch_id", b.id).forEach(function (x) { out.push([x.id, x.name]); }); };
@@ -2223,7 +2224,7 @@
     else if (table === "sections") { r = one("sections"); if (r) addSec(r); }
     else if (table === "notebooks") { r = one("notebooks"); if (r) addNb(r); }
     else if (table === "hubs") { TREE.notebooks.filter(function (n) { return n.hub_id === id && !n.parent_notebook_id; }).forEach(addNb); }
-    return out.slice(0, 60);
+    return all ? out : out.slice(0, 60);
   }
   /* 🖤 Mở bảng cho 1 mục: đặt chủ đề (nếu đang ở phòng chờ) + mở bảng cho cả phòng + đưa MỌI Block của mục lên bảng (TJ 2026-10-05) */
   async function openBoardScope(sc) {
