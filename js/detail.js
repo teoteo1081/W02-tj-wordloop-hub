@@ -113,6 +113,13 @@
     D.renderBatchNav();
     if (w.App && w.App.renderBatches) w.App.renderBatches();   /* chip Batch đổi sang hiện tên Block này */
     if (w.App && w.App.renderCrumb) w.App.renderCrumb();        /* đường dẫn đầu trang nối thêm tên Block */
+    if ((!tab || tab === "study") && isFullVocabBlock(b) && w.$("#passage-src a")) {
+      w.requestAnimationFrame(function () {
+        if (D.blockId === blockId && w.$("#pane-study").classList.contains("active")) {
+          w.$("#passage-content-block").scrollIntoView({ block: "start" });
+        }
+      });
+    }
   };
 
   /* ══════════════ CHUYỂN BLOCK TRƯỚC / SAU (trong tab Bài học) ══════════════
@@ -980,7 +987,7 @@
       sourceLink.href = meta.officialUrl;
       sourceLink.target = "_blank";
       sourceLink.rel = "noopener noreferrer";
-      sourceLink.textContent = "Đọc toàn văn trên website chính thức ↗";
+      sourceLink.textContent = reading ? "Đọc toàn văn trên website chính thức ↗" : "Trích đoạn nguyên văn · Đọc toàn văn tại nguồn ↗";
       if (meta.source === meta.officialUrl) source.textContent = "";
       else if (meta.source) source.appendChild(document.createTextNode(" · "));
       source.appendChild(sourceLink);
