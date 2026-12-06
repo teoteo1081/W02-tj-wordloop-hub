@@ -5983,20 +5983,21 @@
   var GUIDE_URL = { en: "https://claude.ai/artifact/ED3xtiZR2eN1KG8fhoVyrx", vi: "https://claude.ai/artifact/ED3xtiZR2eN1KG8fhoVyrx" };
   function rmGuide(lang) { return GUIDE_URL[lang] || GUIDE_URL.en; }
   function rmKids(list, key, id) { return TREE[list].filter(function (x) { return x[key] === id; }); }
-  function rmTree(ru, all) {   /* ô tick 4 cấp; mục cha đã tick -> con tự tính, khoá lại */
+  function rmTree(ru, all) {   /* ô tick 4 cấp; tick cha = tick hết con; bỏ tick 1 con = cha tự bỏ tick (TJ 2026-12-07: "sao ko cho TJ uncheck") */
     var has = function (k, id) { return !!ru && Array.isArray(ru[k]) && ru[k].indexOf(id) >= 0; };
     function ck(attr, id, name, on, dis, extra) { return '<label class="rm-ck' + (extra || "") + '"><input type="checkbox" ' + attr + '="' + esc(id) + '"' + (on ? " checked" : "") + (dis ? " disabled" : "") + "> " + esc(name) + "</label>"; }
+    var sa = '<span class="rm-sa"><button type="button" class="g-bplnk" data-rsel="1">chọn hết</button><button type="button" class="g-bplnk" data-rsel="0">bỏ hết</button></span>';   /* TJ 2026-12-07: chọn / bỏ hết trong từng mục */
     return TREE.hubs.map(function (hb) {
       var hOn = !!all || has("hubs", hb.id);   /* "Tất cả" = mọi Hub tick sẵn; bỏ tick 1 Hub để hạn chế (TJ 2026-12-07) */
-      return '<div class="rm-hub">' + ck("data-rh", hb.id, hb.name + " (cả Hub)", hOn, false, " rm-hubck") + '<div class="rm-nbs">' +
+      return '<div class="rm-hub">' + '<div class="rm-hubrow">' + ck("data-rh", hb.id, hb.name + " (cả Hub)", hOn, false, " rm-hubck") + sa + '</div><div class="rm-nbs">' +
         rmKids("notebooks", "hub_id", hb.id).filter(function (n) { return !n.parent_notebook_id; }).map(function (n) {
           var nOn = hOn || has("nbs", n.id), secs = rmKids("sections", "notebook_id", n.id);
           var inner = secs.map(function (s) {
             var sOn = nOn || has("secs", s.id), pgs = rmKids("pages", "section_id", s.id);
-            return '<div class="rm-sec">' + ck("data-rs", s.id, "Section: " + s.name, sOn, nOn) + (pgs.length ? '<div class="rm-pgs">' + pgs.map(function (p) { return ck("data-rp", p.id, p.name, sOn || has("pages", p.id), sOn); }).join("") + "</div>" : "") + "</div>";
+            return '<div class="rm-sec">' + ck("data-rs", s.id, "Section: " + s.name, sOn, false) + (pgs.length > 1 ? sa : "") + (pgs.length ? '<div class="rm-pgs">' + pgs.map(function (p) { return ck("data-rp", p.id, p.name, sOn || has("pages", p.id), false); }).join("") + "</div>" : "") + "</div>";
           }).join("");
           var part = !nOn && secs.some(function (s) { return has("secs", s.id) || rmKids("pages", "section_id", s.id).some(function (p) { return has("pages", p.id); }); });
-          return '<details class="rm-nb"' + (part ? " open" : "") + "><summary>" + ck("data-rn", n.id, n.name, nOn, hOn) + (part ? '<span class="g-sub">một phần</span>' : "") + "</summary>" + (inner || '<div class="g-sub">Chưa có Section</div>') + "</details>";
+          return '<details class="rm-nb"' + (part ? " open" : "") + "><summary>" + ck("data-rn", n.id, n.name, nOn, false) + (part ? '<span class="g-sub">một phần</span>' : "") + (secs.length ? sa : "") + "</summary>" + (inner || '<div class="g-sub">Chưa có Section</div>') + "</details>";
         }).join("") + "</div></div>";
     }).join("");
   }
@@ -6029,7 +6030,7 @@
         '<button type="button" class="g-btn g-btn-soft g-btn-xs rm-tog" data-rmtog aria-expanded="false">⚙ Quy định ▾</button></span></div>' +
         '<div class="rm-detail" hidden>' +
         '<h3>🔒 Chế độ</h3><label class="rm-ck rm-all"><input type="checkbox" data-ronly' + (!ru || ru.onlyGame !== false ? " checked" : "") + '> Chỉ Game — chủ phòng mở link là vào thẳng Game; ẩn Trang chủ, Journey, Ôn riêng, Fix lỗi sai, Khoá học, Learning và mọi nút sửa / xoá / thêm</label>' +
-        '<h3>🎮 Game được chơi</h3><div class="rm-grid">' + rmGames().map(function (x) { return '<label class="rm-ck"><input type="checkbox" data-rg="' + esc(x.k) + '"' + (!gs || gs.indexOf(x.k) >= 0 ? " checked" : "") + "> " + esc(x.t) + "</label>"; }).join("") + "</div>" +
+        '<h3>🎮 Game được chơi <span class="rm-sa rm-gsa"><button type="button" class="g-bplnk" data-rgsel="1">chọn hết</button><button type="button" class="g-bplnk" data-rgsel="0">bỏ hết</button></span></h3><div class="rm-grid">' + rmGames().map(function (x) { return '<label class="rm-ck"><input type="checkbox" data-rg="' + esc(x.k) + '"' + (!gs || gs.indexOf(x.k) >= 0 ? " checked" : "") + "> " + esc(x.t) + "</label>"; }).join("") + "</div>" +
         '<h3>📚 Từ vựng được thấy</h3><label class="rm-ck rm-all"><input type="checkbox" data-rall' + (allNb ? " checked" : "") + "> Tất cả Hub & Notebook (kể cả thêm sau này)</label>" +
         '<div class="rm-hubs"><div class="g-sub">Bỏ tick Hub nào = phòng này không thấy Hub đó · tick Notebook = cả Notebook · bấm ▸ để chọn từng Section / Page.</div>' + rmTree(ru, allNb) + "</div>" +
         '<div class="g-row"><button type="button" class="g-btn" data-rmsave="' + i + '"' + (hasCol ? "" : " disabled") + '>💾 Lưu quy định</button><span class="g-sub" data-rmmsg></span></div></div></div>';
@@ -6042,17 +6043,29 @@
   $("#rm-reload").addEventListener("click", function () { renderRooms(); });
   $("#rm-body").addEventListener("change", function (e) {
     var card = e.target.closest("[data-rm]"); if (!card) return;
-    if (e.target.matches("[data-rall]")) card.querySelectorAll(".rm-hubs input[type=checkbox]").forEach(function (c) { c.checked = e.target.checked; c.disabled = e.target.checked && !c.hasAttribute("data-rh"); });   /* Tất cả <-> tick / bỏ tick mọi Hub */
+    if (e.target.matches("[data-rall]")) card.querySelectorAll(".rm-hubs input[type=checkbox]").forEach(function (c) { c.checked = e.target.checked; });   /* Tất cả <-> tick / bỏ tick mọi Hub */
     var sc = { "data-rh": ".rm-hub", "data-rn": ".rm-nb", "data-rs": ".rm-sec" };
     Object.keys(sc).forEach(function (a) {   /* tick mục cha -> mọi mục con tick + khoá; bỏ tick -> mở khoá (giữ nguyên tick con của chính chúng) */
       if (!e.target.hasAttribute(a)) return;
       var box = e.target.closest(sc[a]); if (!box) return;
-      box.querySelectorAll("input[type=checkbox]").forEach(function (c) { if (c === e.target) return; c.disabled = e.target.checked; c.checked = e.target.checked; });   /* bỏ tick mục cha = bỏ luôn mục con */
+      box.querySelectorAll("input[type=checkbox]").forEach(function (c) { if (c === e.target) return; c.checked = e.target.checked; });   /* bỏ tick mục cha = bỏ luôn mục con */
     });
+    if (!e.target.checked && e.target.matches("[data-rn],[data-rs],[data-rp]")) {   /* bỏ tick con -> mọi mục cha bỏ tick (con khác vẫn giữ) */
+      [[".rm-sec", "[data-rs]"], [".rm-nb", "[data-rn]"], [".rm-hub", "[data-rh]"]].forEach(function (x) { var bx = e.target.closest(x[0]), pc = bx && bx.querySelector(x[1]); if (pc && pc !== e.target) pc.checked = false; });
+    }
     var ra = card.querySelector("[data-rall]"), hs = [].slice.call(card.querySelectorAll("[data-rh]"));
     if (ra && !e.target.matches("[data-rall]")) ra.checked = hs.length > 0 && hs.every(function (c) { return c.checked; });   /* đủ mọi Hub = Tất cả */
   });
   $("#rm-body").addEventListener("click", async function (e) {
+    var rs = e.target.closest("[data-rsel],[data-rgsel]");
+    if (rs) {   /* chọn hết / bỏ hết trong 1 mục (Game · Hub · Notebook · Section) */
+      e.preventDefault(); var on = (rs.dataset.rsel || rs.dataset.rgsel) === "1", cd = rs.closest(".rm-room");
+      var box = rs.dataset.rgsel ? cd.querySelector(".rm-grid") : rs.closest(".rm-sec") || rs.closest(".rm-nb") || rs.closest(".rm-hub");
+      box.querySelectorAll("input[type=checkbox]").forEach(function (c) { c.checked = on; });
+      if (!on && !rs.dataset.rgsel) [[".rm-nb", "[data-rn]"], [".rm-hub", "[data-rh]"]].forEach(function (x) { var bx = box.parentNode && box.parentNode.closest(x[0]), pc = bx && bx.querySelector(x[1]); if (pc) pc.checked = false; });
+      var ra = cd.querySelector("[data-rall]"), hs = [].slice.call(cd.querySelectorAll("[data-rh]")); if (ra) ra.checked = hs.length > 0 && hs.every(function (c) { return c.checked; });
+      return;
+    }
     var tg = e.target.closest("[data-rmtog]");
     if (tg) { var dt = tg.closest(".rm-room").querySelector(".rm-detail"), op = dt.hidden; dt.hidden = !op; tg.setAttribute("aria-expanded", String(op)); tg.textContent = op ? "⚙ Quy định ▴" : "⚙ Quy định ▾"; tg.closest(".rm-room").classList.toggle("open", op); return; }
     var cp = e.target.closest("[data-rmcopy]");
@@ -6069,7 +6082,7 @@
     var games = [].slice.call(card.querySelectorAll("[data-rg]")).filter(function (c) { return c.checked; }).map(function (c) { return c.dataset.rg; });
     if (!games.length) { msg.textContent = "Phải cho ít nhất 1 game."; return; }
     var allNb = card.querySelector("[data-rall]").checked;
-    var pick = function (a) { return allNb ? null : [].slice.call(card.querySelectorAll("[" + a + "]")).filter(function (c) { return c.checked && !c.disabled; }).map(function (c) { return c.getAttribute(a); }); };
+    var pick = function (a) { return allNb ? null : [].slice.call(card.querySelectorAll("[" + a + "]")).filter(function (c) { if (!c.checked) return false; var up = { "data-rn": [".rm-hub", "[data-rh]"], "data-rs": [".rm-nb", "[data-rn]"], "data-rp": [".rm-sec", "[data-rs]"] }[a]; if (!up) return true; var bx = c.closest(up[0]), pc = bx && bx.querySelector(up[1]); return !(pc && pc !== c && pc.checked); }).map(function (c) { return c.getAttribute(a); }); };
     var hubs = pick("data-rh"), nbs = pick("data-rn"), secs = pick("data-rs"), pages = pick("data-rp");
     if (!allNb && !hubs.length && !nbs.length && !secs.length && !pages.length) { msg.textContent = "Chưa chọn Hub / Notebook / Section / Page nào."; return; }
     var nbsAny = [], secsAny = [];   /* mục chỉ cho 1 phần bên trong -> vẫn hiện đường vào */
