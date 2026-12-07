@@ -609,7 +609,7 @@
   });
   /* nút 🎮 Chơi game → / 🎧 Dictation → trên thẻ Block (TJ 2026-11-27): chuyển phòng chờ sang đúng loại, lấy cài đặt đã nhớ của loại đó */
   function wantMode(m) { if (m === "dict" || m === "vocab") document.dispatchEvent(new CustomEvent("tjwl-dictmode", { detail: m === "dict" })); }
-  function tellDict() { try { paintDCards(); } catch (e) {} var on = !!(G.st && G.st.hub !== "test" && isDictQ(G.st.qtype)); if (on !== G._dOn) { G._dOn = on; try { document.dispatchEvent(new CustomEvent("tjwl-dictchanged", { detail: on })); } catch (e) {} } }
+  function tellDict() { try { paintDCards(); } catch (e) {} var on = !!(G.st && G.st.hub !== "test" && isDictQ(G.st.qtype)); document.body.classList.toggle("g-dicton", on); if (on !== G._dOn) { G._dOn = on; try { document.dispatchEvent(new CustomEvent("tjwl-dictchanged", { detail: on })); } catch (e) {} } }
   /* 🎯 "Tôi đang học" trong thẻ chọn tiếng (TJ 2026-12-07: "thiếu phần ngôn ngữ đang học"): host bấm = đổi tiếng đang học CẢ PHÒNG
      (như ô 🎯 Ngôn ngữ đang học ở cài đặt); người chơi: Dictation không ép -> tự chọn (G.myTgt), còn lại thấy tiếng host chọn */
   function paintTgtRow(dictOn) {
@@ -1207,7 +1207,9 @@
   function paintBlockPicker() {
     var box = $("#l-blocks"); if (!box) return;
     if (!G.bpInternal) G.bpScope = picked.slice(); G.bpInternal = false;   /* đổi chủ đề từ nơi khác (cột bên, Bảng…) -> đặt lại gốc danh sách */
-    if (plazaLocked() && G.isHost && TREE && G.hub !== "test") { box.hidden = true; box.innerHTML = ""; pzPick(); return; }   /* Sảnh: không cho chọn — tự lấy Block chưa chơi (TJ 2026-12-07) */
+    if (plazaLocked() && G.isHost && TREE && G.hub !== "test") {   /* Sảnh: tự chọn sẵn Block chưa chơi; thẻ Từ vựng vẫn hiện danh sách Block để chọn khác / Mở bảng / Dictation, thẻ Dictation chơi mặc định (TJ 2026-12-07) */
+      pzPick();
+    }   /* Sảnh: không cho chọn — tự lấy Block chưa chơi (TJ 2026-12-07) */
     if (!G.isHost || G.hub === "test" || !TREE || !picked.length) { box.hidden = true; box.innerHTML = ""; return; }
     var R = bpGroups(); if (!R || !R.groups.length) { box.hidden = true; box.innerHTML = ""; return; }
     var sel = bpSel();
@@ -6078,7 +6080,7 @@
     var R = bpGroups(); if (!R || !R.groups.length) return;
     var list = []; R.groups.forEach(function (g) { g.blocks.forEach(function (b) { list.push(b); }); }); if (!list.length) return;
     var done = pzPlayed();
-    if (picked.length === 1 && picked[0].table === "blocks" && done.indexOf(picked[0].id) < 0 && list.some(function (b) { return b.id === picked[0].id; })) return;
+    if (picked.some(function (p) { return p.table === "blocks" && done.indexOf(p.id) < 0 && list.some(function (b) { return b.id === p.id; }); })) return;   /* còn Block chưa chơi đang được chọn (tự chọn hoặc người chơi tick) -> giữ */
     var nx = list.find(function (b) { return done.indexOf(b.id) < 0; });
     if (!nx) { try { localStorage.removeItem(pzKey()); } catch (e) {} nx = list[0]; }
     picked = [{ table: "blocks", id: nx.id, title: nx.name }]; G.bpInternal = true;

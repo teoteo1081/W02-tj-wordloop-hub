@@ -2844,9 +2844,9 @@ body.g-pzlock #l-blocks{max-width:608px;margin-left:auto;margin-right:auto}
 body.g-pzlock #l-blocks .g-bph .g-sub{display:none!important}
 body.g-pznodict [data-bpdict],body.g-pznovocab [data-bpplay]{display:none!important}
 /* 🎮 Màn sảnh tối giản + bắt mắt (TJ 2026-12-07 "chỉ từ vựng, đơn giản hoá tất cả"): 1 nút CHƠI NGAY to, danh sách phòng đang mở; bỏ Tạo phòng / Thách đấu / chat */
-#s-plaza [data-pz="create"],#s-plaza [data-pz="duel"],#s-plaza .pz-chat{display:none!important}
+#s-plaza .pz-chat{display:none!important}
 #s-plaza.pz-solo .pz-backhall{display:none!important}
-#s-plaza .pz-acts{grid-template-columns:1fr!important;margin:18px 0 8px}
+#s-plaza .pz-acts{grid-template-columns:repeat(3,1fr)!important;margin:18px 0 8px;gap:14px}
 #s-plaza .pz-acts .pz-go{grid-column:1/-1;min-height:112px;padding:20px 26px;border-radius:24px;justify-content:center;gap:16px;
   background:linear-gradient(135deg,#3fae14,#2e8b10 55%,#1f7a2e)!important;box-shadow:0 7px 0 #1a5a07,0 18px 40px rgba(46,139,16,.35)!important}
 #s-plaza .pz-acts .pz-go .pz-go-ic{font-size:44px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
@@ -2878,4 +2878,16 @@ body.g-pzlock #t-stats,body.g-pzlock #t-tips,body.g-pzlock #t-marks,body.g-pzloc
 #s-plaza.pz-auto>*:not(.pz-hero){visibility:hidden}
 #s-plaza.pz-auto::after{content:"⏳ …";display:block;text-align:center;font-size:28px;margin-top:-180px;animation:fx-blink 1.2s infinite}
 /* Sảnh: bỏ dòng "Notebook/Block: …", phần giới thiệu đề TOEIC, danh sách Block / thẻ Dictation dưới nút Bắt đầu — chơi theo mặc định (TJ 2026-12-07) */
-body.g-pzlock #l-info,body.g-pzlock #l-hub-test p.g-sub,body.g-pzlock #l-hub-test .g-tsk,body.g-pzlock #l-blocks,body.g-pzlock #l-dcards{display:none!important}
+body.g-pzlock #l-info,body.g-pzlock #l-hub-test p.g-sub,body.g-pzlock #l-hub-test .g-tsk,body.g-pzlock #l-dcards{display:none!important}
+body.g-pzlock #l-hub-test>:not(.g-tplay){display:none!important}   /* TOEIC trong Sảnh: chỉ khung chọn đề + nút, bỏ hết hướng dẫn */
+/* 🎮 Màn sảnh v2 (TJ 2026-12-07): 3 lựa chọn ngang nhau — ⚡ Chơi ngay · ＋ Tạo phòng · ⚔ Thách đấu, dưới là các phòng đang mở để vào */
+#s-plaza .pz-acts .pz-go,#s-plaza .pz-acts .pz-sec{grid-column:auto!important;min-height:150px!important;padding:18px 14px!important;border-radius:22px!important;flex-direction:column;justify-content:center!important;align-items:center;text-align:center;gap:8px!important;color:#fff}
+#s-plaza .pz-acts .pz-go .pz-go-ic,#s-plaza .pz-acts .pz-sec .pz-sec-ic{font-size:40px!important;line-height:1;color:#fff!important;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+#s-plaza .pz-acts .pz-go .pz-go-t,#s-plaza .pz-acts .pz-sec .pz-sec-t{display:block;font-size:20px!important;font-weight:900;letter-spacing:.02em}
+#s-plaza .pz-acts .pz-go .pz-go-s,#s-plaza .pz-acts .pz-sec .pz-sec-s{display:block;font-size:12.5px!important;font-weight:600;opacity:.92;margin-top:3px}
+#s-plaza .pz-acts [data-pz="create"]{background:linear-gradient(135deg,#1d93d6,#0a78b8 55%,#06557f)!important;box-shadow:0 7px 0 #054466,0 18px 40px rgba(10,120,184,.3)!important}
+#s-plaza .pz-acts [data-pz="duel"]{background:linear-gradient(135deg,#ff7a59,#e5534b 55%,#b8322c)!important;box-shadow:0 7px 0 #8a231f,0 18px 40px rgba(229,83,75,.3)!important}
+#s-plaza .pz-acts .pz-sec:active{transform:translateY(5px)}
+@media (max-width:640px){#s-plaza .pz-acts{grid-template-columns:1fr!important;gap:12px}
+  #s-plaza .pz-acts .pz-go,#s-plaza .pz-acts .pz-sec{min-height:76px!important;flex-direction:row;justify-content:flex-start!important;text-align:left;padding:14px 18px!important}
+  #s-plaza .pz-acts .pz-go .pz-go-ic,#s-plaza .pz-acts .pz-sec .pz-sec-ic{font-size:32px!important;width:44px;text-align:center}}

@@ -21,7 +21,7 @@
       players: "người", full: "đủ người", wait2: "Chờ 2 giây rồi gửi tiếp…",
       hall: "🏢 Các sảnh", hallSub: "Chọn một sảnh để chơi cùng mọi người", back: "← Các sảnh", liveH: "🔴 Đang chơi", liveJoin: "Vào", liveWatch: "👀 Xem", liveDuel: "⚔ Thách đấu", liveHost: "phòng của ", catS: "⭐ Sảnh", closed: "Sảnh này đang tạm đóng.", sanhH: "🏢 Các sảnh", lvH: "Level", lvN: "level", ctaSanh: "Vào sảnh →", backAll: "← Các sảnh", catW: "🔤 Từ vựng & Nghe", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Chuyên ngành", ai: "🤖 AI chấm", aOpen: "🟢 Mở", aCode: "🔑 Cần mã", aMember: "💎 Thành viên", aAdmin: "👑 bạn là admin",
       live: "đang online", rooms: "phòng", playing: "đang chơi", noPz: "Chưa có sảnh nào.", enter: "Vào sảnh →", unlocked: "🔓 Đã mở khoá",
-      pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", hi: "Chào {n} 👋", hiSub: "Hôm nay mình vào sảnh nào?", goT: "Chơi ngay", goS: "Vào phòng đang chờ, chưa có thì mở phòng mới", createT: "Tạo phòng", duelT: "Thách đấu 1-1", roomsH: "Phòng đang mở", chatH: "💬 Trò chuyện cả sảnh", noneT: "Sảnh đang trống", none2: "Bấm ⚡ Chơi ngay để mở phòng đầu tiên. Ai vào sảnh cũng thấy và vào chơi cùng bạn!", ctaGo: "Vào chơi →", ctaCode: "🔑 Nhập mã", ctaAsk: "💎 Xin vào", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
+      pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", hi: "Chào {n} 👋", hiSub: "Hôm nay mình vào sảnh nào?", goT: "Chơi ngay", goS: "Vào phòng đang chờ, chưa có thì mở phòng mới", createT: "Tạo phòng", duelT: "Thách đấu 1-1", createS: "Phòng mới, gửi link mời bạn", duelS: "Đấu nhanh với 1 người", roomsH: "Phòng đang mở", chatH: "💬 Trò chuyện cả sảnh", noneT: "Sảnh đang trống", none2: "Bấm ⚡ Chơi ngay để mở phòng đầu tiên. Ai vào sảnh cũng thấy và vào chơi cùng bạn!", ctaGo: "Vào chơi →", ctaCode: "🔑 Nhập mã", ctaAsk: "💎 Xin vào", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
       askH: "💎 Xin vào sảnh này", askP: "Lời nhắn cho TJ (tên, bạn muốn học gì…)", askSend: "Gửi TJ", askOk: "✓ Đã gửi. TJ sẽ gửi mã cho bạn.", close: "Đóng", vocabOf: "Từ vựng: " },
     en: { title: "🏠 Plaza", online: "online", none: "No rooms yet — tap ＋ New room to open the first one.", create: "＋ New room", quick: "⚡ Quick join", duel: "⚔ Challenge",
       wait: "WAITING", play: "PLAYING", join: "Join →", watch: "👀 Watch", accept: "⚔ Accept →", roomOf: "Room of ", duelOf: " challenges", duelWait: "waiting for an opponent", duelOn: "in a duel",
@@ -30,7 +30,7 @@
       players: "players", full: "full", wait2: "Wait 2 seconds before sending again…",
       hall: "🏢 Plazas", hallSub: "Pick a plaza to play with everyone", back: "← All plazas", liveH: "🔴 Playing now", liveJoin: "Join", liveWatch: "👀 Watch", liveDuel: "⚔ Challenge", liveHost: "room of ", catS: "⭐ Plazas", closed: "This plaza is closed for now.", sanhH: "🏢 Plazas", lvH: "Levels", lvN: "levels", ctaSanh: "Open →", backAll: "← All plazas", catW: "🔤 Vocabulary & Listening", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Professional", ai: "🤖 AI scored", aOpen: "🟢 Open", aCode: "🔑 Code needed", aMember: "💎 Members", aAdmin: "👑 you are admin",
       live: "online", rooms: "rooms", playing: "playing", noPz: "No plazas yet.", enter: "Enter plaza →", unlocked: "🔓 Unlocked",
-      pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", hi: "Hi {n} 👋", hiSub: "Which plaza today?", goT: "Play now", goS: "Join a waiting room, or open a new one", createT: "New room", duelT: "1-1 challenge", roomsH: "Open rooms", chatH: "💬 Plaza chat", noneT: "The plaza is empty", none2: "Tap ⚡ Play now to open the first room. Everyone in the plaza will see it and can join you!", ctaGo: "Play →", ctaCode: "🔑 Enter code", ctaAsk: "💎 Ask to join", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
+      pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", hi: "Hi {n} 👋", hiSub: "Which plaza today?", goT: "Play now", goS: "Join a waiting room, or open a new one", createT: "New room", duelT: "1-1 challenge", createS: "Open a room, invite friends", duelS: "Quick match vs 1 player", roomsH: "Open rooms", chatH: "💬 Plaza chat", noneT: "The plaza is empty", none2: "Tap ⚡ Play now to open the first room. Everyone in the plaza will see it and can join you!", ctaGo: "Play →", ctaCode: "🔑 Enter code", ctaAsk: "💎 Ask to join", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
       askH: "💎 Ask to join", askP: "Message to TJ (your name, what you want to learn…)", askSend: "Send to TJ", askOk: "✓ Sent. TJ will send you a code.", close: "Close", vocabOf: "Vocabulary: " }
   };
   function t(k) { var a = A(), l = a ? a.uiLang() : "vi"; return (L[l] || L.en)[k] || L.en[k] || k; }
@@ -52,10 +52,7 @@
     try { history.replaceState(null, "", location.pathname + "?room=" + encodeURIComponent(row.code) + (/[?&]embed=1/.test(location.search) ? "&embed=1" : "")); } catch (e) {}
     build(); a.show("s-plaza"); paint();
     connect();
-    if (!isAdm()) {   /* TJ 2026-12-07: người chơi không cần màn sảnh -> tự vào phòng đang chờ (chưa có thì mở phòng mới) */
-      var s0 = $("#s-plaza"); if (s0) s0.classList.add("pz-auto"); P.autoRow = row;
-      setTimeout(function () { if (P.autoRow !== row) return; P.autoRow = null; var q = $('[data-pz="quick"]'); if (q) q.click(); }, 2200);
-    }
+    /* (bỏ 2026-12-07: TJ không muốn tự vào phòng chờ — người chơi tự bấm ⚡ Chơi ngay / Vào) */
   }
   function build() {
     var s = $("#s-plaza"); if (!s || s.dataset.built) return; s.dataset.built = "1";
@@ -65,8 +62,8 @@
       '<div class="pz-hero"><span class="pz-tile"></span><div class="pz-hinfo"><h1 class="pz-title"></h1><div class="pz-rules"></div></div><div class="pz-online"></div></div>' +
       '<div class="pz-acts">' +
         '<button type="button" class="pz-go fx-wave" data-pz="quick"><span class="pz-go-ic" aria-hidden="true">⚡</span><span><b class="pz-go-t"></b><small class="pz-go-s"></small></span></button>' +
-        '<button type="button" class="pz-sec" data-pz="create"><span class="pz-sec-ic" aria-hidden="true">＋</span><span class="pz-sec-t"></span></button>' +
-        '<button type="button" class="pz-sec" data-pz="duel"><span class="pz-sec-ic" aria-hidden="true">⚔</span><span class="pz-sec-t"></span></button>' +
+        '<button type="button" class="pz-sec" data-pz="create"><span class="pz-sec-ic" aria-hidden="true">＋</span><span><b class="pz-sec-t"></b><small class="pz-sec-s"></small></span></button>' +
+        '<button type="button" class="pz-sec" data-pz="duel"><span class="pz-sec-ic" aria-hidden="true">⚔</span><span><b class="pz-sec-t"></b><small class="pz-sec-s"></small></span></button>' +
       "</div>" +
       '<div class="g-sub pz-msg" id="pz-msg" role="status" aria-live="polite"></div>' +
       '<h2 class="pz-roomsh"></h2>' +
@@ -84,7 +81,7 @@
     var sc = "";   /* TJ 2026-12-07: không hiện tên bộ từ vựng (vd a Kim Quất) cho người chơi */
     $(".pz-rules").textContent = descOf(P.row); if (sc && (multi(P.row) || gameKey(P.row) === "vocab" || gameKey(P.row) === "dict")) $(".pz-rules").textContent += " · " + sc;
     $(".pz-go-t").textContent = t("goT"); $(".pz-go-s").textContent = t("goS");
-    $('[data-pz="create"] .pz-sec-t').textContent = t("createT"); $('[data-pz="duel"] .pz-sec-t').textContent = t("duelT");
+    $('[data-pz="create"] .pz-sec-t').textContent = t("createT"); $('[data-pz="duel"] .pz-sec-t').textContent = t("duelT"); $('[data-pz="create"] .pz-sec-s').textContent = t("createS"); $('[data-pz="duel"] .pz-sec-s').textContent = t("duelS");
     $(".pz-chath").textContent = t("chatH");
     $('[data-pz="send"]').textContent = t("send"); $("#pz-text").placeholder = t("chat"); $("#pz-text").setAttribute("aria-label", t("chat")); $('[data-pz="bug"]').textContent = t("bug"); $('[data-pz="hall"]').textContent = rulesOf(P.row).group ? "← " + rulesOf(P.row).group : t("back");
   }
