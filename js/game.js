@@ -6492,7 +6492,11 @@
       if (tab === "me") return await histMine();
       var q = sb.from("game_results").select("player_id,score,rank,correct,wrong,created_at,game_players(name,name_no,avatar)").order("created_at", { ascending: false }).limit(5000);
       if (tab === "week") q = q.gte("created_at", new Date(Date.now() - 7 * 864e5).toISOString());
-      if (G.room && G.room.id && G.room.host_id !== HOST_PROFILE_ID) q = q.eq("room_id", G.room.id);   /* phòng riêng (TJ 2026-12-07): chỉ xếp hạng người chơi của PHÒNG NÀY; phòng TJ tính chung */
+      var pzp = roomRules() && roomRules().parent;
+      if (pzp) {   /* phòng trong Sảnh: xếp hạng chung CẢ SẢNH (mọi phòng con + sảnh), không chỉ phòng này (TJ 2026-12-07) */
+        var sib = await sb.from("game_rooms").select("id").or("code.eq." + pzp + ",rules->>parent.eq." + pzp).order("created_at", { ascending: false }).limit(150);
+        q = q.in("room_id", (sib.data || []).map(function (x) { return x.id; }).concat([G.room.id]));
+      } else if (G.room && G.room.id && G.room.host_id !== HOST_PROFILE_ID) q = q.eq("room_id", G.room.id);   /* phòng riêng (TJ 2026-12-07): chỉ xếp hạng người chơi của PHÒNG NÀY; phòng TJ tính chung */
       var r = await q; if (r.error) throw r.error;
       var agg = {};
       r.data.forEach(function (x) {

@@ -21,7 +21,7 @@
       players: "người", full: "đủ người", wait2: "Chờ 2 giây rồi gửi tiếp…",
       hall: "🏢 Các sảnh", hallSub: "Chọn một sảnh để chơi cùng mọi người", back: "← Các sảnh", liveH: "🔴 Đang chơi", liveJoin: "Vào", liveWatch: "👀 Xem", liveDuel: "⚔ Thách đấu", liveHost: "phòng của ", catS: "⭐ Sảnh", closed: "Sảnh này đang tạm đóng.", sanhH: "🏢 Các sảnh", lvH: "Level", lvN: "level", ctaSanh: "Vào sảnh →", backAll: "← Các sảnh", catW: "🔤 Từ vựng & Nghe", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Chuyên ngành", ai: "🤖 AI chấm", aOpen: "🟢 Mở", aCode: "🔑 Cần mã", aMember: "💎 Thành viên", aAdmin: "👑 bạn là admin",
       live: "đang online", rooms: "phòng", playing: "đang chơi", noPz: "Chưa có sảnh nào.", enter: "Vào sảnh →", unlocked: "🔓 Đã mở khoá",
-      pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", hi: "Chào {n} 👋", hiSub: "Hôm nay mình vào sảnh nào?", goT: "Chơi ngay", goS: "Vào phòng đang chờ, chưa có thì mở phòng mới", createT: "Tạo phòng", duelT: "Thách đấu 1-1", createS: "Phòng mới, gửi link mời bạn", moreR: "Xem thêm {n} phòng", duelS: "Đấu nhanh với 1 người", roomsH: "Phòng đang mở", chatH: "💬 Trò chuyện cả sảnh", noneT: "Sảnh đang trống", none2: "Bấm ⚡ Chơi ngay để mở phòng đầu tiên. Ai vào sảnh cũng thấy và vào chơi cùng bạn!", ctaGo: "Vào chơi →", ctaCode: "🔑 Nhập mã", ctaAsk: "💎 Xin vào", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
+      pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", hi: "Chào {n} 👋", hiSub: "Hôm nay mình vào sảnh nào?", goT: "Chơi ngay", goS: "Vào ngay 1 phòng đang có người, chưa có thì mở phòng mới", createT: "Tạo phòng", duelT: "Thách đấu 1-1", createS: "Phòng mới, gửi link mời bạn", rkT: "🏆 Xếp hạng sảnh", rkW: "Tuần này", rkA: "Mọi lúc", rkG: "ván", rk0: "Chưa có ai ghi điểm. Chơi ván đầu tiên nhé!", rkErr: "Chưa tải được bảng xếp hạng.", rkN: "Điểm = số câu đúng, cộng dồn mọi phòng trong sảnh. Cùng máy là giữ điểm.", moreR: "Xem thêm {n} phòng", duelS: "Đấu nhanh với 1 người", roomsH: "Phòng đang mở", chatH: "💬 Trò chuyện cả sảnh", noneT: "Sảnh đang trống", none2: "Bấm ⚡ Chơi ngay để mở phòng đầu tiên. Ai vào sảnh cũng thấy và vào chơi cùng bạn!", ctaGo: "Vào chơi →", ctaCode: "🔑 Nhập mã", ctaAsk: "💎 Xin vào", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
       askH: "💎 Xin vào sảnh này", askP: "Lời nhắn cho TJ (tên, bạn muốn học gì…)", askSend: "Gửi TJ", askOk: "✓ Đã gửi. TJ sẽ gửi mã cho bạn.", close: "Đóng", vocabOf: "Từ vựng: " },
     en: { title: "🏠 Plaza", online: "online", none: "No rooms yet — tap ＋ New room to open the first one.", create: "＋ New room", quick: "⚡ Quick join", duel: "⚔ Challenge",
       wait: "WAITING", play: "PLAYING", join: "Join →", watch: "👀 Watch", accept: "⚔ Accept →", roomOf: "Room of ", duelOf: " challenges", duelWait: "waiting for an opponent", duelOn: "in a duel",
@@ -30,7 +30,7 @@
       players: "players", full: "full", wait2: "Wait 2 seconds before sending again…",
       hall: "🏢 Plazas", hallSub: "Pick a plaza to play with everyone", back: "← All plazas", liveH: "🔴 Playing now", liveJoin: "Join", liveWatch: "👀 Watch", liveDuel: "⚔ Challenge", liveHost: "room of ", catS: "⭐ Plazas", closed: "This plaza is closed for now.", sanhH: "🏢 Plazas", lvH: "Levels", lvN: "levels", ctaSanh: "Open →", backAll: "← All plazas", catW: "🔤 Vocabulary & Listening", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Professional", ai: "🤖 AI scored", aOpen: "🟢 Open", aCode: "🔑 Code needed", aMember: "💎 Members", aAdmin: "👑 you are admin",
       live: "online", rooms: "rooms", playing: "playing", noPz: "No plazas yet.", enter: "Enter plaza →", unlocked: "🔓 Unlocked",
-      pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", hi: "Hi {n} 👋", hiSub: "Which plaza today?", goT: "Play now", goS: "Join a waiting room, or open a new one", createT: "New room", duelT: "1-1 challenge", createS: "Open a room, invite friends", moreR: "Show {n} more rooms", duelS: "Quick match vs 1 player", roomsH: "Open rooms", chatH: "💬 Plaza chat", noneT: "The plaza is empty", none2: "Tap ⚡ Play now to open the first room. Everyone in the plaza will see it and can join you!", ctaGo: "Play →", ctaCode: "🔑 Enter code", ctaAsk: "💎 Ask to join", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
+      pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", hi: "Hi {n} 👋", hiSub: "Which plaza today?", goT: "Play now", goS: "Jump into a room with players, or open a new one", createT: "New room", duelT: "1-1 challenge", createS: "Open a room, invite friends", rkT: "🏆 Plaza ranking", rkW: "This week", rkA: "All time", rkG: "games", rk0: "No scores yet. Play the first game!", rkErr: "Could not load the ranking.", rkN: "Points = correct answers, added up across every room here. Same device keeps your points.", moreR: "Show {n} more rooms", duelS: "Quick match vs 1 player", roomsH: "Open rooms", chatH: "💬 Plaza chat", noneT: "The plaza is empty", none2: "Tap ⚡ Play now to open the first room. Everyone in the plaza will see it and can join you!", ctaGo: "Play →", ctaCode: "🔑 Enter code", ctaAsk: "💎 Ask to join", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
       askH: "💎 Ask to join", askP: "Message to TJ (your name, what you want to learn…)", askSend: "Send to TJ", askOk: "✓ Sent. TJ will send you a code.", close: "Close", vocabOf: "Vocabulary: " }
   };
   function t(k) { var a = A(), l = a ? a.uiLang() : "vi"; return (L[l] || L.en)[k] || L.en[k] || k; }
@@ -69,6 +69,7 @@
       '<h2 class="pz-roomsh"></h2>' +
       '<div class="pz-rooms" id="pz-rooms"></div>' +
       '<div class="g-card pz-chat"><div class="pz-chath"></div><div class="pz-msgs" id="pz-msgs"></div><div class="pz-in"><input class="g-input" id="pz-text" maxlength="200" autocomplete="off"><button type="button" class="g-btn g-btn-sm" data-pz="send"></button></div></div>' +
+      '<aside class="pz-rank" aria-live="polite"><div class="pz-rkh"><b class="pz-rkt"></b><span class="pz-rktabs"><button type="button" data-pzrk="week" class="on"></button><button type="button" data-pzrk="all"></button></span></div><div class="pz-rkb" id="pz-rkb"></div><p class="pz-rkn"></p></aside>' +
       '<div class="pz-foot"><button type="button" class="g-btn g-btn-soft g-btn-sm" data-pz="bug"></button></div>';
     s.addEventListener("click", onClick);
     $("#pz-text").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); sendChat(); } });
@@ -100,6 +101,7 @@
     if (!$("#s-plaza") || $("#s-plaza").hidden) return;
     paintStatic();
     $(".pz-online").textContent = "🟢 " + onlineCount() + " " + t("online");
+    paintRank();
     var rs = listRooms(), box = $("#pz-rooms");
     $(".pz-roomsh").textContent = t("roomsH") + (rs.length ? " · " + rs.length : "");
     if (!rs.length) { box.innerHTML = '<div class="pz-none"><span>🎲</span><b>' + esc(t("noneT")) + "</b><p>" + esc(t("none2")) + "</p></div>"; return; }
@@ -153,7 +155,34 @@
     }
     msg.textContent = t("err") + "code"; done();
   }
+  /* 🏆 Bảng xếp hạng SẢNH: cộng dồn mọi phòng của sảnh (phòng con rules.parent = mã sảnh); tuần (7 ngày gần nhất) / mọi thời gian; xếp theo số câu đúng (TJ 2026-12-07) */
+  P.rk = "week";
+  async function paintRank(force) {
+    var a = A(), box = $("#pz-rkb"); if (!a || !box || !P.row) return;
+    $(".pz-rkt").textContent = t("rkT"); $('[data-pzrk="week"]').textContent = t("rkW"); $('[data-pzrk="all"]').textContent = t("rkA"); $(".pz-rkn").textContent = t("rkN");
+    [].forEach.call(document.querySelectorAll("[data-pzrk]"), function (b) { b.classList.toggle("on", b.dataset.pzrk === P.rk); });
+    if (!force && P.rkAt && Date.now() - P.rkAt < 60000 && P.rkFor === P.row.code + P.rk) return;
+    P.rkAt = Date.now(); P.rkFor = P.row.code + P.rk;
+    try {
+      if (!P.rkIds || P.rkIdsFor !== P.row.code) {
+        var rr = await a.sb.from("game_rooms").select("id").eq("rules->>parent", P.row.code).limit(5000);
+        P.rkIds = [P.row.id].concat((rr.data || []).map(function (x) { return x.id; })); P.rkIdsFor = P.row.code;
+      }
+      var agg = {}, ids = P.rkIds;
+      for (var i = 0; i < ids.length; i += 150) {
+        var q = a.sb.from("game_results").select("player_id,rank,correct,wrong,game_players(name,avatar)").in("room_id", ids.slice(i, i + 150)).limit(5000);
+        if (P.rk === "week") q = q.gte("created_at", new Date(Date.now() - 7 * 864e5).toISOString());
+        var r = await q; if (r.error) throw r.error;
+        (r.data || []).forEach(function (x) { var g = agg[x.player_id] || (agg[x.player_id] = { p: x.game_players || {}, c: 0, w: 0, n: 0, win: 0 }); g.c += x.correct || 0; g.w += x.wrong || 0; g.n++; if (x.rank === 1) g.win++; });
+      }
+      var rows = Object.keys(agg).map(function (k) { return Object.assign({ id: k }, agg[k]); }).filter(function (g) { return g.c + g.w > 0; }).sort(function (x, y) { return y.c - x.c || x.w - y.w; });
+      var me = a.G.me && a.G.me.id, mi = rows.findIndex(function (g) { return g.id === me; });
+      var line = function (g, i) { return '<div class="pz-rkr' + (g.id === me ? " me" : "") + '"><span class="pz-rkno">' + (i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1) + '</span><span class="pz-av">' + av(g.p.avatar) + '</span><span class="pz-rknm">' + esc(g.p.name || "?") + '<small>' + g.n + " " + esc(t("rkG")) + (g.win ? " · 🏆" + g.win : "") + '</small></span><b class="pz-rkc">' + g.c + "</b></div>"; };
+      box.innerHTML = rows.length ? rows.slice(0, 10).map(line).join("") + (mi >= 10 ? '<div class="pz-rkgap">⋯</div>' + line(rows[mi], mi) : "") : '<p class="pz-rk0">' + esc(t("rk0")) + "</p>";
+    } catch (e) { box.innerHTML = '<p class="pz-rk0">' + esc(t("rkErr")) + "</p>"; P.rkAt = 0; }
+  }
   function onClick(e) {
+    var rk = e.target.closest("[data-pzrk]"); if (rk) { P.rk = rk.dataset.pzrk; return paintRank(true); }
     var g = e.target.closest("[data-pzgo]"); if (g && !g.disabled) return go(g.dataset.pzgo);
     var b = e.target.closest("[data-pz]"); if (!b) return;
     var k = b.dataset.pz;
@@ -168,7 +197,8 @@
     }
     if (k === "quick") {   /* phòng đang chờ còn chỗ -> phòng đang chơi còn chỗ -> tạo mới */
       var rs = listRooms().filter(function (r) { return r.kind !== "duel" && (r.n || 0) < MAXP; });
-      var pick = rs.find(function (r) { return r.phase !== "play"; }) || rs[0];
+      rs.forEach(function (r) { r._k = (r.n || 0) + Math.random() * 0.9; });   /* ghép kiểu Quick play: phòng đông người trước (vui hơn, đủ đối thủ), bằng nhau thì ngẫu nhiên; đang chơi cũng vào chơi tiếp */
+      var pick = rs.sort(function (a, b) { return b._k - a._k; })[0];
       return pick ? go(pick.code) : createRoom("room");
     }
   }
