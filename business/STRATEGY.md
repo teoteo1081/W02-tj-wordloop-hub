@@ -54,7 +54,7 @@ Các mô hình **không chọn bây giờ**:
 1. Có phỏng vấn chủ phòng riêng ngoài TJ không? Đề xuất: **có**.
 2. Chọn 10 prospect để tự nhắn? Đề xuất: 4 dòng điểm 4 cùng 6 CLB/trung tâm điểm 3 trong `PROSPECTS.csv` (repo private; tên không ghi ở repo công khai này).
 3. Bảo mật tối thiểu trước khi nhận tiền: **bắt buộc**. Cần cấp PAT tạm, cần duyệt phạm vi thay đổi.
-4. Cổng thanh toán: VietQR + kích hoạt tay, sau đó **payOS** (không cần giấy phép kinh doanh, 600 giao dịch đầu miễn phí, sau đó từ 350đ/giao dịch, webhook HMAC-SHA256 khớp với `lib/payment.js`) hoặc SePay. **Lưu ý (audit F3):** `lib/payment.js` mô phỏng cùng KIỂU ký (sắp khoá, HMAC-SHA256, null→rỗng) nhưng tên trường của payOS khác — phải thử với payload sandbox thật trước khi nhận tiền.
+4. Cổng thanh toán: VietQR + kích hoạt tay, sau đó **payOS** (không cần giấy phép kinh doanh, 600 giao dịch đầu miễn phí, sau đó từ 350đ/giao dịch, webhook HMAC-SHA256 — `lib/payment.js` mô phỏng cùng kiểu ký, CHƯA khớp tên trường) hoặc SePay. **Lưu ý (audit F3):** `lib/payment.js` mô phỏng cùng KIỂU ký (sắp khoá, HMAC-SHA256, null→rỗng) nhưng tên trường của payOS khác — phải thử với payload sandbox thật trước khi nhận tiền.
 5. Hỏi kế toán về hộ kinh doanh / thuế trước khi doanh thu đều đặn.
 6. Có đưa Sảnh 🏠 (`feat/lobby-hub`) lên main để làm demo cho CLB không?
 

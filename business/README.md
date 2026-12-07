@@ -46,6 +46,7 @@ py -m http.server 8960   # (máy TJ: "python" là alias Store hỏng) từ gốc
 
 ## 6. Trạng thái (cập nhật mỗi checkpoint) — xem bảng deliverable ở `AUDIT.md`
 - 2026-12-07 checkpoint 1–3: lib, dashboard, baseline (số đọc DB), nghiên cứu + 35 prospect (repo private), chiến lược.
+- 2026-12-07 checkpoint 5: kiểm lại độc lập đợt 2 (AUDIT §8) — 6/6 mutation bị bắt; F3 (tên trường payOS, sandbox thật) và F9 (đóng hàng review) còn PARTIAL; #15 BLOCKED (demo riêng tư).
 - 2026-12-07 checkpoint 4: kiểm định độc lập (AUDIT.md: 9 PASS / 5 FAIL / 2 BLOCKED / 2 UNKNOWN) → đã sửa F1–F11 + thêm tab Gói, 35 test PASS. **Chờ một lượt kiểm định lại độc lập** (prompt A trong HARNESS.md §5) trước khi đổi verdict.
 - Demo riêng tư (chỉ TJ mở): https://claude.ai/artifact/V3PMdnJAgcGL1iJHEV6CRd — bản chụp các file business/ lúc publish; dữ liệu mô phỏng lưu localStorage của người xem.
 

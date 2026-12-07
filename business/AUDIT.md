@@ -144,7 +144,7 @@ Tìm email/SĐT trong PROSPECTS.csv: không thấy. Kết quả khớp duy nhấ
 | F2 tên trong repo public | Bỏ 4 tên prospect và tên host thật khỏi STRATEGY/OPERATIONS/index.html. **Viết lại lịch sử** thành 1 commit trước lần push đầu | `git log`; grep tên = 0 kết quả (file này cố ý không chép tên) |
 | F3 chuẩn hoá chữ ký | null/"null"/"undefined" → rỗng. Object/mảng dùng JSON có khoá đã sắp xếp. So chữ ký không phân biệt hoa/thường. STRATEGY ghi rõ tên trường payOS khác, phải thử payload sandbox thật | test "F3: …" |
 | F4 review nhận thêm tiền | Ra PAYMENT_ON_REVIEW (không tự kích hoạt). Thêm hoàn tiền MỘT PHẦN `refund(…, {amount})` | test "F4: …" |
-| F5 đơn không có hạn | Đơn `created` nhận tiền thì ra NO_PAYMENT_REQUEST (vào review). Mã chuyển khoản có thêm 4 ký tự ngẫu nhiên | test "F5: …" |
+| F5 đơn không có hạn | Đơn `created` nhận tiền thì ra NO_PAYMENT_REQUEST (vào review). Mã chuyển khoản có thêm 3 ký tự ngẫu nhiên (đợt 2 đính chính) | test "F5: …" |
 | F6 tiền sau khi hoàn | `refund` hoàn theo SỐ DƯ của đơn. Trả trùng thì hoàn một phần, giữ gói | test "F6: …" |
 | F7 hoà vốn | `breakEvenPayers` = (cố định + CAC tháng) / biên đơn vị. Giữ `breakEvenFixedOnly`. Đổi nhãn trên dashboard | test kinh tế (9 và 7) |
 | F8 FAILED rồi PAID | Khoá chống trùng = txnId + trạng thái. Đơn `failed` được yêu cầu trả lại | test "F8: …" |
@@ -156,3 +156,83 @@ Tìm email/SĐT trong PROSPECTS.csv: không thấy. Kết quả khớp duy nhấ
 | #14/#15 | Đẩy nhánh, mở PR (không merge). Demo là artifact riêng tư (GitHub Pages ở chế độ legacy, không có bản xem thử theo nhánh) | README §6 |
 | Chưa làm | Hàng review chưa có trạng thái "đã xử lý". Thanh nav trên điện thoại chưa có dấu hiệu cuộn | — |
 | Kết quả test | `node business/tests/run.js` → 35 PASS / 0 FAIL | — |
+
+## 8. Kiểm lại độc lập (đợt 2)
+
+- **Người kiểm:** một subagent khác (Claude Opus 5.5). Người này không xây pilot, không chạy đợt kiểm 1 và không sửa code.
+- **Ngày:** 2026-12-07.
+- **Nhánh:** `feat/business-pilot` @ `6e70637`, trùng `origin/feat/business-pilot` và head của PR #7.
+- **Phạm vi:** chỉ ghi thêm mục này. Mọi lần đột biến (mutation) đã được hoàn nguyên; `git diff --stat` chỉ có `business/AUDIT.md`.
+- **Test gốc:** `node business/tests/run.js` cho **35 PASS / 0 FAIL**, cả trước và sau khi chạy mutation.
+
+### 8.1 Mutation
+
+Mỗi lần chỉ sửa đúng 1 chỗ, chạy test, rồi ghi lại nội dung gốc.
+
+| # | File | Thay đổi | Test bắt? |
+|---|---|---|---|
+| (a) | payment.js `checkSecret` | thêm `return;` ở đầu hàm (no-op) | **Có**: 1 FAIL (F1) |
+| (b) | payment.js nhánh `PAYMENT_ON_REVIEW` | `if (ord.status === "review")` → `if (false)` | **Có**: 1 FAIL (F4) |
+| (c) | payment.js nhánh `NO_PAYMENT_REQUEST` | `if (ord.status === "created")` → `if (false)` | **Có**: 1 FAIL (F5) |
+| (d) | payment.js khoá chống trùng | `d.txnId + ":" + d.status` → `d.txnId` | **Có**: 1 FAIL (F8) |
+| (e) | payment.js `refund` | `partial = false` (bỏ qua `opts.amount`) | **Có**: 2 FAIL (F4, F6) |
+| (f) | economics.js `breakEvenPayers` | bỏ `acquisition` khỏi tử số | **Có**: 1 FAIL (kinh tế, tính tay) |
+
+**Kết luận:** 6/6 mutation bị bắt.
+
+### 8.2 Probe độc lập F1–F11
+
+Các probe là snippet Node riêng, không dùng file test có sẵn.
+
+| ID | Kết quả | Bằng chứng (probe đợt 2) |
+|---|---|---|
+| F1 | **CONFIRMED-FIXED** | Thử secret `undefined`, `""`, `null`, `"undefined"`, `"short"` và `123`. Kẻ tấn công ký HMAC bằng chính khoá yếu đó. Cả 6 ca ra `CONFIG_ERROR`, không có member nào được kích hoạt, và `sign(d,"")` ném `CONFIG_ERROR`. |
+| F2 | **CONFIRMED-FIXED** | Đối chiếu 35/35 giá trị cột `name` của PROSPECTS.csv (repo private) với `git log -p origin/main..HEAD`: **0 kết quả**. Tên cá nhân của host thật (có dấu, không dấu, NFC và NFD) cũng **0 kết quả**. `git branch -r --contains 41515d6` rỗng, tức commit cũ chứa tên không nằm trên nhánh remote nào. Đã xem 8 ảnh trong `screenshots/`: CRM chỉ có tên mẫu ("CLB tiếng Anh mẫu A"…). |
+| F3 | **PARTIAL** | Phần chuẩn hoá đã sửa: null, `"null"`, undefined và `"undefined"` đều ra rỗng; object và mảng thành JSON có khoá sắp xếp, khớp chuỗi tôi dựng tay. Phần chưa sửa: (1) tên trường vẫn là `txnId`/`ref`/`status`, chưa map sang `orderCode`/`reference`/`code` của payOS, và chưa thử payload sandbox thật; (2) **STRATEGY.md:57 vẫn còn câu "webhook HMAC-SHA256 khớp với `lib/payment.js`"**, đứng ngay trước lưu ý F3, nên hai câu tự mâu thuẫn. |
+| F4 | **CONFIRMED-FIXED** | Trả 9.900 ra `AMOUNT_MISMATCH`. Trả tiếp 99.000 ra `PAYMENT_ON_REVIEW`: đơn vẫn `review` và không tự kích hoạt. Owner kích hoạt tay thì OK. Hoàn một phần 9.900 ra `PARTIAL_REFUNDED`, số dư còn đúng 99.000 và gói vẫn active. |
+| F5 | **CONFIRMED-FIXED** (sai lệch nhỏ) | Đơn `created` được trả sau 90 ngày ra `NO_PAYMENT_REQUEST`, đơn vào `review`, không kích hoạt. Sai lệch: §7 ghi mã chuyển khoản có "4 ký tự ngẫu nhiên", nhưng code `.slice(0, 3)` chỉ giữ **3 ký tự** (ví dụ `WL000011XS`); phần số thứ tự vẫn tuần tự. Mức này chấp nhận được với mô phỏng, nhưng §7 ghi sai. |
+| F6 | **CONFIRMED-FIXED** | Hoàn toàn bộ rồi khách trả lại: ra `ORDER_CLOSED`. Hoàn lần 2 được 99.000, số dư về 0, hoàn lần 3 ra `ALREADY_REFUNDED`. Trả trùng (`ALREADY_PAID`) rồi hoàn một phần 99.000: giữ gói. Hoàn quá số dư ra `BAD_AMOUNT`. |
+| F7 | **CONFIRMED-FIXED** | Với số mặc định: hoà vốn **14** (bản chỉ tính chi phí cố định là 8). Ở 14 khách lãi +21.900, ở 13 khách lỗ −68.950. Kịch bản Bi quan: hoà vốn 23 và lãi dương đúng tại 23. Nhãn dashboard đổi thành "Hoà vốn (gồm chi phí có khách mới)". |
+| F8 | **CONFIRMED-FIXED** | Cùng `txnId`: FAILED ra `FAILED_RECORDED` (đơn chuyển `failed`); sau đó PAID ra `ACTIVATED`; PAID lặp lại ra `DUPLICATE`. Sổ cái chỉ có 1 bút toán thanh toán. |
+| F9 | **PARTIAL** | Đã sửa: đơn `failed` gọi lại `requestPayment` được, và đối soát bắt được bút toán hoàn `RF-…-1` không có trên sao kê (`ok:false`). Chưa sửa: hàng `review` vẫn không có trạng thái hay API đóng (§7 cũng tự ghi "chưa làm"). |
+| F10 | **CONFIRMED-FIXED** | `economics.js` trỏ tới OPERATIONS.md §7 và MARKET_EVIDENCE, không còn `ECONOMICS_SOURCES.md`; không còn chữ "26 bài test" ngoài AUDIT.md. README dùng `business/index.html` và `py -m http.server`. |
+| F11 | **CONFIRMED-FIXED** | STRATEGY:13 ghi "nỗi đau của NGƯỜI HỌC — của CHỦ CLB mới là suy luận". STRATEGY:26 ghi mâu thuẫn 10/40 của Kahoot. Lưu ý F3 nằm ở §5.4. |
+
+**Các kiểm khác của đợt 2:**
+- **README:** chạy `py -m http.server 8962` từ gốc worktree:
+  - `/business/` trả **200**;
+  - `data.js` và cả 3 file `lib/*.js` trả 200;
+  - đã tắt server sau khi kiểm.
+- **Playwright** ở 1280px và 390px, cả 8 tab:
+  - 0 lỗi JS hoặc console;
+  - `scrollWidth == clientWidth` ở mọi tab.
+- **Luồng tab Gói:**
+  - ban đầu là Free;
+  - Nâng cấp rồi "chuyển đúng" thì ra ACTIVATED, quyền đổi thành "Pro tới …";
+  - Tua tới ngày hết hạn thì về lại Free;
+  - "chuyển thiếu" ra `AMOUNT_MISMATCH` và không mở quyền.
+- **Diff so với `origin/main`:** chỉ có các file trong `business/` (gồm 8 ảnh).
+
+### 8.3 Verdict cập nhật
+
+| # | Deliverable | Cũ | Mới | Bằng chứng / giới hạn |
+|---|---|---|---|---|
+| 4 | Prospect DB | FAIL | **PASS** | Lý do FAIL cũ (tên trong repo public) đã hết, xem F2. Hiện trạng: <ul><li>CSV nằm ở repo `W02_COORDINATION`, `gh` báo **PRIVATE**;</li><li>regex email/SĐT trên CSV: 0 kết quả.</li></ul> Giới hạn: đợt 2 không kiểm lại nội dung nguồn của các dòng (đợt 1 đã kiểm 4 dòng và đều khớp). |
+| 5 | Prototype sản phẩm thương mại | FAIL | **PASS** (mức prototype) | Tab "Gói & nâng cấp" có đủ luồng phía khách: <ul><li>chọn gói;</li><li>mã chuyển khoản;</li><li>webhook mô phỏng;</li><li>mở quyền theo `entitlements()`;</li><li>hết hạn thì về Free.</li></ul> Đã thử bằng Playwright ở cả 2 cỡ màn hình. Giới hạn: <ul><li>đây là màn mô phỏng nằm trong dashboard chủ, chưa giới hạn quyền trong app thật (việc đó là tính năng, phải theo làn R/T và cần TJ duyệt);</li><li>gói Học viên Pro 49k vẫn còn trong `PLANS`.</li></ul> |
+| 8 | Luồng thanh toán mô phỏng | FAIL | **PASS** (chỉ cho mô phỏng) | <ul><li>Test: 35/0.</li><li>Mutation: 6/6 bị bắt ở đợt 2, cộng 4/4 ở đợt 1.</li><li>Probe: F1/F4/F5/F6/F8 đã sửa, nên không còn ca "test xanh dù logic bị phá".</li></ul> **Chưa được dùng cho tiền thật:** F3 (map trường payOS, payload sandbox) và F9 (đóng mục review) vẫn PARTIAL. |
+| 10 | Mô phỏng kinh tế | FAIL | **PASS** | F7 đã sửa: hoà vốn 14 khách, lãi ≥0 đúng tại điểm đó; nhãn rõ; mutation (f) bị bắt. |
+| 13 | Kiểm định độc lập / hồi quy | UNKNOWN | **PASS** | Đợt 1 đã được một agent khác xác nhận lại bằng mutation và probe riêng: số liệu và phát hiện của đợt 1 tái hiện được, và F1–F11 đều có kiểm. Giới hạn: bản thân mục §8 này chưa có ai kiểm chéo. |
+| 14 | Nhánh và PR | BLOCKED | **PASS** | <ul><li>PR #7 OPEN, **draft**, MERGEABLE.</li><li>Head `6e70637` trùng HEAD cục bộ và nhánh remote.</li><li>Diff chỉ trong `business/`.</li><li>Lịch sử đã viết lại, không còn tên (F2).</li></ul> Chưa merge, đúng luật. |
+| 15 | URL demo | BLOCKED | **BLOCKED** | Có artifact claude.ai (`get_artifact`: tồn tại, `read: owner`). Đây là **riêng tư**, không phải URL công khai; người ngoài và người kiểm không mở được như khách. Đợt 2 **không** đối chiếu nội dung artifact với `6e70637`. GitHub Pages đang ở chế độ legacy nên không có bản xem thử theo nhánh. **Chờ TJ:** chia sẻ artifact, hoặc bật Pages Source = GitHub Actions. |
+| 16 | Ảnh chụp | UNKNOWN | **PASS** | 8 ảnh nằm trong repo tại `business/screenshots/`, gồm 4 tab ở 1280px và 4 tab ở 390px. Đã xem 2 ảnh: không có tên thật, CRM chỉ có tên mẫu. Giới hạn: <ul><li>không đủ 8 tab × 2 cỡ;</li><li>ảnh do người làm chụp. Đợt 2 có chạy lại Playwright để xác nhận bố cục nhưng không lưu ảnh mới.</li></ul> |
+| 17 | Handoff làm tiếp được | FAIL | **PASS** | README: <ul><li>đường dẫn `business/index.html` đúng;</li><li>lệnh `py -m http.server` chạy được (200);</li><li>§6 đã cập nhật checkpoint 4 và link demo;</li><li>§7 có các bước làm tiếp và lệnh test.</li></ul> Giới hạn: README ghi cổng 8960, đợt 2 kiểm bằng 8962; chỉ khác số cổng. |
+
+### 8.4 Còn mở (không chặn PR nháp)
+
+1. **F3:**
+   - xoá chữ "khớp với `lib/payment.js`" ở STRATEGY.md:57;
+   - map trường payOS và thử payload sandbox trước khi nhận tiền thật.
+2. **F9:** thêm trạng thái đóng (`resolved` + người xử lý + lý do) cho mục trong hàng `review`.
+3. **F5:** sửa §7 từ "4 ký tự" thành "3 ký tự", hoặc tăng phần ngẫu nhiên lên ≥4 ký tự.
+4. **#15:** TJ quyết cách chia sẻ demo.
+5. **§8 này:** cần một người kiểm khác xác nhận nếu muốn đưa vào chuỗi bằng chứng.
