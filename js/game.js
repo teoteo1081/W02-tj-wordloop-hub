@@ -4646,6 +4646,8 @@
   function tPartsOf(test) { return (G.tKeys || []).filter(function (k) { return k.split("|")[0] === String(test); }).map(function (k) { return +k.split("|")[1]; }); }
   function paintBooks() {
     var bs = {}; (G.tKeys || []).forEach(function (k) { bs[tBook(k.split("|")[0])] = 1; });
+    if (plazaLocked()) { var au = $("#t-aud"); if (au && au.value !== "all") { au.value = "all"; au.dispatchEvent(new Event("change")); } var sp = $("#t-scope"); if (sp && sp.value !== "part" && [].some.call(sp.options, function (o) { return o.value === "part"; })) { sp.value = "part"; sp.dispatchEvent(new Event("change")); } }   /* Sảnh: mỗi máy tự phát audio, làm từng Part */
+    var rb = roomRules() && roomRules().tbook; if (rb && bs[rb]) { bs = {}; bs[rb] = 1; }   /* level trong Sảnh chỉ 1 bộ đề (TJ 2026-12-07: "1 bộ đề năm 2023 thôi") */
     var bsel = $("#t-book"); if (!bsel) return;
     var keep = bsel.value; bsel.innerHTML = Object.keys(bs).sort().reverse().sort(function (a, c) { return (a === "barron600") - (c === "barron600"); }).map(function (b) { return '<option value="' + b + '">' + tBookLabel(b) + "</option>"; }).join("") || '<option value="">Chưa có đề nào</option>';
     if (keep && bs[keep]) bsel.value = keep;
@@ -6066,7 +6068,7 @@
   /* 🔒 phòng trong Sảnh (không phải TJ): cài đặt CỐ ĐỊNH theo level — ẩn ⚙ Cài đặt, lúc bắt đầu luôn dùng giây/câu + kiểu chơi của level (TJ 2026-12-07; phòng của TJ vẫn chỉnh bình thường) */
   function plazaLocked() { var r = roomRules(); return !!(r && r.parent) && !isTJ(); }
   function plazaFix() {
-    if (!plazaLocked() || !G.st) return;
+    if (!plazaLocked() || !G.st || G.st.qtype === "toeic" || G.hub === "test") return;   /* đề TOEIC giữ giờ riêng của đề */
     var R = G.room || {};
     G.st.qs = +R.q_seconds || 15; G.st.calm = false; G.st.auto = true;
     if (isDuel()) { G.st.mode = "race"; G.st.race = true; G.st.auto = false; G.st.minutes = 3; }
@@ -6204,6 +6206,7 @@
       '<label>Tên level / tên thẻ<input class="g-input" data-hlname maxlength="40" value="' + esc(ru.name || "") + '" placeholder="vd Silver"></label>' +
       '<label>Biểu tượng<input class="g-input" data-hlicon maxlength="4" value="' + esc(ru.icon || "") + '" placeholder="để trống = theo kiểu thẻ"></label>' +
       '<label>⏱ Giây mỗi câu (cố định; tổng giờ ván = số từ × giây)<input class="g-input" type="number" min="5" max="120" data-hlqs value="' + esc(String((row && row.q_seconds) || 15)) + '"></label>' +
+      '<label>🎯 Bộ đề TOEIC (chỉ cho game TOEIC)<input class="g-input" data-hltbook maxlength="20" value="' + esc(ru.tbook || "") + '" placeholder="vd 2023 (trống = mọi bộ đề)"></label>' +
       '<label>🎨 Kiểu thẻ / Level<select class="g-input" data-hltheme>' + Object.keys(TH).map(function (k) { return '<option value="' + k + '"' + (th === k ? " selected" : "") + ">" + esc(TH[k].n) + "</option>"; }).join("") + "</select></label>" +
       '<label class="rm-hlw">Mô tả ngắn<input class="g-input" data-hldesc maxlength="120" value="' + esc(ru.desc || "") + '" placeholder="để trống = tự ghi các game trong sảnh"></label>' +
       '<label>Ai được vào<select class="g-input" data-hlacc>' + [["open", "🟢 Mở — ai cũng vào"], ["code", "🔑 Cần mã — có mã mới vào"], ["member", "💎 Thành viên — nhắn TJ xin mã"]].map(function (o) { return '<option value="' + o[0] + '"' + (acc === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
@@ -6322,7 +6325,7 @@
       rules.plaza = true; var o0 = room.rules || {};
       ["color", "codeHash"].forEach(function (k) { if (o0[k] != null) rules[k] = o0[k]; });
       var hf = function (k) { var el = card.querySelector("[data-hl" + k + "]"); return el ? el.value.trim() : ""; };
-      rules.name = hf("name"); rules.icon = hf("icon"); rules.desc = hf("desc"); rules.access = hf("acc") || "open"; rules.theme = hf("theme") || "auto"; rules.group = hf("group"); rules.gIcon = hf("gicon"); rules.gDesc = hf("gdesc");
+      rules.name = hf("name"); rules.icon = hf("icon"); rules.desc = hf("desc"); rules.access = hf("acc") || "open"; rules.theme = hf("theme") || "auto"; rules.group = hf("group"); rules.gIcon = hf("gicon"); rules.gDesc = hf("gdesc"); if (hf("tbook")) rules.tbook = hf("tbook");
       var ac = card.querySelector("[data-hlactive]"); if (ac && !ac.checked) rules.hidden = true;
       var nc = hf("code"); if (nc && window.Plaza && Plaza.hash) rules.codeHash = await Plaza.hash(room.code, nc);
       if (rules.access !== "open" && !rules.codeHash) { msg.textContent = "Sảnh khoá cần đặt mã mở khoá."; return; }

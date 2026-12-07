@@ -267,7 +267,7 @@
       s.addEventListener("click", function (e) {
         var lg = e.target.closest("[data-hlgo]"); if (lg) return go(lg.dataset.hlgo);
         var lw = e.target.closest("[data-hlwatch]"); if (lw) { window.open(location.pathname + "?room=" + encodeURIComponent(lw.dataset.hlwatch) + "&view=screen", "_blank"); return; }
-        var sg = e.target.closest("[data-hlg]"); if (sg) return setGrp(sg.dataset.hlg);
+        var sg = e.target.closest("[data-hlg]"); if (sg) { var g1 = grpRows(sg.dataset.hlg); return g1.length === 1 ? cardClick(g1[0].code) : setGrp(sg.dataset.hlg); }   /* sảnh chỉ 1 level -> vào thẳng */
         if (e.target.closest("[data-hlback]")) return setGrp(null);
         var c = e.target.closest("[data-hl]"); if (c) cardClick(c.dataset.hl);
       });
@@ -281,6 +281,7 @@
     if (HL.rows.length === 1 && !openCode && canEnter(HL.rows[0])) { location.replace(location.pathname + "?room=" + encodeURIComponent(HL.rows[0].code) + emb()); return; }   /* TJ 2026-12-07: chỉ 1 level đang mở -> vào thẳng, không qua màn chọn */
     var bySn = HL.grp && HL.rows.find(function (x) { return x.code === HL.grp; }); if (bySn) HL.grp = rulesOf(bySn).group || null;   /* link sảnh theo MÃ level -> đổi tên sảnh link vẫn chạy */
     if (openCode) { var oh = HL.rows.find(function (x) { return x.code === openCode; }); if (oh && rulesOf(oh).group) { HL.grp = rulesOf(oh).group; try { history.replaceState(null, "", location.pathname + "?hall=1&sanh=" + encodeURIComponent(HL.grp) + emb()); } catch (e) {} } }
+    if (HL.grp && grpRows(HL.grp).length === 1 && !openCode) { HL.grp = null; try { history.replaceState(null, "", location.pathname + "?hall=1" + emb()); } catch (e) {} }   /* sảnh 1 level: không có màn chọn level */
     paintHall();
     HL.rows.slice(0, 16).forEach(function (row) {
       if (HL.chs[row.code]) return;
@@ -307,11 +308,11 @@
     var pills = rs.map(function (r) { var ok = canEnter(r); return '<span class="hl-lvpill' + (ok ? "" : " lk") + '" style="--hc:' + esc(colorOf(r)) + '">' + esc(iconOf(r)) + " " + esc(gName(r)) + (ok ? "" : " 🔒") + "</span>"; }).join("");
     var av0 = avs.map(function (w) { return '<span class="hl-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("");
     return '<button type="button" class="hl-card hl-open hl-sanh' + (anim ? " hl-in" : "") + '" data-hlg="' + esc(k) + '" style="--hc:' + esc(colorOf(lo)) + ";--hc2:" + esc(colorOf(hi)) + ";--i:" + idx + '">' +
-      '<span class="hl-top"><span class="hl-tile">' + esc(grpIcon(rs)) + '</span><span class="hl-pill">' + rs.length + " " + esc(t("lvN")) + "</span></span>" +
+      '<span class="hl-top"><span class="hl-tile">' + esc(grpIcon(rs)) + '</span>' + (rs.length > 1 ? '<span class="hl-pill">' + rs.length + " " + esc(t("lvN")) + "</span>" : "") + "</span>" +
       '<b class="hl-name">' + esc(k) + "</b>" + (grpDesc(rs) ? '<span class="hl-desc">' + esc(grpDesc(rs)) + "</span>" : "") +
-      '<span class="hl-lvpills">' + pills + "</span>" +
+      (rs.length > 1 ? '<span class="hl-lvpills">' + pills + "</span>" : "") +
       '<span class="hl-foot"><span class="hl-live' + (on ? " on" : "") + '"><i></i>' + (av0 ? '<span class="hl-avs">' + av0 + "</span>" : "") + on + " " + esc(t("live")) + '<span class="hl-rm"> · ' + rm + " " + esc(t("rooms")) + "</span></span>" +
-      '<span class="hl-cta fx-wave">' + esc(t("ctaSanh")) + "</span></span></button>";
+      '<span class="hl-cta fx-wave">' + esc(rs.length > 1 ? t("ctaSanh") : t("ctaGo")) + "</span></span></button>";
   }
   function paintHall() {
     var g = $("#hl-grid"); if (!g) return;
