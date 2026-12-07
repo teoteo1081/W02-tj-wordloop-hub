@@ -2902,3 +2902,27 @@ body.g-pzlock #l-hub-test>:not(.g-tplay){display:none!important}   /* TOEIC tron
 #s-plaza .pz-moreb{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;padding:11px;border-radius:12px;font-weight:700;font-size:14px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 #s-plaza .pz-moreb:hover{background:rgba(255,255,255,.09)}
 @media (max-width:640px){#s-plaza .pz-room .pz-who{display:none}#s-plaza .pz-room .pz-badge{display:none}}
+/* 🎨 Sảnh theo CHUNG style app học tập (TJ 2026-12-07): nền thẻ #30302e, viền #3d3b37, màu nhấn cam #d97757 — bỏ xanh lá/xanh dương/đỏ kiểu game */
+:root{--edu-go:#d97757;--edu-go-d:#a9502f;--edu-blue:#d97757;--edu-blue-d:#a9502f;--edu-card:#30302e;--edu-edge:#1f1e1d}
+#s-hall,#s-plaza{--hc:#d97757!important;--hc2:#d97757!important}
+#s-plaza .pz-hero,#s-hall .hl-card,#s-hall .hl-livebox{background:#30302e!important;border:1px solid #3d3b37!important;box-shadow:none!important}
+#s-plaza .pz-acts .pz-go{background:#d97757!important;box-shadow:0 5px 0 #a9502f!important}
+#s-plaza .pz-acts .pz-go:active{box-shadow:0 1px 0 #a9502f!important}
+#s-plaza .pz-acts .pz-sec,#s-plaza .pz-acts [data-pz="create"],#s-plaza .pz-acts [data-pz="duel"]{background:#30302e!important;border:1px solid #3d3b37!important;box-shadow:0 5px 0 #1f1e1d!important;color:#f5f4ef}
+#s-plaza .pz-acts .pz-sec:hover{background:#3a3936!important}
+#s-plaza .pz-acts [data-pz="create"] .pz-sec-ic{color:#e2916f!important}
+#s-plaza .pz-acts [data-pz="duel"] .pz-sec-ic{color:#e2916f!important}
+#s-plaza .pz-acts .pz-sec .pz-sec-s{color:#a8a296}
+#s-plaza .pz-room,#s-plaza .pz-room.pz-duel{background:#30302e!important;box-shadow:none!important;border:1px solid #3d3b37!important;border-left:3px solid #c9727b!important}
+#s-plaza .pz-room.pz-duel{border-left-color:#d97757!important}
+#s-plaza .pz-rtile,#s-plaza .pz-duel .pz-rtile{background:#3a3936!important;box-shadow:none!important}
+#s-plaza .pz-join,#s-hall .hl-lvbtn,#s-hall .hl-cta{background:#d97757!important;box-shadow:0 3px 0 #a9502f!important;color:#fff!important}
+#s-plaza .pz-badge,#s-plaza .pz-duel .pz-badge{background:#3a3936!important;color:#e2916f!important}
+#s-plaza .pz-on .pz-badge{color:#7ee787!important}
+#s-hall .hl-tile,#s-plaza .pz-tile{background:#3a3936!important;box-shadow:none!important}
+#s-plaza .fx-wave::before,#s-plaza .fx-wave::after{border-color:rgba(217,119,87,.5)!important}
+#s-plaza .pz-go.fx-wave,#s-hall .hl-cta.fx-wave,#s-hall .hl-sanh .hl-cta.fx-wave,#s-hall .hl-lvbtn.fx-wave{--wave:rgba(226,145,111,.7)}
+#s-hall .hl-lvbtn.hl-lvw{background:#3a3936!important;box-shadow:0 3px 0 #1f1e1d!important}
+#s-hall .hl-lvic{background:#3a3936!important;box-shadow:none!important}
+#s-hall .hl-livebox{padding:12px!important;border-radius:16px!important}
+#s-hall .hl-livebox .hl-lvlist,#s-hall .hl-livebox>div{border:0!important;background:transparent!important;box-shadow:none!important}
