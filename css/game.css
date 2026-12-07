@@ -2869,3 +2869,4 @@ body.g-pznodict [data-bpdict],body.g-pznovocab [data-bpplay]{display:none!import
 .g-bcard .g-bw{border-color:rgba(255,255,255,.14);background:#232220;color:#e8e6e3;font-size:13px;padding:3px 9px}
 .g-bcard{display:flex;flex-direction:column}.g-bcard .g-bbtns{order:9;margin-top:10px}.g-bcard .g-bwords{order:5}
 .g-bcard [data-bpboard]{background:#3a3936!important;color:#fff!important;border:1px solid #5a4632!important;box-shadow:none!important}
+body.g-pzlock #g-boardbtn{display:none!important}   /* phòng trong Sảnh: Bảng mở từ nút 🖤 trên thẻ Block (TJ 2026-12-07) */
