@@ -166,15 +166,19 @@
     P.rkAt = Date.now(); P.rkFor = P.row.code + P.rk;
     try {
       if (!P.rkIds || P.rkIdsFor !== P.row.code) {
-        var rr = await a.sb.from("game_rooms").select("id").eq("rules->>parent", P.row.code).limit(5000);
+        var rr = await a.sb.from("game_rooms").select("id").eq("rules->>parent", P.row.code).order("created_at", { ascending: false }).limit(1000);
         P.rkIds = [P.row.id].concat((rr.data || []).map(function (x) { return x.id; })); P.rkIdsFor = P.row.code;
       }
       var agg = {}, ids = P.rkIds;
       for (var i = 0; i < ids.length; i += 150) {
-        var q = a.sb.from("game_results").select("player_id,rank,correct,wrong,game_players(name,avatar)").in("room_id", ids.slice(i, i + 150)).limit(5000);
-        if (P.rk !== "all") q = q.gte("created_at", new Date(Date.now() - (P.rk === "month" ? 30 : 7) * 864e5).toISOString());
-        var r = await q; if (r.error) throw r.error;
-        (r.data || []).forEach(function (x) { var g = agg[x.player_id] || (agg[x.player_id] = { p: x.game_players || {}, c: 0, w: 0, n: 0, win: 0 }); g.c += x.correct || 0; g.w += x.wrong || 0; g.n++; if (x.rank === 1) g.win++; });
+        var data = [];
+        for (var pg = 0; pg < 50; pg++) {   /* Supabase trả tối đa 1000 dòng/lần -> lấy từng trang (audit 2026-12-07) */
+          var q = a.sb.from("game_results").select("player_id,rank,correct,wrong,game_players(name,avatar)").in("room_id", ids.slice(i, i + 150)).order("id").range(pg * 1000, pg * 1000 + 999);
+          if (P.rk !== "all") q = q.gte("created_at", new Date(Date.now() - (P.rk === "month" ? 30 : 7) * 864e5).toISOString());
+          var r = await q; if (r.error) throw r.error;
+          data = data.concat(r.data || []); if ((r.data || []).length < 1000) break;
+        }
+        data.forEach(function (x) { var g = agg[x.player_id] || (agg[x.player_id] = { p: x.game_players || {}, c: 0, w: 0, n: 0, win: 0 }); g.c += x.correct || 0; g.w += x.wrong || 0; g.n++; if (x.rank === 1) g.win++; });
       }
       var rows = Object.keys(agg).map(function (k) { return Object.assign({ id: k }, agg[k]); }).filter(function (g) { return g.c + g.w > 0; }).sort(function (x, y) { return y.c - x.c || x.w - y.w; });
       var me = a.G.me && a.G.me.id, mi = rows.findIndex(function (g) { return g.id === me; });
@@ -224,6 +228,18 @@
     if (key !== P.rKey) { P.rKey = key; P.rch.track(info); }
   }
 
+  /* ⚔ 2 người bấm Thách đấu gần như cùng lúc -> 2 phòng chờ riêng. Phòng chờ dò kênh sảnh: có trận khác đang chờ & "trước" mình (tạo sớm hơn, bằng thì mã nhỏ hơn) -> trả về để mình chuyển sang (audit 2026-12-07) */
+  function duelPeer() {
+    var a = A(); if (!a || !P.rch || !a.G.room) return null;
+    var me = a.G.room.code, mm = Date.parse(a.G.room.created_at) || 0, ps = P.rch.presenceState(), best = null;
+    Object.keys(ps).forEach(function (k) {
+      if (k.indexOf("r:") !== 0) return; var x = ps[k][ps[k].length - 1];
+      if (!x || x.kind !== "duel" || x.code === me || (x.n || 0) !== 1 || x.phase === "play") return;
+      var xm = x.made || 0; if (!(xm < mm || (xm === mm && x.code < me))) return;
+      if (!best || xm < (best.made || 0)) best = x;
+    });
+    return best;
+  }
   /* ---------- 🏠 CÁC SẢNH (TJ 2026-12-07): ai cũng thấy mọi sảnh; sảnh khoá vẫn hiện + xem trước + xem ván đang chơi ----------
      rules của sảnh: name, icon, desc, access "open" | "code" | "member", codeHash = sha256("<mã sảnh>:<MÃ MỞ>") (không lưu mã trần vì bảng đọc công khai).
      Máy đã mở khoá nhớ ở localStorage tjwl_hall_keys_v1 = { <mã sảnh>: codeHash } — TJ đổi mã thì máy cũ phải nhập lại.
@@ -528,5 +544,5 @@
       if (document.body) go0(); else document.addEventListener("DOMContentLoaded", go0);
     } catch (e) {}
   })();
-  window.Plaza = { GAMES: GAMES, THEMES: THEMES, open: open, hall: hall, hash: hash, roomTick: roomTick, report: report, repaint: function () { if (P.row) { paint(); paintChat(); } } };
+  window.Plaza = { GAMES: GAMES, THEMES: THEMES, open: open, hall: hall, hash: hash, roomTick: roomTick, duelPeer: duelPeer, report: report, repaint: function () { if (P.row) { paint(); paintChat(); } } };
 })();

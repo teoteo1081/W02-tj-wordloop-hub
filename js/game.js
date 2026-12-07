@@ -6132,10 +6132,13 @@
     var side = function (p, wait) { return '<div class="g-dside' + (wait ? " wait" : "") + '"><span class="g-dav">' + (wait ? "⏳" : avatar(p.avatar, "g-av-lg")) + '</span><b>' + (wait ? esc(en ? "Waiting…" : "Đang chờ…") : esc(p.name || "?")) + "</b></div>"; };
     var msg = op ? (en ? "Opponent found! Starting…" : "Có đối thủ rồi! Sắp bắt đầu…") : (en ? "Looking for an opponent · " : "Đang tìm đối thủ · ") + clk;
     var tip = !op && sec >= 120 ? '<p class="g-dtip">' + esc(en ? "No one yet. Send the link to a friend, or try ⚡ Play now." : "Chưa có ai nhận. Gửi link cho bạn bè, hoặc về sảnh bấm ⚡ Chơi ngay.") + "</p>" : "";
-    box.innerHTML = '<div class="g-dtitle">⚔ ' + esc(en ? "1-1 challenge" : "Thách đấu 1-1") + '</div><div class="g-dvs">' + side(me) + '<span class="g-dvsx">VS</span>' + side(op || {}, !op) + "</div>" +
+    var dkey = [opId || "", !!tip, en, me.name, me.avatar].join("|");
+    if (dkey === G.duelKey && box.firstChild) { var mEl = box.querySelector(".g-dmsg"); if (mEl) mEl.textContent = msg; }
+    else { G.duelKey = dkey; box.innerHTML = '<div class="g-dtitle">⚔ ' + esc(en ? "1-1 challenge" : "Thách đấu 1-1") + '</div><div class="g-dvs">' + side(me) + '<span class="g-dvsx">VS</span>' + side(op || {}, !op) + "</div>" +
       '<p class="g-dmsg' + (op ? " go" : "") + '">' + esc(msg) + "</p>" + tip +
       '<p class="g-drule">' + esc(en ? "3-minute race on the same words. Most correct answers wins." : "Đua 3 phút cùng 1 bộ từ. Ai đúng nhiều hơn thì thắng.") + "</p>" +
-      '<div class="g-row g-dbtns"><button type="button" class="g-btn g-btn-soft" data-duel="cancel">' + esc(en ? "Cancel" : "Huỷ") + '</button><button type="button" class="g-btn g-btn-soft" data-duel="invite">🔗 ' + esc(en ? "Invite a friend" : "Mời bạn bè") + "</button></div>";
+      '<div class="g-row g-dbtns"><button type="button" class="g-btn g-btn-soft" data-duel="cancel">' + esc(en ? "Cancel" : "Huỷ") + '</button><button type="button" class="g-btn g-btn-soft" data-duel="invite">🔗 ' + esc(en ? "Invite a friend" : "Mời bạn bè") + "</button></div>"; }
+    if (!op && G.isHost && !G.duelMove && window.Plaza && Plaza.duelPeer) { var pe = Plaza.duelPeer(); if (pe) { G.duelMove = 1; location.href = location.pathname + "?room=" + encodeURIComponent(pe.code); return; } }   /* có trận khác đang chờ trước mình -> sang đó (audit #3) */
     if (!G.duelTick) G.duelTick = setInterval(paintDuel, 1000);
   }
   document.addEventListener("click", function (e) {
@@ -6528,14 +6531,23 @@
     $("#hi-body").innerHTML = '<p class="g-sub">' + T("loading2") + "</p>";
     try {
       if (tab === "me") return await histMine();
-      var q = sb.from("game_results").select("player_id,score,rank,correct,wrong,created_at,game_players(name,name_no,avatar)").order("created_at", { ascending: false }).limit(5000);
-      if (tab === "week") q = q.gte("created_at", new Date(Date.now() - 7 * 864e5).toISOString());
-      var pzp = roomRules() && roomRules().parent;
+      /* Supabase trả tối đa 1000 dòng/lần -> lấy TỪNG TRANG (audit 2026-12-07: phòng TJ có 1184 kết quả, bản cũ chỉ đếm 1000) */
+      var pzp = roomRules() && roomRules().parent, rids = null;
       if (pzp) {   /* phòng trong Sảnh: xếp hạng chung CẢ SẢNH (mọi phòng con + sảnh), không chỉ phòng này (TJ 2026-12-07) */
-        var sib = await sb.from("game_rooms").select("id").or("code.eq." + pzp + ",rules->>parent.eq." + pzp).order("created_at", { ascending: false }).limit(150);
-        q = q.in("room_id", (sib.data || []).map(function (x) { return x.id; }).concat([G.room.id]));
-      } else if (G.room && G.room.id && G.room.host_id !== HOST_PROFILE_ID) q = q.eq("room_id", G.room.id);   /* phòng riêng (TJ 2026-12-07): chỉ xếp hạng người chơi của PHÒNG NÀY; phòng TJ tính chung */
-      var r = await q; if (r.error) throw r.error;
+        var sib = await sb.from("game_rooms").select("id").or("code.eq." + pzp + ",rules->>parent.eq." + pzp).order("created_at", { ascending: false }).limit(1000);
+        rids = (sib.data || []).map(function (x) { return x.id; }).concat([G.room.id]);
+      } else if (G.room && G.room.id && G.room.host_id !== HOST_PROFILE_ID) rids = [G.room.id];   /* phòng riêng (TJ 2026-12-07): chỉ xếp hạng người chơi của PHÒNG NÀY; phòng TJ tính chung */
+      var r = { data: [] }, chunks = rids ? [] : [null];
+      if (rids) for (var ci = 0; ci < rids.length; ci += 150) chunks.push(rids.slice(ci, ci + 150));
+      for (var ck = 0; ck < chunks.length; ck++) {
+        for (var pg = 0; pg < 100; pg++) {
+          var q = sb.from("game_results").select("player_id,score,rank,correct,wrong,created_at,game_players(name,name_no,avatar)").order("id").range(pg * 1000, pg * 1000 + 999);
+          if (tab === "week") q = q.gte("created_at", new Date(Date.now() - 7 * 864e5).toISOString());
+          if (chunks[ck]) q = q.in("room_id", chunks[ck]);
+          var rp = await q; if (rp.error) throw rp.error;
+          r.data = r.data.concat(rp.data || []); if ((rp.data || []).length < 1000) break;
+        }
+      }
       var agg = {};
       r.data.forEach(function (x) {
         var a = agg[x.player_id] || (agg[x.player_id] = { p: x.game_players || {}, games: 0, wins: 0, c: 0, w: 0 });
