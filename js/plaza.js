@@ -92,11 +92,13 @@
      Từ vựng: phòng học đúng tiếng của người tạo; Chơi ngay / Thách đấu chỉ ghép phòng cùng tiếng. Dictation: mỗi người theo tiếng mình. TOEIC luôn tiếng Anh. */
   var LANGS = [["en", "🇺🇸", "English"], ["zh", "🇨🇳", "中文"], ["es", "🇪🇸", "Español"], ["vi", "🇻🇳", "Tiếng Việt"]];
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-  function myTg() { var v = lsGet("tjwl_game_mytgt_v1"); return /^(en|zh|es|vi)$/.test(v) ? v : "en"; }
+  var TG_ON = false;   /* TJ 2026-12-07: pilot tập trung tiếng Anh — ẩn hàng "Tôi học", ai cũng học English. Có bộ từ tiếng khác thì đổi thành true */
+  function myTg() { if (!TG_ON) return "en"; var v = lsGet("tjwl_game_mytgt_v1"); return /^(en|zh|es|vi)$/.test(v) ? v : "en"; }
   function myMl() { var v = lsGet("tjwl_game_lang_v1"); if (/^(en|zh|es|vi)$/.test(v)) return v; var l = (navigator.language || "").slice(0, 2).toLowerCase(); return { vi: "vi", es: "es", zh: "zh", en: "en" }[l] || "vi"; }
   function flagOf(l) { return { en: "EN", zh: "中文", es: "ES", vi: "VI" }[l] || "EN"; }   /* nhãn chữ (Windows không hiện cờ emoji) */
   function paintLang() {
     var tg = myTg(), ml = myMl();
+    if (!TG_ON) { try { localStorage.setItem("tjwl_game_mytgt_v1", JSON.stringify("en")); } catch (e) {} var a0 = A(); if (a0 && a0.G) a0.G.myTgt = "en"; var r0 = document.querySelector('[data-pzl="tg"]'); if (r0) r0.parentNode.hidden = true; }   /* Dictation cũng học English */
     [].forEach.call(document.querySelectorAll("[data-pzl]"), function (box) {
       var k = box.dataset.pzl, cur = k === "tg" ? tg : ml;
       box.innerHTML = LANGS.map(function (z) { return '<button type="button" data-pzlv="' + z[0] + '"' + (z[0] === cur ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ">" + z[1] + " " + esc(z[2]) + "</button>"; }).join("");
@@ -132,7 +134,7 @@
     box.innerHTML = rs.slice(0, hid ? MORE : rs.length).map(function (r) {
       var G1 = GAMES[r.g] || GAMES.vocab;
       var duel = r.kind === "duel", playing = r.phase === "play", n = r.n || 0, full = duel ? n >= 2 : n >= MAXP;
-      var head = '<span class="pz-flag" title="' + esc(t("lTg")) + '">' + flagOf(r.l || "en") + "</span> " + (duel ? esc(r.owner) + esc(t("duelOf")) : esc(t("roomOf") + r.owner));
+      var head = (TG_ON ? '<span class="pz-flag" title="' + esc(t("lTg")) + '">' + flagOf(r.l || "en") + "</span> " : "") + (duel ? esc(r.owner) + esc(t("duelOf")) : esc(t("roomOf") + r.owner));
       var badge = duel ? (n >= 2 ? t("duelOn") : t("duelWait")) : playing ? t("play") : t("wait");
       var btn = duel ? (n >= 2 ? t("watch") : t("accept")) : t("join");
       var who = (r.who || []).slice(0, 5).map(function (w) { return '<span class="pz-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("") + (n > 5 ? '<span class="pz-more">+' + (n - 5) + "</span>" : "");

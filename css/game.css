@@ -3016,3 +3016,4 @@ body.g-pzlock #l-code{font-size:20px!important;letter-spacing:.12em}
 #s-plaza .pz-flag{font-size:14px}
 @media (max-width:640px){#s-plaza .pz-lang{flex-direction:column;gap:8px}#s-plaza .pz-lh{min-width:84px}}
 #s-plaza .pz-flag{display:inline-block;font-size:10.5px!important;font-weight:800;letter-spacing:.04em;padding:1px 6px;border-radius:6px;background:#3a3936;color:#e2916f;vertical-align:2px}
+#s-plaza .pz-lrow[hidden]{display:none!important}
