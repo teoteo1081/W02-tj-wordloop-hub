@@ -826,6 +826,10 @@
     var secOn = {}; TREE.sections.forEach(function (s) { secOn[s.id] = 1; });
     TREE.pages = A.pages.filter(function (p) { return NE.pages[p.id] && secOn[p.section_id] && (fullSec[p.section_id] || pgs.indexOf(p.id) >= 0); });
     TREE.hubs = A.hubs.filter(function (h) { return TREE.notebooks.some(function (n) { return n.hub_id === h.id; }); });
+    if (pz && G.isHost && !picked.some(function (p) { return (TREE[p.table] || []).some(function (r) { return r.id === p.id; }); })) {   /* phòng trong Sảnh không có cây: chọn sẵn đúng bộ từ của level -> danh sách Block hiện ngay */
+      picked = TREE.notebooks.filter(function (n) { return full[n.id] && !(n.parent_notebook_id && full[n.parent_notebook_id]); }).map(function (n) { return { table: "notebooks", id: n.id, title: n.name }; });
+      try { hostSetScope(); } catch (e) {}
+    }
     /* báo WordLoop (khung cha) các mục CÓ Block để cột Hub / Notebook / Section / Page của chủ phòng riêng ẩn mục rỗng */
     try { if (window.parent !== window) window.parent.postMessage({ type: "tjwl-nonempty", hubs: TREE.hubs.map(function (h) { return h.id; }), nbs: Object.keys(NE.nbs), secs: Object.keys(NE.secs), pages: Object.keys(NE.pages) }, location.origin); } catch (e) {}
   }
@@ -923,7 +927,7 @@
   function paintSide() {
     var side = $("#g-side"); if (!side || !SIDE) return;
     document.documentElement.style.setProperty("--gtop", $(".g-top").offsetHeight + "px");
-    var on = !!(G.isHost && G.view !== "screen" && !$("#s-lobby").hidden && !G.embed), pinned = SIDE.pinned && !narrow();   /* trong WordLoop (embed): chủ đề chọn ở cột Notebooks/Pages của WordLoop, không dùng cây riêng của game */
+    var on = !!(G.isHost && G.view !== "screen" && !$("#s-lobby").hidden && !G.embed && !plazaLocked()), pinned = SIDE.pinned && !narrow();   /* trong WordLoop (embed): chủ đề chọn ở cột Notebooks/Pages của WordLoop, không dùng cây riêng của game */
     if (!on) SIDE.open = false;
     side.hidden = !on || (!pinned && !SIDE.open);
     side.classList.toggle("fly", !pinned);
@@ -931,7 +935,7 @@
     $("#h-sidetab").hidden = !on || pinned || SIDE.open;
     $("#h-sidebd").hidden = !on || pinned || !SIDE.open;
     $("#h-pin").classList.toggle("on", SIDE.pinned);
-    $("#h-sideopen").hidden = pinned || !!G.embed;
+    $("#h-sideopen").hidden = pinned || !!G.embed || plazaLocked();   /* phòng trong Sảnh: không có cây chủ đề, chỉ danh sách Block bên dưới (TJ 2026-12-07) */
     if (side.hidden) $("#h-dotmenu").hidden = true;
   }
   function sideOpen(on) { SIDE.open = on; paintSide(); }
