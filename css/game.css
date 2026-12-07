@@ -2843,3 +2843,18 @@ body.g-pzlock #l-tgtrow,body.g-pzlock #l-rlrow,body.g-pzlock #l-lforce,body.g-pz
 body.g-pzlock #l-blocks{max-width:608px;margin-left:auto;margin-right:auto}
 body.g-pzlock #l-blocks .g-bph .g-sub,body.g-pzlock [data-bpboard]{display:none!important}
 body.g-pznodict [data-bpdict],body.g-pznovocab [data-bpplay]{display:none!important}
+/* 🎮 Màn sảnh tối giản + bắt mắt (TJ 2026-12-07 "chỉ từ vựng, đơn giản hoá tất cả"): 1 nút CHƠI NGAY to, danh sách phòng đang mở; bỏ Tạo phòng / Thách đấu / chat */
+#s-plaza [data-pz="create"],#s-plaza [data-pz="duel"],#s-plaza .pz-chat{display:none!important}
+#s-plaza.pz-solo .pz-backhall{display:none!important}
+#s-plaza .pz-acts{grid-template-columns:1fr!important;margin:18px 0 8px}
+#s-plaza .pz-acts .pz-go{grid-column:1/-1;min-height:112px;padding:20px 26px;border-radius:24px;justify-content:center;gap:16px;
+  background:linear-gradient(135deg,#3fae14,#2e8b10 55%,#1f7a2e)!important;box-shadow:0 7px 0 #1a5a07,0 18px 40px rgba(46,139,16,.35)!important}
+#s-plaza .pz-acts .pz-go .pz-go-ic{font-size:44px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+#s-plaza .pz-acts .pz-go .pz-go-t{font-size:30px;letter-spacing:.06em}
+#s-plaza .pz-acts .pz-go .pz-go-s{font-size:14px;opacity:.95}
+#s-plaza .pz-acts .pz-go:hover{transform:translateY(-2px)}
+#s-plaza .pz-acts .pz-go:active{transform:translateY(5px);box-shadow:0 2px 0 #1a5a07!important}
+#s-plaza .pz-hero{background:radial-gradient(120% 140% at 0% 0%,rgba(63,174,20,.22),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(10,120,184,.18),transparent 55%),var(--edu-card,#2b2a27)}
+#s-plaza .pz-tile{transform:rotate(-6deg)}
+@media (max-width:560px){#s-plaza .pz-acts .pz-go{min-height:96px;padding:16px 18px}#s-plaza .pz-acts .pz-go .pz-go-t{font-size:24px}#s-plaza .pz-acts .pz-go .pz-go-ic{font-size:36px}}
+#s-plaza .pz-acts .pz-go{position:relative!important;isolation:isolate}#s-plaza .pz-acts .pz-go.fx-wave::before,#s-plaza .pz-acts .pz-go.fx-wave::after{border-radius:24px}

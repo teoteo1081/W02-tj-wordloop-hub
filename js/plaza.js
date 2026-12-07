@@ -55,6 +55,7 @@
   }
   function build() {
     var s = $("#s-plaza"); if (!s || s.dataset.built) return; s.dataset.built = "1";
+    try { s.classList.toggle("pz-solo", sessionStorage.getItem("tjwl_pz_solo") === "1"); } catch (e) {}
     s.innerHTML =
       '<button type="button" class="g-bplnk pz-backhall" data-pz="hall"></button>' +
       '<div class="pz-hero"><span class="pz-tile"></span><div class="pz-hinfo"><h1 class="pz-title"></h1><div class="pz-rules"></div></div><div class="pz-online"></div></div>' +
@@ -276,6 +277,8 @@
     $("#hl-grid").className = "hl-grid"; $("#hl-grid").innerHTML = '<div class="hl-card hl-skel"><span class="hl-tile"></span><i></i><i></i><i></i></div>'.repeat(3);
     var r = await a.sb.from("game_rooms").select("id,code,title,scope,rules,created_at").eq("rules->>plaza", "true").order("created_at");
     HL.rows = (r.data || []).filter(function (x) { return !rulesOf(x).hidden; });
+    try { sessionStorage.setItem("tjwl_pz_solo", HL.rows.length === 1 ? "1" : "0"); } catch (e) {}
+    if (HL.rows.length === 1 && !openCode && canEnter(HL.rows[0])) { location.replace(location.pathname + "?room=" + encodeURIComponent(HL.rows[0].code) + emb()); return; }   /* TJ 2026-12-07: chỉ 1 level đang mở -> vào thẳng, không qua màn chọn */
     var bySn = HL.grp && HL.rows.find(function (x) { return x.code === HL.grp; }); if (bySn) HL.grp = rulesOf(bySn).group || null;   /* link sảnh theo MÃ level -> đổi tên sảnh link vẫn chạy */
     if (openCode) { var oh = HL.rows.find(function (x) { return x.code === openCode; }); if (oh && rulesOf(oh).group) { HL.grp = rulesOf(oh).group; try { history.replaceState(null, "", location.pathname + "?hall=1&sanh=" + encodeURIComponent(HL.grp) + emb()); } catch (e) {} } }
     paintHall();
