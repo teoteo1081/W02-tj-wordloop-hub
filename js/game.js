@@ -4654,7 +4654,7 @@
   function paintBooks() {
     var bs = {}; (G.tKeys || []).forEach(function (k) { bs[tBook(k.split("|")[0])] = 1; });
     if (plazaLocked()) { var au = $("#t-aud"); if (au && au.value !== "all") { au.value = "all"; au.dispatchEvent(new Event("change")); } var sp = $("#t-scope"); if (sp && sp.value !== "part" && [].some.call(sp.options, function (o) { return o.value === "part"; })) { sp.value = "part"; sp.dispatchEvent(new Event("change")); } }   /* Sảnh: mỗi máy tự phát audio, làm từng Part */
-    var rb = roomRules() && roomRules().tbook; if (rb && bs[rb]) { bs = {}; bs[rb] = 1; }   /* level trong Sảnh chỉ 1 bộ đề (TJ 2026-12-07: "1 bộ đề năm 2023 thôi") */
+    var rb = String(roomRules() && roomRules().tbook || "").split(/[, ]+/).filter(function (k) { return bs[k]; }); if (rb.length) { bs = {}; rb.forEach(function (k) { bs[k] = 1; }); }   /* level trong Sảnh chỉ các bộ đề TJ chọn, vd "2023,2024" (TJ 2026-12-07) */
     var bsel = $("#t-book"); if (!bsel) return;
     var keep = bsel.value; bsel.innerHTML = Object.keys(bs).sort().reverse().sort(function (a, c) { return (a === "barron600") - (c === "barron600"); }).map(function (b) { return '<option value="' + b + '">' + tBookLabel(b) + "</option>"; }).join("") || '<option value="">Chưa có đề nào</option>';
     if (keep && bs[keep]) bsel.value = keep;
@@ -6232,7 +6232,7 @@
       '<label>Tên level / tên thẻ<input class="g-input" data-hlname maxlength="40" value="' + esc(ru.name || "") + '" placeholder="vd Silver"></label>' +
       '<label>Biểu tượng<input class="g-input" data-hlicon maxlength="4" value="' + esc(ru.icon || "") + '" placeholder="để trống = theo kiểu thẻ"></label>' +
       '<label>⏱ Giây mỗi câu (cố định; tổng giờ ván = số từ × giây)<input class="g-input" type="number" min="5" max="120" data-hlqs value="' + esc(String((row && row.q_seconds) || 15)) + '"></label>' +
-      '<label>🎯 Bộ đề TOEIC (chỉ cho game TOEIC)<input class="g-input" data-hltbook maxlength="20" value="' + esc(ru.tbook || "") + '" placeholder="vd 2023 (trống = mọi bộ đề)"></label>' +
+      '<label>🎯 Bộ đề TOEIC (chỉ cho game TOEIC)<input class="g-input" data-hltbook maxlength="40" value="' + esc(ru.tbook || "") + '" placeholder="vd 2023,2024 (trống = mọi bộ đề)"></label>' +
       '<label>🎨 Kiểu thẻ / Level<select class="g-input" data-hltheme>' + Object.keys(TH).map(function (k) { return '<option value="' + k + '"' + (th === k ? " selected" : "") + ">" + esc(TH[k].n) + "</option>"; }).join("") + "</select></label>" +
       '<label class="rm-hlw">Mô tả ngắn<input class="g-input" data-hldesc maxlength="120" value="' + esc(ru.desc || "") + '" placeholder="để trống = tự ghi các game trong sảnh"></label>' +
       '<label>Ai được vào<select class="g-input" data-hlacc>' + [["open", "🟢 Mở — ai cũng vào"], ["code", "🔑 Cần mã — có mã mới vào"], ["member", "💎 Thành viên — nhắn TJ xin mã"]].map(function (o) { return '<option value="' + o[0] + '"' + (acc === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
