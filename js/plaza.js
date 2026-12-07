@@ -21,7 +21,7 @@
       players: "người", full: "đủ người", wait2: "Chờ 2 giây rồi gửi tiếp…",
       hall: "🏠 Các Sảnh", hallSub: "Chọn một sảnh để chơi cùng mọi người", back: "← Các Sảnh", aOpen: "🟢 Mở", aCode: "🔑 Cần mã", aMember: "💎 Thành viên", aAdmin: "👑 bạn là admin",
       live: "đang online", rooms: "phòng", playing: "đang chơi", noPz: "Chưa có sảnh nào.", enter: "Vào sảnh →", unlocked: "🔓 Đã mở khoá",
-      pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", ctaGo: "Vào chơi →", ctaCode: "🔑 Nhập mã", ctaAsk: "💎 Xin vào", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
+      pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", goT: "Chơi ngay", goS: "Vào phòng đang chờ, chưa có thì mở phòng mới", createT: "Tạo phòng", duelT: "Thách đấu 1-1", roomsH: "Phòng đang mở", chatH: "💬 Trò chuyện cả sảnh", noneT: "Sảnh đang trống", none2: "Bấm ⚡ Chơi ngay để mở phòng đầu tiên. Ai vào sảnh cũng thấy và vào chơi cùng bạn!", ctaGo: "Vào chơi →", ctaCode: "🔑 Nhập mã", ctaAsk: "💎 Xin vào", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
       askH: "💎 Xin vào sảnh này", askP: "Lời nhắn cho TJ (tên, bạn muốn học gì…)", askSend: "Gửi TJ", askOk: "✓ Đã gửi. TJ sẽ gửi mã cho bạn.", close: "Đóng", vocabOf: "Từ vựng: " },
     en: { title: "🏠 Plaza", online: "online", none: "No rooms yet — tap ＋ New room to open the first one.", create: "＋ New room", quick: "⚡ Quick join", duel: "⚔ Challenge",
       wait: "WAITING", play: "PLAYING", join: "Join →", watch: "👀 Watch", accept: "⚔ Accept →", roomOf: "Room of ", duelOf: " challenges", duelWait: "waiting for an opponent", duelOn: "in a duel",
@@ -30,7 +30,7 @@
       players: "players", full: "full", wait2: "Wait 2 seconds before sending again…",
       hall: "🏠 Plazas", hallSub: "Pick a plaza to play with everyone", back: "← Plazas", aOpen: "🟢 Open", aCode: "🔑 Code needed", aMember: "💎 Members", aAdmin: "👑 you are admin",
       live: "online", rooms: "rooms", playing: "playing", noPz: "No plazas yet.", enter: "Enter plaza →", unlocked: "🔓 Unlocked",
-      pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", ctaGo: "Play →", ctaCode: "🔑 Enter code", ctaAsk: "💎 Ask to join", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
+      pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", goT: "Play now", goS: "Join a waiting room, or open a new one", createT: "New room", duelT: "1-1 challenge", roomsH: "Open rooms", chatH: "💬 Plaza chat", noneT: "The plaza is empty", none2: "Tap ⚡ Play now to open the first room. Everyone in the plaza will see it and can join you!", ctaGo: "Play →", ctaCode: "🔑 Enter code", ctaAsk: "💎 Ask to join", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
       askH: "💎 Ask to join", askP: "Message to TJ (your name, what you want to learn…)", askSend: "Send to TJ", askOk: "✓ Sent. TJ will send you a code.", close: "Close", vocabOf: "Vocabulary: " }
   };
   function t(k) { var a = A(), l = a ? a.uiLang() : "vi"; return (L[l] || L.en)[k] || L.en[k] || k; }
@@ -56,23 +56,31 @@
     var s = $("#s-plaza"); if (!s || s.dataset.built) return; s.dataset.built = "1";
     s.innerHTML =
       '<button type="button" class="g-bplnk pz-backhall" data-pz="hall"></button>' +
-      '<div class="pz-head"><div><h1 class="pz-title"></h1><div class="g-sub pz-rules"></div></div><div class="pz-online g-sub"></div></div>' +
-      '<div class="pz-rooms" id="pz-rooms"></div>' +
-      '<div class="pz-acts"><button type="button" class="g-btn g-btn-soft" data-pz="quick"></button><button type="button" class="g-btn" data-pz="create"></button><button type="button" class="g-btn g-btn-soft" data-pz="duel"></button></div>' +
+      '<div class="pz-hero"><span class="pz-tile"></span><div class="pz-hinfo"><h1 class="pz-title"></h1><div class="pz-rules"></div></div><div class="pz-online"></div></div>' +
+      '<div class="pz-acts">' +
+        '<button type="button" class="pz-go" data-pz="quick"><span class="pz-go-ic" aria-hidden="true">⚡</span><span><b class="pz-go-t"></b><small class="pz-go-s"></small></span></button>' +
+        '<button type="button" class="pz-sec" data-pz="create"><span class="pz-sec-ic" aria-hidden="true">＋</span><span class="pz-sec-t"></span></button>' +
+        '<button type="button" class="pz-sec" data-pz="duel"><span class="pz-sec-ic" aria-hidden="true">⚔</span><span class="pz-sec-t"></span></button>' +
+      "</div>" +
       '<div class="g-sub pz-msg" id="pz-msg" role="status" aria-live="polite"></div>' +
-      '<div class="g-card pz-chat"><div class="pz-msgs" id="pz-msgs"></div><div class="pz-in"><input class="g-input" id="pz-text" maxlength="200" autocomplete="off"><button type="button" class="g-btn g-btn-sm" data-pz="send"></button></div></div>' +
+      '<h2 class="pz-roomsh"></h2>' +
+      '<div class="pz-rooms" id="pz-rooms"></div>' +
+      '<div class="g-card pz-chat"><div class="pz-chath"></div><div class="pz-msgs" id="pz-msgs"></div><div class="pz-in"><input class="g-input" id="pz-text" maxlength="200" autocomplete="off"><button type="button" class="g-btn g-btn-sm" data-pz="send"></button></div></div>' +
       '<div class="pz-foot"><button type="button" class="g-btn g-btn-soft g-btn-sm" data-pz="bug"></button></div>';
     s.addEventListener("click", onClick);
     $("#pz-text").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); sendChat(); } });
   }
   function paintStatic() {
     var ru = rulesOf(P.row);
-    $(".pz-title").textContent = (ru.icon || "🏠") + " " + (ru.name || t("title").replace(/^\S+\s/, "") + " " + P.row.code);
+    $("#s-plaza").style.setProperty("--hc", colorOf(P.row));
+    $(".pz-tile").textContent = ru.icon || "🏠";
+    $(".pz-title").textContent = ru.name || t("title").replace(/^\S+\s/, "") + " " + P.row.code;
     var sc = (P.row.scope || []).map(function (x) { return x.title; }).filter(Boolean).join(", ");
     $(".pz-rules").textContent = t("rules") + t("vocab").replace(/^\S+\s/, "") + (sc ? " · " + sc : "");
-    $('[data-pz="quick"]').textContent = t("quick"); $('[data-pz="create"]').textContent = t("create"); $('[data-pz="duel"]').textContent = t("duel");
+    $(".pz-go-t").textContent = t("goT"); $(".pz-go-s").textContent = t("goS");
+    $('[data-pz="create"] .pz-sec-t').textContent = t("createT"); $('[data-pz="duel"] .pz-sec-t').textContent = t("duelT");
+    $(".pz-chath").textContent = t("chatH");
     $('[data-pz="send"]').textContent = t("send"); $("#pz-text").placeholder = t("chat"); $("#pz-text").setAttribute("aria-label", t("chat")); $('[data-pz="bug"]').textContent = t("bug"); $('[data-pz="hall"]').textContent = t("back");
-    void ru;
   }
   function listRooms() {
     if (!P.ch) return [];
@@ -90,18 +98,18 @@
     paintStatic();
     $(".pz-online").textContent = "🟢 " + onlineCount() + " " + t("online");
     var rs = listRooms(), box = $("#pz-rooms");
-    if (!rs.length) { box.innerHTML = '<p class="g-sub pz-none">' + esc(t("none")) + "</p>"; return; }
+    $(".pz-roomsh").textContent = t("roomsH") + (rs.length ? " · " + rs.length : "");
+    if (!rs.length) { box.innerHTML = '<div class="pz-none"><span>🎲</span><b>' + esc(t("noneT")) + "</b><p>" + esc(t("none2")) + "</p></div>"; return; }
     box.innerHTML = rs.map(function (r) {
       var duel = r.kind === "duel", playing = r.phase === "play", n = r.n || 0, full = duel ? n >= 2 : n >= MAXP;
-      var head = duel ? "⚔ " + esc(r.owner) + esc(t("duelOf")) : esc(t("roomOf") + r.owner);
+      var head = duel ? esc(r.owner) + esc(t("duelOf")) : esc(t("roomOf") + r.owner);
       var badge = duel ? (n >= 2 ? t("duelOn") : t("duelWait")) : playing ? t("play") : t("wait");
       var btn = duel ? (n >= 2 ? t("watch") : t("accept")) : t("join");
-      var who = (r.who || []).slice(0, 6).map(function (w) { return '<span class="pz-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("") + (n > 6 ? '<span class="pz-more">+' + (n - 6) + "</span>" : "");
-      return '<div class="g-card pz-room' + (playing ? " pz-on" : "") + (duel ? " pz-duel" : "") + '">' +
-        '<div class="pz-rh"><b>' + head + '</b><span class="pz-badge">' + esc(badge) + "</span></div>" +
-        '<div class="g-sub pz-what">' + esc(t("vocab")) + " · " + esc(r.title || t("nopick")) + "</div>" +
-        '<div class="pz-rf"><span class="pz-who">' + who + '</span><span class="g-sub">' + n + (duel ? "/2" : "/" + MAXP) + "</span>" +
-        '<button type="button" class="g-btn g-btn-sm' + (full && !duel ? " g-btn-soft" : "") + '" data-pzgo="' + esc(r.code) + '"' + (full && !duel ? " disabled" : "") + ">" + esc(full && !duel ? t("full") : btn) + "</button></div></div>";
+      var who = (r.who || []).slice(0, 5).map(function (w) { return '<span class="pz-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("") + (n > 5 ? '<span class="pz-more">+' + (n - 5) + "</span>" : "");
+      return '<div class="pz-room' + (playing ? " pz-on" : "") + (duel ? " pz-duel" : "") + (full && !duel ? " pz-full" : "") + '">' +
+        '<div class="pz-rh"><span class="pz-rtile" aria-hidden="true">' + (duel ? "⚔" : "🎮") + '</span><span class="pz-rhead"><b>' + head + '</b><span class="pz-what">' + esc(r.title || t("nopick")) + '</span></span><span class="pz-badge">' + esc(badge) + "</span></div>" +
+        '<div class="pz-rf"><span class="pz-who">' + who + '</span><span class="pz-cnt">' + n + (duel ? "/2" : "/" + MAXP) + "</span>" +
+        '<button type="button" class="pz-join" data-pzgo="' + esc(r.code) + '"' + (full && !duel ? " disabled" : "") + ">" + esc(full && !duel ? t("full") : btn) + "</button></div></div>";
     }).join("");
   }
   function paintChat() {
