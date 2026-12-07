@@ -2858,3 +2858,13 @@ body.g-pznodict [data-bpdict],body.g-pznovocab [data-bpplay]{display:none!import
 #s-plaza .pz-tile{transform:rotate(-6deg)}
 @media (max-width:560px){#s-plaza .pz-acts .pz-go{min-height:96px;padding:16px 18px}#s-plaza .pz-acts .pz-go .pz-go-t{font-size:24px}#s-plaza .pz-acts .pz-go .pz-go-ic{font-size:36px}}
 #s-plaza .pz-acts .pz-go{position:relative!important;isolation:isolate}#s-plaza .pz-acts .pz-go.fx-wave::before,#s-plaza .pz-acts .pz-go.fx-wave::after{border-radius:24px}
+/* Danh sách Block đơn giản (người chơi không có thẻ Learning) — trông như thẻ Block của Learning: không mờ, dải màu trái, nút 🎮 tím / 🎧 xanh ngọc (TJ 2026-12-07 "sao đổi giao diện") */
+.g-bcard{opacity:1;background:#2b2a27;border:1px solid rgba(255,255,255,.09);border-left:4px solid #c9727b;border-radius:12px}
+.g-bcard:hover{border-color:rgba(255,255,255,.18);border-left-color:#c9727b}
+.g-bcard.on{border-left-color:#d9776a;background:#322b3d}
+.g-bcard .g-bbtns{display:flex;justify-content:flex-end;gap:.4rem;flex-wrap:nowrap}
+.g-bcard [data-bpplay]{background:#8b5cf6!important;color:#fff!important;border:0!important;box-shadow:none!important;opacity:1!important}
+.g-bcard [data-bpplay]:hover{background:#7c3aed!important}
+.g-bcard [data-bpdict]{background:#0f8a7e!important;color:#fff!important;border:0!important;box-shadow:none!important}
+.g-bcard .g-bw{border-color:rgba(255,255,255,.14);background:#232220;color:#e8e6e3;font-size:13px;padding:3px 9px}
+.g-bcard{display:flex;flex-direction:column}.g-bcard .g-bbtns{order:9;margin-top:10px}.g-bcard .g-bwords{order:5}
