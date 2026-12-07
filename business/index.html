@@ -288,7 +288,7 @@ const ro=new ResizeObserver(drawProj);ro.observe(svg);
 
 // ===== ĐIỀU PHỐI =====
 const WS=D.workstreams||[];
-$('#ws tbody').innerHTML=WS.map(w=>`<tr><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td>${esc(w[3])}</td><td>${esc(w[4])}</td><td class="${{PASS:'ok',FAIL:'bad',BLOCKED:'asm',UNKNOWN:'muted'}[w[5]]||''}"><b>${esc(w[5])}</b></td><td class="muted">${esc(w[6])}</td></tr>`).join('');
+$('#ws tbody').innerHTML=WS.map(w=>`<tr><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td>${esc(w[3])}</td><td>${esc(w[4])}</td><td class="${(/^PASS/.test(w[5])?'ok':/^FAIL/.test(w[5])?'bad':/^BLOCKED/.test(w[5])?'asm':'muted')}"><b>${esc(w[5])}</b></td><td class="muted">${esc(w[6])}</td></tr>`).join('');
 
 route();overview();opps();crm();payUI();care();econ();goi();
 }

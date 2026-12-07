@@ -10,16 +10,20 @@ window.BIZ_DATA = {
     ["E4 · Cam kết trả trước (pre-order)", "Host chịu chuyển 99k (hoàn 100% nếu không hài lòng) để giữ phòng sau thử", "≥1 khoản chuyển thật", "0đ", "Sau E3 + bảo mật"],
     ["E5 · So giá 2 mức", "Gói 99k/tháng vs 49k/tháng/lớp nhỏ — mức nào nhiều cam kết hơn", "Tỉ lệ đồng ý theo mức", "0đ", "Khi có ≥10 demo"]
   ],
-  workstreams: [
-    ["Baseline sản phẩm/kinh doanh", "PM", "Claude chính", "—", "BASELINE.md (số dùng thật đọc DB)", "UNKNOWN", "business/BASELINE.md"],
-    ["Nghiên cứu thị trường + giá + cổng thanh toán", "Market Researcher", "Subagent nghiên cứu", "—", "MARKET_EVIDENCE.md (private)", "UNKNOWN", "35 prospect, 15 UNVERIFIED; W02_COORDINATION/business/ (private)"],
-    ["Danh sách prospect", "Acquisition", "Subagent nghiên cứu", "Nghiên cứu", "PROSPECTS.csv (private)", "UNKNOWN", "35 prospect, 15 UNVERIFIED; W02_COORDINATION/business/ (private)"],
-    ["Thanh toán mô phỏng", "Finance/Payment", "Claude chính", "—", "lib/payment.js + 25 test (gồm hồi quy audit)", "UNKNOWN", "node business/tests/run.js"],
-    ["CRM + chăm sóc", "CRM/CX", "Claude chính", "—", "lib/crm.js + 5 test, tab CRM/Chăm sóc", "UNKNOWN", "node business/tests/run.js"],
-    ["Mô phỏng kinh tế", "Finance", "Claude chính", "Nghiên cứu (giá/phí)", "lib/economics.js + 4 test, tab Tài chính", "UNKNOWN", "node business/tests/run.js"],
-    ["Dashboard", "Engineer", "Claude chính", "Tất cả", "business/index.html", "UNKNOWN", "ảnh 1280/390"],
-    ["Kiểm định độc lập", "Auditor + Security", "Subagent kiểm định", "Tất cả", "AUDIT.md", "UNKNOWN", "—"],
-    ["Bảo mật trước khi thu tiền", "Security/Engineer", "Chưa giao", "TJ quyết", "Đăng nhập thật + RLS", "BLOCKED", "README 2026-10-02"],
-    ["Liên hệ khách thật", "Acquisition", "TJ", "TJ duyệt", "—", "BLOCKED", "Luật pilot"]
-  ]
+  workstreams: [["Baseline sản phẩm/kinh doanh","PM","Claude chính","—","BASELINE.md (số dùng thật đọc DB)","PASS","AUDIT #1: kiểm định viên đọc lại DB khớp 230/21/568"],
+    ["Nghiên cứu thị trường + giá + cổng thanh toán","Market Researcher","Subagent nghiên cứu","—","MARKET_EVIDENCE.md (private)","PASS","AUDIT #2: 5 URL kiểm ngẫu nhiên khớp"],
+    ["So sánh phân khúc","Strategist","Claude chính","Nghiên cứu","STRATEGY.md §1, tab Cơ hội","PASS","AUDIT #3: tính tay khớp 3.95/3.75"],
+    ["Danh sách prospect","Acquisition","Subagent nghiên cứu","Nghiên cứu","35 prospect, 15 UNVERIFIED (private)","FAIL → đã sửa, chờ kiểm lại","AUDIT F2: tên lọt repo public — đã xoá + viết lại lịch sử; quét 48 tên/URL = 0"],
+    ["Bản thử sản phẩm thương mại","PM","Claude chính","—","Tab Gói & nâng cấp + entitlements()","FAIL → đã sửa, chờ kiểm lại","AUDIT #5; test 'Quyền theo gói'"],
+    ["Chiến lược có khách","Acquisition/Marketing","Claude chính","—","STRATEGY §4, OPERATIONS §3–4, SALES_KIT (private)","PASS","AUDIT #6"],
+    ["CRM","CRM/CX","Claude chính","—","lib/crm.js, tab CRM","PASS","AUDIT #7 + mutation NEEDS_TJ_APPROVAL bị bắt"],
+    ["Thanh toán mô phỏng","Finance/Payment","Claude chính","—","lib/payment.js","FAIL → đã sửa, chờ kiểm lại","AUDIT F1,F3–F9 → test hồi quy trong tests/run.js"],
+    ["Onboarding + chăm sóc","CX","Claude chính","—","tab Chăm sóc, OPERATIONS §5","PASS","AUDIT #9"],
+    ["Mô phỏng kinh tế","Finance","Claude chính","Nghiên cứu (giá/phí)","lib/economics.js, tab Tài chính","FAIL → đã sửa, chờ kiểm lại","AUDIT F7: hoà vốn nay gồm CAC"],
+    ["Dashboard","Engineer","Claude chính","Tất cả","business/index.html","PASS","AUDIT #11: 0 lỗi JS, không tràn 1280/390"],
+    ["Harness + handoff","Orchestrator","Claude chính","—","HARNESS.md, README.md","FAIL → đã sửa, chờ kiểm lại","AUDIT #17: sai đường dẫn/lệnh — đã sửa"],
+    ["Kiểm định độc lập","Auditor + Security","Subagent kiểm định","Tất cả","AUDIT.md (9 PASS/5 FAIL/2 BLOCKED/2 UNKNOWN)","UNKNOWN","Cần agent khác xác nhận; đợt kiểm lại hẹp F1–F11"],
+    ["Nhánh + PR","Engineer","Claude chính","Sửa F2","PR #7 (draft, không merge)","UNKNOWN","github.com/teoteo1081/W02-tj-wordloop-hub/pull/7"],
+    ["Bảo mật trước khi thu tiền","Security/Engineer","Chưa giao","TJ quyết","Đăng nhập thật + RLS","BLOCKED","README 2026-10-02"],
+    ["Liên hệ khách thật","Acquisition","TJ","TJ duyệt","—","BLOCKED","Luật pilot"]]
 };
