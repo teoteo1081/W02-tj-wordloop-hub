@@ -52,6 +52,10 @@
     try { history.replaceState(null, "", location.pathname + "?room=" + encodeURIComponent(row.code) + (/[?&]embed=1/.test(location.search) ? "&embed=1" : "")); } catch (e) {}
     build(); a.show("s-plaza"); paint();
     connect();
+    if (!isAdm()) {   /* TJ 2026-12-07: người chơi không cần màn sảnh -> tự vào phòng đang chờ (chưa có thì mở phòng mới) */
+      var s0 = $("#s-plaza"); if (s0) s0.classList.add("pz-auto"); P.autoRow = row;
+      setTimeout(function () { if (P.autoRow !== row) return; P.autoRow = null; var q = $('[data-pz="quick"]'); if (q) q.click(); }, 2200);
+    }
   }
   function build() {
     var s = $("#s-plaza"); if (!s || s.dataset.built) return; s.dataset.built = "1";

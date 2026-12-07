@@ -1113,7 +1113,8 @@
      liệt kê Batch + Block của Page đang chọn; chạm Batch = cả Batch, chạm Block = chọn / bỏ từng Block (nhiều Block được). */
   function bpById(a, id) { return a.filter(function (x) { return x.id === id; })[0]; }
   function bpGroups() {
-    var root = G.bpScope && G.bpScope.length ? G.bpScope : picked;   /* gốc danh sách: chủ đề do host chọn (Notebook/Page…); chạm Block chỉ đổi phần ĐƯỢC CHỌN, không làm danh sách co lại */
+    var root = G.bpScope && G.bpScope.length ? G.bpScope : picked;
+    if (plazaLocked() && TREE) { var lvRoot = TREE.notebooks.filter(function (n) { return rArr("nbs").indexOf(n.id) >= 0; }).map(function (n) { return { table: "notebooks", id: n.id, title: n.name }; }); if (lvRoot.length) root = lvRoot; }   /* phòng trong Sảnh: danh sách luôn là cả bộ từ của level (chơi 1 Block xong không bị mất danh sách) */   /* gốc danh sách: chủ đề do host chọn (Notebook/Page…); chạm Block chỉ đổi phần ĐƯỢC CHỌN, không làm danh sách co lại */
     if (!TREE || !root.length) return null;
     var p0 = root[0], page = null, B = TREE.blocks, BT = TREE.batches, PG = TREE.pages;
     if (root.length === 1) {   /* 1 gốc: Block / Batch / Page -> cả Page đó. Nhiều gốc (vd tick nhiều Page): gộp tất cả Block của các gốc (TJ 2026-12-06) */
@@ -2089,7 +2090,7 @@
     var key = G.view === "screen" ? "screen-" + Math.random().toString(36).slice(2) : G.me.id;
     G.ch = sb.channel("game:" + G.room.code, { config: { broadcast: { self: true }, presence: { key: key } } });
     G.ch.on("presence", { event: "sync" }, onPresence);
-    G.ch.on("broadcast", { event: "closed" }, function () { var r = roomRules(); if (r && r.parent && !G.isHost) location.href = location.pathname + "?room=" + encodeURIComponent(r.parent); });   /* 🏠 chủ phòng đóng phòng -> về Sảnh */
+    G.ch.on("broadcast", { event: "closed" }, function () { var r = roomRules(); if (r && r.parent && !G.isHost) location.href = location.pathname + "?hall=1"; });   /* 🏠 chủ phòng đóng phòng -> về Sảnh */
     G.ch.on("broadcast", { event: "state" }, function (m) {
       var d = m.payload;
       if (d.relay && (G.isHost || G.st)) return;   /* bản sao do người chơi gửi khi host vắng: chỉ cho máy CHƯA có trạng thái; PHẢI chặn TRƯỚC khối nhường host (QA: host tải lại giữa ván bị hạ vai) */
@@ -6094,7 +6095,7 @@
     }, 3000);
   }
   $("#l-bug").addEventListener("click", function () { if (window.Plaza) Plaza.report(); });
-  $("#l-toplaza").addEventListener("click", function () { var r = roomRules(); if (r && r.parent) location.href = location.pathname + "?room=" + encodeURIComponent(r.parent); });
+  $("#l-toplaza").addEventListener("click", function () { var r = roomRules(); if (r && r.parent) location.href = location.pathname + (isTJ() ? "?room=" + encodeURIComponent(r.parent) : "?hall=1"); });   /* người chơi: về màn các sảnh (màn sảnh tự vào phòng) */
   $("#l-closeroom").addEventListener("click", async function () {
     var r = roomRules(); if (!r || !r.parent || !G.isHost) return;
     if (!confirm(uiLang() === "vi" ? "Đóng phòng này? Mọi người sẽ về Sảnh." : "Close this room? Everyone goes back to the plaza.")) return;
