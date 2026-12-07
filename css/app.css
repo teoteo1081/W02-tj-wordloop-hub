@@ -2555,7 +2555,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .sidebar-hubs,.pane-head.pane-hubs{display:none;}
 body.hub-rail .sidebar-hubs{display:flex;width:var(--sidebar-w-hubs);border-right:1px solid var(--border);}
 body.hub-rail .pane-head.pane-hubs{display:flex;width:var(--sidebar-w-hubs);}
-.section-bar.hubs-off .pane-hubs{width:auto;}
+.section-bar.hubs-off .pane-hubs{display:none!important;}   /* bỏ ghim Hubs: ẩn hẳn đầu cột (nút ghim đã lên thanh trên cùng) — không còn flyout Hubs chồng lên flyout Notebooks */
+.pin-hubs-top{display:none;}
+body.hub-rail .pin-hubs-top{display:inline-flex;align-items:center;margin-left:.15rem;font-size:1rem;}
 body.hub-rail #hub-tabs-prev,body.hub-rail #hub-tabs-next{display:none!important;}
 .sidebar-hubs .sidebar-scroll{padding:.5rem .35rem;gap:.35rem;}
 .sidebar-hubs .hub-tabs{flex:none;flex-direction:column;align-items:stretch;gap:2px;overflow:visible;}

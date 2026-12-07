@@ -25,7 +25,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=1">
 <link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg?v=1">
-<link rel="stylesheet" href="css/app.css?v=83">
+<link rel="stylesheet" href="css/app.css?v=84">
 </head>
 <body>
 
@@ -44,6 +44,8 @@
     <span class="brand-mark">🔁</span>
     <span class="brand-text">TJ WordLoop</span>
   </div>
+  <!-- 📌 ghim / bỏ ghim cột Hubs — TJ 2026-12-07: dời lên ngay sau logo (trước ở đầu cột Hubs: ẩn cả Hubs lẫn Notebooks thì 2 cột trượt ra CÙNG chỗ, thay phiên nhau) -->
+  <button class="pin-btn pin-hubs-top" id="pin-hubs" title="Ghim / bỏ ghim cột Hubs" aria-label="Ghim / bỏ ghim cột Hubs">📌</button>
 
   <!-- ‹/› chỉ hiện khi hub-tabs bị hẹp tràn (JS đo scrollWidth, xem
        setupTabScroller trong app.js) - trước đây chỉ cuộn ngang bằng
@@ -176,7 +178,6 @@
   <!-- Cột Hub dọc (TJ 2026-12-07): máy tính dời dải Hub từ thanh trên cùng xuống cột riêng bên trái cột Notebook, ghim / bỏ ghim như Notebook -->
   <div class="pane-head pane-hubs">
     <button class="pane-name" id="name-hubs">Hubs</button>
-    <button class="pin-btn" id="pin-hubs" title="Ghim / bỏ ghim cột Hubs" aria-label="Ghim / bỏ ghim cột Hubs">📌</button>
   </div>
   <div class="pane-head pane-left">
     <button class="pane-name" id="name-left">Notebooks</button>
