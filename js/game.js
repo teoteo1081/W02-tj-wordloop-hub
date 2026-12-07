@@ -5977,7 +5977,7 @@
      Bắt đầu NGAY với những người đang trong phòng. */
   function replayMatchObj(M) {   /* chơi lại theo cài đặt ván vừa chơi (không có id ván): trước đây trùng tên với replayMatch(mid) bên dưới nên bị ghi đè -> nút "Chơi lại ván này" luôn báo "không còn thông tin chủ đề" */
     if (!G.isHost || !G.st || !G.room || G.st.phase === "play") return;
-    if (!confirm(T("replay_q"))) return;
+    /* TJ 2026-12-07: không hỏi lại bằng hộp trình duyệt — bấm là chơi lại luôn */
     var st = G.st;
     if (M) {
       st.scope = M.scope || st.scope; st.title = M.title || st.title; st.qtype = M.qtype || st.qtype; st.mode = M.mode || st.mode;
@@ -6200,8 +6200,7 @@
   $("#l-toplaza").addEventListener("click", function () { var r = roomRules(); if (r && r.parent) location.href = location.pathname + (isTJ() ? "?room=" + encodeURIComponent(r.parent) : "?hall=1"); });   /* người chơi: về màn các sảnh (màn sảnh tự vào phòng) */
   $("#l-closeroom").addEventListener("click", async function () {
     var r = roomRules(); if (!r || !r.parent || !G.isHost) return;
-    var ask = !G.noAsk; G.noAsk = false;
-    if (ask && !confirm(uiLang() === "vi" ? "Đóng phòng này? Mọi người sẽ về Sảnh." : "Close this room? Everyone goes back to the plaza.")) return;
+    G.noAsk = false;   /* TJ 2026-12-07: đóng phòng không hỏi lại bằng hộp trình duyệt */
     var nr = Object.assign({}, r, { closed: true });
     await sb.from("game_rooms").update({ rules: nr }).eq("id", G.room.id);
     if (G.ch) G.ch.send({ type: "broadcast", event: "closed", payload: {} });
