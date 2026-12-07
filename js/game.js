@@ -6149,17 +6149,17 @@
     /* 🏠 Sảnh (TJ 2026-12-07): link chung, người chơi tự tạo phòng / thách đấu theo đúng quy định của sảnh */
     var hRoomNew = h; h = '<div class="g-card rm-new"><b>🏠 Tạo sảnh</b><div class="g-row"><input id="rm-pcode" class="g-input" maxlength="8" placeholder="MÃ SẢNH"><select id="rm-pfrom" class="g-input"><option value="">Chép quy định từ… (không chép)</option>' +
       RM.owned.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.code) + "</option>"; }).join("") +
-      '</select><button type="button" class="g-btn" id="rm-pcreate">Tạo sảnh</button><button type="button" class="g-btn" id="rm-pall" title="Mỗi game chưa có sảnh thì tạo 1 sảnh (tên, biểu tượng, mô tả mặc định; sửa sau ở ⚙ Quy định)">🎮 Tạo sảnh cho mọi game</button><button type="button" class="g-btn g-btn-soft" data-rmcopy="' + esc(rmBase() + "game.html?hall=1") + '" title="Link màn Các Sảnh — gửi cho mọi người">🔗 Link Các Sảnh</button></div><div class="g-sub">Người chơi mở link sảnh → thấy các phòng đang chơi, bấm ＋ Tạo phòng / ⚔ Thách đấu. Tạm thời chỉ game Từ vựng.</div></div>';
+      '</select><button type="button" class="g-btn" id="rm-pcreate">Tạo sảnh</button><button type="button" class="g-btn" id="rm-plv" title="Tạo 1 sảnh gồm 3 level: 🟢 Free (Từ vựng, Dictation) · 🥈 Silver (+ Barron 600, TOEIC) · 💎 Kim Cương (tất cả). Mã sảnh ở ô bên trái = gốc của 3 mã">🏢 Tạo sảnh 3 level</button><button type="button" class="g-btn" id="rm-pall" title="Mỗi game chưa có sảnh thì tạo 1 sảnh (tên, biểu tượng, mô tả mặc định; sửa sau ở ⚙ Quy định)">🎮 Tạo sảnh cho mọi game</button><button type="button" class="g-btn g-btn-soft" data-rmcopy="' + esc(rmBase() + "game.html?hall=1") + '" title="Link màn Các Sảnh — gửi cho mọi người">🔗 Link Các Sảnh</button></div><div class="g-sub">Người chơi mở link sảnh → thấy các phòng đang chơi, bấm ＋ Tạo phòng / ⚔ Thách đấu. Tạm thời chỉ game Từ vựng.</div></div>';
     var hOwn = "";   /* TJ 2026-12-07: quản trị SẢNH là chính; phòng riêng (cách cũ) gập xuống cuối */
     RM.rooms.forEach(function (r, i) { var hBefore = h;
-      var ru = r.rules && typeof r.rules === "object" ? r.rules : null, isPz = !!(ru && ru.plaza), pzG = isPz && window.Plaza && Plaza.GAMES ? Plaza.GAMES[(Array.isArray(ru.games) && ru.games[0]) || "vocab"] : null, p = isPz ? { avatar_emoji: ru.icon || (pzG && pzG.i) || "🏠", display_name: ru.name || (pzG && pzG.vi) || "Sảnh", lang: "vi" } : pById[r.host_id] || {};
+      var ru = r.rules && typeof r.rules === "object" ? r.rules : null, isPz = !!(ru && ru.plaza), pzG = isPz && window.Plaza && Plaza.GAMES ? Plaza.GAMES[(Array.isArray(ru.games) && ru.games[0]) || "vocab"] : null, p = isPz ? { avatar_emoji: ru.icon || (pzG && pzG.i) || "🏠", display_name: (ru.group ? ru.group + " · " : "") + (ru.name || (pzG && pzG.vi) || "Sảnh"), lang: "vi" } : pById[r.host_id] || {};
       var allNb = !ru || (!Array.isArray(ru.hubs) && !Array.isArray(ru.nbs)), gs = ru && Array.isArray(ru.games) ? ru.games : null;
       /* TJ 2026-12-07: 1 hàng = 1 chủ phòng (kiểu bảng Quản lý người chơi); bấm ⚙ Quy định mới bung chi tiết */
       var nG = rmGames().length, sum = [(!ru || ru.onlyGame !== false) ? "🔒 Chỉ Game" : "Đầy đủ menu", (gs ? gs.length : nG) + "/" + nG + " game",
         allNb ? "Tất cả Hub" : ["hubs", "nbs", "secs", "pages"].map(function (k) { var n = (ru[k] || []).length; return n ? n + " " + { hubs: "Hub", nbs: "Notebook", secs: "Section", pages: "Page" }[k] : ""; }).filter(Boolean).join(", ")].join(" · ");
       h += '<div class="rm-room" data-rm="' + i + '"><div class="rm-line">' +
         '<span class="rm-who">' + esc(p.avatar_emoji || "🐣") + " <b>" + esc(p.display_name || "?") + "</b></span>" +
-        '<span class="g-chip">' + esc(r.code) + '</span><span class="g-chip" title="Ngôn ngữ chủ phòng chọn">🌐 ' + esc(p.lang || "en") + "</span>" +
+        '<span class="g-chip">' + esc(r.code) + "</span>" + (isPz ? (ru.hidden ? '<span class="g-chip rm-off">⏸ Tạm đóng</span>' : '<span class="g-chip rm-on">✅ Active</span>') : '<span class="g-chip" title="Ngôn ngữ chủ phòng chọn">🌐 ' + esc(p.lang || "en") + "</span>") +
         '<span class="rm-sum g-sub">' + esc(sum) + "</span>" +
         '<span class="rm-acts">' + (isPz ? '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Gửi cho mọi người — vào Sảnh">🔗 Link sảnh</button>' : '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmBase() + "?u=" + r.host_id) + '" title="Link đăng nhập riêng của chủ phòng — chỉ gửi đúng người đó">🔑 Link chủ phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Gửi cho người chơi — vào thẳng phòng này">🔗 Link phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmGuide(p.lang)) + '" title="Hướng dẫn theo ngôn ngữ chủ phòng chọn">📘 Hướng dẫn</button>') +
         '<button type="button" class="g-btn g-btn-soft g-btn-xs rm-tog" data-rmtog aria-expanded="false">⚙ Quy định ▾</button></span></div>' +
@@ -6173,15 +6173,20 @@
     });
     if (!RM.rooms.some(function (x) { return x.rules && x.rules.plaza; })) h += '<p class="g-sub">Chưa có sảnh nào. Tạo sảnh đầu tiên ở khung trên.</p>';
     h += '<details class="g-card rm-old"><summary><b>🔑 Phòng riêng (cách cũ)</b> <span class="g-sub">' + RM.owned.length + ' phòng · chủ phòng tự làm host</span></summary>' + hRoomNew + (hOwn || '<p class="g-sub">Chưa cấp phòng riêng nào.</p>') + "</details>";
+    var grps = {}; RM.rooms.forEach(function (x) { if (x.rules && x.rules.group) grps[x.rules.group] = 1; });
+    h += '<datalist id="rm-groups">' + Object.keys(grps).map(function (k) { return '<option value="' + esc(k) + '">'; }).join("") + "</datalist>";
     box.innerHTML = h;
     var pf = $("#rm-prof"); if (pf) { var fill = function () { var p = pById[pf.value]; $("#rm-code").value = rmCode(p && p.display_name); }; pf.addEventListener("change", fill); fill(); }
   }
   function hallCfg(ru) {   /* 🏠 thẻ sảnh ở màn Các Sảnh (TJ 2026-12-07) */
     ru = ru || {}; var acc = ru.access || "open";
-    return '<h3>🏠 Thẻ sảnh (màn Các Sảnh)</h3><div class="rm-hl">' +
-      '<label>Tên hiển thị<input class="g-input" data-hlname maxlength="40" value="' + esc(ru.name || "") + '" placeholder="vd Từ vựng TOEIC cơ bản"></label>' +
-      '<label>Biểu tượng<input class="g-input" data-hlicon maxlength="4" value="' + esc(ru.icon || "🎮") + '"></label>' +
-      '<label class="rm-hlw">Mô tả ngắn<input class="g-input" data-hldesc maxlength="120" value="' + esc(ru.desc || "") + '" placeholder="vd 600 từ hay gặp trong đề TOEIC"></label>' +
+    var TH = (window.Plaza && Plaza.THEMES) || {}, th = ru.theme || "auto";
+    return '<h3>🏠 Thẻ sảnh (màn Các Sảnh)</h3><label class="rm-ck rm-all rm-active"><input type="checkbox" data-hlactive' + (ru.hidden ? "" : " checked") + '> ✅ <b>Active</b>: hiện ở màn Các Sảnh và cho vào chơi. Bỏ tick = tạm đóng sảnh (ẩn khỏi Các Sảnh, mở link sảnh cũng không vào được, trừ TJ)</label><div class="rm-hl">' +
+      '<label>Thuộc sảnh<input class="g-input" data-hlgroup list="rm-groups" maxlength="30" value="' + esc(ru.group || "") + '" placeholder="vd TOEIC (để trống = sảnh lẻ)"></label>' +
+      '<label>Tên level / tên thẻ<input class="g-input" data-hlname maxlength="40" value="' + esc(ru.name || "") + '" placeholder="vd Silver"></label>' +
+      '<label>Biểu tượng<input class="g-input" data-hlicon maxlength="4" value="' + esc(ru.icon || "") + '" placeholder="để trống = theo kiểu thẻ"></label>' +
+      '<label>🎨 Kiểu thẻ / Level<select class="g-input" data-hltheme>' + Object.keys(TH).map(function (k) { return '<option value="' + k + '"' + (th === k ? " selected" : "") + ">" + esc(TH[k].n) + "</option>"; }).join("") + "</select></label>" +
+      '<label class="rm-hlw">Mô tả ngắn<input class="g-input" data-hldesc maxlength="120" value="' + esc(ru.desc || "") + '" placeholder="để trống = tự ghi các game trong sảnh"></label>' +
       '<label>Ai được vào<select class="g-input" data-hlacc>' + [["open", "🟢 Mở — ai cũng vào"], ["code", "🔑 Cần mã — có mã mới vào"], ["member", "💎 Thành viên — nhắn TJ xin mã"]].map(function (o) { return '<option value="' + o[0] + '"' + (acc === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
       '<label>Mã mở khoá<input class="g-input" data-hlcode maxlength="20" autocomplete="off" placeholder="' + (ru.codeHash ? "đã có mã — để trống = giữ mã cũ" : "vd LOP7A") + '"></label>' +
       '<div class="g-sub rm-hlw">Mã lưu dạng mã hoá, không ai đọc lại được (kể cả TJ) — quên thì đặt mã mới. Đổi mã = mọi người phải nhập mã mới. Người khoá vẫn THẤY sảnh, xem được ván đang chơi, chỉ không vào chơi được.</div></div>';
@@ -6218,6 +6223,26 @@
     if (tg) { var dt = tg.closest(".rm-room").querySelector(".rm-detail"), op = dt.hidden; dt.hidden = !op; tg.setAttribute("aria-expanded", String(op)); tg.textContent = op ? "⚙ Quy định ▴" : "⚙ Quy định ▾"; tg.closest(".rm-room").classList.toggle("open", op); return; }
     var cp = e.target.closest("[data-rmcopy]");
     if (cp) { try { await navigator.clipboard.writeText(cp.dataset.rmcopy); cp.textContent = "✓ Đã copy"; } catch (x) { window.prompt("Copy link:", cp.dataset.rmcopy); } return; }
+    if (e.target.closest("#rm-plv")) {   /* 🏢 1 sảnh = 3 level (TJ 2026-12-07) */
+      var b0 = rmCode($("#rm-pcode").value).slice(0, 6);
+      if (b0.length < 2) { alert("Gõ mã gốc của sảnh vào ô MÃ SẢNH trước (2–6 chữ / số), vd TOEIC."); return; }
+      var gname = prompt("Tên sảnh (hiện làm tiêu đề khối 3 level):", b0); if (gname == null) return; gname = gname.trim() || b0;
+      var src3 = RM.owned.find(function (x) { return x.id === $("#rm-pfrom").value; }), used3 = {}; RM.rooms.forEach(function (x) { used3[x.code] = 1; });
+      var LV = [["F", "Free", "free", "open", ["vocab", "dict"]], ["S", "Silver", "silver", "code", ["vocab", "dict", "barron", "toeic"]], ["D", "Kim Cương", "diamond", "member", null]];
+      var clash = LV.filter(function (l) { return used3[b0 + l[0]]; }).map(function (l) { return b0 + l[0]; });
+      if (clash.length) { alert("Mã đã có: " + clash.join(", ") + ". Chọn mã gốc khác."); return; }
+      if (!confirm("Tạo sảnh \"" + gname + "\" gồm 3 level:\n🟢 " + b0 + "F Free: Từ vựng, Dictation (Mở)\n🥈 " + b0 + "S Silver: + Barron 600, TOEIC (Cần mã)\n💎 " + b0 + "D Kim Cương: tất cả game (Thành viên)\n\nBộ từ vựng: " + (src3 ? "chép từ " + src3.code : "tất cả") + ". Đặt mã mở khoá cho Silver / Kim Cương ở ⚙ Quy định từng level.")) return;
+      var bad3 = [];
+      for (var li = 0; li < LV.length; li++) {
+        var l = LV[li], ru3 = src3 && src3.rules ? JSON.parse(JSON.stringify(src3.rules)) : { onlyGame: true };
+        delete ru3.owner; delete ru3.parent; delete ru3.codeHash; delete ru3.hidden;
+        Object.assign(ru3, { plaza: true, games: l[4], group: gname, name: l[1], theme: l[2], access: l[3], icon: "", desc: "" });
+        var r3 = await sb.from("game_rooms").insert({ code: b0 + l[0], host_id: null, title: src3 ? src3.title || "" : "", scope: src3 ? src3.scope || [] : [], mode: "kahoot", qtype: "meaning", minutes: 5, q_seconds: 15, meaning_lang: "vi", rules: ru3 });
+        if (r3.error) bad3.push(b0 + l[0] + ": " + r3.error.message);
+      }
+      if (bad3.length) alert("Có level chưa tạo được:\n" + bad3.join("\n"));
+      renderRooms(); return;
+    }
     if (e.target.closest("#rm-pall")) {   /* 🎮 mỗi game 1 sảnh (TJ 2026-12-07) */
       var GM = window.Plaza && Plaza.GAMES; if (!GM) return;
       var have = {}; RM.rooms.forEach(function (x) { var q = x.rules; if (q && q.plaza) (Array.isArray(q.games) && q.games.length ? q.games : ["vocab"]).forEach(function (k) { have[k || "vocab"] = 1; }); });
@@ -6274,9 +6299,10 @@
     var rules = gAll && allNb && onlyG && !isPlaza ? null : { onlyGame: onlyG, games: gAll ? null : games, hubs: hubs, nbs: nbs, secs: secs, pages: pages, nbsAny: allNb ? null : nbsAny, secsAny: allNb ? null : secsAny };
     if (isPlaza) {   /* giữ cờ Sảnh + thẻ sảnh khi lưu quy định */
       rules.plaza = true; var o0 = room.rules || {};
-      ["color", "hidden", "codeHash"].forEach(function (k) { if (o0[k] != null) rules[k] = o0[k]; });
+      ["color", "codeHash"].forEach(function (k) { if (o0[k] != null) rules[k] = o0[k]; });
       var hf = function (k) { var el = card.querySelector("[data-hl" + k + "]"); return el ? el.value.trim() : ""; };
-      rules.name = hf("name"); rules.icon = hf("icon") || "🎮"; rules.desc = hf("desc"); rules.access = hf("acc") || "open";
+      rules.name = hf("name"); rules.icon = hf("icon"); rules.desc = hf("desc"); rules.access = hf("acc") || "open"; rules.theme = hf("theme") || "auto"; rules.group = hf("group");
+      var ac = card.querySelector("[data-hlactive]"); if (ac && !ac.checked) rules.hidden = true;
       var nc = hf("code"); if (nc && window.Plaza && Plaza.hash) rules.codeHash = await Plaza.hash(room.code, nc);
       if (rules.access !== "open" && !rules.codeHash) { msg.textContent = "Sảnh khoá cần đặt mã mở khoá."; return; }
     }

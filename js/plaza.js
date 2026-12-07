@@ -19,7 +19,7 @@
       vocab: "🎮 Từ vựng", nopick: "chưa chọn bài", chat: "Nhắn cả sảnh…", send: "Gửi", bug: "🐞 Báo lỗi", rules: "Học: ", creating: "Đang tạo phòng…", err: "Không tạo được phòng: ",
       bugH: "🐞 Báo lỗi cho TJ", bugP: "Mô tả ngắn: lỗi gì, lúc nào (vd: bật mic mà người khác không nghe)…", bugSend: "Gửi", bugCancel: "Huỷ", bugOk: "✓ Đã gửi, cảm ơn bạn!", bugCopy: "Chưa gửi lên được — đã copy nội dung, bạn dán gửi TJ qua Zalo nhé.",
       players: "người", full: "đủ người", wait2: "Chờ 2 giây rồi gửi tiếp…",
-      hall: "🎮 Chọn game", hallSub: "Chọn một game để chơi cùng mọi người", back: "← Các game", liveH: "🔴 Đang chơi", liveJoin: "Vào", liveWatch: "👀 Xem", liveDuel: "⚔ Thách đấu", liveHost: "phòng của ", catW: "🔤 Từ vựng & Nghe", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Chuyên ngành", ai: "🤖 AI chấm", aOpen: "🟢 Mở", aCode: "🔑 Cần mã", aMember: "💎 Thành viên", aAdmin: "👑 bạn là admin",
+      hall: "🏢 Các sảnh", hallSub: "Chọn một sảnh để chơi cùng mọi người", back: "← Các sảnh", liveH: "🔴 Đang chơi", liveJoin: "Vào", liveWatch: "👀 Xem", liveDuel: "⚔ Thách đấu", liveHost: "phòng của ", catS: "⭐ Sảnh", closed: "Sảnh này đang tạm đóng.", catW: "🔤 Từ vựng & Nghe", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Chuyên ngành", ai: "🤖 AI chấm", aOpen: "🟢 Mở", aCode: "🔑 Cần mã", aMember: "💎 Thành viên", aAdmin: "👑 bạn là admin",
       live: "đang online", rooms: "phòng", playing: "đang chơi", noPz: "Chưa có sảnh nào.", enter: "Vào sảnh →", unlocked: "🔓 Đã mở khoá",
       pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", hi: "Chào {n} 👋", hiSub: "Hôm nay mình chơi game nào?", goT: "Chơi ngay", goS: "Vào phòng đang chờ, chưa có thì mở phòng mới", createT: "Tạo phòng", duelT: "Thách đấu 1-1", roomsH: "Phòng đang mở", chatH: "💬 Trò chuyện cả sảnh", noneT: "Sảnh đang trống", none2: "Bấm ⚡ Chơi ngay để mở phòng đầu tiên. Ai vào sảnh cũng thấy và vào chơi cùng bạn!", ctaGo: "Vào chơi →", ctaCode: "🔑 Nhập mã", ctaAsk: "💎 Xin vào", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
       askH: "💎 Xin vào sảnh này", askP: "Lời nhắn cho TJ (tên, bạn muốn học gì…)", askSend: "Gửi TJ", askOk: "✓ Đã gửi. TJ sẽ gửi mã cho bạn.", close: "Đóng", vocabOf: "Từ vựng: " },
@@ -28,7 +28,7 @@
       vocab: "🎮 Vocabulary", nopick: "no lesson picked yet", chat: "Message the plaza…", send: "Send", bug: "🐞 Report a problem", rules: "Learning: ", creating: "Creating room…", err: "Could not create the room: ",
       bugH: "🐞 Report a problem to TJ", bugP: "Short description: what went wrong, when (e.g. mic on but others can't hear me)…", bugSend: "Send", bugCancel: "Cancel", bugOk: "✓ Sent, thank you!", bugCopy: "Could not send — the report was copied, please paste it to TJ.",
       players: "players", full: "full", wait2: "Wait 2 seconds before sending again…",
-      hall: "🎮 Pick a game", hallSub: "Pick a game to play with everyone", back: "← All games", liveH: "🔴 Playing now", liveJoin: "Join", liveWatch: "👀 Watch", liveDuel: "⚔ Challenge", liveHost: "room of ", catW: "🔤 Vocabulary & Listening", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Professional", ai: "🤖 AI scored", aOpen: "🟢 Open", aCode: "🔑 Code needed", aMember: "💎 Members", aAdmin: "👑 you are admin",
+      hall: "🏢 Plazas", hallSub: "Pick a plaza to play with everyone", back: "← All plazas", liveH: "🔴 Playing now", liveJoin: "Join", liveWatch: "👀 Watch", liveDuel: "⚔ Challenge", liveHost: "room of ", catS: "⭐ Plazas", closed: "This plaza is closed for now.", catW: "🔤 Vocabulary & Listening", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Professional", ai: "🤖 AI scored", aOpen: "🟢 Open", aCode: "🔑 Code needed", aMember: "💎 Members", aAdmin: "👑 you are admin",
       live: "online", rooms: "rooms", playing: "playing", noPz: "No plazas yet.", enter: "Enter plaza →", unlocked: "🔓 Unlocked",
       pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", hi: "Hi {n} 👋", hiSub: "Which game today?", goT: "Play now", goS: "Join a waiting room, or open a new one", createT: "New room", duelT: "1-1 challenge", roomsH: "Open rooms", chatH: "💬 Plaza chat", noneT: "The plaza is empty", none2: "Tap ⚡ Play now to open the first room. Everyone in the plaza will see it and can join you!", ctaGo: "Play →", ctaCode: "🔑 Enter code", ctaAsk: "💎 Ask to join", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
       askH: "💎 Ask to join", askP: "Message to TJ (your name, what you want to learn…)", askSend: "Send to TJ", askOk: "✓ Sent. TJ will send you a code.", close: "Close", vocabOf: "Vocabulary: " }
@@ -44,6 +44,7 @@
   async function open(row) {
     var a = A(); if (!a) return;
     if (!a.G.me) return a.renderNameScreen();
+    if (rulesOf(row).hidden && !isAdm()) { hall(); setTimeout(function () { var m = $(".hl-sub"); if (m) m.textContent = t("closed"); }, 600); return; }
     if (!canEnter(row)) return hall(row.code);   /* sảnh khoá: về Các Sảnh + mở thẻ xem trước */
     P.row = row;
     try { if (a.G.ch) { a.G.ch.untrack(); a.sb.removeChannel(a.G.ch); } } catch (e) {}
@@ -73,10 +74,10 @@
   function paintStatic() {
     var ru = rulesOf(P.row);
     $("#s-plaza").style.setProperty("--hc", colorOf(P.row));
-    $(".pz-tile").textContent = ru.icon || gm(P.row).i; $("#s-plaza").style.setProperty("--hc", colorOf(P.row));
-    $(".pz-title").textContent = gName(P.row);
+    $(".pz-tile").textContent = iconOf(P.row); $("#s-plaza").style.setProperty("--hc", colorOf(P.row)); $("#s-plaza").style.setProperty("--hc2", themeOf(P.row).c2 || colorOf(P.row));
+    $(".pz-title").textContent = (rulesOf(P.row).group ? rulesOf(P.row).group + " · " : "") + gName(P.row);
     var sc = (P.row.scope || []).map(function (x) { return x.title; }).filter(Boolean).join(", ");
-    $(".pz-rules").textContent = A().uiLang() === "en" ? gm(P.row).de : gm(P.row).dv; if (sc && (gameKey(P.row) === "vocab" || gameKey(P.row) === "dict")) $(".pz-rules").textContent += " · " + sc;
+    $(".pz-rules").textContent = descOf(P.row); if (sc && (multi(P.row) || gameKey(P.row) === "vocab" || gameKey(P.row) === "dict")) $(".pz-rules").textContent += " · " + sc;
     $(".pz-go-t").textContent = t("goT"); $(".pz-go-s").textContent = t("goS");
     $('[data-pz="create"] .pz-sec-t').textContent = t("createT"); $('[data-pz="duel"] .pz-sec-t').textContent = t("duelT");
     $(".pz-chath").textContent = t("chatH");
@@ -220,10 +221,26 @@
     dm: { i: "📣", c: "#3d9970", g: "p", vi: "Digital Marketing", en: "Digital Marketing", dv: "Ôn kiến thức Digital Marketing", de: "Brush up on Digital Marketing", code: "DMKT", acc: "open" }
   };
   var GORD = Object.keys(GAMES), CATS = ["w", "t", "i", "p"];
+  /* 🎨 Kiểu thẻ sảnh có sẵn (TJ 2026-12-07 "để sẵn các format đẹp"): màu 2 đầu cho ô biểu tượng + biểu tượng mặc định */
+  var THEMES = {
+    auto: { n: "✨ Tự động theo game" },
+    free: { n: "🟢 Free", c: "#58cc02", c2: "#1cb0f6", i: "🆓" },
+    silver: { n: "🥈 Silver", c: "#c9d3dd", c2: "#6b7785", i: "🥈" },
+    gold: { n: "🥇 Gold", c: "#ffc800", c2: "#e5762b", i: "🥇" },
+    diamond: { n: "💎 Kim Cương", c: "#4fd1ff", c2: "#a855f7", i: "💎" },
+    ruby: { n: "❤️ Ruby", c: "#ff4b6e", c2: "#a3124a", i: "💗" },
+    galaxy: { n: "🌌 Galaxy", c: "#6d5dfc", c2: "#d946ef", i: "🌌" }
+  };
+  function gamesOf(row) { var g = rulesOf(row).games; var ks = Array.isArray(g) && g.length ? g.map(function (k) { return k || "vocab"; }) : GORD.slice(); return ks.filter(function (k) { return GAMES[k]; }); }
+  function multi(row) { return gamesOf(row).length > 1; }
+  function themeOf(row) { var ru = rulesOf(row), t0 = THEMES[ru.theme]; if (t0 && t0.c) return t0; var gs = gamesOf(row), a = GAMES[gs[0]] || GAMES.vocab, b = GAMES[gs[1]] || a; return { c: a.c, c2: multi(row) ? b.c : a.c, i: multi(row) ? "⭐" : a.i }; }
+  function iconOf(row) { return rulesOf(row).icon || (THEMES[rulesOf(row).theme] && THEMES[rulesOf(row).theme].i) || (multi(row) ? themeOf(row).i : gm(row).i); }
+  function descOf(row) { var ru = rulesOf(row), en = A() && A().uiLang && A().uiLang() === "en"; if (ru.desc) return ru.desc; if (!multi(row)) return en ? gm(row).de : gm(row).dv; return (en ? "Includes: " : "Gồm: ") + gamesOf(row).map(function (k) { return en ? GAMES[k].en : GAMES[k].vi; }).join(", "); }
+  function gIcons(row) { if (!multi(row)) return ""; var gs = gamesOf(row); return '<span class="hl-gicons">' + gs.slice(0, 6).map(function (k) { return '<span title="' + esc(GAMES[k].vi) + '" style="--gc:' + GAMES[k].c + '">' + GAMES[k].i + "</span>"; }).join("") + (gs.length > 6 ? "<i>+" + (gs.length - 6) + "</i>" : "") + "</span>"; }
   function gameKey(row) { var g = rulesOf(row).games; var k = Array.isArray(g) && g.length ? g[0] || "vocab" : "vocab"; return GAMES[k] ? k : "vocab"; }
   function gm(row) { return GAMES[gameKey(row)]; }
-  function gName(row) { var ru = rulesOf(row), m = gm(row); return ru.name || (A() && A().uiLang && A().uiLang() === "en" ? m.en : m.vi); }
-  function colorOf(row) { var c = rulesOf(row).color || gm(row).c; if (c) return c; var h = 0; String(row.code).split("").forEach(function (ch) { h = (h * 31 + ch.charCodeAt(0)) >>> 0; }); return COLS[h % COLS.length]; }
+  function gName(row) { var ru = rulesOf(row), m = gm(row); if (ru.name) return ru.name; if (multi(row)) { var t0 = THEMES[ru.theme]; return t0 && t0.c ? t0.n.replace(/^\S+\s/, "Sảnh ") : "Sảnh " + row.code; } return A() && A().uiLang && A().uiLang() === "en" ? m.en : m.vi; }
+  function colorOf(row) { var c = rulesOf(row).color || themeOf(row).c; if (c) return c; var h = 0; String(row.code).split("").forEach(function (ch) { h = (h * 31 + ch.charCodeAt(0)) >>> 0; }); return COLS[h % COLS.length]; }
   function statsOf(ch) {
     var o = { online: 0, rooms: [], playing: 0, av: [] }; if (!ch) return o;
     var seen = {}, addAv = function (n, a) { n = String(n || ""); if (!n || seen[n] || o.av.length >= 4) return; seen[n] = 1; o.av.push({ n: n, a: a }); };
@@ -280,12 +297,12 @@
       var avs = st.av.map(function (w) { return '<span class="hl-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("");
       var pill = acc !== "open" && ok ? (isAdm() && !keys()[row.code] ? t("aAdmin") : t("unlocked")) : badgeOf(row);
       var cta = !lock ? t("ctaGo") : acc === "member" ? t("ctaAsk") : t("ctaCode");
-      return '<button type="button" class="hl-card hl-' + acc + (lock ? " hl-locked" : "") + (anim ? " hl-in" : "") + (row.code === hot ? " hl-hot" : "") + '" data-hl="' + esc(row.code) + '" style="--hc:' + esc(col) + ";--i:" + idx + '">' +
+      return '<button type="button" class="hl-card hl-' + acc + (lock ? " hl-locked" : "") + (anim ? " hl-in" : "") + (row.code === hot ? " hl-hot" : "") + '" data-hl="' + esc(row.code) + '" style="--hc:' + esc(col) + ";--hc2:" + esc(themeOf(row).c2 || col) + ";--i:" + idx + '">' +
         (row.code === hot ? '<span class="hl-hotchip">' + esc(t("hot")) + "</span>" : "") +
-        '<span class="hl-top"><span class="hl-tile">' + esc(ru.icon || gm(row).i) + '</span><span class="hl-pill">' + esc(pill) + "</span></span>" +
+        '<span class="hl-top"><span class="hl-tile">' + esc(iconOf(row)) + '</span><span class="hl-pill">' + esc(pill) + "</span></span>" +
         '<b class="hl-name">' + esc(gName(row)) + "</b>" +
-        '<span class="hl-desc">' + esc(ru.desc || (A().uiLang() === "en" ? gm(row).de : gm(row).dv)) + "</span>" +
-        '<span class="hl-chips">' + (gm(row).ai ? '<span class="hl-chip hl-ai">' + esc(t("ai")) + "</span>" : "") + (gameKey(row) === "vocab" || gameKey(row) === "dict" ? sc : []).map(function (x) { return '<span class="hl-chip">' + esc(x) + "</span>"; }).join("") + "</span>" +
+        '<span class="hl-desc">' + esc(descOf(row)) + "</span>" + gIcons(row) +
+        '<span class="hl-chips">' + (!multi(row) && gm(row).ai ? '<span class="hl-chip hl-ai">' + esc(t("ai")) + "</span>" : "") + (multi(row) || gameKey(row) === "vocab" || gameKey(row) === "dict" ? sc : []).map(function (x) { return '<span class="hl-chip">' + esc(x) + "</span>"; }).join("") + "</span>" +
         '<span class="hl-foot"><span class="hl-live' + (st.online ? " on" : "") + '"><i></i>' + (avs ? '<span class="hl-avs">' + avs + "</span>" : "") + st.online + " " + esc(t("live")) + '<span class="hl-rm"> · ' + st.rooms.length + " " + esc(t("rooms")) + "</span></span>" +
         '<span class="hl-cta">' + esc(cta) + "</span></span>" +
         "</button>";
@@ -299,17 +316,27 @@
       var watch = !ok || full;
       var who = (r.who || []).slice(0, 3).map(function (w) { return '<span class="hl-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("");
       return '<div class="hl-lv' + (r.phase === "play" ? " on" : "") + '" style="--hc:' + esc(colorOf(row)) + '">' +
-        '<span class="hl-lvic" aria-hidden="true">' + esc(rulesOf(row).icon || m.i) + "</span>" +
-        '<span class="hl-lvtx"><b>' + esc(gName(row)) + "</b><small>" + esc(duel ? t("liveDuel") + " · " + (r.owner || "?") : t("liveHost") + (r.owner || "?")) + "</small></span>" +
+        '<span class="hl-lvic" aria-hidden="true" style="--hc2:' + esc(themeOf(row).c2 || colorOf(row)) + '">' + esc(iconOf(row)) + "</span>" +
+        '<span class="hl-lvtx"><b>' + esc((rulesOf(row).group ? rulesOf(row).group + " · " : "") + gName(row)) + "</b><small>" + esc(duel ? t("liveDuel") + " · " + (r.owner || "?") : t("liveHost") + (r.owner || "?")) + "</small></span>" +
         '<span class="hl-lvwho">' + who + "<small>" + (r.n || 0) + "/" + (duel ? 2 : 8) + "</small></span>" +
         (watch ? '<button type="button" class="hl-lvbtn hl-lvw" data-hlwatch="' + esc(r.code) + '">' + esc(t("liveWatch")) + "</button>"
                : '<button type="button" class="hl-lvbtn" data-hlgo="' + esc(r.code) + '">' + esc(t("liveJoin")) + "</button>") + "</div>";
     }).join("");
     var html = lv ? '<section class="hl-livebox"><h2 class="hl-sec">' + esc(t("liveH")) + " · " + live.length + '</h2><div class="hl-lvrow">' + lv + "</div></section>" : "";
     var order = HL.rows.map(function (row, idx) { return { row: row, idx: idx }; });
-    var n = 0;
+    var n = 0, RANK = { free: 1, silver: 2, gold: 3, ruby: 4, galaxy: 5, diamond: 6 };
+    /* 🏢 Sảnh có level (TJ 2026-12-07): các thẻ cùng rules.group gom 1 khối, xếp Free → Silver → … → Kim Cương */
+    var gseen = [], gl = {};
+    order.forEach(function (x) { var k = rulesOf(x.row).group; if (!k) return; if (!gl[k]) { gl[k] = []; gseen.push(k); } gl[k].push(x); });
+    gseen.forEach(function (k) {
+      var rs = gl[k].sort(function (a, b) { return (RANK[rulesOf(a.row).theme] || 9) - (RANK[rulesOf(b.row).theme] || 9) || a.idx - b.idx; });
+      html += '<section class="hl-grp hl-lvgrp"><h2 class="hl-sec hl-gname">🏢 ' + esc(k) + ' <small>' + rs.length + " level</small></h2><div class=\"hl-grid\">" + rs.map(function (x) { return card(x.row, n++); }).join("") + "</div></section>";
+    });
+    order = order.filter(function (x) { return !rulesOf(x.row).group; });
+    var tiers = order.filter(function (x) { return multi(x.row); });
+    if (tiers.length) html += '<section class="hl-grp"><h2 class="hl-sec">' + esc(t("catS")) + '</h2><div class="hl-grid">' + tiers.map(function (x) { return card(x.row, n++); }).join("") + "</div></section>";
     CATS.forEach(function (c) {
-      var rs = order.filter(function (x) { return gm(x.row).g === c; }).sort(function (a, b) { return GORD.indexOf(gameKey(a.row)) - GORD.indexOf(gameKey(b.row)) || a.idx - b.idx; });
+      var rs = order.filter(function (x) { return !multi(x.row) && gm(x.row).g === c; }).sort(function (a, b) { return GORD.indexOf(gameKey(a.row)) - GORD.indexOf(gameKey(b.row)) || a.idx - b.idx; });
       if (!rs.length) return;
       html += '<section class="hl-grp"><h2 class="hl-sec">' + esc(t("cat" + c.toUpperCase())) + '</h2><div class="hl-grid">' + rs.map(function (x) { return card(x.row, n++); }).join("") + "</div></section>";
     });
@@ -403,5 +430,5 @@
     setTimeout(function () { var ta = d.querySelector("textarea"); if (ta) ta.focus(); }, 50);
   }
 
-  window.Plaza = { GAMES: GAMES, open: open, hall: hall, hash: hash, roomTick: roomTick, report: report, repaint: function () { if (P.row) { paint(); paintChat(); } } };
+  window.Plaza = { GAMES: GAMES, THEMES: THEMES, open: open, hall: hall, hash: hash, roomTick: roomTick, report: report, repaint: function () { if (P.row) { paint(); paintChat(); } } };
 })();
