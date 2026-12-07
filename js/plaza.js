@@ -92,7 +92,7 @@
      Từ vựng: phòng học đúng tiếng của người tạo; Chơi ngay / Thách đấu chỉ ghép phòng cùng tiếng. Dictation: mỗi người theo tiếng mình. TOEIC luôn tiếng Anh. */
   var LANGS = [["en", "🇺🇸", "English"], ["zh", "🇨🇳", "中文"], ["es", "🇪🇸", "Español"], ["vi", "🇻🇳", "Tiếng Việt"]];
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-  var TG_ON = false;   /* TJ 2026-12-07: pilot tập trung tiếng Anh — ẩn hàng "Tôi học", ai cũng học English. Có bộ từ tiếng khác thì đổi thành true */
+  var TG_ON = true;   /* TJ 2026-12-07: đa ngôn ngữ (trước đó tạm chỉ tiếng Anh) — ẩn hàng "Tôi học", ai cũng học English. Có bộ từ tiếng khác thì đổi thành true */
   function myTg() { if (!TG_ON) return "en"; var v = lsGet("tjwl_game_mytgt_v1"); return /^(en|zh|es|vi)$/.test(v) ? v : "en"; }
   function myMl() { var v = lsGet("tjwl_game_lang_v1"); if (/^(en|zh|es|vi)$/.test(v)) return v; var l = (navigator.language || "").slice(0, 2).toLowerCase(); return { vi: "vi", es: "es", zh: "zh", en: "en" }[l] || "vi"; }
   function flagOf(l) { return { en: "EN", zh: "中文", es: "ES", vi: "VI" }[l] || "EN"; }   /* nhãn chữ (Windows không hiện cờ emoji) */
