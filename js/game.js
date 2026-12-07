@@ -418,7 +418,7 @@
   function roomTgt() { if (toeicRoom()) return "en"; var t = (G.st && G.st.target) || "en"; return t === "each" ? "en" : t; }   /* TOEIC luôn học tiếng Anh (audit agy #4: tiếng học cũ của tab Từ vựng làm 🔒 ép nghĩa mất tác dụng) */   /* "each" = bản v413 (đã bỏ) */
   function tgt() { return each() && G.myTgt ? G.myTgt : roomTgt(); }
   function poolTgt() { return each() ? "en" : tgt(); }
-  function ansOf(q) { return q && q.tt && each() ? q.tt[tgt()] || q.ans : q && q.ans; }   /* đáp án theo tiếng máy này đang học */
+  function ansOf(q) { var mw = mixSay(q); if (mw) return mw.w; return q && q.tt && each() ? q.tt[tgt()] || q.ans : q && q.ans; }   /* đáp án theo tiếng máy này đang học */
   function sayOf(q) { if (q && q.lmode === "dictv" && !(q.revealed || q.done || q._shown)) return myText(q); return q && q.tt && each() ? baseTerm(q.tt[tgt()] || q.ans) : q && q.say; }
   /* 🌐 ĐẤU KHÁC TIẾNG trong Sảnh (TJ 2026-12-07): cùng 1 từ, mỗi người chọn đáp án bằng TIẾNG MÌNH HỌC.
      Nút đáp án giữ data-opt = từ gốc (khoá chấm điểm, không đổi cách chấm); chỉ CHỮ HIỂN THỊ đổi theo tiếng người xem (q.ot[từ][tiếng]). */
@@ -441,7 +441,7 @@
     if (!hasZh(t) || !window.pinyinPro) return "";
     try { return window.pinyinPro.pinyin(String(t), { toneType: "symbol", nonZh: "consecutive" }).replace(/\s+/g, " ").replace(/(\.\s?){3}/g, "...").trim(); } catch (e) { return ""; }
   }
-  function zhA(t) { var p = tgt() === "zh" ? py(t) : ""; return p ? t + " (" + p + ")" : t; }   /* "đáp án: 螃蟹 (páng xiè)" */
+  function zhA(t) { var p = tgt() === "zh" || (myTg0() === "zh" && hasZh(t)) ? py(t) : ""; return p ? t + " (" + p + ")" : t; }   /* "đáp án: 螃蟹 (páng xiè)" */
   /* gắn dòng pinyin dưới mọi phần tử [data-zh] chưa có (gọi lại sau khi thư viện tải xong) */
   function decoratePy(root, force) {
     if (!force && tgt() !== "zh") return;
