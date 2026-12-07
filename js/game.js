@@ -1207,6 +1207,7 @@
   function paintBlockPicker() {
     var box = $("#l-blocks"); if (!box) return;
     if (!G.bpInternal) G.bpScope = picked.slice(); G.bpInternal = false;   /* đổi chủ đề từ nơi khác (cột bên, Bảng…) -> đặt lại gốc danh sách */
+    if (plazaLocked() && G.isHost && TREE && G.hub !== "test") { box.hidden = true; box.innerHTML = ""; pzPick(); return; }   /* Sảnh: không cho chọn — tự lấy Block chưa chơi (TJ 2026-12-07) */
     if (!G.isHost || G.hub === "test" || !TREE || !picked.length) { box.hidden = true; box.innerHTML = ""; return; }
     var R = bpGroups(); if (!R || !R.groups.length) { box.hidden = true; box.innerHTML = ""; return; }
     var sel = bpSel();
@@ -6070,8 +6071,27 @@
   /* 🏠 phòng con của Sảnh: nút về Sảnh (mọi người) + Đóng phòng (chủ phòng); ⚔ thách đấu: đua, đủ 2 người tự bắt đầu, người vào sau chỉ xem */
   function isDuel() { var r = roomRules(); return !!(r && r.parent && r.kind === "duel"); }
   /* 🔒 phòng trong Sảnh (không phải TJ): cài đặt CỐ ĐỊNH theo level — ẩn ⚙ Cài đặt, lúc bắt đầu luôn dùng giây/câu + kiểu chơi của level (TJ 2026-12-07; phòng của TJ vẫn chỉnh bình thường) */
+  /* 🎲 Sảnh: Block kế tiếp CHƯA CHƠI (nhớ theo máy + level); chơi hết thì quay lại từ đầu */
+  function pzKey() { var r = roomRules(); return "tjwl_pz_played_" + (r && r.parent || ""); }
+  function pzPlayed() { try { return JSON.parse(localStorage.getItem(pzKey()) || "[]"); } catch (e) { return []; } }
+  function pzPick() {
+    var R = bpGroups(); if (!R || !R.groups.length) return;
+    var list = []; R.groups.forEach(function (g) { g.blocks.forEach(function (b) { list.push(b); }); }); if (!list.length) return;
+    var done = pzPlayed();
+    if (picked.length === 1 && picked[0].table === "blocks" && done.indexOf(picked[0].id) < 0 && list.some(function (b) { return b.id === picked[0].id; })) return;
+    var nx = list.find(function (b) { return done.indexOf(b.id) < 0; });
+    if (!nx) { try { localStorage.removeItem(pzKey()); } catch (e) {} nx = list[0]; }
+    picked = [{ table: "blocks", id: nx.id, title: nx.name }]; G.bpInternal = true;
+    try { hostSetScope(); } catch (e) {}
+  }
+  function pzMarkPlayed() {
+    if (!plazaLocked()) return; var d = pzPlayed();
+    picked.forEach(function (p) { if (p.table === "blocks" && d.indexOf(p.id) < 0) d.push(p.id); });
+    try { localStorage.setItem(pzKey(), JSON.stringify(d.slice(-2000))); } catch (e) {}
+  }
   function plazaLocked() { var r = roomRules(); return !!(r && r.parent) && !isTJ(); }
   function plazaFix() {
+    pzMarkPlayed();
     if (!plazaLocked() || !G.st || G.st.qtype === "toeic" || G.hub === "test") return;   /* đề TOEIC giữ giờ riêng của đề */
     var R = G.room || {};
     G.st.qs = +R.q_seconds || 15; G.st.calm = false; G.st.auto = true;

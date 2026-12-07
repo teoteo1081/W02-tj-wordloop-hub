@@ -2836,7 +2836,7 @@ label.rm-active{display:block;line-height:1.5}label.rm-active input{vertical-ali
 #fx-snowbtn{left:auto;right:14px;bottom:auto;top:70px;width:36px;height:36px;font-size:18px}
 body:not(:has(#s-hall:not([hidden]))) #fx-snowbtn{display:none}
 /* 🏠 Phòng trong Sảnh (người chơi): phòng chờ tối giản — chỉ Mã phòng + người chơi, nghĩa hiển thị bằng, ▶ Bắt đầu, danh sách Block (TJ 2026-12-07) */
-body.g-pzlock #l-tabs,body.g-pzlock #l-grp-room,body.g-pzlock #l-hist,body.g-pzlock #l-tstats,body.g-pzlock #l-ttips,body.g-pzlock #l-tmarks,body.g-pzlock #l-review,
+body.g-pzlock #l-tabs,body.g-pzlock #l-grp-room,body.g-pzlock #l-tstats,body.g-pzlock #l-ttips,body.g-pzlock #l-tmarks,body.g-pzlock #l-review,
 body.g-pzlock .g-sndrow,body.g-pzlock #l-host>h2,body.g-pzlock #h-picked,body.g-pzlock #h-sideopen,body.g-pzlock #l-levels,body.g-pzlock #l-meav,body.g-pzlock #l-mename{display:none!important}
 body.g-pzlock #l-grp-me{border-top:0;padding-top:0;margin-top:0}
 body.g-pzlock #l-tgtrow,body.g-pzlock #l-rlrow,body.g-pzlock #l-lforce,body.g-pzlock #l-lforce2,body.g-pzlock #l-grp-me,body.g-pzlock #l-pool{display:none!important}
@@ -2877,3 +2877,5 @@ body.g-pzlock #t-stats,body.g-pzlock #t-tips,body.g-pzlock #t-marks,body.g-pzloc
 /* người chơi: màn sảnh chỉ hiện chữ "Đang vào phòng…" rồi tự vào (TJ 2026-12-07) */
 #s-plaza.pz-auto>*:not(.pz-hero){visibility:hidden}
 #s-plaza.pz-auto::after{content:"⏳ …";display:block;text-align:center;font-size:28px;margin-top:-180px;animation:fx-blink 1.2s infinite}
+/* Sảnh: bỏ dòng "Notebook/Block: …", phần giới thiệu đề TOEIC, danh sách Block / thẻ Dictation dưới nút Bắt đầu — chơi theo mặc định (TJ 2026-12-07) */
+body.g-pzlock #l-info,body.g-pzlock #l-hub-test p.g-sub,body.g-pzlock #l-hub-test .g-tsk,body.g-pzlock #l-blocks,body.g-pzlock #l-dcards{display:none!important}
