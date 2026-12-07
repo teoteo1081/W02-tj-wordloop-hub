@@ -19,7 +19,7 @@
       vocab: "🎮 Từ vựng", nopick: "chưa chọn bài", chat: "Nhắn cả sảnh…", send: "Gửi", bug: "🐞 Báo lỗi", rules: "Học: ", creating: "Đang tạo phòng…", err: "Không tạo được phòng: ",
       bugH: "🐞 Báo lỗi cho TJ", bugP: "Mô tả ngắn: lỗi gì, lúc nào (vd: bật mic mà người khác không nghe)…", bugSend: "Gửi", bugCancel: "Huỷ", bugOk: "✓ Đã gửi, cảm ơn bạn!", bugCopy: "Chưa gửi lên được — đã copy nội dung, bạn dán gửi TJ qua Zalo nhé.",
       players: "người", full: "đủ người", wait2: "Chờ 2 giây rồi gửi tiếp…",
-      hall: "🏢 Các sảnh", hallSub: "Chọn một sảnh để chơi cùng mọi người", back: "← Các sảnh", liveH: "🔴 Đang chơi", liveJoin: "Vào", liveWatch: "👀 Xem", liveDuel: "⚔ Thách đấu", liveHost: "phòng của ", catS: "⭐ Sảnh", closed: "Sảnh này đang tạm đóng.", sanhH: "🏢 Các sảnh", lvH: "Level", lvN: "level", ctaSanh: "Vào sảnh →", backAll: "← Các sảnh", catW: "🔤 Từ vựng & Nghe", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Chuyên ngành", ai: "🤖 AI chấm", aOpen: "🟢 Mở", aCode: "🔑 Cần mã", aMember: "💎 Thành viên", aAdmin: "👑 bạn là admin",
+      hall: "🏢 Các sảnh", hallSub: "Chọn một sảnh để chơi cùng mọi người", back: "← Các sảnh", liveH: "🔴 Đang chơi", liveJoin: "Vào", liveWatch: "👀 Xem", liveDuel: "⚔ Thách đấu", liveHost: "phòng của ", catS: "⭐ Sảnh", closed: "Sảnh này đang tạm đóng để nâng cấp. Quay lại sau nhé!", sanhH: "🏢 Các sảnh", lvH: "Level", lvN: "level", ctaSanh: "Vào sảnh →", backAll: "← Các sảnh", catW: "🔤 Từ vựng & Nghe", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Chuyên ngành", ai: "🤖 AI chấm", aOpen: "🟢 Mở", aCode: "🔑 Cần mã", aMember: "💎 Thành viên", aAdmin: "👑 bạn là admin",
       live: "đang online", rooms: "phòng", playing: "đang chơi", noPz: "Chưa có sảnh nào.", enter: "Vào sảnh →", unlocked: "🔓 Đã mở khoá",
       pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", hi: "Chào {n} 👋", hiSub: "Hôm nay mình vào sảnh nào?", goT: "Chơi ngay", goS: "Vào ngay 1 phòng đang có người, chưa có thì mở phòng mới", createT: "Tạo phòng", duelT: "Thách đấu 1-1", createS: "Phòng mới, gửi link mời bạn", rkT: "🏆 Bảng xếp hạng", rkW: "Tuần", rkM: "Tháng", rkA: "Từ đầu", rkG: "ván", rk0: "Chưa có ai ghi điểm. Chơi ván đầu tiên nhé!", rkErr: "Chưa tải được bảng xếp hạng.", rkN: "Điểm = số câu đúng, cộng dồn mọi phòng trong sảnh. Cùng máy là giữ điểm.", moreR: "Xem thêm {n} phòng", duelS: "Đấu nhanh với 1 người", roomsH: "Phòng đang mở", chatH: "💬 Trò chuyện cả sảnh", noneT: "Sảnh đang trống", none2: "Bấm ⚡ Chơi ngay để mở phòng đầu tiên. Ai vào sảnh cũng thấy và vào chơi cùng bạn!", ctaGo: "Vào chơi →", ctaCode: "🔑 Nhập mã", ctaAsk: "💎 Xin vào", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
       askH: "💎 Xin vào sảnh này", askP: "Lời nhắn cho TJ (tên, bạn muốn học gì…)", askSend: "Gửi TJ", askOk: "✓ Đã gửi. TJ sẽ gửi mã cho bạn.", close: "Đóng", vocabOf: "Từ vựng: " },
@@ -28,7 +28,7 @@
       vocab: "🎮 Vocabulary", nopick: "no lesson picked yet", chat: "Message the plaza…", send: "Send", bug: "🐞 Report a problem", rules: "Learning: ", creating: "Creating room…", err: "Could not create the room: ",
       bugH: "🐞 Report a problem to TJ", bugP: "Short description: what went wrong, when (e.g. mic on but others can't hear me)…", bugSend: "Send", bugCancel: "Cancel", bugOk: "✓ Sent, thank you!", bugCopy: "Could not send — the report was copied, please paste it to TJ.",
       players: "players", full: "full", wait2: "Wait 2 seconds before sending again…",
-      hall: "🏢 Plazas", hallSub: "Pick a plaza to play with everyone", back: "← All plazas", liveH: "🔴 Playing now", liveJoin: "Join", liveWatch: "👀 Watch", liveDuel: "⚔ Challenge", liveHost: "room of ", catS: "⭐ Plazas", closed: "This plaza is closed for now.", sanhH: "🏢 Plazas", lvH: "Levels", lvN: "levels", ctaSanh: "Open →", backAll: "← All plazas", catW: "🔤 Vocabulary & Listening", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Professional", ai: "🤖 AI scored", aOpen: "🟢 Open", aCode: "🔑 Code needed", aMember: "💎 Members", aAdmin: "👑 you are admin",
+      hall: "🏢 Plazas", hallSub: "Pick a plaza to play with everyone", back: "← All plazas", liveH: "🔴 Playing now", liveJoin: "Join", liveWatch: "👀 Watch", liveDuel: "⚔ Challenge", liveHost: "room of ", catS: "⭐ Plazas", closed: "This plaza is closed for an upgrade. Check back soon!", sanhH: "🏢 Plazas", lvH: "Levels", lvN: "levels", ctaSanh: "Open →", backAll: "← All plazas", catW: "🔤 Vocabulary & Listening", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Professional", ai: "🤖 AI scored", aOpen: "🟢 Open", aCode: "🔑 Code needed", aMember: "💎 Members", aAdmin: "👑 you are admin",
       live: "online", rooms: "rooms", playing: "playing", noPz: "No plazas yet.", enter: "Enter plaza →", unlocked: "🔓 Unlocked",
       pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", hi: "Hi {n} 👋", hiSub: "Which plaza today?", goT: "Play now", goS: "Jump into a room with players, or open a new one", createT: "New room", duelT: "1-1 challenge", createS: "Open a room, invite friends", rkT: "🏆 Leaderboard", rkW: "Week", rkM: "Month", rkA: "All time", rkG: "games", rk0: "No scores yet. Play the first game!", rkErr: "Could not load the ranking.", rkN: "Points = correct answers, added up across every room here. Same device keeps your points.", moreR: "Show {n} more rooms", duelS: "Quick match vs 1 player", roomsH: "Open rooms", chatH: "💬 Plaza chat", noneT: "The plaza is empty", none2: "Tap ⚡ Play now to open the first room. Everyone in the plaza will see it and can join you!", ctaGo: "Play →", ctaCode: "🔑 Enter code", ctaAsk: "💎 Ask to join", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
       askH: "💎 Ask to join", askP: "Message to TJ (your name, what you want to learn…)", askSend: "Send to TJ", askOk: "✓ Sent. TJ will send you a code.", close: "Close", vocabOf: "Vocabulary: " }
@@ -44,7 +44,7 @@
   async function open(row) {
     var a = A(); if (!a) return;
     if (!a.G.me) return a.renderNameScreen();
-    if (rulesOf(row).hidden && !isAdm()) { hall(); setTimeout(function () { var m = $(".hl-sub"); if (m) m.textContent = t("closed"); }, 600); return; }
+    if (rulesOf(row).hidden && !isAdm()) { HL.closed = true; hall(); return; }
     if (!canEnter(row)) return hall(row.code);   /* sảnh khoá: về Các Sảnh + mở thẻ xem trước */
     P.row = row;
     try { if (a.G.ch) { a.G.ch.untrack(); a.sb.removeChannel(a.G.ch); } } catch (e) {}
@@ -306,6 +306,7 @@
   }
   function badgeOf(row) { var x = access(row); return x === "code" ? t("aCode") : x === "member" ? t("aMember") : t("aOpen"); }
   async function hall(openCode) {
+    if (/[?&]closed=1/.test(location.search)) HL.closed = true;   /* về từ sảnh đang tắt để nâng cấp -> dòng chào thành thông báo tạm đóng */
     var a = A(); if (!a) return;
     try { if (a.G.ch) { a.G.ch.untrack(); a.sb.removeChannel(a.G.ch); } } catch (e) {}
     a.G.ch = null; a.G.room = null; a.G.st = null; a.G.isHost = false;
@@ -415,12 +416,12 @@
     if (HL.grp && !grpRows(HL.grp).length) HL.grp = null;
     var html = lv ? '<section class="hl-livebox"><h2 class="hl-sec">' + esc(t("liveH")) + " · " + live.length + '</h2><div class="hl-lvrow">' + lv + "</div></section>" : "";
     var order = HL.rows.map(function (row, idx) { return { row: row, idx: idx }; });
-    var n = 0, sb1 = $(".hl-sub"); if (sb1 && !HL.grp) sb1.textContent = A().G.me && A().G.me.name ? t("hiSub") : t("hallSub");
+    var n = 0, sb1 = $(".hl-sub"); if (sb1 && !HL.grp) sb1.textContent = HL.closed ? t("closed") : A().G.me && A().G.me.name ? t("hiSub") : t("hallSub");
     if (HL.grp) {   /* trong 1 sảnh: hero + các level */
       var gr = grpRows(HL.grp);
       g.innerHTML = '<div class="hl-sview">' + (HL.solo ? "" : '<button type="button" class="g-bplnk hl-sback" data-hlback>' + esc(t("backAll")) + "</button>") +
         (lv ? html : "") + '<section class="hl-grp"><h2 class="hl-sec">' + esc(t("lvH")) + '</h2><div class="hl-grid">' + gr.map(function (r, i) { return card(r, i); }).join("") + "</div></section></div>";
-      var sub0 = $(".hl-sub"); if (sub0) sub0.textContent = grpIcon(gr) + " " + HL.grp + (grpDesc(gr) ? " · " + grpDesc(gr) : "");   /* TJ 2026-12-07: bỏ khung hero, tên sảnh lên dòng chào */
+      var sub0 = $(".hl-sub"); if (sub0) sub0.textContent = HL.closed ? t("closed") : grpIcon(gr) + " " + HL.grp + (grpDesc(gr) ? " · " + grpDesc(gr) : "");   /* TJ 2026-12-07: bỏ khung hero, tên sảnh lên dòng chào */
       return;
     }
     /* 🏢 Sảnh có level (TJ 2026-12-07): các thẻ cùng rules.group gom 1 khối, xếp Free → Silver → … → Kim Cương */

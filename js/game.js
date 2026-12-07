@@ -2026,7 +2026,9 @@
     if (G.view !== "screen" && !G.asleep && !G.room && !(await claimTab(false))) return;
     var r = await sb.from("game_rooms").select("*").eq("code", code).maybeSingle();
     if (r.data && r.data.rules && r.data.rules.parent) {   /* phòng con của Sảnh: game / bộ từ / bộ đề luôn theo level HIỆN TẠI (TJ đổi quy định -> phòng cũ cũng đổi) */
-      try { var pr = await sb.from("game_rooms").select("rules").eq("code", r.data.rules.parent).maybeSingle(); var PR = pr.data && pr.data.rules; if (PR) ["games", "tbook", "nbs", "hubs", "secs", "pages", "nbsAny", "secsAny"].forEach(function (k) { if (PR[k] === undefined) delete r.data.rules[k]; else r.data.rules[k] = PR[k]; }); } catch (e) {}
+      try { var pr = await sb.from("game_rooms").select("rules").eq("code", r.data.rules.parent).maybeSingle(); var PR = pr.data && pr.data.rules;
+        if (PR && PR.hidden && !isTJ()) { location.replace(location.pathname + "?hall=1&closed=1"); return; }   /* TJ tắt sảnh để nâng cấp -> phòng con cũng đóng với người chơi (TJ 2026-12-07) */
+        if (PR) ["games", "tbook", "nbs", "hubs", "secs", "pages", "nbsAny", "secsAny"].forEach(function (k) { if (PR[k] === undefined) delete r.data.rules[k]; else r.data.rules[k] = PR[k]; }); } catch (e) {}
     }
     if (r.error && G.view !== "screen") {   /* lỗi MẠNG (không phải "không có phòng") -> thử lại, không đá về màn hình chính (QA 2026-10-04) */
       show("s-home"); $("#h-err").textContent = "⏳ Mất mạng — đang thử vào lại phòng " + code + "…";
@@ -6362,6 +6364,7 @@
       if (nc.length < 3) { alert("Mã sảnh cần 3–8 chữ / số."); return; }
       var ng = prompt("Tên sảnh mới người chơi thấy (khác tên cũ, nếu trùng sẽ gộp chung 1 thẻ với sảnh cũ):", (r0.group || r0.name || "Sảnh") + " 2"); if (ng == null) return; ng = ng.trim();
       if (!ng) { alert("Cần tên sảnh."); return; }
+      if (RM.rooms.some(function (x) { var q = x.rules || {}; return q.plaza && String(q.group || q.name || "").trim().toLowerCase() === ng.toLowerCase(); })) { alert("Tên \"" + ng + "\" đã có sảnh dùng. Mỗi sảnh cài riêng — chọn tên khác."); return; }
       delete r0.owner; delete r0.parent; delete r0.codeHash;   /* mã mở cũ băm theo mã sảnh cũ -> không dùng được; sảnh "Cần mã" phải đặt mã mới */
       r0.plaza = true; r0.hidden = true; if (r0.group) r0.group = ng; else r0.name = ng;
       var ins0 = { code: nc, host_id: null, title: src0.title || "", scope: src0.scope || [], mode: src0.mode || "kahoot", qtype: src0.qtype || "meaning", minutes: src0.minutes || 5, q_seconds: src0.q_seconds || 15, meaning_lang: src0.meaning_lang || "vi", rules: r0 };
