@@ -2891,3 +2891,14 @@ body.g-pzlock #l-hub-test>:not(.g-tplay){display:none!important}   /* TOEIC tron
 @media (max-width:640px){#s-plaza .pz-acts{grid-template-columns:1fr!important;gap:12px}
   #s-plaza .pz-acts .pz-go,#s-plaza .pz-acts .pz-sec{min-height:76px!important;flex-direction:row;justify-content:flex-start!important;text-align:left;padding:14px 18px!important}
   #s-plaza .pz-acts .pz-go .pz-go-ic,#s-plaza .pz-acts .pz-sec .pz-sec-ic{font-size:32px!important;width:44px;text-align:center}}
+/* Phòng đang mở = dòng mảnh, 1 cột; quá 6 phòng thì "Xem thêm" (TJ 2026-12-07: nhiều phòng vẫn gọn) */
+#s-plaza .pz-rooms{grid-template-columns:1fr!important;gap:8px!important}
+#s-plaza .pz-room{flex-direction:row!important;align-items:center;gap:12px!important;padding:10px 12px!important;border-radius:14px!important}
+#s-plaza .pz-room .pz-rh{flex:1;min-width:0;align-items:center}
+#s-plaza .pz-room .pz-rhead{min-width:0}
+#s-plaza .pz-room .pz-rhead b{font-size:14.5px!important}
+#s-plaza .pz-room .pz-rf{flex:none;display:flex;align-items:center;gap:10px;margin:0}
+#s-plaza .pz-room .pz-join{min-width:88px}
+#s-plaza .pz-moreb{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;padding:11px;border-radius:12px;font-weight:700;font-size:14px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#s-plaza .pz-moreb:hover{background:rgba(255,255,255,.09)}
+@media (max-width:640px){#s-plaza .pz-room .pz-who{display:none}#s-plaza .pz-room .pz-badge{display:none}}
