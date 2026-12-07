@@ -926,9 +926,9 @@
   function canGameW() { return !!(w.GameLayer && w.GameLayer.canGame && w.GameLayer.canGame()); }
   function gameBtnHtml(b) {
     if (!canGameW()) return "";   /* hồ sơ TJ hoặc chủ phòng riêng (js/gamelayer.js GameLayer.canGame) */
-    return '<button class="btn-board-block" data-boardblock="' + b.id + '" data-title="' + w.esc(b.name || "") + '" title="Mở bảng chung với Block này (bài đọc + bảng từ), người chơi cùng xem và vẽ">🖤 Mở bảng</button>' +
+    return '<span class="block-acts"><button class="btn-board-block" data-boardblock="' + b.id + '" data-title="' + w.esc(b.name || "") + '" title="Mở bảng chung với Block này (bài đọc + bảng từ), người chơi cùng xem và vẽ">🖤 Mở bảng</button>' +
       '<button class="btn-game-block" data-gameblock="' + b.id + '" data-title="' + w.esc(b.name || "") + '" title="Chơi game với Block này (đạt ≥ 80% là pass, vào chu kỳ Tony Buzan)">🎮 Chơi game →</button>' +
-      '<button class="btn-dict-block" data-dictblock="' + b.id + '" data-title="' + w.esc(b.name || "") + '" title="🎧 Dictation với Block này (nghe rồi gõ lại), dùng cài đặt Dictation đã nhớ">🎧 Dictation →</button>';   /* TJ 2026-11-27: thêm Dictation, dồn bên phải */
+      '<button class="btn-dict-block" data-dictblock="' + b.id + '" data-title="' + w.esc(b.name || "") + '" title="🎧 Dictation với Block này (nghe rồi gõ lại), dùng cài đặt Dictation đã nhớ">🎧 Dictation →</button></span>';   /* 3 nút đi chung 1 nhóm, xuống dòng thì xuống cả nhóm (TJ 2026-12-07) — TJ 2026-11-27: thêm Dictation, dồn bên phải */
   }
   function quickTabsHtml(blockId) {
     return '<div class="block-quick-tabs">' + QUICK_TABS.map(function (t) {

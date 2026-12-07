@@ -59,7 +59,7 @@
       '<button type="button" class="g-bplnk pz-backhall" data-pz="hall"></button>' +
       '<div class="pz-hero"><span class="pz-tile"></span><div class="pz-hinfo"><h1 class="pz-title"></h1><div class="pz-rules"></div></div><div class="pz-online"></div></div>' +
       '<div class="pz-acts">' +
-        '<button type="button" class="pz-go" data-pz="quick"><span class="pz-go-ic" aria-hidden="true">⚡</span><span><b class="pz-go-t"></b><small class="pz-go-s"></small></span></button>' +
+        '<button type="button" class="pz-go fx-wave" data-pz="quick"><span class="pz-go-ic" aria-hidden="true">⚡</span><span><b class="pz-go-t"></b><small class="pz-go-s"></small></span></button>' +
         '<button type="button" class="pz-sec" data-pz="create"><span class="pz-sec-ic" aria-hidden="true">＋</span><span class="pz-sec-t"></span></button>' +
         '<button type="button" class="pz-sec" data-pz="duel"><span class="pz-sec-ic" aria-hidden="true">⚔</span><span class="pz-sec-t"></span></button>' +
       "</div>" +
@@ -177,8 +177,8 @@
     P.rLast = now;
     var st = a.G.st || {}, on = (a.G.online || []).filter(function (p) { return p && p.id; });
     var who = on.map(function (p) { return { n: String(p.name || "?").slice(0, 24), a: p.avatar || "" }; });
-    var info = { t: "r", code: a.G.room.code, kind: ru.kind || "room", owner: ru.ownerName || (a.G.me && a.G.me.name) || "?", phase: st.phase || "lobby", title: String(st.title || "").slice(0, 60), n: who.length, who: who.slice(0, 6), made: Date.parse(a.G.room.created_at) || 0, at: now };
-    var key = JSON.stringify([info.phase, info.title, info.n, info.who]);
+    var info = { t: "r", code: a.G.room.code, kind: ru.kind || "room", owner: ru.ownerName || (a.G.me && a.G.me.name) || "?", phase: st.phase || "lobby", title: String(st.title || "").slice(0, 60), g: ((document.querySelector("#g-learn [data-learn].on") || {}).dataset || {}).learn || "vocab", n: who.length, who: who.slice(0, 6), made: Date.parse(a.G.room.created_at) || 0, at: now };
+    var key = JSON.stringify([info.phase, info.title, info.g, info.n, info.who]);
     if (!P.rch) {
       P.rch = a.sb.channel("plaza:" + ru.parent, { config: { presence: { key: "r:" + a.G.room.code } } });
       var ch = P.rch; P.rKey = "";
@@ -276,6 +276,7 @@
     $("#hl-grid").className = "hl-grid"; $("#hl-grid").innerHTML = '<div class="hl-card hl-skel"><span class="hl-tile"></span><i></i><i></i><i></i></div>'.repeat(3);
     var r = await a.sb.from("game_rooms").select("id,code,title,scope,rules,created_at").eq("rules->>plaza", "true").order("created_at");
     HL.rows = (r.data || []).filter(function (x) { return !rulesOf(x).hidden; });
+    var bySn = HL.grp && HL.rows.find(function (x) { return x.code === HL.grp; }); if (bySn) HL.grp = rulesOf(bySn).group || null;   /* link sảnh theo MÃ level -> đổi tên sảnh link vẫn chạy */
     if (openCode) { var oh = HL.rows.find(function (x) { return x.code === openCode; }); if (oh && rulesOf(oh).group) { HL.grp = rulesOf(oh).group; try { history.replaceState(null, "", location.pathname + "?hall=1&sanh=" + encodeURIComponent(HL.grp) + emb()); } catch (e) {} } }
     paintHall();
     HL.rows.slice(0, 16).forEach(function (row) {
@@ -307,7 +308,7 @@
       '<b class="hl-name">' + esc(k) + "</b>" + (grpDesc(rs) ? '<span class="hl-desc">' + esc(grpDesc(rs)) + "</span>" : "") +
       '<span class="hl-lvpills">' + pills + "</span>" +
       '<span class="hl-foot"><span class="hl-live' + (on ? " on" : "") + '"><i></i>' + (av0 ? '<span class="hl-avs">' + av0 + "</span>" : "") + on + " " + esc(t("live")) + '<span class="hl-rm"> · ' + rm + " " + esc(t("rooms")) + "</span></span>" +
-      '<span class="hl-cta">' + esc(t("ctaSanh")) + "</span></span></button>";
+      '<span class="hl-cta fx-wave">' + esc(t("ctaSanh")) + "</span></span></button>";
   }
   function paintHall() {
     var g = $("#hl-grid"); if (!g) return;
@@ -331,7 +332,7 @@
         '<span class="hl-desc">' + esc(descOf(row)) + "</span>" + gIcons(row) +
         '<span class="hl-chips">' + (!multi(row) && gm(row).ai ? '<span class="hl-chip hl-ai">' + esc(t("ai")) + "</span>" : "") + (multi(row) || gameKey(row) === "vocab" || gameKey(row) === "dict" ? sc : []).map(function (x) { return '<span class="hl-chip">' + esc(x) + "</span>"; }).join("") + "</span>" +
         '<span class="hl-foot"><span class="hl-live' + (st.online ? " on" : "") + '"><i></i>' + (avs ? '<span class="hl-avs">' + avs + "</span>" : "") + st.online + " " + esc(t("live")) + '<span class="hl-rm"> · ' + st.rooms.length + " " + esc(t("rooms")) + "</span></span>" +
-        '<span class="hl-cta">' + esc(cta) + "</span></span>" +
+        '<span class="hl-cta' + (lock ? "" : " fx-wave") + '">' + esc(cta) + "</span></span>" +
         "</button>";
     };
     /* 🔴 Đang chơi: gom phòng của MỌI game ra ngoài (TJ 2026-12-07) — phòng đang chơi trước, đông trước */
@@ -339,17 +340,22 @@
     HL.rows.forEach(function (row) { statsOf(HL.chs[row.code]).rooms.forEach(function (r) { live.push({ r: r, row: row }); }); });
     live.sort(function (x, y) { return (y.r.phase === "play") - (x.r.phase === "play") || (y.r.n || 0) - (x.r.n || 0); });
     if (HL.grp && !grpRows(HL.grp).length) HL.grp = null;
+    var gAll = {}; HL.rows.forEach(function (x) { gAll[rulesOf(x).group || ("#" + x.code)] = 1; }); var only = Object.keys(gAll); HL.solo = only.length === 1 && only[0].charAt(0) !== "#";   /* TJ 2026-12-07: mới công bố 1 sảnh -> vào thẳng sảnh đó */
+    if (HL.solo) HL.grp = only[0];
     if (HL.grp) live = live.filter(function (x) { return rulesOf(x.row).group === HL.grp; });
-    var lv = live.slice(0, 12).map(function (x) {
-      var r = x.r, row = x.row, m = gm(row), ok = canEnter(row), duel = r.kind === "duel", full = duel ? (r.n || 0) >= 2 : (r.n || 0) >= 8;
-      var watch = !ok || full;
+    /* 🔴 Đang chơi dạng hàng mảnh (TJ 2026-12-07 "nhỏ gọn thanh mảnh, 1 màn hình xem được nhiều phòng") */
+    var lv = live.slice(0, 30).map(function (x) {
+      var r = x.r, row = x.row, ok = canEnter(row), duel = r.kind === "duel", full = duel ? (r.n || 0) >= 2 : (r.n || 0) >= 8;
+      var gk = GAMES[r.g] ? r.g : gameKey(row), G0 = GAMES[gk], en = A().uiLang() === "en", play = r.phase === "play";
       var who = (r.who || []).slice(0, 3).map(function (w) { return '<span class="hl-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("");
-      return '<div class="hl-lv' + (r.phase === "play" ? " on" : "") + '" style="--hc:' + esc(colorOf(row)) + '">' +
-        '<span class="hl-lvic" aria-hidden="true" style="--hc2:' + esc(themeOf(row).c2 || colorOf(row)) + '">' + esc(iconOf(row)) + "</span>" +
-        '<span class="hl-lvtx"><b>' + esc((rulesOf(row).group ? rulesOf(row).group + " · " : "") + gName(row)) + "</b><small>" + esc(duel ? t("liveDuel") + " · " + (r.owner || "?") : t("liveHost") + (r.owner || "?")) + "</small></span>" +
-        '<span class="hl-lvwho">' + who + "<small>" + (r.n || 0) + "/" + (duel ? 2 : 8) + "</small></span>" +
-        (watch ? '<button type="button" class="hl-lvbtn hl-lvw" data-hlwatch="' + esc(r.code) + '">' + esc(t("liveWatch")) + "</button>"
-               : '<button type="button" class="hl-lvbtn" data-hlgo="' + esc(r.code) + '">' + esc(t("liveJoin")) + "</button>") + "</div>";
+      var sub = (en ? G0.en : G0.vi) + " · " + (HL.grp ? "" : (rulesOf(row).group ? rulesOf(row).group + " · " : "")) + iconOf(row) + " " + gName(row) + " · " + (duel ? "⚔ " : "") + (r.owner || "?");
+      return '<div class="hl-lv' + (play ? " on" : "") + '" style="--gc:' + G0.c + '">' +
+        '<span class="hl-lvic" aria-hidden="true">' + G0.i + "</span>" +
+        '<span class="hl-lvtx"><b>' + esc(r.title || t("nopick")) + "</b><small>" + esc(sub) + "</small></span>" +
+        '<span class="hl-lvst' + (play ? " on" : "") + '" title="' + esc(play ? t("play") : t("wait")) + '"><i></i>' + (r.n || 0) + "/" + (duel ? 2 : 8) + "</span>" +
+        '<span class="hl-lvwho">' + who + "</span>" +
+        '<span class="hl-lvbtns"><button type="button" class="hl-lvbtn hl-lvw" data-hlwatch="' + esc(r.code) + '" title="' + esc(t("liveWatch")) + '" aria-label="' + esc(t("liveWatch")) + '">👀</button>' +
+        (ok && !full ? '<button type="button" class="hl-lvbtn" data-hlgo="' + esc(r.code) + '">' + esc(t("liveJoin")) + "</button>" : "") + "</span></div>";
     }).join("");
     if (HL.grp && !grpRows(HL.grp).length) HL.grp = null;
     var html = lv ? '<section class="hl-livebox"><h2 class="hl-sec">' + esc(t("liveH")) + " · " + live.length + '</h2><div class="hl-lvrow">' + lv + "</div></section>" : "";
@@ -357,7 +363,7 @@
     var n = 0;
     if (HL.grp) {   /* trong 1 sảnh: hero + các level */
       var gr = grpRows(HL.grp);
-      g.innerHTML = '<div class="hl-sview"><button type="button" class="g-bplnk hl-sback" data-hlback>' + esc(t("backAll")) + "</button>" +
+      g.innerHTML = '<div class="hl-sview">' + (HL.solo ? "" : '<button type="button" class="g-bplnk hl-sback" data-hlback>' + esc(t("backAll")) + "</button>") +
         '<div class="hl-shero" style="--hc:' + esc(colorOf(gr[0])) + ";--hc2:" + esc(colorOf(gr[gr.length - 1])) + '"><span class="hl-tile">' + esc(grpIcon(gr)) + '</span><span><b class="hl-name">' + esc(HL.grp) + "</b>" + (grpDesc(gr) ? '<span class="hl-desc">' + esc(grpDesc(gr)) + "</span>" : "") + "</span></div>" +
         (lv ? html : "") + '<section class="hl-grp"><h2 class="hl-sec">' + esc(t("lvH")) + '</h2><div class="hl-grid">' + gr.map(function (r, i) { return card(r, i); }).join("") + "</div></section></div>";
       return;
@@ -464,5 +470,24 @@
     setTimeout(function () { var ta = d.querySelector("textarea"); if (ta) ta.focus(); }, 50);
   }
 
+  /* ❄ Tuyết rơi mùa Giáng sinh (TJ 2026-12-07): 1/12 – 6/1; nút ❄ góc dưới để tắt / bật (nhớ theo máy) */
+  (function snow() {
+    try {
+      var d = new Date(), m = d.getMonth(), dd = d.getDate();
+      if (!(m === 11 || (m === 0 && dd <= 6))) return;
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var KEY = "tjwl_snow_off_v1", box = null;
+      var make = function () {
+        box = document.createElement("div"); box.id = "fx-snow"; box.setAttribute("aria-hidden", "true");
+        var h = ""; for (var i = 0; i < 42; i++) { var sz = 6 + Math.random() * 12; h += '<i style="left:' + (Math.random() * 100).toFixed(1) + "%;font-size:" + sz.toFixed(0) + "px;animation-duration:" + (7 + Math.random() * 9).toFixed(1) + "s," + (2.5 + Math.random() * 3).toFixed(1) + "s;animation-delay:-" + (Math.random() * 14).toFixed(1) + "s,-" + (Math.random() * 3).toFixed(1) + "s;opacity:" + (0.45 + Math.random() * 0.5).toFixed(2) + '">' + (Math.random() < 0.35 ? "❅" : "•") + "</i>"; }
+        box.innerHTML = h; document.body.appendChild(box);
+      };
+      var btn = document.createElement("button"); btn.type = "button"; btn.id = "fx-snowbtn";
+      var paint = function () { var off = localStorage.getItem(KEY) === "1"; btn.textContent = off ? "❄️" : "☃️"; btn.title = off ? "Bật tuyết rơi" : "Tắt tuyết rơi"; btn.setAttribute("aria-label", btn.title); if (off && box) { box.remove(); box = null; } if (!off && !box) make(); };
+      btn.addEventListener("click", function () { localStorage.setItem(KEY, localStorage.getItem(KEY) === "1" ? "0" : "1"); paint(); });
+      var go0 = function () { document.body.appendChild(btn); paint(); };
+      if (document.body) go0(); else document.addEventListener("DOMContentLoaded", go0);
+    } catch (e) {}
+  })();
   window.Plaza = { GAMES: GAMES, THEMES: THEMES, open: open, hall: hall, hash: hash, roomTick: roomTick, report: report, repaint: function () { if (P.row) { paint(); paintChat(); } } };
 })();

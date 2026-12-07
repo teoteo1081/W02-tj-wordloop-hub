@@ -2584,3 +2584,7 @@ body.resizing iframe{pointer-events:none;}
 .resizer{touch-action:none;}
 /* cột Hub dọc: dải Hub rời thanh trên -> đẩy cụm nút sang PHẢI (trước dồn hết sát logo bên trái) */
 body.hub-rail .topbar-right{margin-left:auto;}
+/* 3 nút Mở bảng / Chơi game / Dictation đi chung 1 nhóm, dồn phải; hẹp thì cả nhóm xuống dòng (không rớt lẻ 1 nút) — TJ 2026-12-07 */
+.block-acts{margin-left:auto;display:flex;gap:.4rem;flex-wrap:nowrap;justify-content:flex-end}
+.block-acts>button{margin-left:0!important}
+@media (max-width:520px){.block-acts{flex:1 0 100%}.block-acts>button{flex:1 1 0;min-width:0;text-align:center;padding:.45rem .3rem;font-size:.72rem;overflow:hidden;text-overflow:ellipsis}}
