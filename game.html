@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6X5S109XKM"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6X5S109XKM',{site:'wordloop'});</script>
 <script>window.ga4=function(n,p){try{if(window.gtag)gtag('event',n,p||{});}catch(e){}};</script>
-<link rel="stylesheet" href="css/game.css?v=314">
+<link rel="stylesheet" href="css/game.css?v=315">
 </head>
 <body>
 <!-- 🎮 Phòng game chơi chung — xem README.md "Việc còn dang dở" > PHÒNG GAME, bảng: tools/game_schema.sql.
@@ -79,7 +79,7 @@
     <p class="g-sub" data-t="name_sub">Máy này sẽ nhớ tên cho lần sau — không cần email.</p>
     <input id="n-name" class="g-input" maxlength="24" data-tp="name_ph" placeholder="Nhập tên…" autocomplete="nickname">
     <h2 data-t="mother_h">Nghĩa hiển thị bằng (tiếng mẹ đẻ)</h2>
-    <div class="g-langs" id="n-langs"><button data-ml="vi">🇻🇳 Tiếng Việt</button><button data-ml="en">🇺🇸 English</button><button data-ml="es">🇪🇸 Español</button><button data-ml="zh">🇨🇳 中文</button></div>
+    <div class="g-langs" id="n-langs"><button data-ml="en">🇺🇸 English</button><button data-ml="vi">🇻🇳 Tiếng Việt</button><button data-ml="zh">🇨🇳 中文</button><button data-ml="es">🇪🇸 Español</button></div>
     <h2 data-t="avatar_h">Chọn ảnh đại diện</h2>
     <div class="g-avatars" id="n-avatars"></div>
     <label class="g-btn g-btn-soft g-upload"><span data-t="upload">📷 Tải ảnh của bạn</span><input type="file" id="n-file" accept="image/*" hidden></label>
@@ -130,24 +130,24 @@
       <div class="g-mehead"><span id="l-meav"></span><div><div class="g-mename" id="l-mename"></div><div class="g-sub g-waitdots" id="l-wait2" data-t="wait_host">Chờ host bắt đầu</div><button type="button" class="g-btn g-btn-soft g-btn-sm g-takehost" hidden data-t="take_host">👑 Lấy quyền host về máy này</button></div></div>
       <div class="g-lgrp" id="l-grp-room" hidden>👥 Cả phòng <span class="g-sub">(host chọn, áp cho mọi người)</span></div>
       <div id="l-tgtrow"><div class="g-sub" id="l-tgtrow-h"><span id="l-tgtrow-hp" data-t="mytgt_h">🎯 Tôi đang học</span><span id="l-tgtrow-hh" hidden>🎯 Tiếng học chung</span> <span id="l-tgtrow-n"></span></div>
-      <div class="g-langs" id="l-mytgt2"><button data-mt="en">🇺🇸 English</button><button data-mt="zh">🇨🇳 中文</button><button data-mt="es">🇪🇸 Español</button><button data-mt="vi">🇻🇳 Tiếng Việt</button></div></div>
+      <div class="g-langs" id="l-mytgt2"><button data-mt="en">🇺🇸 English</button><button data-mt="vi">🇻🇳 Tiếng Việt</button><button data-mt="zh">🇨🇳 中文</button><button data-mt="es">🇪🇸 Español</button></div></div>
       <div class="g-lforce" id="l-lforce" hidden><label class="g-check" id="l-tforce-wrap"><input type="checkbox" id="l-tforce"> 🔒 Ép cả phòng học tiếng này <span class="g-sub">(bỏ chọn: ở 🎧 Dictation mỗi người tự chọn tiếng mình học)</span></label><span class="g-sub" id="l-tforce-auto">🔒 Dạng câu này: cả phòng luôn học chung tiếng này (chỉ 🎧 Dictation mới cho mỗi người tự chọn)</span></div>
-      <div id="l-rlrow" hidden><div class="g-sub" id="l-rlrow-h">💬 Tiếng nghĩa chung <span class="g-sub">(dùng khi bật 🔒 bên dưới + 📺 màn hình chung)</span></div>
-      <div class="g-langs" id="l-rlang"><button data-rl="vi">🇻🇳 Tiếng Việt</button><button data-rl="en">🇺🇸 English</button><button data-rl="es">🇪🇸 Español</button><button data-rl="zh">🇨🇳 中文</button></div></div>
+      <div id="l-rlrow" hidden><div class="g-sub" id="l-rlrow-h">💬 Tiếng nghĩa chung <span class="g-sub">(cho 🔒 bên dưới + 📺 màn hình chung)</span></div>
+      <div class="g-langs" id="l-rlang"><button data-rl="en">🇺🇸 English</button><button data-rl="vi">🇻🇳 Tiếng Việt</button><button data-rl="zh">🇨🇳 中文</button><button data-rl="es">🇪🇸 Español</button></div></div>
       <div class="g-lforce" id="l-lforce2" hidden><label class="g-check" id="l-force-wrap" title="Tick = MỌI chỗ hiện nghĩa (câu Nghĩa, gợi ý Gõ từ, Dictation, lời giải TOEIC) dùng tiếng nghĩa chung cho cả phòng, đè tiếng mẹ đẻ từng người. Bỏ tick = mỗi người xem nghĩa bằng tiếng mẹ đẻ của mình."><input type="checkbox" id="l-force"> 🔒 Ép cả phòng xem nghĩa bằng tiếng này <span class="g-sub" id="l-force-why" hidden>(chỉ khi cả phòng học tiếng Anh — học tiếng khác thì nghĩa luôn theo tiếng mẹ đẻ từng người)</span></label></div>
       <div hidden><select id="l-target"><option value="en">🇺🇸 English (mặc định)</option><option value="zh">🇨🇳 中文 — tiếng Trung</option><option value="es">🇪🇸 Español — tiếng Tây Ban Nha</option><option value="vi">🇻🇳 Tiếng Việt</option></select><select id="l-lang"><option value="vi">🇻🇳 Tiếng Việt</option><option value="en">🇺🇸 English (định nghĩa)</option><option value="es">🇪🇸 Español</option><option value="zh">🇨🇳 中文</option></select></div>
       <div class="g-lgrp g-lgrp-me" id="l-grp-me" hidden>👤 Riêng máy tôi <span class="g-sub">(không ảnh hưởng người khác)</span></div>
       <div class="g-sub" id="l-langs-h" data-t="mother_h">Nghĩa hiển thị bằng (tiếng mẹ đẻ)</div>
-      <div class="g-langs" id="l-langs"><button data-ml="vi">🇻🇳 Tiếng Việt</button><button data-ml="en">🇺🇸 English</button><button data-ml="es">🇪🇸 Español</button><button data-ml="zh">🇨🇳 中文</button></div>
+      <div class="g-langs" id="l-langs"><button data-ml="en">🇺🇸 English</button><button data-ml="vi">🇻🇳 Tiếng Việt</button><button data-ml="zh">🇨🇳 中文</button><button data-ml="es">🇪🇸 Español</button></div>
       <div class="g-sub g-lfnote" id="l-forcenote" hidden></div>
     </div>
     <div class="g-card g-mecard" id="l-tgtcard" hidden>
       <div class="g-dcardh"><span data-t="dcard_h">🎧 Dictation của bạn</span> <span class="g-sub g-dpriv" data-t="d_priv">· riêng máy này, không ảnh hưởng người khác</span></div>
       <div class="g-dlh"><b data-t="mytgt_h">🎯 Tôi đang học</b> <span class="g-sub" data-t="mytgt_s">(tiếng bạn nghe và gõ)</span></div>
-      <div class="g-langs g-langs4" id="l-mytgt"><button data-mt="en">🇺🇸 English</button><button data-mt="zh">🇨🇳 中文</button><button data-mt="es">🇪🇸 Español</button><button data-mt="vi">🇻🇳 Tiếng Việt</button></div>
+      <div class="g-langs g-langs4" id="l-mytgt"><button data-mt="en">🇺🇸 English</button><button data-mt="vi">🇻🇳 Tiếng Việt</button><button data-mt="zh">🇨🇳 中文</button><button data-mt="es">🇪🇸 Español</button></div>
       <div class="g-sub g-dnote" id="l-tgtnote" hidden></div>
       <div class="g-dlh"><b data-t="mother_h2">💬 Nghĩa hiện bằng</b> <span class="g-sub" data-t="mother_s">(tiếng mẹ đẻ của bạn)</span></div>
-      <div class="g-langs g-langs4" id="l-langs2"><button data-ml="vi">🇻🇳 Tiếng Việt</button><button data-ml="en">🇺🇸 English</button><button data-ml="es">🇪🇸 Español</button><button data-ml="zh">🇨🇳 中文</button></div>
+      <div class="g-langs g-langs4" id="l-langs2"><button data-ml="en">🇺🇸 English</button><button data-ml="vi">🇻🇳 Tiếng Việt</button><button data-ml="zh">🇨🇳 中文</button><button data-ml="es">🇪🇸 Español</button></div>
       <div class="g-dsum" id="l-dsum"></div>
     </div>
     <div class="g-card g-tintro" id="l-tintro" hidden></div>
@@ -320,10 +320,10 @@
 <script src="js/voice.js?v=16"></script>
 <script src="js/chat.js?v=16"></script>
 <script src="js/swclass.js?v=84"></script>
-<script src="js/hosti18n.js?v=6"></script>
+<script src="js/hosti18n.js?v=7"></script>
 <script src="js/guide.js?v=2"></script>
-<script src="js/plaza.js?v=1"></script>
-<script src="js/game.js?v=447"></script>
+<script src="js/plaza.js?v=2"></script>
+<script src="js/game.js?v=448"></script>
 <script src="js/learn.js?v=128"></script>
 </body>
 </html>

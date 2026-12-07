@@ -18,12 +18,12 @@
       wait: "ĐANG CHỜ", play: "ĐANG CHƠI", join: "Vào →", watch: "👀 Xem", accept: "⚔ Nhận →", roomOf: "Phòng của ", duelOf: " thách đấu", duelWait: "chờ đối thủ", duelOn: "đang đấu",
       vocab: "🎮 Từ vựng", nopick: "chưa chọn bài", chat: "Nhắn cả sảnh…", send: "Gửi", bug: "🐞 Báo lỗi", rules: "Học: ", creating: "Đang tạo phòng…", err: "Không tạo được phòng: ",
       bugH: "🐞 Báo lỗi cho TJ", bugP: "Mô tả ngắn: lỗi gì, lúc nào (vd: bật mic mà người khác không nghe)…", bugSend: "Gửi", bugCancel: "Huỷ", bugOk: "✓ Đã gửi, cảm ơn bạn!", bugCopy: "Chưa gửi lên được — đã copy nội dung, bạn dán gửi TJ qua Zalo nhé.",
-      players: "người", full: "đủ người" },
-    en: { title: "🏠 Lobby", online: "online", none: "No rooms yet — tap ＋ New room to open the first one.", create: "＋ New room", quick: "⚡ Quick join", duel: "⚔ Challenge",
+      players: "người", full: "đủ người", wait2: "Chờ 2 giây rồi gửi tiếp…" },
+    en: { title: "🏠 Plaza", online: "online", none: "No rooms yet — tap ＋ New room to open the first one.", create: "＋ New room", quick: "⚡ Quick join", duel: "⚔ Challenge",
       wait: "WAITING", play: "PLAYING", join: "Join →", watch: "👀 Watch", accept: "⚔ Accept →", roomOf: "Room of ", duelOf: " challenges", duelWait: "waiting for an opponent", duelOn: "in a duel",
-      vocab: "🎮 Vocabulary", nopick: "no lesson picked yet", chat: "Message the lobby…", send: "Send", bug: "🐞 Report a problem", rules: "Learning: ", creating: "Creating room…", err: "Could not create the room: ",
+      vocab: "🎮 Vocabulary", nopick: "no lesson picked yet", chat: "Message the plaza…", send: "Send", bug: "🐞 Report a problem", rules: "Learning: ", creating: "Creating room…", err: "Could not create the room: ",
       bugH: "🐞 Report a problem to TJ", bugP: "Short description: what went wrong, when (e.g. mic on but others can't hear me)…", bugSend: "Send", bugCancel: "Cancel", bugOk: "✓ Sent, thank you!", bugCopy: "Could not send — the report was copied, please paste it to TJ.",
-      players: "players", full: "full" }
+      players: "players", full: "full", wait2: "Wait 2 seconds before sending again…" }
   };
   function t(k) { var a = A(), l = a ? a.uiLang() : "vi"; return (L[l] || L.en)[k] || L.en[k] || k; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -49,8 +49,9 @@
       '<div class="pz-head"><div><h1 class="pz-title"></h1><div class="g-sub pz-rules"></div></div><div class="pz-online g-sub"></div></div>' +
       '<div class="pz-rooms" id="pz-rooms"></div>' +
       '<div class="pz-acts"><button type="button" class="g-btn g-btn-soft" data-pz="quick"></button><button type="button" class="g-btn" data-pz="create"></button><button type="button" class="g-btn g-btn-soft" data-pz="duel"></button></div>' +
+      '<div class="g-sub pz-msg" id="pz-msg" role="status" aria-live="polite"></div>' +
       '<div class="g-card pz-chat"><div class="pz-msgs" id="pz-msgs"></div><div class="pz-in"><input class="g-input" id="pz-text" maxlength="200" autocomplete="off"><button type="button" class="g-btn g-btn-sm" data-pz="send"></button></div></div>' +
-      '<div class="pz-foot"><button type="button" class="g-btn g-btn-soft g-btn-sm" data-pz="bug"></button><span class="g-sub pz-msg" id="pz-msg"></span></div>';
+      '<div class="pz-foot"><button type="button" class="g-btn g-btn-soft g-btn-sm" data-pz="bug"></button></div>';
     s.addEventListener("click", onClick);
     $("#pz-text").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); sendChat(); } });
   }
@@ -60,7 +61,7 @@
     var sc = (P.row.scope || []).map(function (x) { return x.title; }).filter(Boolean).join(", ");
     $(".pz-rules").textContent = t("rules") + t("vocab").replace(/^\S+\s/, "") + (sc ? " · " + sc : "");
     $('[data-pz="quick"]').textContent = t("quick"); $('[data-pz="create"]').textContent = t("create"); $('[data-pz="duel"]').textContent = t("duel");
-    $('[data-pz="send"]').textContent = t("send"); $("#pz-text").placeholder = t("chat"); $('[data-pz="bug"]').textContent = t("bug");
+    $('[data-pz="send"]').textContent = t("send"); $("#pz-text").placeholder = t("chat"); $("#pz-text").setAttribute("aria-label", t("chat")); $('[data-pz="bug"]').textContent = t("bug");
     void ru;
   }
   function listRooms() {
@@ -108,12 +109,15 @@
   }
   function sendChat() {
     var a = A(), i = $("#pz-text"), x = (i.value || "").trim(); if (!x || !P.ch) return;
-    if (Date.now() - P.lastSend < 2000) return; P.lastSend = Date.now();
+    if (Date.now() - P.lastSend < 2000) { i.classList.add("pz-wait"); i.title = t("wait2"); setTimeout(function () { i.classList.remove("pz-wait"); i.title = ""; }, 900); return; } P.lastSend = Date.now();   /* báo nhẹ thay vì im lặng (audit UI) */
     P.ch.send({ type: "broadcast", event: "pchat", payload: { n: a.G.me.name, x: x.slice(0, 200) } }); i.value = "";
   }
   function go(code) { location.href = location.pathname + "?room=" + encodeURIComponent(code) + (/[?&]embed=1/.test(location.search) ? "&embed=1" : ""); }
   function newCode() { var c = "", al = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; for (var i = 0; i < 5; i++) c += al[Math.floor(Math.random() * al.length)]; return "R" + c; }
   async function createRoom(kind) {
+    if (P.busy) return; P.busy = true;   /* chống bấm đúp tạo 2 phòng (audit UI) */
+    var acts = document.querySelectorAll(".pz-acts button"); acts.forEach(function (b) { b.disabled = true; });
+    var done = function () { P.busy = false; acts.forEach(function (b) { b.disabled = false; }); };
     var a = A(), ru = JSON.parse(JSON.stringify(rulesOf(P.row))), msg = $("#pz-msg");
     delete ru.plaza; ru.parent = P.row.code; ru.owner = a.G.me.id; ru.ownerName = a.G.me.name; ru.kind = kind; if (!Array.isArray(ru.games)) ru.games = ["vocab"];
     msg.textContent = t("creating");
@@ -122,9 +126,9 @@
       var r = await a.sb.from("game_rooms").insert({ code: code, host_id: null, title: P.row.title || "", scope: P.row.scope || [], mode: kind === "duel" ? "free" : P.row.mode || "kahoot", qtype: P.row.qtype || "meaning",
         minutes: kind === "duel" ? 3 : P.row.minutes || 5, q_seconds: P.row.q_seconds || 15, meaning_lang: P.row.meaning_lang || "vi", rules: ru });
       if (!r.error) return go(code);
-      if (!/duplicate|unique/i.test(r.error.message)) { msg.textContent = t("err") + r.error.message; return; }
+      if (!/duplicate|unique/i.test(r.error.message)) { msg.textContent = t("err") + r.error.message; return done(); }
     }
-    msg.textContent = t("err") + "code";
+    msg.textContent = t("err") + "code"; done();
   }
   function onClick(e) {
     var g = e.target.closest("[data-pzgo]"); if (g && !g.disabled) return go(g.dataset.pzgo);
@@ -168,10 +172,12 @@
   function report() {
     var a = A(); if (!a) return;
     var old = document.getElementById("pz-bug"); if (old) old.remove();
-    var d = document.createElement("div"); d.id = "pz-bug"; d.className = "pz-modal";
+    var d = document.createElement("div"); d.id = "pz-bug"; d.className = "pz-modal"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", t("bugH"));
     d.innerHTML = '<div class="g-card pz-mbox"><h3>' + esc(t("bugH")) + '</h3><textarea class="g-input" rows="4" maxlength="800" placeholder="' + esc(t("bugP")) + '"></textarea>' +
       '<div class="g-row"><button type="button" class="g-btn" data-b="send">' + esc(t("bugSend")) + '</button><button type="button" class="g-btn g-btn-soft" data-b="x">' + esc(t("bugCancel")) + '</button></div><p class="g-sub" data-b="msg"></p></div>';
     document.body.appendChild(d);
+    var ta0 = d.querySelector("textarea"); if (ta0) ta0.setAttribute("aria-label", t("bugP"));
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape") d.remove(); });   /* Esc đóng (audit UI) */
     d.addEventListener("click", async function (e) {
       var b = e.target.closest("[data-b]"); if (!b && e.target === d) return d.remove(); if (!b) return;
       if (b.dataset.b === "x") return d.remove();

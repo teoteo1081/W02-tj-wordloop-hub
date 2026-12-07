@@ -4007,6 +4007,12 @@
         btn.classList.toggle("off", !on);
         btn.textContent = on ? "📌" : "📍";
         btn.title = on ? "Bỏ ghim cột này" : "Ghim cột này lại";
+        if (t[0] === "hubs") {   /* nút trên thanh trên cùng: ghi rõ tên cột + trạng thái (audit UI agy 2026-12-07) */
+          var en = (w.Auth && w.Auth.effectiveLang && w.Auth.effectiveLang()) === "en";
+          btn.textContent = (on ? "📌" : "📍") + " Hubs";
+          btn.title = on ? (en ? "Hide the Hubs column" : "Ẩn cột Hubs") : (en ? "Show the Hubs column" : "Hiện cột Hubs");
+          btn.setAttribute("aria-label", btn.title); btn.setAttribute("aria-pressed", on ? "true" : "false");
+        }
       });
     /* cột thu lại thì nhường chỗ cho hàng tab Sections rộng ra */
     var bar = document.querySelector(".section-bar");

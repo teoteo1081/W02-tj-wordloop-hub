@@ -2557,7 +2557,9 @@ body.hub-rail .sidebar-hubs{display:flex;width:var(--sidebar-w-hubs);border-righ
 body.hub-rail .pane-head.pane-hubs{display:flex;width:var(--sidebar-w-hubs);}
 .section-bar.hubs-off .pane-hubs{display:none!important;}   /* bỏ ghim Hubs: ẩn hẳn đầu cột (nút ghim đã lên thanh trên cùng) — không còn flyout Hubs chồng lên flyout Notebooks */
 .pin-hubs-top{display:none;}
-body.hub-rail .pin-hubs-top{display:inline-flex;align-items:center;margin-left:.15rem;font-size:1rem;}
+body.hub-rail .pin-hubs-top{display:inline-flex;align-items:center;gap:.25rem;margin-left:.35rem;font-size:.8rem;font-weight:600;color:var(--text);border:1px solid var(--border);border-radius:99px;padding:.2rem .6rem;opacity:.9;}
+body.hub-rail .pin-hubs-top.off{opacity:.9;transform:none;border-style:dashed;}   /* bỏ ghim: không mờ như bị khoá (audit UI) */
+.pane-hubs .pane-name{cursor:default;}   /* đang ghim: chữ Hubs chỉ là nhãn */
 body.hub-rail #hub-tabs-prev,body.hub-rail #hub-tabs-next{display:none!important;}
 .sidebar-hubs .sidebar-scroll{padding:.5rem .35rem;gap:.35rem;}
 .sidebar-hubs .hub-tabs{flex:none;flex-direction:column;align-items:stretch;gap:2px;overflow:visible;}
