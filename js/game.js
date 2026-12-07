@@ -444,7 +444,7 @@
   function zhA(t) { var p = tgt() === "zh" || (myTg0() === "zh" && hasZh(t)) ? py(t) : ""; return p ? t + " (" + p + ")" : t; }   /* "đáp án: 螃蟹 (páng xiè)" */
   /* gắn dòng pinyin dưới mọi phần tử [data-zh] chưa có (gọi lại sau khi thư viện tải xong) */
   function decoratePy(root, force) {
-    if (!force && tgt() !== "zh") return;
+    if (!force && tgt() !== "zh" && myTg0() !== "zh") return;   /* đấu khác tiếng: máy này học 中文 dù phòng tiếng Anh -> vẫn có pinyin */
     if (!window.pinyinPro) { loadPinyin(); return; }
     (root || document).querySelectorAll("[data-zh]").forEach(function (el) {
       if (el.querySelector(".g-py")) return;
