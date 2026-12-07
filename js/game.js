@@ -6119,6 +6119,9 @@
     var r = roomRules(), child = !!(r && r.parent);
     document.body.classList.toggle("g-pzlock", plazaLocked()); document.body.classList.toggle("g-pznodict", plazaLocked() && !gameAllowed("dict")); document.body.classList.toggle("g-pznovocab", plazaLocked() && !gameAllowed("vocab"));   /* phòng trong Sảnh: phòng chờ tối giản (TJ 2026-12-07 "vào trong nhìn rối") */
     $("#l-plazabar").hidden = !child || plazaLocked(); var ts = $("#g-tosanh"); if (ts) ts.hidden = !child || !plazaLocked(); try { paintDuel(); } catch (e) {} var stb = $('#l-tabs [data-lt="set"]'); if (stb) { stb.hidden = plazaLocked(); if (plazaLocked() && G.ltab === "set") { var lb = $('#l-tabs [data-lt="lesson"]'); if (lb) lb.click(); } } $("#l-closeroom").hidden = !(child && G.isHost);
+    if (child && G.isHost && r.tgt && G.st && G.st.phase === "lobby" && G.tgtSet !== r.tgt) {
+      G.tgtSet = r.tgt; var tsel = $("#l-target"); if (tsel && tsel.value !== r.tgt && [].some.call(tsel.options, function (o) { return o.value === r.tgt; })) { tsel.value = r.tgt; tsel.dispatchEvent(new Event("change")); }
+    }
     if (child && G.isHost && isDuel() && !G.duelSet && G.st && G.st.phase === "lobby") {
       G.duelSet = true; var m = $("#l-mode"); if (m && m.value !== "race") { m.value = "race"; m.dispatchEvent(new Event("change")); }
     }

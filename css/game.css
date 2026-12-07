@@ -3004,3 +3004,15 @@ body.g-duel #g-learn{display:none!important}
 .g-tosanh{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;background:#3a3936;color:#f5f4ef;margin-right:6px}
 .g-tosanh:hover{background:#45433f}
 body.g-pzlock #l-code{font-size:20px!important;letter-spacing:.12em}
+/* 🌐 Tôi học + Nghĩa bằng — 1 dải gọn dưới tiêu đề sảnh (TJ 2026-12-07) */
+#s-plaza .pz-lang{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 2px;padding:10px 14px;background:#30302e;border:1px solid #3d3b37;border-radius:14px}
+#s-plaza .pz-lrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#s-plaza .pz-lh{font-size:12.5px;font-weight:700;color:#a8a296;white-space:nowrap}
+#s-plaza .pz-lchips{display:flex;gap:4px;flex-wrap:wrap}
+#s-plaza .pz-lchips button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;color:#dedad2;background:#262624;box-shadow:inset 0 0 0 1px #3d3b37;white-space:nowrap}
+#s-plaza .pz-lchips button:hover{background:#3a3936}
+#s-plaza .pz-lchips button.on{background:#d97757;color:#fff;box-shadow:none}
+#s-plaza .pz-lchips button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#s-plaza .pz-flag{font-size:14px}
+@media (max-width:640px){#s-plaza .pz-lang{flex-direction:column;gap:8px}#s-plaza .pz-lh{min-width:84px}}
+#s-plaza .pz-flag{display:inline-block;font-size:10.5px!important;font-weight:800;letter-spacing:.04em;padding:1px 6px;border-radius:6px;background:#3a3936;color:#e2916f;vertical-align:2px}
