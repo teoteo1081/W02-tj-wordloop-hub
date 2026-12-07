@@ -6178,7 +6178,7 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-duel]"); if (!b) return; var k = b.dataset.duel, r = roomRules();
     if (k === "invite") { var c = $("#l-copy"); if (c) c.click(); return; }
-    if (k === "cancel") { if (G.isHost && $("#l-closeroom") && !$("#l-closeroom").hidden) return $("#l-closeroom").click(); if (r && r.parent) location.href = location.pathname + "?room=" + encodeURIComponent(r.parent); }
+    if (k === "cancel") { if (G.isHost && $("#l-closeroom") && !$("#l-closeroom").hidden) { G.noAsk = true; return $("#l-closeroom").click(); }   /* huỷ đấu: tắt luôn, không hỏi (TJ 2026-12-07) */ if (r && r.parent) location.href = location.pathname + "?room=" + encodeURIComponent(r.parent); }
     if (k === "again") { var a = $("#e-again"); if (a && !a.hidden) a.click(); return; }
     if (k === "new" && r && r.parent) location.href = location.pathname + "?room=" + encodeURIComponent(r.parent) + "&duel=1";
   });
@@ -6198,7 +6198,8 @@
   $("#l-toplaza").addEventListener("click", function () { var r = roomRules(); if (r && r.parent) location.href = location.pathname + (isTJ() ? "?room=" + encodeURIComponent(r.parent) : "?hall=1"); });   /* người chơi: về màn các sảnh (màn sảnh tự vào phòng) */
   $("#l-closeroom").addEventListener("click", async function () {
     var r = roomRules(); if (!r || !r.parent || !G.isHost) return;
-    if (!confirm(uiLang() === "vi" ? "Đóng phòng này? Mọi người sẽ về Sảnh." : "Close this room? Everyone goes back to the plaza.")) return;
+    var ask = !G.noAsk; G.noAsk = false;
+    if (ask && !confirm(uiLang() === "vi" ? "Đóng phòng này? Mọi người sẽ về Sảnh." : "Close this room? Everyone goes back to the plaza.")) return;
     var nr = Object.assign({}, r, { closed: true });
     await sb.from("game_rooms").update({ rules: nr }).eq("id", G.room.id);
     if (G.ch) G.ch.send({ type: "broadcast", event: "closed", payload: {} });

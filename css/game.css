@@ -3017,3 +3017,11 @@ body.g-pzlock #l-code{font-size:20px!important;letter-spacing:.12em}
 @media (max-width:640px){#s-plaza .pz-lang{flex-direction:column;gap:8px}#s-plaza .pz-lh{min-width:84px}}
 #s-plaza .pz-flag{display:inline-block;font-size:10.5px!important;font-weight:800;letter-spacing:.04em;padding:1px 6px;border-radius:6px;background:#3a3936;color:#e2916f;vertical-align:2px}
 #s-plaza .pz-lrow[hidden]{display:none!important}
+
+/* 🛠 TJ thấy sảnh đang tắt (2026-12-07) */
+#s-hall .hl-admbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 16px;padding:10px 14px;border-radius:14px;background:rgba(217,119,87,.10);border:1px dashed rgba(217,119,87,.45);font-size:13px;color:rgba(255,255,255,.78)}
+#s-hall .hl-admbar b{color:#e8a283;font-weight:800}
+#s-hall .hl-card.hl-off{opacity:.62;filter:saturate(.35)}
+#s-hall .hl-card.hl-off:hover{opacity:.9;filter:none}
+#s-hall .hl-offp,#s-hall .hl-off .hl-pill{background:rgba(255,255,255,.10)!important;color:rgba(255,255,255,.8)!important}
+#s-hall .hl-lvpill.off{opacity:.45;text-decoration:line-through}

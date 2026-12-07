@@ -19,7 +19,7 @@
       vocab: "🎮 Từ vựng", nopick: "chưa chọn bài", chat: "Nhắn cả sảnh…", send: "Gửi", bug: "🐞 Báo lỗi", rules: "Học: ", creating: "Đang tạo phòng…", err: "Không tạo được phòng: ",
       bugH: "🐞 Báo lỗi cho TJ", bugP: "Mô tả ngắn: lỗi gì, lúc nào (vd: bật mic mà người khác không nghe)…", bugSend: "Gửi", bugCancel: "Huỷ", bugOk: "✓ Đã gửi, cảm ơn bạn!", bugCopy: "Chưa gửi lên được — đã copy nội dung, bạn dán gửi TJ qua Zalo nhé.",
       players: "người", full: "đủ người", wait2: "Chờ 2 giây rồi gửi tiếp…",
-      hall: "🏢 Các sảnh", hallSub: "Chọn một sảnh để chơi cùng mọi người", back: "← Các sảnh", liveH: "🔴 Đang chơi", liveJoin: "Vào", liveWatch: "👀 Xem", liveDuel: "⚔ Thách đấu", liveHost: "phòng của ", catS: "⭐ Sảnh", closed: "Sảnh này đang tạm đóng để nâng cấp. Quay lại sau nhé!", sanhH: "🏢 Các sảnh", lvH: "Level", lvN: "level", ctaSanh: "Vào sảnh →", backAll: "← Các sảnh", catW: "🔤 Từ vựng & Nghe", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Chuyên ngành", ai: "🤖 AI chấm", aOpen: "🟢 Mở", aCode: "🔑 Cần mã", aMember: "💎 Thành viên", aAdmin: "👑 bạn là admin",
+      off: "🔒 Đang tắt", admT: "Chế độ TJ", admS: "{a} sảnh đang mở · {b} đang tắt (chỉ TJ thấy) · {r} phòng · {o} người online", hall: "🏢 Các sảnh", hallSub: "Chọn một sảnh để chơi cùng mọi người", back: "← Các sảnh", liveH: "🔴 Đang chơi", liveJoin: "Vào", liveWatch: "👀 Xem", liveDuel: "⚔ Thách đấu", liveHost: "phòng của ", catS: "⭐ Sảnh", closed: "Sảnh này đang tạm đóng để nâng cấp. Quay lại sau nhé!", sanhH: "🏢 Các sảnh", lvH: "Level", lvN: "level", ctaSanh: "Vào sảnh →", backAll: "← Các sảnh", catW: "🔤 Từ vựng & Nghe", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Chuyên ngành", ai: "🤖 AI chấm", aOpen: "🟢 Mở", aCode: "🔑 Cần mã", aMember: "💎 Thành viên", aAdmin: "👑 bạn là admin",
       live: "đang online", rooms: "phòng", playing: "đang chơi", noPz: "Chưa có sảnh nào.", enter: "Vào sảnh →", unlocked: "🔓 Đã mở khoá",
       pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", hi: "Chào {n} 👋", hiSub: "Hôm nay mình vào sảnh nào?", goT: "Chơi ngay", goS: "Vào ngay 1 phòng đang có người, chưa có thì mở phòng mới", createT: "Tạo phòng", duelT: "Thách đấu 1-1", createS: "Phòng mới, gửi link mời bạn", lTg: "🎯 Tôi học", lMl: "💬 Nghĩa bằng", rkT: "🏆 Bảng xếp hạng", rkW: "Tuần", rkM: "Tháng", rkA: "Từ đầu", rkG: "ván", rk0: "Chưa có ai ghi điểm. Chơi ván đầu tiên nhé!", rkErr: "Chưa tải được bảng xếp hạng.", rkN: "Điểm = số câu đúng, cộng dồn mọi phòng trong sảnh. Cùng máy là giữ điểm.", moreR: "Xem thêm {n} phòng", duelS: "Đấu nhanh với 1 người", roomsH: "Phòng đang mở", chatH: "💬 Trò chuyện cả sảnh", noneT: "Sảnh đang trống", none2: "Bấm ⚡ Chơi ngay để mở phòng đầu tiên. Ai vào sảnh cũng thấy và vào chơi cùng bạn!", ctaGo: "Vào chơi →", ctaCode: "🔑 Nhập mã", ctaAsk: "💎 Xin vào", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
       askH: "💎 Xin vào sảnh này", askP: "Lời nhắn cho TJ (tên, bạn muốn học gì…)", askSend: "Gửi TJ", askOk: "✓ Đã gửi. TJ sẽ gửi mã cho bạn.", close: "Đóng", vocabOf: "Từ vựng: " },
@@ -28,7 +28,7 @@
       vocab: "🎮 Vocabulary", nopick: "no lesson picked yet", chat: "Message the plaza…", send: "Send", bug: "🐞 Report a problem", rules: "Learning: ", creating: "Creating room…", err: "Could not create the room: ",
       bugH: "🐞 Report a problem to TJ", bugP: "Short description: what went wrong, when (e.g. mic on but others can't hear me)…", bugSend: "Send", bugCancel: "Cancel", bugOk: "✓ Sent, thank you!", bugCopy: "Could not send — the report was copied, please paste it to TJ.",
       players: "players", full: "full", wait2: "Wait 2 seconds before sending again…",
-      hall: "🏢 Plazas", hallSub: "Pick a plaza to play with everyone", back: "← All plazas", liveH: "🔴 Playing now", liveJoin: "Join", liveWatch: "👀 Watch", liveDuel: "⚔ Challenge", liveHost: "room of ", catS: "⭐ Plazas", closed: "This plaza is closed for an upgrade. Check back soon!", sanhH: "🏢 Plazas", lvH: "Levels", lvN: "levels", ctaSanh: "Open →", backAll: "← All plazas", catW: "🔤 Vocabulary & Listening", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Professional", ai: "🤖 AI scored", aOpen: "🟢 Open", aCode: "🔑 Code needed", aMember: "💎 Members", aAdmin: "👑 you are admin",
+      off: "🔒 Off", admT: "Admin view", admS: "{a} plazas open · {b} off (only you see them) · {r} rooms · {o} online", hall: "🏢 Plazas", hallSub: "Pick a plaza to play with everyone", back: "← All plazas", liveH: "🔴 Playing now", liveJoin: "Join", liveWatch: "👀 Watch", liveDuel: "⚔ Challenge", liveHost: "room of ", catS: "⭐ Plazas", closed: "This plaza is closed for an upgrade. Check back soon!", sanhH: "🏢 Plazas", lvH: "Levels", lvN: "levels", ctaSanh: "Open →", backAll: "← All plazas", catW: "🔤 Vocabulary & Listening", catT: "🎯 TOEIC", catI: "🎓 IELTS", catP: "💼 Professional", ai: "🤖 AI scored", aOpen: "🟢 Open", aCode: "🔑 Code needed", aMember: "💎 Members", aAdmin: "👑 you are admin",
       live: "online", rooms: "rooms", playing: "playing", noPz: "No plazas yet.", enter: "Enter plaza →", unlocked: "🔓 Unlocked",
       pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", hi: "Hi {n} 👋", hiSub: "Which plaza today?", goT: "Play now", goS: "Jump into a room with players, or open a new one", createT: "New room", duelT: "1-1 challenge", createS: "Open a room, invite friends", lTg: "🎯 I'm learning", lMl: "💬 Meanings in", rkT: "🏆 Leaderboard", rkW: "Week", rkM: "Month", rkA: "All time", rkG: "games", rk0: "No scores yet. Play the first game!", rkErr: "Could not load the ranking.", rkN: "Points = correct answers, added up across every room here. Same device keeps your points.", moreR: "Show {n} more rooms", duelS: "Quick match vs 1 player", roomsH: "Open rooms", chatH: "💬 Plaza chat", noneT: "The plaza is empty", none2: "Tap ⚡ Play now to open the first room. Everyone in the plaza will see it and can join you!", ctaGo: "Play →", ctaCode: "🔑 Enter code", ctaAsk: "💎 Ask to join", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
       askH: "💎 Ask to join", askP: "Message to TJ (your name, what you want to learn…)", askSend: "Send to TJ", askOk: "✓ Sent. TJ will send you a code.", close: "Close", vocabOf: "Vocabulary: " }
@@ -353,7 +353,9 @@
     a.show("s-hall");
     $("#hl-grid").className = "hl-grid"; $("#hl-grid").innerHTML = '<div class="hl-card hl-skel"><span class="hl-tile"></span><i></i><i></i><i></i></div>'.repeat(3);
     var r = await a.sb.from("game_rooms").select("id,code,title,scope,rules,created_at").eq("rules->>plaza", "true").order("created_at");
-    HL.rows = (r.data || []).filter(function (x) { return !rulesOf(x).hidden; });
+    var adm0 = isAdm();   /* 🛠 TJ thấy cả sảnh đang TẮT (mờ, nhãn 🔒, xếp cuối) — người chơi không thấy (TJ 2026-12-07) */
+    HL.rows = (r.data || []).filter(function (x) { return adm0 || !rulesOf(x).hidden; });
+    HL.rows = HL.rows.filter(function (x) { return !rulesOf(x).hidden; }).concat(HL.rows.filter(function (x) { return rulesOf(x).hidden; }));
     try { sessionStorage.setItem("tjwl_pz_solo", HL.rows.length === 1 ? "1" : "0"); } catch (e) {}
     if (HL.rows.length === 1 && !openCode && canEnter(HL.rows[0])) { location.replace(location.pathname + "?room=" + encodeURIComponent(HL.rows[0].code) + emb()); return; }   /* chỉ 1 sảnh 1 level: không có màn chọn level — tới thẳng màn sảnh (3 nút + phòng đang mở), KHÔNG tự vào phòng (TJ 2026-12-07) */   /* TJ 2026-12-07: chỉ 1 level đang mở -> vào thẳng, không qua màn chọn */
     var bySn = HL.grp && HL.rows.find(function (x) { return x.code === HL.grp; }); if (bySn) HL.grp = rulesOf(bySn).group || null;   /* link sảnh theo MÃ level -> đổi tên sảnh link vẫn chạy */
@@ -382,10 +384,11 @@
   function sanhCard(k, idx, anim) {
     var rs = grpRows(k), lo = rs[0], hi = rs[rs.length - 1], on = 0, rm = 0, avs = [];
     rs.forEach(function (r) { var st = statsOf(HL.chs[r.code]); on += st.online; rm += st.rooms.length; st.av.forEach(function (w) { if (avs.length < 4 && !avs.some(function (v) { return v.n === w.n; })) avs.push(w); }); });
-    var pills = rs.map(function (r) { var ok = canEnter(r); return '<span class="hl-lvpill' + (ok ? "" : " lk") + '" style="--hc:' + esc(colorOf(r)) + '">' + esc(iconOf(r)) + " " + esc(gName(r)) + (ok ? "" : " 🔒") + "</span>"; }).join("");
+    var pills = rs.map(function (r) { var ok = canEnter(r); return '<span class="hl-lvpill' + (ok ? "" : " lk") + (rulesOf(r).hidden ? " off" : "") + '" style="--hc:' + esc(colorOf(r)) + '">' + esc(iconOf(r)) + " " + esc(gName(r)) + (ok ? "" : " 🔒") + "</span>"; }).join("");
+    var off = rs.every(function (r) { return rulesOf(r).hidden; });
     var av0 = avs.map(function (w) { return '<span class="hl-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("");
-    return '<button type="button" class="hl-card hl-open hl-sanh' + (anim ? " hl-in" : "") + '" data-hlg="' + esc(k) + '" style="--hc:' + esc(colorOf(lo)) + ";--hc2:" + esc(colorOf(hi)) + ";--i:" + idx + '">' +
-      '<span class="hl-top"><span class="hl-tile">' + esc(grpIcon(rs)) + '</span>' + (rs.length > 1 ? '<span class="hl-pill">' + rs.length + " " + esc(t("lvN")) + "</span>" : "") + "</span>" +
+    return '<button type="button" class="hl-card hl-open hl-sanh' + (off ? " hl-off" : "") + (anim ? " hl-in" : "") + '" data-hlg="' + esc(k) + '" style="--hc:' + esc(colorOf(lo)) + ";--hc2:" + esc(colorOf(hi)) + ";--i:" + idx + '">' +
+      '<span class="hl-top"><span class="hl-tile">' + esc(grpIcon(rs)) + '</span>' + (off ? '<span class="hl-pill hl-offp">' + esc(t("off")) + "</span>" : "") + (rs.length > 1 ? '<span class="hl-pill">' + rs.length + " " + esc(t("lvN")) + "</span>" : "") + "</span>" +
       '<b class="hl-name">' + esc(k) + "</b>" + (grpDesc(rs) ? '<span class="hl-desc">' + esc(grpDesc(rs)) + "</span>" : "") +
       (rs.length > 1 ? '<span class="hl-lvpills">' + pills + "</span>" : "") +
       '<span class="hl-foot"><span class="hl-live' + (on ? " on" : "") + '"><i></i>' + (av0 ? '<span class="hl-avs">' + av0 + "</span>" : "") + on + " " + esc(t("live")) + '<span class="hl-rm"> · ' + rm + " " + esc(t("rooms")) + "</span></span>" +
@@ -402,11 +405,12 @@
     var card = function (row, idx) {
       var ru = rulesOf(row), st = statsOf(HL.chs[row.code]), acc = access(row), ok = canEnter(row), col = colorOf(row);
       var sc = [];   /* TJ 2026-12-07: bỏ chip tên bộ từ vựng trên thẻ level */
-      var lock = acc !== "open" && !ok;
+      var lock = acc !== "open" && !ok, off1 = !!ru.hidden;
       var avs = st.av.map(function (w) { return '<span class="hl-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("");
       var pill = acc !== "open" && ok ? (isAdm() && !keys()[row.code] ? t("aAdmin") : t("unlocked")) : badgeOf(row);
       var cta = !lock ? t("ctaGo") : acc === "member" ? t("ctaAsk") : t("ctaCode");
-      return '<button type="button" class="hl-card hl-' + acc + (lock ? " hl-locked" : "") + (anim ? " hl-in" : "") + (row.code === hot ? " hl-hot" : "") + '" data-hl="' + esc(row.code) + '" style="--hc:' + esc(col) + ";--hc2:" + esc(themeOf(row).c2 || col) + ";--i:" + idx + '">' +
+      if (off1) pill = t("off");
+      return '<button type="button" class="hl-card hl-' + acc + (off1 ? " hl-off" : "") + (lock ? " hl-locked" : "") + (anim ? " hl-in" : "") + (row.code === hot ? " hl-hot" : "") + '" data-hl="' + esc(row.code) + '" style="--hc:' + esc(col) + ";--hc2:" + esc(themeOf(row).c2 || col) + ";--i:" + idx + '">' +
         (row.code === hot ? '<span class="hl-hotchip">' + esc(t("hot")) + "</span>" : "") +
         '<span class="hl-top"><span class="hl-tile">' + esc(iconOf(row)) + '</span><span class="hl-pill">' + esc(pill) + "</span></span>" +
         '<b class="hl-name">' + esc(gName(row)) + "</b>" +
@@ -439,7 +443,9 @@
         (ok && !full ? '<button type="button" class="hl-lvbtn" data-hlgo="' + esc(r.code) + '">' + esc(t("liveJoin")) + "</button>" : "") + "</span></div>";
     }).join("");
     if (HL.grp && !grpRows(HL.grp).length) HL.grp = null;
-    var html = lv ? '<section class="hl-livebox"><h2 class="hl-sec">' + esc(t("liveH")) + " · " + live.length + '</h2><div class="hl-lvrow">' + lv + "</div></section>" : "";
+    var gk0 = {}; HL.rows.forEach(function (x) { var k = rulesOf(x).group || ("#" + x.code); gk0[k] = gk0[k] || !rulesOf(x).hidden; }); var nAll = Object.keys(gk0).length, nOff = Object.keys(gk0).filter(function (k) { return !gk0[k]; }).length, nRm = live.length, nOn = tot;   /* đếm theo SẢNH (gom level cùng group) */
+    var admBar = isAdm() ? '<div class="hl-admbar"><b>🛠 ' + esc(t("admT")) + "</b><span>" + esc(t("admS").replace("{a}", nAll - nOff).replace("{b}", nOff).replace("{r}", nRm).replace("{o}", nOn)) + "</span></div>" : "";
+    var html = admBar + (lv ? '<section class="hl-livebox"><h2 class="hl-sec">' + esc(t("liveH")) + " · " + live.length + '</h2><div class="hl-lvrow">' + lv + "</div></section>" : "");
     var order = HL.rows.map(function (row, idx) { return { row: row, idx: idx }; });
     var n = 0, sb1 = $(".hl-sub"); if (sb1 && !HL.grp) sb1.textContent = HL.closed ? t("closed") : A().G.me && A().G.me.name ? t("hiSub") : t("hallSub");
     if (HL.grp) {   /* trong 1 sảnh: hero + các level */
