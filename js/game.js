@@ -6149,10 +6149,10 @@
     /* 🏠 Sảnh (TJ 2026-12-07): link chung, người chơi tự tạo phòng / thách đấu theo đúng quy định của sảnh */
     var hRoomNew = h; h = '<div class="g-card rm-new"><b>🏠 Tạo sảnh</b><div class="g-row"><input id="rm-pcode" class="g-input" maxlength="8" placeholder="MÃ SẢNH"><select id="rm-pfrom" class="g-input"><option value="">Chép quy định từ… (không chép)</option>' +
       RM.owned.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.code) + "</option>"; }).join("") +
-      '</select><button type="button" class="g-btn" id="rm-pcreate">Tạo sảnh</button><button type="button" class="g-btn g-btn-soft" data-rmcopy="' + esc(rmBase() + "game.html?hall=1") + '" title="Link màn Các Sảnh — gửi cho mọi người">🔗 Link Các Sảnh</button></div><div class="g-sub">Người chơi mở link sảnh → thấy các phòng đang chơi, bấm ＋ Tạo phòng / ⚔ Thách đấu. Tạm thời chỉ game Từ vựng.</div></div>';
+      '</select><button type="button" class="g-btn" id="rm-pcreate">Tạo sảnh</button><button type="button" class="g-btn" id="rm-pall" title="Mỗi game chưa có sảnh thì tạo 1 sảnh (tên, biểu tượng, mô tả mặc định; sửa sau ở ⚙ Quy định)">🎮 Tạo sảnh cho mọi game</button><button type="button" class="g-btn g-btn-soft" data-rmcopy="' + esc(rmBase() + "game.html?hall=1") + '" title="Link màn Các Sảnh — gửi cho mọi người">🔗 Link Các Sảnh</button></div><div class="g-sub">Người chơi mở link sảnh → thấy các phòng đang chơi, bấm ＋ Tạo phòng / ⚔ Thách đấu. Tạm thời chỉ game Từ vựng.</div></div>';
     var hOwn = "";   /* TJ 2026-12-07: quản trị SẢNH là chính; phòng riêng (cách cũ) gập xuống cuối */
     RM.rooms.forEach(function (r, i) { var hBefore = h;
-      var ru = r.rules && typeof r.rules === "object" ? r.rules : null, isPz = !!(ru && ru.plaza), p = isPz ? { avatar_emoji: ru.icon || "🏠", display_name: ru.name || "Sảnh", lang: "vi" } : pById[r.host_id] || {};
+      var ru = r.rules && typeof r.rules === "object" ? r.rules : null, isPz = !!(ru && ru.plaza), pzG = isPz && window.Plaza && Plaza.GAMES ? Plaza.GAMES[(Array.isArray(ru.games) && ru.games[0]) || "vocab"] : null, p = isPz ? { avatar_emoji: ru.icon || (pzG && pzG.i) || "🏠", display_name: ru.name || (pzG && pzG.vi) || "Sảnh", lang: "vi" } : pById[r.host_id] || {};
       var allNb = !ru || (!Array.isArray(ru.hubs) && !Array.isArray(ru.nbs)), gs = ru && Array.isArray(ru.games) ? ru.games : null;
       /* TJ 2026-12-07: 1 hàng = 1 chủ phòng (kiểu bảng Quản lý người chơi); bấm ⚙ Quy định mới bung chi tiết */
       var nG = rmGames().length, sum = [(!ru || ru.onlyGame !== false) ? "🔒 Chỉ Game" : "Đầy đủ menu", (gs ? gs.length : nG) + "/" + nG + " game",
@@ -6218,6 +6218,25 @@
     if (tg) { var dt = tg.closest(".rm-room").querySelector(".rm-detail"), op = dt.hidden; dt.hidden = !op; tg.setAttribute("aria-expanded", String(op)); tg.textContent = op ? "⚙ Quy định ▴" : "⚙ Quy định ▾"; tg.closest(".rm-room").classList.toggle("open", op); return; }
     var cp = e.target.closest("[data-rmcopy]");
     if (cp) { try { await navigator.clipboard.writeText(cp.dataset.rmcopy); cp.textContent = "✓ Đã copy"; } catch (x) { window.prompt("Copy link:", cp.dataset.rmcopy); } return; }
+    if (e.target.closest("#rm-pall")) {   /* 🎮 mỗi game 1 sảnh (TJ 2026-12-07) */
+      var GM = window.Plaza && Plaza.GAMES; if (!GM) return;
+      var have = {}; RM.rooms.forEach(function (x) { var q = x.rules; if (q && q.plaza) (Array.isArray(q.games) && q.games.length ? q.games : ["vocab"]).forEach(function (k) { have[k || "vocab"] = 1; }); });
+      var ok = rmGames().map(function (x) { return x.k; }), todo = Object.keys(GM).filter(function (k) { return !have[k] && ok.indexOf(k) >= 0; });
+      if (!todo.length) { alert("Game nào cũng đã có sảnh."); return; }
+      if (!confirm("Tạo " + todo.length + " sảnh: " + todo.map(function (k) { return GM[k].i + " " + GM[k].vi + (GM[k].acc === "open" ? " (Mở)" : " (Thành viên)"); }).join(", ") + "?\n\nTừ vựng / Dictation chép bộ từ của phòng KIMQUAT (nếu có). Sửa tên, kiểu vào, mã ở ⚙ Quy định từng sảnh.")) return;
+      var kq = RM.owned.find(function (x) { return x.code === "KIMQUAT"; }), used = {}; RM.rooms.forEach(function (x) { used[x.code] = 1; });
+      var bad = [];
+      for (var gi = 0; gi < todo.length; gi++) {
+        var k = todo[gi], src2 = (k === "vocab" || k === "dict") ? kq : null;
+        var base2 = src2 && src2.rules ? JSON.parse(JSON.stringify(src2.rules)) : { onlyGame: true };
+        delete base2.owner; delete base2.parent; base2.plaza = true; base2.games = [k]; base2.access = GM[k].acc;
+        var c2 = GM[k].code, nn = 1; while (used[c2]) c2 = GM[k].code.slice(0, 7) + nn++; used[c2] = 1;
+        var rr = await sb.from("game_rooms").insert({ code: c2, host_id: null, title: src2 ? src2.title || "" : "", scope: src2 ? src2.scope || [] : [], mode: "kahoot", qtype: "meaning", minutes: 5, q_seconds: 15, meaning_lang: "vi", rules: base2 });
+        if (rr.error) bad.push(c2 + ": " + rr.error.message);
+      }
+      if (bad.length) alert("Có sảnh chưa tạo được:\n" + bad.join("\n"));
+      renderRooms(); return;
+    }
     if (e.target.closest("#rm-pcreate")) {
       var pcode = rmCode($("#rm-pcode").value), src = RM.owned.find(function (x) { return x.id === $("#rm-pfrom").value; });
       if (pcode.length < 3) { alert("Mã sảnh cần 3–8 chữ / số."); return; }

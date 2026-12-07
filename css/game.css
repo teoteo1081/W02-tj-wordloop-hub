@@ -2713,3 +2713,36 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 @media (prefers-reduced-motion:reduce){#s-hall .hl-card,#s-plaza .pz-acts button,#s-plaza .pz-join{transition:none}}
 #s-hall .hl-foot .hl-live{flex-wrap:wrap;row-gap:3px}#s-hall .hl-rm{display:block!important;flex-basis:100%;font-size:12px;opacity:.75}
 #s-rooms .rm-old{margin-top:18px}#s-rooms .rm-old>summary{cursor:pointer;padding:4px 0;min-height:32px}#s-rooms .rm-old[open]>summary{margin-bottom:10px}
+/* 🎮 Chọn game (TJ 2026-12-07: mỗi game = 1 sảnh): nhóm theo loại + dải 🔴 Đang chơi */
+#s-hall .hl-groups{display:flex;flex-direction:column;gap:26px}
+#s-hall .hl-sec{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.6);margin:0 2px 12px}
+#s-hall .hl-chip.hl-ai{box-shadow:inset 0 0 0 2px rgba(206,130,255,.45);color:#e0b3ff}
+#s-hall .hl-lvrow{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+#s-hall .hl-lv{flex:0 0 300px;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;background:var(--edu-card,#2b2a27);box-shadow:inset 0 0 0 2px rgba(255,255,255,.07),0 5px 0 var(--edu-edge,#151413)}
+#s-hall .hl-lv.on{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--hc) 55%,transparent),0 5px 0 var(--edu-edge,#151413)}
+#s-hall .hl-lvic{width:42px;height:42px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--hc);box-shadow:0 3px 0 color-mix(in srgb,var(--hc) 55%,#000)}
+#s-hall .hl-lvtx{flex:1;min-width:0;display:flex;flex-direction:column}
+#s-hall .hl-lvtx b{font-size:14.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-hall .hl-lvtx small{font-size:12px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-hall .hl-lv.on .hl-lvtx small::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#3fb950;margin-right:5px;vertical-align:1px;animation:hl-pulse 1.8s infinite}
+#s-hall .hl-lvwho{display:flex;align-items:center;flex:none}#s-hall .hl-lvwho small{font-size:12px;color:rgba(255,255,255,.55);margin-left:4px;font-variant-numeric:tabular-nums}
+#s-hall .hl-lvbtn{all:unset;box-sizing:border-box;cursor:pointer;flex:none;min-height:40px;padding:0 14px;border-radius:13px;display:inline-flex;align-items:center;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:var(--edu-blue,#1cb0f6);box-shadow:0 4px 0 var(--edu-blue-d,#1899d6);transition:transform 90ms,box-shadow 90ms}
+#s-hall .hl-lvbtn.hl-lvw{background:var(--edu-gray,#3b3936);box-shadow:0 4px 0 var(--edu-gray-d,#1f1e1c);text-transform:none}
+#s-hall .hl-lvbtn:active{transform:translateY(4px);box-shadow:none}
+#s-hall .hl-lvbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:560px){#s-hall .hl-lv{flex-basis:82%}}
+@media (prefers-reduced-motion:reduce){#s-hall .hl-lv.on .hl-lvtx small::before{animation:none}#s-hall .hl-lvbtn{transition:none}}
+/* điện thoại: thẻ game dạng hàng ngang gọn (10 game xếp dọc vẫn ngắn) */
+@media (max-width:560px){
+  #s-hall .hl-groups .hl-card{display:grid;grid-template-columns:52px 1fr auto;grid-template-areas:"tile name pill" "tile desc desc" "tile foot foot";column-gap:12px;row-gap:4px;padding:14px;min-height:0;align-items:start}
+  #s-hall .hl-groups .hl-top{display:contents}
+  #s-hall .hl-groups .hl-tile{grid-area:tile;width:52px;height:52px;font-size:27px;border-radius:16px}
+  #s-hall .hl-groups .hl-pill{grid-area:pill;font-size:10px;padding:4px 7px}
+  #s-hall .hl-groups .hl-name{grid-area:name;margin:2px 0 0;font-size:17px;align-self:center}
+  #s-hall .hl-groups .hl-desc{grid-area:desc;font-size:12.5px;line-height:1.35}
+  #s-hall .hl-groups .hl-chips{display:none}
+  #s-hall .hl-groups .hl-foot{grid-area:foot;padding-top:6px}
+  #s-hall .hl-groups .hl-cta{padding:9px 13px;font-size:12px}
+  #s-hall .hl-groups .hl-grid{gap:12px}
+  #s-hall .hl-groups{gap:20px}
+}
