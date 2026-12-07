@@ -76,7 +76,7 @@
     $("#s-plaza").style.setProperty("--hc", colorOf(P.row));
     $(".pz-tile").textContent = iconOf(P.row); $("#s-plaza").style.setProperty("--hc", colorOf(P.row)); $("#s-plaza").style.setProperty("--hc2", themeOf(P.row).c2 || colorOf(P.row));
     $(".pz-title").textContent = (rulesOf(P.row).group ? rulesOf(P.row).group + " · " : "") + gName(P.row);
-    var sc = (P.row.scope || []).map(function (x) { return x.title; }).filter(Boolean).join(", ");
+    var sc = "";   /* TJ 2026-12-07: không hiện tên bộ từ vựng (vd a Kim Quất) cho người chơi */
     $(".pz-rules").textContent = descOf(P.row); if (sc && (multi(P.row) || gameKey(P.row) === "vocab" || gameKey(P.row) === "dict")) $(".pz-rules").textContent += " · " + sc;
     $(".pz-go-t").textContent = t("goT"); $(".pz-go-s").textContent = t("goS");
     $('[data-pz="create"] .pz-sec-t').textContent = t("createT"); $('[data-pz="duel"] .pz-sec-t').textContent = t("duelT");
@@ -320,7 +320,7 @@
     g.className = "hl-groups";
     var card = function (row, idx) {
       var ru = rulesOf(row), st = statsOf(HL.chs[row.code]), acc = access(row), ok = canEnter(row), col = colorOf(row);
-      var sc = (row.scope || []).map(function (x) { return x.title; }).filter(Boolean).slice(0, 3);
+      var sc = [];   /* TJ 2026-12-07: bỏ chip tên bộ từ vựng trên thẻ level */
       var lock = acc !== "open" && !ok;
       var avs = st.av.map(function (w) { return '<span class="hl-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("");
       var pill = acc !== "open" && ok ? (isAdm() && !keys()[row.code] ? t("aAdmin") : t("unlocked")) : badgeOf(row);
