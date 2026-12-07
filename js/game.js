@@ -6329,10 +6329,13 @@
     }
     sv.disabled = true; msg.textContent = "Đang lưu…";
     var upd = { rules: rules };
-    if (isPlaza) { upd.q_seconds = Math.max(5, Math.min(120, parseInt(hf("qs"), 10) || 15)); }
+    if (isPlaza) { upd.q_seconds = Math.max(5, Math.min(120, parseInt(hf("qs"), 10) || 15));
+      var sc2 = (nbs || []).map(function (id) { var n = TREE && TREE.notebooks.find(function (x) { return x.id === id; }); return n ? { id: id, table: "notebooks", title: n.name } : null; }).filter(Boolean);
+      if (sc2.length) { upd.scope = sc2; upd.title = sc2.map(function (x) { return x.title; }).join(", "); }   /* đổi bộ từ của level -> tên bộ từ hiển thị đổi theo (TJ 2026-12-07) */
+    }
     var u = await sb.from("game_rooms").update(upd).eq("id", room.id);
     sv.disabled = false; msg.textContent = u.error ? "Không lưu được: " + u.error.message : "✓ Đã lưu — chủ phòng tải lại trang là thấy.";
-    if (!u.error) { room.rules = rules; if (upd.q_seconds) room.q_seconds = upd.q_seconds; }
+    if (!u.error) { room.rules = rules; if (upd.q_seconds) room.q_seconds = upd.q_seconds; if (upd.scope) { room.scope = upd.scope; room.title = upd.title; } }
   });
   document.addEventListener("click", function (e) { var x = e.target.closest && e.target.closest("[data-xfor]"); if (!x) return; var t = document.getElementById(x.dataset.xfor); if (t) t.click(); });   /* ✕ góc phải trên = làm đúng việc của nút "← Về …" của màn đó (TJ 2026-10-08) */
   window.addEventListener("message", function (e) { if (e.origin === location.origin && e.data && e.data.type === "tjwl-game-users") renderUsers(); });   /* menu TJ · Admin của WordLoop (gamelayer.openUsers) */
