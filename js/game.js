@@ -345,7 +345,7 @@
     else if (a === "board") { var bb = $("#g-boardbtn"); if (bb && !bb.hidden) bb.click(); admShow(false); }
     else if (a === "users") { admShow(false); renderUsers(); }
   }
-  function show(id) { if (id === "s-play") G.soundPh = "play"; $$(".g-screen").forEach(function (s) { s.hidden = s.id !== id; }); document.body.classList.toggle("big", id === "s-screen"); paintSide(); syncTestFocus(); }
+  function show(id) { if (id === "s-play") G.soundPh = "play"; if (id !== "s-lobby") document.body.classList.remove("g-duel"); $$(".g-screen").forEach(function (s) { s.hidden = s.id !== id; }); document.body.classList.toggle("big", id === "s-screen"); paintSide(); syncTestFocus(); }
   function norm(t) { return String(t || "").toLowerCase().replace(/\s+/g, " ").trim(); }
   /* chấm câu GÕ TAY giống WordLoop (w.normalizeAnswer): bỏ dấu câu/ngoặc, thường hoá, gộp khoảng trắng */
   function normAns(s) { return String(s || "").normalize("NFC").toLowerCase().trim().replace(/[.,!?;:"'`()\[\]。，！？；：、¿¡“”‘’（）「」]/g, "").replace(/\s*\/\s*/g, " / ").replace(/\s+/g, " ").trim(); }
@@ -2223,6 +2223,7 @@
     }
     if (G.st && G.st.phase === "lobby" && G.view !== "screen") paintLobbyPlayers();
     duelAutoStart(list);
+    paintDuel();
     paintMyTgt();
   }
 
@@ -2394,7 +2395,8 @@
     else if (wantIdle) { setBoardMeta({ board: true, bdoc: null }); }
   }
   function renderLobby() {
-    if (G.inHist) return;   /* đang xem lại / lịch sử: đổi host, ván mới… không kéo màn hình đi (bấm ← để về) */
+    if (G.inHist) return;
+    setTimeout(function () { try { paintDuel(); } catch (e) {} }, 0);   /* ⚔ màn chờ đấu */   /* đang xem lại / lịch sử: đổi host, ván mới… không kéo màn hình đi (bấm ← để về) */
     if (G.soundPh !== "lobby") { G.soundPh = "lobby"; stopAllSound(); }   /* CHỈ lúc đổi màn (renderLobby còn chạy lại mỗi lần phòng gửi trạng thái — tắt hoài sẽ cắt tiếng đọc của Bảng) */
     $("#l-review").hidden = !G.log.length;
     show("s-lobby");
@@ -6023,7 +6025,18 @@
     G.st.tsheet = S; writeLS("tjwl_game_tsheet_" + G.st.matchId, S); push();
     paintTSheet(G.st);
   }
+  function duelEnd(s) {
+    var old = $("#e-duel"); if (old) old.remove(); document.body.classList.toggle("g-duelend", isDuel());
+    if (!isDuel()) return;
+    var en = uiLang() === "en", rk = rankList(s.scores || {}), meId = G.me && G.me.id, mine = rk.filter(function (x) { return x.pid === meId; })[0];
+    var tie = rk.length > 1 && rk[0].c === rk[1].c, win = mine && mine.rank === 1 && !tie;
+    var d = document.createElement("div"); d.id = "e-duel"; d.className = "g-card g-duelres" + (win ? " win" : "");
+    d.innerHTML = '<div class="g-dres">' + (tie ? "🤝 " + esc(en ? "Draw!" : "Hoà!") : win ? "🏆 " + esc(en ? "You win!" : "Bạn thắng!") : "💪 " + esc(en ? "So close! Rematch?" : "Suýt nữa! Đấu lại nhé?")) + "</div>" +
+      '<div class="g-row g-dbtns">' + (G.isHost ? '<button type="button" class="g-btn" data-duel="again">⚔ ' + esc(en ? "Rematch" : "Đấu lại") + "</button>" : "") + '<button type="button" class="g-btn g-btn-soft" data-duel="new">🔎 ' + esc(en ? "New opponent" : "Tìm đối thủ mới") + "</button></div>";
+    var sc = $("#s-end"), ib = $("#e-info"); if (sc && ib) ib.after(d);
+  }
   function renderEnd(s) {
+    try { duelEnd(s); } catch (e) {}
     if (G.soundPh !== "end") { G.soundPh = "end"; stopAllSound(); }   /* chỉ lúc đổi màn, không tắt tiếng mỗi lần làm tươi */
     var mq = G.myQ;   /* 🎯 đề thi (Tự do): câu đang làm dở lúc hết ván vẫn vào Xem lại, ghi "Bỏ qua" như Kahoot (QA v95 T4) */
     if (G.ex) { if (!G.ex.done && iPlay()) exSubmit(); }   /* 📝 Thi thật: host bấm Kết thúc khi chưa nộp -> chấm phần đã làm (vào 📖 Xem lại) */
@@ -6103,11 +6116,35 @@
   function paintPlazaBtns() {
     var r = roomRules(), child = !!(r && r.parent);
     document.body.classList.toggle("g-pzlock", plazaLocked()); document.body.classList.toggle("g-pznodict", plazaLocked() && !gameAllowed("dict")); document.body.classList.toggle("g-pznovocab", plazaLocked() && !gameAllowed("vocab"));   /* phòng trong Sảnh: phòng chờ tối giản (TJ 2026-12-07 "vào trong nhìn rối") */
-    $("#l-plazabar").hidden = !child; var stb = $('#l-tabs [data-lt="set"]'); if (stb) { stb.hidden = plazaLocked(); if (plazaLocked() && G.ltab === "set") { var lb = $('#l-tabs [data-lt="lesson"]'); if (lb) lb.click(); } } $("#l-closeroom").hidden = !(child && G.isHost);
+    $("#l-plazabar").hidden = !child || plazaLocked(); var ts = $("#g-tosanh"); if (ts) ts.hidden = !child || !plazaLocked(); try { paintDuel(); } catch (e) {} var stb = $('#l-tabs [data-lt="set"]'); if (stb) { stb.hidden = plazaLocked(); if (plazaLocked() && G.ltab === "set") { var lb = $('#l-tabs [data-lt="lesson"]'); if (lb) lb.click(); } } $("#l-closeroom").hidden = !(child && G.isHost);
     if (child && G.isHost && isDuel() && !G.duelSet && G.st && G.st.phase === "lobby") {
       G.duelSet = true; var m = $("#l-mode"); if (m && m.value !== "race") { m.value = "race"; m.dispatchEvent(new Event("change")); }
     }
   }
+  /* ⚔ Màn chờ ĐẤU riêng (TJ 2026-12-07): chỉ 2 avatar VS, đang tìm đối thủ + đồng hồ, Huỷ / Mời bạn; đủ 2 người -> đếm 3-2-1 rồi vào ván. Không thẻ game, không danh sách Block */
+  function paintDuel() {
+    var on = isDuel() && !!G.st && G.st.phase === "lobby"; document.body.classList.toggle("g-duel", on);
+    var box = $("#l-duel"); if (!box) return; box.hidden = !on; if (!on) { clearInterval(G.duelTick); G.duelTick = null; return; }
+    var en = uiLang() === "en", ro = G.st.roster || {}, ids = Object.keys(ro), meId = G.me && G.me.id;
+    var me = ro[meId] || (G.me ? { name: G.me.name, avatar: G.me.avatar } : {}), opId = ids.filter(function (k) { return k !== meId; })[0], op = opId && ro[opId];
+    var made = G.duelSince || (G.duelSince = Date.now());   /* đếm từ lúc mình vào màn chờ */
+    var sec = Math.max(0, Math.floor((Date.now() - made) / 1000)), clk = Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2);
+    var side = function (p, wait) { return '<div class="g-dside' + (wait ? " wait" : "") + '"><span class="g-dav">' + (wait ? "⏳" : avatar(p.avatar, "g-av-lg")) + '</span><b>' + (wait ? esc(en ? "Waiting…" : "Đang chờ…") : esc(p.name || "?")) + "</b></div>"; };
+    var msg = op ? (en ? "Opponent found! Starting…" : "Có đối thủ rồi! Sắp bắt đầu…") : (en ? "Looking for an opponent · " : "Đang tìm đối thủ · ") + clk;
+    var tip = !op && sec >= 120 ? '<p class="g-dtip">' + esc(en ? "No one yet. Send the link to a friend, or try ⚡ Play now." : "Chưa có ai nhận. Gửi link cho bạn bè, hoặc về sảnh bấm ⚡ Chơi ngay.") + "</p>" : "";
+    box.innerHTML = '<div class="g-dtitle">⚔ ' + esc(en ? "1-1 challenge" : "Thách đấu 1-1") + '</div><div class="g-dvs">' + side(me) + '<span class="g-dvsx">VS</span>' + side(op || {}, !op) + "</div>" +
+      '<p class="g-dmsg' + (op ? " go" : "") + '">' + esc(msg) + "</p>" + tip +
+      '<p class="g-drule">' + esc(en ? "3-minute race on the same words. Most correct answers wins." : "Đua 3 phút cùng 1 bộ từ. Ai đúng nhiều hơn thì thắng.") + "</p>" +
+      '<div class="g-row g-dbtns"><button type="button" class="g-btn g-btn-soft" data-duel="cancel">' + esc(en ? "Cancel" : "Huỷ") + '</button><button type="button" class="g-btn g-btn-soft" data-duel="invite">🔗 ' + esc(en ? "Invite a friend" : "Mời bạn bè") + "</button></div>";
+    if (!G.duelTick) G.duelTick = setInterval(paintDuel, 1000);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-duel]"); if (!b) return; var k = b.dataset.duel, r = roomRules();
+    if (k === "invite") { var c = $("#l-copy"); if (c) c.click(); return; }
+    if (k === "cancel") { if (G.isHost && $("#l-closeroom") && !$("#l-closeroom").hidden) return $("#l-closeroom").click(); if (r && r.parent) location.href = location.pathname + "?room=" + encodeURIComponent(r.parent); }
+    if (k === "again") { var a = $("#e-again"); if (a && !a.hidden) a.click(); return; }
+    if (k === "new" && r && r.parent) location.href = location.pathname + "?room=" + encodeURIComponent(r.parent) + "&duel=1";
+  });
   function duelAutoStart(list) {
     if (!isDuel() || !G.isHost || !G.st || G.st.phase !== "lobby" || G.duelT) return;
     if (list.filter(function (p) { return p.play !== false; }).length < 2) return;
@@ -6120,6 +6157,7 @@
     }, 3000);
   }
   $("#l-bug").addEventListener("click", function () { if (window.Plaza) Plaza.report(); });
+  $("#g-tosanh").addEventListener("click", function () { $("#l-toplaza").click(); });
   $("#l-toplaza").addEventListener("click", function () { var r = roomRules(); if (r && r.parent) location.href = location.pathname + (isTJ() ? "?room=" + encodeURIComponent(r.parent) : "?hall=1"); });   /* người chơi: về màn các sảnh (màn sảnh tự vào phòng) */
   $("#l-closeroom").addEventListener("click", async function () {
     var r = roomRules(); if (!r || !r.parent || !G.isHost) return;

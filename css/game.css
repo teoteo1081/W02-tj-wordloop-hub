@@ -2978,3 +2978,29 @@ body.g-pzlock #l-hub-test>:not(.g-tplay){display:none!important}   /* TOEIC tron
 #s-plaza .pz-rk0{padding:16px 14px;margin:0!important;text-align:center}
 #s-plaza .pz-rkn{margin:0!important;padding:10px 14px!important;font-size:11.5px!important;border-top:0!important}
 #s-plaza .pz-rkgap{padding:4px 0}
+/* ⚔ Màn chờ đấu riêng (TJ 2026-12-07) */
+body.g-duel #s-lobby>*:not(#l-duel){display:none!important}
+body.g-duel #g-learn{display:none!important}
+.g-duelbox{max-width:560px;margin:24px auto!important;text-align:center;padding:26px 20px!important;background:#30302e!important;border:1px solid #3d3b37!important;border-radius:20px!important}
+.g-dtitle{font-size:20px;font-weight:800;margin-bottom:18px}
+.g-dvs{display:flex;align-items:center;justify-content:center;gap:18px}
+.g-dside{display:flex;flex-direction:column;align-items:center;gap:8px;width:150px}
+.g-dside b{font-size:15px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-dav{width:84px;height:84px;border-radius:50%;background:#3a3936;display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 0 0 3px #d97757}
+.g-dav .g-av{width:84px!important;height:84px!important;font-size:44px}
+.g-dside.wait .g-dav{box-shadow:0 0 0 3px #5a564f;animation:fx-blink 1.4s infinite}
+.g-dside.wait b{color:#a8a296}
+.g-dvsx{font-size:26px;font-weight:900;color:#d97757;letter-spacing:.05em}
+.g-dmsg{margin:20px 0 4px;font-weight:700;color:#dedad2;font-variant-numeric:tabular-nums}
+.g-dmsg.go{color:#7ee787}
+.g-dtip{color:#e3b341;font-size:13.5px;margin:6px 0}
+.g-drule{color:#a8a296;font-size:13px;margin:4px 0 16px}
+.g-dbtns{justify-content:center;gap:10px}
+.g-duelres{text-align:center;padding:18px!important;background:#30302e!important;border:1px solid #3d3b37!important;border-radius:16px!important;margin:12px 0!important}
+.g-duelres.win{box-shadow:inset 0 0 0 2px #e3b341}
+.g-dres{font-size:24px;font-weight:900;margin-bottom:12px}
+@keyframes fx-blink{50%{opacity:.45}}
+/* phòng trong sảnh: nút ← Sảnh trên thanh trên cùng thay cho hàng "Về sảnh"; mã phòng nhỏ lại */
+.g-tosanh{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;background:#3a3936;color:#f5f4ef;margin-right:6px}
+.g-tosanh:hover{background:#45433f}
+body.g-pzlock #l-code{font-size:20px!important;letter-spacing:.12em}

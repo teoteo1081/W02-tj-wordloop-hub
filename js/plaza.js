@@ -52,6 +52,7 @@
     try { history.replaceState(null, "", location.pathname + "?room=" + encodeURIComponent(row.code) + (/[?&]embed=1/.test(location.search) ? "&embed=1" : "")); } catch (e) {}
     build(); a.show("s-plaza"); paint();
     connect();
+    if (/[?&]duel=1/.test(location.search)) { try { history.replaceState(null, "", location.pathname + "?room=" + encodeURIComponent(row.code) + emb()); } catch (e) {} setTimeout(function () { var d = $('[data-pz="duel"]'); if (d) d.click(); }, 2500); }
     /* (bỏ 2026-12-07: TJ không muốn tự vào phòng chờ — người chơi tự bấm ⚡ Chơi ngay / Vào) */
   }
   function build() {

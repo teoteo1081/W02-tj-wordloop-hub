@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6X5S109XKM"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6X5S109XKM',{site:'wordloop'});</script>
 <script>window.ga4=function(n,p){try{if(window.gtag)gtag('event',n,p||{});}catch(e){}};</script>
-<link rel="stylesheet" href="css/game.css?v=376">
+<link rel="stylesheet" href="css/game.css?v=377">
 </head>
 <body>
 <!-- 🎮 Phòng game chơi chung — xem README.md "Việc còn dang dở" > PHÒNG GAME, bảng: tools/game_schema.sql.
@@ -44,7 +44,7 @@
   <a class="g-brand" href="game.html">🎮 <b>WordLoop Game</b></a>
   <button type="button" class="g-boardbtn" id="g-boardbtn" hidden title="Vào Bảng (bài đọc, vẽ, chia sẻ màn hình) — ở ngoài này vẫn chat / nói chuyện được">🖍 <span>Bảng</span></button>
   <button type="button" class="g-trialbtn" id="g-trial" hidden aria-pressed="false">🧪 <span>Ván thử</span></button>
-  <span class="g-room" id="g-room-badge" hidden></span>
+  <button type="button" class="g-tosanh" id="g-tosanh" hidden>← Sảnh</button><span class="g-room" id="g-room-badge" hidden></span>
   <label class="g-langlbl"><span>🌐 Language</span><select class="g-mylang" id="g-mylang" data-tt="mother_tt"><option value="vi">🇻🇳 Tiếng Việt</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option><option value="zh">🇨🇳 中文</option></select><b class="g-forcenote" id="g-forcenote" hidden></b></label>
   <button class="g-me" id="g-me" hidden></button>
   <!-- 📚 Góc tự học (js/learn.js): Phòng game = game từ vựng + TOEIC sẵn có; EA / Marketing = game tự học trong learn/ -->
@@ -116,6 +116,7 @@
   <section class="g-screen" id="s-lobby" hidden>
     <!-- TJ 2026-12-07: 2 tab — 📦 Bài học (chọn Block, mặc định) | ⚙ Cài đặt (nhịp chơi, tính điểm, ngôn ngữ…) -->
     <div class="g-plazabar" id="l-plazabar" hidden><button class="g-btn g-btn-soft g-btn-sm" id="l-toplaza">🏠 Về sảnh</button><button class="g-btn g-btn-soft g-btn-sm" id="l-bug" title="Báo lỗi cho TJ (voice, màn hình, máy…)">🐞 Báo lỗi</button></div>
+    <div class="g-card g-duelbox" id="l-duel" hidden></div>
     <div class="g-ltabs" id="l-tabs" role="tablist"><button type="button" role="tab" data-lt="lesson">📦 Bài học</button><button type="button" role="tab" data-lt="set">⚙ Cài đặt</button></div>
     <div class="g-card" id="l-roomcard" hidden>
       <div class="g-lobby-head">
@@ -323,8 +324,8 @@
 <script src="js/swclass.js?v=84"></script>
 <script src="js/hosti18n.js?v=8"></script>
 <script src="js/guide.js?v=2"></script>
-<script src="js/plaza.js?v=61"></script>
-<script src="js/game.js?v=472"></script>
+<script src="js/plaza.js?v=62"></script>
+<script src="js/game.js?v=473"></script>
 <script src="js/learn.js?v=128"></script>
 </body>
 </html>
