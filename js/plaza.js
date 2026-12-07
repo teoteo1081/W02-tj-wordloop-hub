@@ -19,19 +19,19 @@
       vocab: "🎮 Từ vựng", nopick: "chưa chọn bài", chat: "Nhắn cả sảnh…", send: "Gửi", bug: "🐞 Báo lỗi", rules: "Học: ", creating: "Đang tạo phòng…", err: "Không tạo được phòng: ",
       bugH: "🐞 Báo lỗi cho TJ", bugP: "Mô tả ngắn: lỗi gì, lúc nào (vd: bật mic mà người khác không nghe)…", bugSend: "Gửi", bugCancel: "Huỷ", bugOk: "✓ Đã gửi, cảm ơn bạn!", bugCopy: "Chưa gửi lên được — đã copy nội dung, bạn dán gửi TJ qua Zalo nhé.",
       players: "người", full: "đủ người", wait2: "Chờ 2 giây rồi gửi tiếp…",
-      hall: "🏠 Các Sảnh", hallSub: "Chọn một sảnh để chơi cùng mọi người", back: "← Các Sảnh", aOpen: "🟢 Mở", aCode: "🔑 Cần mã", aMember: "💎 Thành viên", aAdmin: "👑 bạn là admin",
-      live: "đang online", rooms: "phòng", playing: "đang chơi", noPz: "Chưa có sảnh nào.", enter: "Vào sảnh →", unlocked: "🔓 Đã mở khoá",
-      pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", ctaGo: "Vào chơi →", ctaCode: "🔑 Nhập mã", ctaAsk: "💎 Xin vào", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
-      askH: "💎 Xin vào sảnh này", askP: "Lời nhắn cho TJ (tên, bạn muốn học gì…)", askSend: "Gửi TJ", askOk: "✓ Đã gửi. TJ sẽ gửi mã cho bạn.", close: "Đóng", vocabOf: "Từ vựng: " },
+      hall: "🏠 Các Sảnh", hallSub: "Chọn một sảnh để chơi cùng mọi người", back: "← Các Sảnh", aOpen: "Mở", aCode: "Cần mã", aMember: "Thành viên", aAdmin: "Admin",
+      live: "đang online", rooms: "phòng", playing: "đang chơi", noPz: "Chưa có sảnh nào.", enter: "Vào sảnh →", unlocked: "✓ Đã mở khoá",
+      pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", ctaGo: "Vào chơi", ctaCode: "Nhập mã", ctaAsk: "Xin vào", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
+      askH: "Xin vào sảnh này", askP: "Lời nhắn cho TJ (tên, bạn muốn học gì…)", askSend: "Gửi TJ", askOk: "✓ Đã gửi. TJ sẽ gửi mã cho bạn.", close: "Đóng", vocabOf: "Từ vựng: " },
     en: { title: "🏠 Plaza", online: "online", none: "No rooms yet — tap ＋ New room to open the first one.", create: "＋ New room", quick: "⚡ Quick join", duel: "⚔ Challenge",
       wait: "WAITING", play: "PLAYING", join: "Join →", watch: "👀 Watch", accept: "⚔ Accept →", roomOf: "Room of ", duelOf: " challenges", duelWait: "waiting for an opponent", duelOn: "in a duel",
       vocab: "🎮 Vocabulary", nopick: "no lesson picked yet", chat: "Message the plaza…", send: "Send", bug: "🐞 Report a problem", rules: "Learning: ", creating: "Creating room…", err: "Could not create the room: ",
       bugH: "🐞 Report a problem to TJ", bugP: "Short description: what went wrong, when (e.g. mic on but others can't hear me)…", bugSend: "Send", bugCancel: "Cancel", bugOk: "✓ Sent, thank you!", bugCopy: "Could not send — the report was copied, please paste it to TJ.",
       players: "players", full: "full", wait2: "Wait 2 seconds before sending again…",
-      hall: "🏠 Plazas", hallSub: "Pick a plaza to play with everyone", back: "← Plazas", aOpen: "🟢 Open", aCode: "🔑 Code needed", aMember: "💎 Members", aAdmin: "👑 you are admin",
-      live: "online", rooms: "rooms", playing: "playing", noPz: "No plazas yet.", enter: "Enter plaza →", unlocked: "🔓 Unlocked",
-      pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", ctaGo: "Play →", ctaCode: "🔑 Enter code", ctaAsk: "💎 Ask to join", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
-      askH: "💎 Ask to join", askP: "Message to TJ (your name, what you want to learn…)", askSend: "Send to TJ", askOk: "✓ Sent. TJ will send you a code.", close: "Close", vocabOf: "Vocabulary: " }
+      hall: "🏠 Plazas", hallSub: "Pick a plaza to play with everyone", back: "← Plazas", aOpen: "Open", aCode: "Code needed", aMember: "Members", aAdmin: "Admin",
+      live: "online", rooms: "rooms", playing: "playing", noPz: "No plazas yet.", enter: "Enter plaza →", unlocked: "✓ Unlocked",
+      pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", ctaGo: "Play", ctaCode: "Enter code", ctaAsk: "Ask to join", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
+      askH: "Ask to join", askP: "Message to TJ (your name, what you want to learn…)", askSend: "Send to TJ", askOk: "✓ Sent. TJ will send you a code.", close: "Close", vocabOf: "Vocabulary: " }
   };
   function t(k) { var a = A(), l = a ? a.uiLang() : "vi"; return (L[l] || L.en)[k] || L.en[k] || k; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -219,12 +219,25 @@
     var s = $("#s-hall");
     if (!s.dataset.built) {
       s.dataset.built = "1";
-      s.innerHTML = '<div class="hl-head"><h1 class="hl-title"></h1><div class="hl-sub"></div><div class="hl-total" hidden></div></div><div class="hl-grid" id="hl-grid"></div>';
+      s.innerHTML =
+        '<div class="hl-head">' +
+          '<div class="hl-hleft"><h1 class="hl-title"></h1><p class="hl-sub"></p></div>' +
+          '<div class="hl-total" hidden></div>' +
+        '</div>' +
+        '<div class="hl-grid" id="hl-grid"></div>';
       s.addEventListener("click", function (e) { var c = e.target.closest("[data-hl]"); if (c) cardClick(c.dataset.hl); });
     }
     $(".hl-title").textContent = t("hall"); $(".hl-sub").textContent = t("hallSub");
     a.show("s-hall");
-    $("#hl-grid").innerHTML = '<div class="hl-card hl-skel"><span class="hl-tile"></span><i></i><i></i><i></i></div>'.repeat(3);
+    $("#hl-grid").innerHTML = (
+      '<div class="hl-card hl-skel" aria-hidden="true">' +
+        '<span class="hl-top"><span class="hl-tile"></span><span class="hl-sk-pill"></span></span>' +
+        '<span class="hl-sk-line hl-sk-title"></span>' +
+        '<span class="hl-sk-line hl-sk-desc"></span>' +
+        '<span class="hl-chips"><span class="hl-sk-chip"></span><span class="hl-sk-chip"></span></span>' +
+        '<span class="hl-foot"><span class="hl-stats"><span class="hl-sk-line hl-sk-stat"></span><span class="hl-sk-line hl-sk-sub"></span></span><span class="hl-sk-cta"></span></span>' +
+      '</div>'
+    ).repeat(3);
     var r = await a.sb.from("game_rooms").select("id,code,title,scope,rules,created_at").eq("rules->>plaza", "true").order("created_at");
     HL.rows = (r.data || []).filter(function (x) { return !rulesOf(x).hidden; });
     paintHall();
@@ -238,27 +251,52 @@
   }
   function paintHall() {
     var g = $("#hl-grid"); if (!g) return;
-    if (!HL.rows.length) { g.innerHTML = '<div class="hl-none"><span>🏠</span><p>' + esc(t("empty")) + "</p></div>"; return; }
+    if (!HL.rows.length) { g.innerHTML = '<div class="hl-none"><div class="hl-none-ic" aria-hidden="true">🏠</div><p>' + esc(t("empty")) + "</p></div>"; return; }
     var anim = !HL.shown; HL.shown = true;   /* chỉ lần vẽ đầu có hiệu ứng hiện lần lượt (presence vẽ lại liên tục) */
     var hot = null, mx = 0; HL.rows.forEach(function (r) { var n0 = statsOf(HL.chs[r.code]).online; if (n0 > mx) { mx = n0; hot = r.code; } });
     var tot = 0; HL.rows.forEach(function (r) { tot += statsOf(HL.chs[r.code]).online; });
-    var tt = $(".hl-total"); if (tt) { tt.textContent = tot ? "🟢 " + tot + " " + t("live") : ""; tt.hidden = !tot; }
+    var tt = $(".hl-total");
+    if (tt) {
+      tt.innerHTML = tot ? '<i class="hl-tdot" aria-hidden="true"></i><b>' + tot + "</b> " + esc(t("live")) : "";
+      tt.hidden = !tot;
+    }
+    var icArrow = '<svg class="hl-svg hl-svg-ar" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var icKey = '<svg class="hl-svg" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="5.5" cy="8.5" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 7l5.5-4.5M11.5 4.2l1.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var icLock = '<svg class="hl-svg" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7.2" width="9.6" height="6.6" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7.2V5.3a2.5 2.5 0 0 1 5 0v1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    var icCheck = '<svg class="hl-svg" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var icStar = '<svg class="hl-svg" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2l1.7 3.5 3.8.5-2.8 2.7.7 3.8L8 10.9 4.6 12.7l.7-3.8-2.8-2.7 3.8-.5L8 2.2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    var vocabLbl = t("vocab").replace(/^\S+\s/, "");
     g.innerHTML = HL.rows.map(function (row, idx) {
       var ru = rulesOf(row), st = statsOf(HL.chs[row.code]), acc = access(row), ok = canEnter(row), col = colorOf(row);
       var sc = (row.scope || []).map(function (x) { return x.title; }).filter(Boolean).slice(0, 3);
       var lock = acc !== "open" && !ok;
-      var avs = st.av.map(function (w) { return '<span class="hl-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("");
-      var pill = acc !== "open" && ok ? (isAdm() && !keys()[row.code] ? t("aAdmin") : t("unlocked")) : badgeOf(row);
-      var cta = !lock ? t("ctaGo") : acc === "member" ? t("ctaAsk") : t("ctaCode");
+      var avs = st.av.slice(0, 3).map(function (w) { return '<span class="hl-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("");
+      var pillKind = acc !== "open" && ok ? (isAdm() && !keys()[row.code] ? "admin" : "unlocked") : acc;
+      var pillTxt = (pillKind === "admin" ? t("aAdmin") : pillKind === "unlocked" ? t("unlocked") : badgeOf(row)).replace(/^✓\s*/, "");
+      var pillIc = pillKind === "open" ? '<i class="hl-pdot" aria-hidden="true"></i>' : pillKind === "code" ? icKey : pillKind === "member" ? icLock : pillKind === "unlocked" ? icCheck : icStar;
+      var ctaHtml = !lock ? esc(t("ctaGo")) + icArrow : acc === "member" ? icLock + esc(t("ctaAsk")) : icKey + esc(t("ctaCode"));
+      var rmText = st.rooms.length + " " + esc(t("rooms")) + (st.playing ? " · " + st.playing + " " + esc(t("playing")) : "");
       return '<button type="button" class="hl-card hl-' + acc + (lock ? " hl-locked" : "") + (anim ? " hl-in" : "") + (row.code === hot ? " hl-hot" : "") + '" data-hl="' + esc(row.code) + '" style="--hc:' + esc(col) + ";--i:" + idx + '">' +
-        (row.code === hot ? '<span class="hl-hotchip">' + esc(t("hot")) + "</span>" : "") +
-        '<span class="hl-top"><span class="hl-tile">' + esc(ru.icon || "🎮") + '</span><span class="hl-pill">' + esc(pill) + "</span></span>" +
-        '<b class="hl-name">' + esc(ru.name || row.code) + "</b>" +
-        (ru.desc ? '<span class="hl-desc">' + esc(ru.desc) + "</span>" : "") +
-        '<span class="hl-chips"><span class="hl-chip">' + esc(t("vocab")) + "</span>" + sc.map(function (x) { return '<span class="hl-chip">' + esc(x) + "</span>"; }).join("") + "</span>" +
-        '<span class="hl-foot"><span class="hl-live' + (st.online ? " on" : "") + '"><i></i>' + (avs ? '<span class="hl-avs">' + avs + "</span>" : "") + st.online + " " + esc(t("live")) + '<span class="hl-rm"> · ' + st.rooms.length + " " + esc(t("rooms")) + "</span></span>" +
-        '<span class="hl-cta">' + esc(cta) + "</span></span>" +
-        "</button>";
+        '<span class="hl-top">' +
+          '<span class="hl-tile" aria-hidden="true">' + esc(ru.icon || "🎮") + "</span>" +
+          '<span class="hl-badges">' +
+            (row.code === hot ? '<span class="hl-hotchip">' + esc(t("hot")) + "</span>" : "") +
+            '<span class="hl-pill hl-pill-' + pillKind + '">' + pillIc + esc(pillTxt) + "</span>" +
+          "</span>" +
+        "</span>" +
+        '<span class="hl-main">' +
+          '<b class="hl-name">' + esc(ru.name || row.code) + "</b>" +
+          (ru.desc ? '<span class="hl-desc">' + esc(ru.desc) + "</span>" : "") +
+        "</span>" +
+        '<span class="hl-chips"><span class="hl-chip hl-chip-main">' + esc(vocabLbl) + "</span>" + sc.map(function (x) { return '<span class="hl-chip">' + esc(x) + "</span>"; }).join("") + "</span>" +
+        '<span class="hl-foot">' +
+          '<span class="hl-stats">' +
+            '<span class="hl-live' + (st.online ? " on" : "") + '"><i aria-hidden="true"></i>' + (avs ? '<span class="hl-avs">' + avs + "</span>" : "") + '<span class="hl-live-t">' + st.online + " " + esc(t("live")) + "</span></span>" +
+            '<span class="hl-rm">' + rmText + "</span>" +
+          "</span>" +
+          '<span class="hl-cta">' + ctaHtml + "</span>" +
+        "</span>" +
+      "</button>";
     }).join("");
   }
   function cardClick(code) {
@@ -271,14 +309,36 @@
     PV.row = row;
     var old = document.getElementById("hl-pv"); if (old) old.remove();
     var ru = rulesOf(row), acc = access(row);
+    var icClose = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    var icKey = '<svg class="hl-svg" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="5.5" cy="8.5" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 7l5.5-4.5M11.5 4.2l1.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var icLock = '<svg class="hl-svg" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7.2" width="9.6" height="6.6" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7.2V5.3a2.5 2.5 0 0 1 5 0v1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    var icChev = '<svg class="hl-ask-chev" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var badgeIc = acc === "member" ? icLock : acc === "code" ? icKey : '<i class="hl-pdot" aria-hidden="true"></i>';
     var d = document.createElement("div"); d.id = "hl-pv"; d.className = "pz-modal"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", ru.name || row.code);
-    d.innerHTML = '<div class="g-card pz-mbox hl-pv" style="--hc:' + esc(colorOf(row)) + '">' +
-      '<div class="hl-pvhead"><span class="hl-ic">' + esc(ru.icon || "🎮") + '</span><div><b>' + esc(ru.name || row.code) + '</b><div class="g-sub">' + esc(badgeOf(row)) + (ru.desc ? " · " + esc(ru.desc) : "") + "</div></div></div>" +
-      '<h4>' + esc(t("pvLive")) + '</h4><div class="hl-pvrooms" id="hl-pvrooms"></div>' +
-      '<div class="g-row hl-pvcode"><input class="g-input" id="hl-code" maxlength="20" autocomplete="off" placeholder="' + esc(t("codeP")) + '" aria-label="' + esc(t("codeP")) + '"><button type="button" class="g-btn" data-pv="unlock">' + esc(t("unlock")) + "</button></div>" +
-      '<p class="g-sub" id="hl-msg" role="status" aria-live="polite"></p>' +
-      (acc === "member" ? '<details class="hl-ask"><summary>' + esc(t("askH")) + '</summary><textarea class="g-input" rows="3" maxlength="500" placeholder="' + esc(t("askP")) + '" aria-label="' + esc(t("askP")) + '"></textarea><button type="button" class="g-btn g-btn-soft" data-pv="ask">' + esc(t("askSend")) + "</button></details>" : "") +
-      '<div class="g-row"><button type="button" class="g-btn g-btn-soft" data-pv="x">' + esc(t("close")) + "</button></div></div>";
+    d.innerHTML =
+      '<div class="g-card pz-mbox hl-pv" style="--hc:' + esc(colorOf(row)) + '">' +
+        '<span class="hl-sheet-bar" aria-hidden="true"></span>' +
+        '<div class="hl-pvhead">' +
+          '<span class="hl-tile hl-pvtile" aria-hidden="true">' + esc(ru.icon || "🎮") + "</span>" +
+          '<div class="hl-pvmeta">' +
+            '<b class="hl-pvname">' + esc(ru.name || row.code) + "</b>" +
+            '<div class="hl-pvsub"><span class="hl-pill hl-pill-' + acc + '">' + badgeIc + esc(badgeOf(row)) + "</span>" + (ru.desc ? '<span class="hl-pvdesc">' + esc(ru.desc) + "</span>" : "") + "</div>" +
+          "</div>" +
+          '<button type="button" class="hl-pvx" data-pv="x" aria-label="' + esc(t("close")) + '" title="' + esc(t("close")) + '">' + icClose + "</button>" +
+        "</div>" +
+        '<div class="hl-pvsec">' +
+          '<h4>' + esc(t("pvLive")) + "</h4>" +
+          '<div class="hl-pvrooms" id="hl-pvrooms"></div>' +
+        "</div>" +
+        '<div class="hl-pvcode">' +
+          '<input class="g-input hl-code-in" id="hl-code" maxlength="20" autocomplete="off" placeholder="' + esc(t("codeP")) + '" aria-label="' + esc(t("codeP")) + '">' +
+          '<button type="button" class="g-btn hl-unlock-btn" data-pv="unlock">' + esc(t("unlock")) + "</button>" +
+        "</div>" +
+        '<p class="hl-msg" id="hl-msg" role="status" aria-live="polite"></p>' +
+        (acc === "member"
+          ? '<details class="hl-ask"><summary><span class="hl-ask-lbl">' + icLock + esc(t("askH")) + "</span>" + icChev + '</summary><div class="hl-ask-body"><textarea class="g-input" rows="3" maxlength="500" placeholder="' + esc(t("askP")) + '" aria-label="' + esc(t("askP")) + '"></textarea><button type="button" class="g-btn g-btn-soft hl-ask-btn" data-pv="ask">' + esc(t("askSend")) + "</button></div></details>"
+          : "") +
+      "</div>";
     document.body.appendChild(d);
     paintPreview();
     d.addEventListener("keydown", function (e) { if (e.key === "Escape") d.remove(); if (e.key === "Enter" && e.target.id === "hl-code") { e.preventDefault(); unlock(d); } });
@@ -295,10 +355,18 @@
   function paintPreview() {
     var box = $("#hl-pvrooms"); if (!box || !PV.row) return;
     var rs = statsOf(HL.chs[PV.row.code]).rooms;
-    if (!rs.length) { box.innerHTML = '<p class="g-sub">' + esc(t("pvNone")) + "</p>"; return; }
+    if (!rs.length) { box.innerHTML = '<p class="hl-pvempty">' + esc(t("pvNone")) + "</p>"; return; }
+    var icEye = '<svg class="hl-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.8 8s2.3-4.2 6.2-4.2S14.2 8 14.2 8s-2.3 4.2-6.2 4.2S1.8 8 1.8 8z" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.8" stroke="currentColor" stroke-width="1.5"/></svg>';
     box.innerHTML = rs.slice(0, 6).map(function (r) {
-      return '<div class="hl-pvroom"><span>' + (r.kind === "duel" ? "⚔ " : "🎮 ") + esc(r.owner) + ' · <span class="g-sub">' + esc(r.title || t("nopick")) + " · " + (r.n || 0) + " " + esc(t("players")) + "</span></span>" +
-        (r.phase === "play" ? '<button type="button" class="g-btn g-btn-soft g-btn-sm" data-pvwatch="' + esc(r.code) + '">' + esc(t("pvWatch")) + "</button>" : '<span class="pz-badge">' + esc(t("wait")) + "</span>") + "</div>";
+      return '<div class="hl-pvroom">' +
+        '<div class="hl-pvr-info">' +
+          '<b class="hl-pvr-owner">' + (r.kind === "duel" ? "⚔ " : "") + esc(r.owner) + "</b>" +
+          '<span class="hl-pvr-meta">' + esc(r.title || t("nopick")) + " · " + (r.n || 0) + " " + esc(t("players")) + "</span>" +
+        "</div>" +
+        (r.phase === "play"
+          ? '<button type="button" class="hl-watch-btn" data-pvwatch="' + esc(r.code) + '">' + icEye + esc(t("pvWatch")) + "</button>"
+          : '<span class="hl-pvr-wait">' + esc(t("wait")) + "</span>") +
+      "</div>";
     }).join("");
   }
   async function unlock(d) {
