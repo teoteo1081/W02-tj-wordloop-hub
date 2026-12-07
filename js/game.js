@@ -414,7 +414,8 @@
   /* Cùng 1 câu: host gửi kèm q.alt (câu "mọi tiếng") — máy học tiếng khác hiện câu phụ, các mốc chung (qn, lộ đáp án) lấy từ câu chính */
   function myView(q) { return q && q.alt && myQt(G.st && G.st.qtype) !== (G.st && G.st.qtype) ? Object.assign({}, q.alt, { qn: q.qn, revealed: q.revealed, grading: q.grading, limit: q.limit, lead: q.lead, _alt: 1 }) : q; }
   function curQ() { return G.st && G.st.mode === "kahoot" ? myView(G.st.q) : G.myQ; }   /* TJ: "host ép thì chơi chung, không ép thì vào game dictation user được chọn" */
-  function roomTgt() { if (G.hub === "test" || (G.st && G.st.qtype === "toeic")) return "en"; var t = (G.st && G.st.target) || "en"; return t === "each" ? "en" : t; }   /* TOEIC luôn học tiếng Anh (audit agy #4: tiếng học cũ của tab Từ vựng làm 🔒 ép nghĩa mất tác dụng) */   /* "each" = bản v413 (đã bỏ) */
+  function toeicRoom() { var h = G.isHost ? G.hub : G.st && G.st.hub; return h === "test" || !!(G.st && G.st.qtype === "toeic"); }   /* host: thẻ đang mở; người chơi / màn hình chung: theo trạng thái phòng (agy vòng 2: không dùng LS_HUB cục bộ) */
+  function roomTgt() { if (toeicRoom()) return "en"; var t = (G.st && G.st.target) || "en"; return t === "each" ? "en" : t; }   /* TOEIC luôn học tiếng Anh (audit agy #4: tiếng học cũ của tab Từ vựng làm 🔒 ép nghĩa mất tác dụng) */   /* "each" = bản v413 (đã bỏ) */
   function tgt() { return each() && G.myTgt ? G.myTgt : roomTgt(); }
   function poolTgt() { return each() ? "en" : tgt(); }
   function ansOf(q) { return q && q.tt && each() ? q.tt[tgt()] || q.ans : q && q.ans; }   /* đáp án theo tiếng máy này đang học */
@@ -505,7 +506,7 @@
   }
   function paintTforce(v) { var tfw = $("#l-tforce-wrap"), tfa = $("#l-tforce-auto"), dq = !!v && (isListenQ(v) || isDict(v)); if (tfw) tfw.hidden = !dq; if (tfa) tfa.hidden = dq; }   /* 🔒 tự chọn tiếng học chỉ có ở 🎧 Dictation; game khác cả phòng LUÔN học chung -> nói rõ */
   function paintQtypes() {
-    var sel = $("#l-qtype"); paintTforce(G.st && G.st.qtype === "toeic" ? "toeic" : sel && sel.value);   /* chạy TRƯỚC mọi return (chunk/TOEIC) — audit agy #7 */
+    var sel = $("#l-qtype"); paintTforce(toeicRoom() ? "toeic" : sel && sel.value);   /* chạy TRƯỚC mọi return (chunk/TOEIC) — audit agy #7 */
     if (!sel || (G.st && G.st.qtype === "toeic")) return;
     if (chunkMode()) {
       $$("#l-qtype option").forEach(function (o) {
@@ -616,7 +617,7 @@
     row.hidden = (!!dictOn && !G.isHost) || !G.st || G.view === "screen"; if (row.hidden) { paintRoomLangRow(); return; }   /* host ở Dictation vẫn cần hàng tiếng học chung + khối 👥 Cả phòng (audit agy #1) */
     var free = !G.isHost && each(), cur = G.isHost ? roomTgt() : tgt();
     $("#l-tgtrow-hp").hidden = !!G.isHost; $("#l-tgtrow-hh").hidden = !G.isHost;   /* host: hàng này đổi tiếng CẢ PHÒNG, không phải "Tôi" (audit nhãn 2026-12-07) */
-    $$("#l-mytgt2 [data-mt]").forEach(function (b) { b.classList.toggle("on", b.dataset.mt === cur); b.disabled = !G.isHost && !free && b.dataset.mt !== cur; });
+    var toe = toeicRoom(); $$("#l-mytgt2 [data-mt]").forEach(function (b) { b.classList.toggle("on", b.dataset.mt === cur); b.disabled = (toe && b.dataset.mt !== "en") || (!G.isHost && !free && b.dataset.mt !== cur); b.title = toe && b.dataset.mt !== "en" ? "TOEIC chỉ có tiếng Anh" : ""; });   /* TOEIC: khoá tiếng khác (agy vòng 2) */
     $("#l-tgtrow-n").textContent = G.isHost ? "" : free ? "" : "(host chọn cho cả phòng)";
     paintRoomLangRow();
   }
@@ -644,7 +645,7 @@
   function paintMyTgt() {
     tellDict();
     var c = $("#l-tgtcard"); if (!c) return;
-    var qt = G.st && G.st.qtype, on = !!G.st && G.st.phase === "lobby" && isDictQ(qt) && G.view !== "screen";
+    var qt = G.st && G.st.qtype, on = !!G.st && G.st.phase === "lobby" && isDictQ(qt) && G.view !== "screen" && !toeicRoom();
     paintTgtRow(on);
     c.hidden = !on; $("#l-langs").hidden = on; $("#l-langs-h").hidden = on; $("#l-grp-me").hidden = on || $("#l-grp-room").hidden;   /* đang Dictation: chọn cả 2 tiếng trong 1 thẻ (khỏi rối) */
     if (!on) return;
@@ -3968,7 +3969,7 @@
   var TV = { hub: "hub_toeic_hub", nb: "nb_toeic_examvocab" };
   function tvSlug(t) { return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 60); }
   function tvMeanHTML(v) {
-    var L = effLang(G.myLang, G.st, "toeic"), a = [];
+    var L = effLang(G.myLang, G.st, "toeic", "en"), a = [];
     if (L !== "en" && v[L]) a.push((FLAG[L] || "") + " " + esc(v[L]));
     if (v.en) a.push((L !== "en" && v[L] ? FLAG.en + " " : "") + esc(v.en));
     return a.join('<br>');
@@ -4029,7 +4030,7 @@
   var tvCache = {};
   async function tvLookup(t) {
     var k = t.toLowerCase(); if (tvCache[k]) return tvCache[k];
-    var L = effLang(G.myLang, G.st, "toeic"), langs = ["vi", "en"].concat(L !== "vi" && L !== "en" ? [L] : []);
+    var L = effLang(G.myLang, G.st, "toeic", "en"), langs = ["vi", "en"].concat(L !== "vi" && L !== "en" ? [L] : []);
     try {
       var ctx = (G.rv || G.log)[rvI] && (G.rv || G.log)[rvI].tq ? (G.rv || G.log)[rvI].tq.full : "";
       var res = await fetch(cfg.SUPABASE_URL.replace(/\/$/, "") + "/functions/v1/gemini-proxy", {
@@ -4480,7 +4481,7 @@
     box.hidden = false; box.innerHTML = '<div class="g-tsin"><p class="g-sub">⏳ Đang tính điểm…</p></div>';
     var pids = [pid || G.me.id];
     var L = (await tAnswers(pids)).filter(function (x) { return tExam(x.test) === "toeic"; });
-    var tags = {}, LL = effLang(G.myLang, G.st, "toeic");   /* phân trang: máy chủ trả tối đa 1000 dòng/lần (QA) */
+    var tags = {}, LL = effLang(G.myLang, G.st, "toeic", "en");   /* phân trang: máy chủ trả tối đa 1000 dòng/lần (QA) */
     for (var fr0 = 0; ; fr0 += 1000) { var ti = await sb.from("test_items").select("test,part,num,tag,i18n").eq("exam", "toeic").range(fr0, fr0 + 999); (ti.data || []).forEach(function (x) { var I = x.i18n || {}; tags[x.test + ":" + x.num] = (I[LL] && I[LL].tag) || x.tag || ""; }); if (!ti.data || ti.data.length < 1000) break; }
     var by = {};   /* đề -> part -> {k,n} */
     L.forEach(function (x) { var t = by[x.test] = by[x.test] || {}; var c = t[x.part] = t[x.part] || { k: 0, n: 0 }; c.n++; if (x.ok) c.k++; });
@@ -5017,7 +5018,7 @@
     box.hidden = !on; if (!on) { G.dcKey = null; return; }
     var ex = (G.dictW || [])[0], pi = ex ? G.pool.find(function (x) { return x.wid === ex.wid; }) : G.pool[0];
     var ml = myMean(), t0 = roomTgt();   /* theo 🔒 ép nghĩa (audit agy #8) */
-    var word = ex ? ex.say : pi ? baseTerm(pi.term) : "warehouse", def = ex ? ex.def : (pi && pi.m && pi.m.en) || "", mean = (pi && pi.m && (pi.m[ml === "en" ? "vi" : ml] || pi.m.vi)) || "";
+    var word = ex ? ex.say : pi ? baseTerm(pi.term) : "warehouse", def = ex ? ex.def : (pi && pi.m && pi.m.en) || "", mean = (pi && pi.m && (pi.m[ml] || pi.m.vi)) || "";
     var sent = (G.dicts || [])[0] ? G.dicts[0].sent : "";
     var key = [st.qtype, t0, hintMax(), word, ml, G.poolKey].join("|"); if (key === G.dcKey) return; G.dcKey = key;
     var ae = document.activeElement, fk = ae && box.contains(ae) ? (ae.dataset.dq ? '[data-dq="' + ae.dataset.dq + '"]' : ae.dataset.hm != null ? '[data-hm="' + ae.dataset.hm + '"]' : null) : null;   /* vẽ lại xong trả tiêu điểm bàn phím (QA) */
@@ -5136,7 +5137,7 @@
     if (!q || q.type !== "toeic" || !q.ans) return "";
     /* TJ: CẢ HAI — tiếng mẹ đẻ TRƯỚC rồi tới tiếng Anh (người xem tiếng Anh thì chỉ tiếng Anh) */
     var bilingual = toeicBilingual(q);
-    var L = effLang(G.myLang, G.st, "toeic"), I = q.i18n || {}, vi = { tag: q.tag, explain: q.expl, stem: q.vi };
+    var L = effLang(G.myLang, G.st, "toeic", "en"), I = q.i18n || {}, vi = { tag: q.tag, explain: q.expl, stem: q.vi };
     var first = I[L] || (L === "vi" ? vi : null), en = I.en || null, out = [];
     if (first && first.explain && L !== "en") out.push({ l: L, x: first });
     if (en && en.explain) out.push({ l: "en", x: en });
