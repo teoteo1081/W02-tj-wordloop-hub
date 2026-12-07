@@ -2475,6 +2475,35 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 .pz-rooms .pz-none{grid-column:1/-1;text-align:center;padding:24px 8px}
 #g-main:has(#s-plaza:not([hidden])){max-width:852px}
 .pz-badge{text-transform:uppercase}
+.pz-backhall{display:inline-block;margin:0 0 6px;font-size:13px}
+/* 🏠 Các Sảnh (TJ 2026-12-07) */
+#g-main:has(#s-hall:not([hidden])){max-width:980px}
+.hl-head{margin:6px 0 16px}.hl-title{margin:0;font-size:28px}
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.hl-none{grid-column:1/-1;text-align:center;padding:30px 8px}
+.hl-card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card,#2b2a27);border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left}
+.hl-card:hover,.hl-card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 2px var(--hc)}
+.hl-cover{position:relative;height:96px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.28),transparent 55%),linear-gradient(135deg,var(--hc),color-mix(in srgb,var(--hc) 55%,#000))}
+.hl-ic{font-size:46px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+.hl-badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(4px)}
+.hl-lock{position:absolute;top:8px;right:10px;font-size:22px}
+.hl-locked .hl-ic{opacity:.75}
+.hl-body{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}
+.hl-name{font-size:17px}.hl-desc{font-size:13px;line-height:1.4}
+.hl-chips{display:flex;flex-wrap:wrap;gap:5px}.hl-chip{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.07)}
+.hl-live{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub,#a8a29a)}
+.hl-live i{width:8px;height:8px;border-radius:50%;background:#6e6a63;flex:none}
+.hl-live.on{color:#3fb950}.hl-live.on i{background:#3fb950;box-shadow:0 0 0 0 rgba(63,185,80,.6);animation:hl-pulse 1.8s infinite}
+@keyframes hl-pulse{70%{box-shadow:0 0 0 7px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+@media (prefers-reduced-motion:reduce){.hl-live.on i{animation:none}.hl-card{transition:none}}
+.hl-pv{border-top:6px solid var(--hc)}.hl-pvhead{display:flex;gap:12px;align-items:center;margin-bottom:6px}.hl-pvhead .hl-ic{font-size:38px}.hl-pvhead b{font-size:18px}
+.hl-pv h4{margin:12px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.hl-pvroom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.hl-pvcode{margin-top:12px}.hl-pvcode .g-input{flex:1;min-width:0;text-transform:uppercase}
+.hl-ask{margin:6px 0 10px}.hl-ask summary{cursor:pointer;font-weight:600;margin-bottom:6px}.hl-ask textarea{width:100%;box-sizing:border-box;margin-bottom:6px}
+.rm-hl{display:grid;grid-template-columns:1fr 90px;gap:8px 12px;margin-bottom:10px}.rm-hl label{display:flex;flex-direction:column;gap:3px;font-size:13px}.rm-hlw{grid-column:1/-1}
+@media (max-width:560px){.hl-grid{grid-template-columns:1fr 1fr;gap:10px}.hl-cover{height:80px;padding-top:16px;box-sizing:border-box}.hl-ic{font-size:34px}.hl-body{padding:10px}.hl-name{font-size:15px}.hl-title{font-size:23px}}
+@media (max-width:360px){.hl-grid{grid-template-columns:1fr}}
 .pz-acts+.pz-msg{text-align:center;margin:-8px 0 12px;min-height:1em}
 .pz-in .g-input.pz-wait{border-color:#e5534b}
 @media (max-width:560px){.pz-acts .g-btn[data-pz="create"]{flex:1 1 100%;order:-1}.pz-acts .g-btn[data-pz="quick"],.pz-acts .g-btn[data-pz="duel"]{flex:1 1 calc(50% - 4px);white-space:nowrap}}

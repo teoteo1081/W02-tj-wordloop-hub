@@ -6149,7 +6149,7 @@
     /* 🏠 Sảnh (TJ 2026-12-07): link chung, người chơi tự tạo phòng / thách đấu theo đúng quy định của sảnh */
     h += '<div class="g-card rm-new"><b>🏠 Tạo sảnh</b><div class="g-row"><input id="rm-pcode" class="g-input" maxlength="8" placeholder="MÃ SẢNH"><select id="rm-pfrom" class="g-input"><option value="">Chép quy định từ… (không chép)</option>' +
       RM.owned.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.code) + "</option>"; }).join("") +
-      '</select><button type="button" class="g-btn" id="rm-pcreate">Tạo sảnh</button></div><div class="g-sub">Người chơi mở link sảnh → thấy các phòng đang chơi, bấm ＋ Tạo phòng / ⚔ Thách đấu. Tạm thời chỉ game Từ vựng.</div></div>';
+      '</select><button type="button" class="g-btn" id="rm-pcreate">Tạo sảnh</button><button type="button" class="g-btn g-btn-soft" data-rmcopy="' + esc(rmBase() + "game.html?hall=1") + '" title="Link màn Các Sảnh — gửi cho mọi người">🔗 Link Các Sảnh</button></div><div class="g-sub">Người chơi mở link sảnh → thấy các phòng đang chơi, bấm ＋ Tạo phòng / ⚔ Thách đấu. Tạm thời chỉ game Từ vựng.</div></div>';
     if (!RM.rooms.length) h += '<p class="g-sub">Chưa cấp phòng riêng nào.</p>';
     RM.rooms.forEach(function (r, i) {
       var ru = r.rules && typeof r.rules === "object" ? r.rules : null, isPz = !!(ru && ru.plaza), p = isPz ? { avatar_emoji: "🏠", display_name: "Sảnh", lang: "vi" } : pById[r.host_id] || {};
@@ -6163,7 +6163,7 @@
         '<span class="rm-sum g-sub">' + esc(sum) + "</span>" +
         '<span class="rm-acts">' + (isPz ? '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Gửi cho mọi người — vào Sảnh">🔗 Link sảnh</button>' : '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmBase() + "?u=" + r.host_id) + '" title="Link đăng nhập riêng của chủ phòng — chỉ gửi đúng người đó">🔑 Link chủ phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Gửi cho người chơi — vào thẳng phòng này">🔗 Link phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmGuide(p.lang)) + '" title="Hướng dẫn theo ngôn ngữ chủ phòng chọn">📘 Hướng dẫn</button>') +
         '<button type="button" class="g-btn g-btn-soft g-btn-xs rm-tog" data-rmtog aria-expanded="false">⚙ Quy định ▾</button></span></div>' +
-        '<div class="rm-detail" hidden>' +
+        '<div class="rm-detail" hidden>' + (isPz ? hallCfg(ru) : "") +
         '<h3>🔒 Chế độ</h3><label class="rm-ck rm-all"><input type="checkbox" data-ronly' + (!ru || ru.onlyGame !== false ? " checked" : "") + '> Chỉ Game — chủ phòng mở link là vào thẳng Game; ẩn Trang chủ, Journey, Ôn riêng, Fix lỗi sai, Khoá học, Learning và mọi nút sửa / xoá / thêm</label>' +
         '<h3>🎮 Game được chơi <span class="rm-sa rm-gsa"><button type="button" class="g-bplnk" data-rgsel="1">chọn hết</button><button type="button" class="g-bplnk" data-rgsel="0">bỏ hết</button></span></h3><div class="rm-grid">' + rmGames().map(function (x) { return '<label class="rm-ck"><input type="checkbox" data-rg="' + esc(x.k) + '"' + (!gs || gs.indexOf(x.k) >= 0 ? " checked" : "") + "> " + esc(x.t) + "</label>"; }).join("") + "</div>" +
         '<h3>📚 Từ vựng được thấy</h3><label class="rm-ck rm-all"><input type="checkbox" data-rall' + (allNb ? " checked" : "") + "> Tất cả Hub & Notebook (kể cả thêm sau này)</label>" +
@@ -6172,6 +6172,16 @@
     });
     box.innerHTML = h;
     var pf = $("#rm-prof"); if (pf) { var fill = function () { var p = pById[pf.value]; $("#rm-code").value = rmCode(p && p.display_name); }; pf.addEventListener("change", fill); fill(); }
+  }
+  function hallCfg(ru) {   /* 🏠 thẻ sảnh ở màn Các Sảnh (TJ 2026-12-07) */
+    ru = ru || {}; var acc = ru.access || "open";
+    return '<h3>🏠 Thẻ sảnh (màn Các Sảnh)</h3><div class="rm-hl">' +
+      '<label>Tên hiển thị<input class="g-input" data-hlname maxlength="40" value="' + esc(ru.name || "") + '" placeholder="vd Từ vựng TOEIC cơ bản"></label>' +
+      '<label>Biểu tượng<input class="g-input" data-hlicon maxlength="4" value="' + esc(ru.icon || "🎮") + '"></label>' +
+      '<label class="rm-hlw">Mô tả ngắn<input class="g-input" data-hldesc maxlength="120" value="' + esc(ru.desc || "") + '" placeholder="vd 600 từ hay gặp trong đề TOEIC"></label>' +
+      '<label>Ai được vào<select class="g-input" data-hlacc>' + [["open", "🟢 Mở — ai cũng vào"], ["code", "🔑 Cần mã — có mã mới vào"], ["member", "💎 Thành viên — nhắn TJ xin mã"]].map(function (o) { return '<option value="' + o[0] + '"' + (acc === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
+      '<label>Mã mở khoá<input class="g-input" data-hlcode maxlength="20" autocomplete="off" placeholder="' + (ru.codeHash ? "đã có mã — để trống = giữ mã cũ" : "vd LOP7A") + '"></label>' +
+      '<div class="g-sub rm-hlw">Mã lưu dạng mã hoá, không ai đọc lại được (kể cả TJ) — quên thì đặt mã mới. Đổi mã = mọi người phải nhập mã mới. Người khoá vẫn THẤY sảnh, xem được ván đang chơi, chỉ không vào chơi được.</div></div>';
   }
   $("#l-rooms").addEventListener("click", function () { renderRooms(); });
   $("#rm-back").addEventListener("click", function () { G.inHist = false; if (G.st && G.st.phase === "lobby") renderLobby(); else if (G.st) onState(G.st); else show("s-home"); });
@@ -6240,7 +6250,14 @@
     var onlyG = !!(card.querySelector("[data-ronly]") || {}).checked;
     var isPlaza = !!(room.rules && room.rules.plaza);
     var rules = gAll && allNb && onlyG && !isPlaza ? null : { onlyGame: onlyG, games: gAll ? null : games, hubs: hubs, nbs: nbs, secs: secs, pages: pages, nbsAny: allNb ? null : nbsAny, secsAny: allNb ? null : secsAny };
-    if (isPlaza) rules.plaza = true;   /* giữ cờ Sảnh khi lưu quy định */
+    if (isPlaza) {   /* giữ cờ Sảnh + thẻ sảnh khi lưu quy định */
+      rules.plaza = true; var o0 = room.rules || {};
+      ["color", "hidden", "codeHash"].forEach(function (k) { if (o0[k] != null) rules[k] = o0[k]; });
+      var hf = function (k) { var el = card.querySelector("[data-hl" + k + "]"); return el ? el.value.trim() : ""; };
+      rules.name = hf("name"); rules.icon = hf("icon") || "🎮"; rules.desc = hf("desc"); rules.access = hf("acc") || "open";
+      var nc = hf("code"); if (nc && window.Plaza && Plaza.hash) rules.codeHash = await Plaza.hash(room.code, nc);
+      if (rules.access !== "open" && !rules.codeHash) { msg.textContent = "Sảnh khoá cần đặt mã mở khoá."; return; }
+    }
     sv.disabled = true; msg.textContent = "Đang lưu…";
     var u = await sb.from("game_rooms").update({ rules: rules }).eq("id", room.id);
     sv.disabled = false; msg.textContent = u.error ? "Không lưu được: " + u.error.message : "✓ Đã lưu — chủ phòng tải lại trang là thấy.";
@@ -6534,16 +6551,17 @@
       if (gp.data && gp.data[0]) { G.me = { id: gp.data[0].id, name: gp.data[0].name, name_no: gp.data[0].name_no, avatar: gp.data[0].avatar }; writeLS(LS_ME, G.me); }
     }
   }
-  window.GameAPI = { sb: sb, G: G, show: show, esc: esc, uiLang: uiLang, joinRoom: joinRoom, renderNameScreen: renderNameScreen, roomOwnerPid: roomOwnerPid, ver: GAME_VER };
+  window.GameAPI = { sb: sb, G: G, show: show, esc: esc, uiLang: uiLang, joinRoom: joinRoom, isAdmin: function () { return isTJ(); }, renderNameScreen: renderNameScreen, roomOwnerPid: roomOwnerPid, ver: GAME_VER };
   async function route() {
     var room = param("room"), match = param("match");
     if (match) return showMatch(match);                        /* xem lại 1 ván đã lưu (từ lịch sử) */
     if (G.view === "screen" && room) return joinRoom(room);   /* màn hình chung không cần tên */
-    if (!G.embed && (isTJ() || isOwner()) && !G.view && !room && param("standalone") !== "1") {   /* TJ 2026-10-05: "Notebook của mình đâu, 2 thanh ghim, dàn menu đâu" -> game.html mở riêng không có khung Learning; chuyển vào thẻ 🎮 Game của WordLoop (thêm ?standalone=1 để ở lại trang riêng) */
+    if (!G.embed && (isTJ() || isOwner()) && !G.view && !room && !param("hall") && param("standalone") !== "1") {   /* TJ 2026-10-05: "Notebook của mình đâu, 2 thanh ghim, dàn menu đâu" -> game.html mở riêng không có khung Learning; chuyển vào thẻ 🎮 Game của WordLoop (thêm ?standalone=1 để ở lại trang riêng) */
       var gq = new URLSearchParams(); gq.set("game", "1"); ["scope", "title", "board"].forEach(function (k) { if (param(k)) gq.set(k, param(k)); });
       location.replace("index.html?" + gq.toString()); return;
     }
     if (!G.me) return renderNameScreen();
+    if (param("hall") && window.Plaza && Plaza.hall) return Plaza.hall();   /* 🏠 Các Sảnh (TJ 2026-12-07) — js/plaza.js */
     if (room) return joinRoom(room);
     if (isTJ()) return openHostRoom();   /* host: vào thẳng PHÒNG CỐ ĐỊNH (kể cả mở từ chuột phải ?scope=) */
     if (isOwner()) {   /* chủ phòng riêng: vào thẳng phòng của mình (giữ ?scope= như openHostRoom) */

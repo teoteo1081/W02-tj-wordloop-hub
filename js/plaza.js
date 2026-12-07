@@ -18,12 +18,20 @@
       wait: "ĐANG CHỜ", play: "ĐANG CHƠI", join: "Vào →", watch: "👀 Xem", accept: "⚔ Nhận →", roomOf: "Phòng của ", duelOf: " thách đấu", duelWait: "chờ đối thủ", duelOn: "đang đấu",
       vocab: "🎮 Từ vựng", nopick: "chưa chọn bài", chat: "Nhắn cả sảnh…", send: "Gửi", bug: "🐞 Báo lỗi", rules: "Học: ", creating: "Đang tạo phòng…", err: "Không tạo được phòng: ",
       bugH: "🐞 Báo lỗi cho TJ", bugP: "Mô tả ngắn: lỗi gì, lúc nào (vd: bật mic mà người khác không nghe)…", bugSend: "Gửi", bugCancel: "Huỷ", bugOk: "✓ Đã gửi, cảm ơn bạn!", bugCopy: "Chưa gửi lên được — đã copy nội dung, bạn dán gửi TJ qua Zalo nhé.",
-      players: "người", full: "đủ người", wait2: "Chờ 2 giây rồi gửi tiếp…" },
+      players: "người", full: "đủ người", wait2: "Chờ 2 giây rồi gửi tiếp…",
+      hall: "🏠 Các Sảnh", hallSub: "Chọn một sảnh để chơi cùng mọi người", back: "← Các Sảnh", aOpen: "🟢 Mở", aCode: "🔑 Cần mã", aMember: "💎 Thành viên", aAdmin: "👑 bạn là admin",
+      live: "đang online", rooms: "phòng", playing: "đang chơi", noPz: "Chưa có sảnh nào.", enter: "Vào sảnh →", unlocked: "🔓 Đã mở khoá",
+      pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào — lát quay lại nhé.", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
+      askH: "💎 Xin vào sảnh này", askP: "Lời nhắn cho TJ (tên, bạn muốn học gì…)", askSend: "Gửi TJ", askOk: "✓ Đã gửi — TJ sẽ gửi mã cho bạn.", close: "Đóng", vocabOf: "Từ vựng: " },
     en: { title: "🏠 Plaza", online: "online", none: "No rooms yet — tap ＋ New room to open the first one.", create: "＋ New room", quick: "⚡ Quick join", duel: "⚔ Challenge",
       wait: "WAITING", play: "PLAYING", join: "Join →", watch: "👀 Watch", accept: "⚔ Accept →", roomOf: "Room of ", duelOf: " challenges", duelWait: "waiting for an opponent", duelOn: "in a duel",
       vocab: "🎮 Vocabulary", nopick: "no lesson picked yet", chat: "Message the plaza…", send: "Send", bug: "🐞 Report a problem", rules: "Learning: ", creating: "Creating room…", err: "Could not create the room: ",
       bugH: "🐞 Report a problem to TJ", bugP: "Short description: what went wrong, when (e.g. mic on but others can't hear me)…", bugSend: "Send", bugCancel: "Cancel", bugOk: "✓ Sent, thank you!", bugCopy: "Could not send — the report was copied, please paste it to TJ.",
-      players: "players", full: "full", wait2: "Wait 2 seconds before sending again…" }
+      players: "players", full: "full", wait2: "Wait 2 seconds before sending again…",
+      hall: "🏠 Plazas", hallSub: "Pick a plaza to play with everyone", back: "← Plazas", aOpen: "🟢 Open", aCode: "🔑 Code needed", aMember: "💎 Members", aAdmin: "👑 you are admin",
+      live: "online", rooms: "rooms", playing: "playing", noPz: "No plazas yet.", enter: "Enter plaza →", unlocked: "🔓 Unlocked",
+      pvLive: "Happening now", pvNone: "No games right now — check back soon.", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
+      askH: "💎 Ask to join", askP: "Message to TJ (your name, what you want to learn…)", askSend: "Send to TJ", askOk: "✓ Sent — TJ will send you a code.", close: "Close", vocabOf: "Vocabulary: " }
   };
   function t(k) { var a = A(), l = a ? a.uiLang() : "vi"; return (L[l] || L.en)[k] || L.en[k] || k; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -36,6 +44,7 @@
   async function open(row) {
     var a = A(); if (!a) return;
     if (!a.G.me) return a.renderNameScreen();
+    if (!canEnter(row)) return hall(row.code);   /* sảnh khoá: về Các Sảnh + mở thẻ xem trước */
     P.row = row;
     try { if (a.G.ch) { a.G.ch.untrack(); a.sb.removeChannel(a.G.ch); } } catch (e) {}
     a.G.ch = null; a.G.room = null; a.G.st = null; a.G.isHost = false;
@@ -46,6 +55,7 @@
   function build() {
     var s = $("#s-plaza"); if (!s || s.dataset.built) return; s.dataset.built = "1";
     s.innerHTML =
+      '<button type="button" class="g-bplnk pz-backhall" data-pz="hall"></button>' +
       '<div class="pz-head"><div><h1 class="pz-title"></h1><div class="g-sub pz-rules"></div></div><div class="pz-online g-sub"></div></div>' +
       '<div class="pz-rooms" id="pz-rooms"></div>' +
       '<div class="pz-acts"><button type="button" class="g-btn g-btn-soft" data-pz="quick"></button><button type="button" class="g-btn" data-pz="create"></button><button type="button" class="g-btn g-btn-soft" data-pz="duel"></button></div>' +
@@ -57,11 +67,11 @@
   }
   function paintStatic() {
     var ru = rulesOf(P.row);
-    $(".pz-title").textContent = t("title") + " " + P.row.code;
+    $(".pz-title").textContent = (ru.icon || "🏠") + " " + (ru.name || t("title").replace(/^\S+\s/, "") + " " + P.row.code);
     var sc = (P.row.scope || []).map(function (x) { return x.title; }).filter(Boolean).join(", ");
     $(".pz-rules").textContent = t("rules") + t("vocab").replace(/^\S+\s/, "") + (sc ? " · " + sc : "");
     $('[data-pz="quick"]').textContent = t("quick"); $('[data-pz="create"]').textContent = t("create"); $('[data-pz="duel"]').textContent = t("duel");
-    $('[data-pz="send"]').textContent = t("send"); $("#pz-text").placeholder = t("chat"); $("#pz-text").setAttribute("aria-label", t("chat")); $('[data-pz="bug"]').textContent = t("bug");
+    $('[data-pz="send"]').textContent = t("send"); $("#pz-text").placeholder = t("chat"); $("#pz-text").setAttribute("aria-label", t("chat")); $('[data-pz="bug"]').textContent = t("bug"); $('[data-pz="hall"]').textContent = t("back");
     void ru;
   }
   function listRooms() {
@@ -135,6 +145,7 @@
     var b = e.target.closest("[data-pz]"); if (!b) return;
     var k = b.dataset.pz;
     if (k === "send") return sendChat();
+    if (k === "hall") return goHall();
     if (k === "bug") return report();
     if (k === "create") return createRoom("room");
     if (k === "duel") {   /* có người đang chờ đấu -> nhận luôn, không thì mở thẻ chờ */
@@ -168,6 +179,138 @@
     if (key !== P.rKey) { P.rKey = key; P.rch.track(info); }
   }
 
+  /* ---------- 🏠 CÁC SẢNH (TJ 2026-12-07): ai cũng thấy mọi sảnh; sảnh khoá vẫn hiện + xem trước + xem ván đang chơi ----------
+     rules của sảnh: name, icon, desc, access "open" | "code" | "member", codeHash = sha256("<mã sảnh>:<MÃ MỞ>") (không lưu mã trần vì bảng đọc công khai).
+     Máy đã mở khoá nhớ ở localStorage tjwl_hall_keys_v1 = { <mã sảnh>: codeHash } — TJ đổi mã thì máy cũ phải nhập lại.
+     Số người / phòng lấy theo PRESENCE kênh "plaza:<mã>" (chỉ nghe, không track -> không tính mình là người online). */
+  var HL = { rows: [], chs: {}, t: 0 };
+  document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var m = document.getElementById("hl-pv") || document.getElementById("pz-bug"); if (m) m.remove(); });   /* Esc đóng hộp kể cả khi nút vừa bấm mất focus */
+  var LS_KEYS = "tjwl_hall_keys_v1";
+  function keys() { try { return JSON.parse(localStorage.getItem(LS_KEYS) || "{}") || {}; } catch (e) { return {}; } }
+  function setKey(code, h) { var k = keys(); k[code] = h; try { localStorage.setItem(LS_KEYS, JSON.stringify(k)); } catch (e) {} }
+  function access(row) { var x = rulesOf(row).access; return x === "code" || x === "member" ? x : "open"; }
+  function isAdm() { var a = A(); return !!(a && a.isAdmin && a.isAdmin()); }
+  function canEnter(row) { var ru = rulesOf(row); return access(row) === "open" || isAdm() || (!!ru.codeHash && keys()[row.code] === ru.codeHash); }
+  async function hash(code, s) {
+    var d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(code).toUpperCase() + ":" + String(s).trim().toUpperCase()));
+    return Array.prototype.map.call(new Uint8Array(d), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+  function emb() { return /[?&]embed=1/.test(location.search) ? "&embed=1" : ""; }
+  function goHall() { location.href = location.pathname + "?hall=1" + emb(); }
+  var COLS = ["#e07a5f", "#3d9970", "#5b7fde", "#b565d9", "#d9a441", "#2fa3b5", "#d65a7e"];
+  function colorOf(row) { var c = rulesOf(row).color; if (c) return c; var h = 0; String(row.code).split("").forEach(function (ch) { h = (h * 31 + ch.charCodeAt(0)) >>> 0; }); return COLS[h % COLS.length]; }
+  function statsOf(ch) {
+    var o = { online: 0, rooms: [], playing: 0 }; if (!ch) return o;
+    var ps = ch.presenceState();
+    Object.keys(ps).forEach(function (k) {
+      var p = ps[k][ps[k].length - 1]; if (!p) return;
+      if (k.indexOf("u:") === 0) o.online++;
+      else if (k.indexOf("r:") === 0 && p.code) { o.rooms.push(p); o.online += p.n || 0; if (p.phase === "play") o.playing++; }
+    });
+    return o;
+  }
+  function badgeOf(row) { var x = access(row); return x === "code" ? t("aCode") : x === "member" ? t("aMember") : t("aOpen"); }
+  async function hall(openCode) {
+    var a = A(); if (!a) return;
+    try { if (a.G.ch) { a.G.ch.untrack(); a.sb.removeChannel(a.G.ch); } } catch (e) {}
+    a.G.ch = null; a.G.room = null; a.G.st = null; a.G.isHost = false;
+    try { history.replaceState(null, "", location.pathname + "?hall=1" + emb()); } catch (e) {}
+    var s = $("#s-hall");
+    if (!s.dataset.built) {
+      s.dataset.built = "1";
+      s.innerHTML = '<div class="hl-head"><h1 class="hl-title"></h1><div class="g-sub hl-sub"></div></div><div class="hl-grid" id="hl-grid"></div>';
+      s.addEventListener("click", function (e) { var c = e.target.closest("[data-hl]"); if (c) cardClick(c.dataset.hl); });
+    }
+    $(".hl-title").textContent = t("hall"); $(".hl-sub").textContent = t("hallSub");
+    a.show("s-hall");
+    $("#hl-grid").innerHTML = '<p class="g-sub">…</p>';
+    var r = await a.sb.from("game_rooms").select("id,code,title,scope,rules,created_at").eq("rules->>plaza", "true").order("created_at");
+    HL.rows = (r.data || []).filter(function (x) { return !rulesOf(x).hidden; });
+    paintHall();
+    HL.rows.slice(0, 16).forEach(function (row) {
+      if (HL.chs[row.code]) return;
+      var ch = a.sb.channel("plaza:" + row.code, { config: { presence: { key: "v:" + Math.random().toString(36).slice(2, 8) } } });
+      ch.on("presence", { event: "sync" }, function () { clearTimeout(HL.t); HL.t = setTimeout(function () { paintHall(); paintPreview(); }, 150); });
+      ch.subscribe(); HL.chs[row.code] = ch;
+    });
+    if (openCode) { var hit = HL.rows.find(function (x) { return x.code === openCode; }); if (hit) preview(hit); }
+  }
+  function paintHall() {
+    var g = $("#hl-grid"); if (!g) return;
+    if (!HL.rows.length) { g.innerHTML = '<p class="g-sub hl-none">' + esc(t("noPz")) + "</p>"; return; }
+    g.innerHTML = HL.rows.map(function (row) {
+      var ru = rulesOf(row), st = statsOf(HL.chs[row.code]), acc = access(row), ok = canEnter(row), col = colorOf(row);
+      var sc = (row.scope || []).map(function (x) { return x.title; }).filter(Boolean).slice(0, 3);
+      var lock = acc !== "open" && !ok;
+      return '<button type="button" class="hl-card hl-' + acc + (lock ? " hl-locked" : "") + '" data-hl="' + esc(row.code) + '" style="--hc:' + esc(col) + '">' +
+        '<span class="hl-cover"><span class="hl-ic">' + esc(ru.icon || "🎮") + "</span>" +
+        '<span class="hl-badge">' + esc(acc !== "open" && ok ? (isAdm() && !keys()[row.code] ? t("aAdmin") : t("unlocked")) : badgeOf(row)) + "</span>" +
+        (lock ? '<span class="hl-lock">' + (acc === "member" ? "💎" : "🔒") + "</span>" : "") + "</span>" +
+        '<span class="hl-body"><b class="hl-name">' + esc(ru.name || row.code) + "</b>" +
+        (ru.desc ? '<span class="g-sub hl-desc">' + esc(ru.desc) + "</span>" : "") +
+        '<span class="hl-chips"><span class="hl-chip">' + esc(t("vocab")) + "</span>" + sc.map(function (x) { return '<span class="hl-chip">' + esc(x) + "</span>"; }).join("") + "</span>" +
+        '<span class="hl-live' + (st.online ? " on" : "") + '"><i></i>' + st.online + " " + esc(t("live")) + " · " + st.rooms.length + " " + esc(t("rooms")) + (st.playing ? " · " + st.playing + " " + esc(t("playing")) : "") + "</span>" +
+        "</span></button>";
+    }).join("");
+  }
+  function cardClick(code) {
+    var row = HL.rows.find(function (x) { return x.code === code; }); if (!row) return;
+    if (canEnter(row)) return go(code);
+    preview(row);
+  }
+  var PV = { row: null };
+  function preview(row) {
+    PV.row = row;
+    var old = document.getElementById("hl-pv"); if (old) old.remove();
+    var ru = rulesOf(row), acc = access(row);
+    var d = document.createElement("div"); d.id = "hl-pv"; d.className = "pz-modal"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", ru.name || row.code);
+    d.innerHTML = '<div class="g-card pz-mbox hl-pv" style="--hc:' + esc(colorOf(row)) + '">' +
+      '<div class="hl-pvhead"><span class="hl-ic">' + esc(ru.icon || "🎮") + '</span><div><b>' + esc(ru.name || row.code) + '</b><div class="g-sub">' + esc(badgeOf(row)) + (ru.desc ? " · " + esc(ru.desc) : "") + "</div></div></div>" +
+      '<h4>' + esc(t("pvLive")) + '</h4><div class="hl-pvrooms" id="hl-pvrooms"></div>' +
+      '<div class="g-row hl-pvcode"><input class="g-input" id="hl-code" maxlength="20" autocomplete="off" placeholder="' + esc(t("codeP")) + '" aria-label="' + esc(t("codeP")) + '"><button type="button" class="g-btn" data-pv="unlock">' + esc(t("unlock")) + "</button></div>" +
+      '<p class="g-sub" id="hl-msg" role="status" aria-live="polite"></p>' +
+      (acc === "member" ? '<details class="hl-ask"><summary>' + esc(t("askH")) + '</summary><textarea class="g-input" rows="3" maxlength="500" placeholder="' + esc(t("askP")) + '" aria-label="' + esc(t("askP")) + '"></textarea><button type="button" class="g-btn g-btn-soft" data-pv="ask">' + esc(t("askSend")) + "</button></details>" : "") +
+      '<div class="g-row"><button type="button" class="g-btn g-btn-soft" data-pv="x">' + esc(t("close")) + "</button></div></div>";
+    document.body.appendChild(d);
+    paintPreview();
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape") d.remove(); if (e.key === "Enter" && e.target.id === "hl-code") { e.preventDefault(); unlock(d); } });
+    d.addEventListener("click", function (e) {
+      if (e.target === d) return d.remove();
+      var w = e.target.closest("[data-pvwatch]"); if (w) { window.open(location.pathname + "?room=" + encodeURIComponent(w.dataset.pvwatch) + "&view=screen", "_blank"); return; }
+      var b = e.target.closest("[data-pv]"); if (!b) return;
+      if (b.dataset.pv === "x") return d.remove();
+      if (b.dataset.pv === "unlock") return unlock(d);
+      if (b.dataset.pv === "ask") return ask(d, b);
+    });
+    setTimeout(function () { var i = $("#hl-code"); if (i) i.focus(); }, 50);
+  }
+  function paintPreview() {
+    var box = $("#hl-pvrooms"); if (!box || !PV.row) return;
+    var rs = statsOf(HL.chs[PV.row.code]).rooms;
+    if (!rs.length) { box.innerHTML = '<p class="g-sub">' + esc(t("pvNone")) + "</p>"; return; }
+    box.innerHTML = rs.slice(0, 6).map(function (r) {
+      return '<div class="hl-pvroom"><span>' + (r.kind === "duel" ? "⚔ " : "🎮 ") + esc(r.owner) + ' · <span class="g-sub">' + esc(r.title || t("nopick")) + " · " + (r.n || 0) + " " + esc(t("players")) + "</span></span>" +
+        (r.phase === "play" ? '<button type="button" class="g-btn g-btn-soft g-btn-sm" data-pvwatch="' + esc(r.code) + '">' + esc(t("pvWatch")) + "</button>" : '<span class="pz-badge">' + esc(t("wait")) + "</span>") + "</div>";
+    }).join("");
+  }
+  async function unlock(d) {
+    var i = $("#hl-code"), m = $("#hl-msg"), row = PV.row, ru = rulesOf(row); if (!i || !row) return;
+    var v = i.value.trim(); if (!v) { i.focus(); return; }
+    var h = await hash(row.code, v);
+    if (!ru.codeHash || h !== ru.codeHash) { m.textContent = t("badCode"); i.select(); return; }
+    setKey(row.code, h); m.textContent = t("unlocked"); setTimeout(function () { d.remove(); go(row.code); }, 400);
+  }
+  async function ask(d, b) {
+    var a = A(), ta = d.querySelector(".hl-ask textarea"), m = $("#hl-msg"), note = (ta.value || "").trim();
+    if (!note) { ta.focus(); return; }
+    b.disabled = true;
+    var row = { room_code: PV.row.code, player_id: a.G.me ? a.G.me.id : null, player_name: a.G.me ? a.G.me.name : null, ua: navigator.userAgent.slice(0, 300), note: "[Xin vào sảnh " + PV.row.code + "] " + note.slice(0, 500), info: { kind: "unlock", plaza: PV.row.code, ui: a.uiLang(), at: new Date().toISOString() } };
+    var r = await a.sb.from("game_issues").insert(row);
+    if (!r.error) { m.textContent = t("askOk"); ta.value = ""; b.disabled = false; return; }
+    try { await navigator.clipboard.writeText(row.note); } catch (x) {}
+    m.textContent = t("bugCopy"); b.disabled = false;
+  }
+
   /* ---------- 🐞 Báo lỗi ---------- */
   function report() {
     var a = A(); if (!a) return;
@@ -198,5 +341,5 @@
     setTimeout(function () { var ta = d.querySelector("textarea"); if (ta) ta.focus(); }, 50);
   }
 
-  window.Plaza = { open: open, roomTick: roomTick, report: report, repaint: function () { if (P.row) { paint(); paintChat(); } } };
+  window.Plaza = { open: open, hall: hall, hash: hash, roomTick: roomTick, report: report, repaint: function () { if (P.row) { paint(); paintChat(); } } };
 })();
