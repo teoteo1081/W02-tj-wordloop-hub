@@ -420,6 +420,11 @@
   function poolTgt() { return each() ? "en" : tgt(); }
   function ansOf(q) { return q && q.tt && each() ? q.tt[tgt()] || q.ans : q && q.ans; }   /* đáp án theo tiếng máy này đang học */
   function sayOf(q) { if (q && q.lmode === "dictv" && !(q.revealed || q.done || q._shown)) return myText(q); return q && q.tt && each() ? baseTerm(q.tt[tgt()] || q.ans) : q && q.say; }
+  /* 🌐 ĐẤU KHÁC TIẾNG trong Sảnh (TJ 2026-12-07): cùng 1 từ, mỗi người chọn đáp án bằng TIẾNG MÌNH HỌC.
+     Nút đáp án giữ data-opt = từ gốc (khoá chấm điểm, không đổi cách chấm); chỉ CHỮ HIỂN THỊ đổi theo tiếng người xem (q.ot[từ][tiếng]). */
+  function mixOn() { var r = roomRules(); return !!(r && r.parent); }
+  function myTg0() { return /^(en|zh|es|vi)$/.test(G.myTgt) ? G.myTgt : "en"; }
+  function mixTgts() { var s = {}; players().forEach(function (p) { s[/^(en|zh|es|vi)$/.test(p.tg) ? p.tg : "en"] = 1; }); s[myTg0()] = 1; return Object.keys(s); }
   function roomTgts() { var set = {}; players().forEach(function (p) { set[p.tg || roomTgt()] = 1; }); if (iPlay()) set[tgt()] = 1; return Object.keys(set); }
   /* 🀄 PINYIN — học tiếng Trung LUÔN hiện pinyin dưới chữ Hán (TJ 2026-10-03: "luôn luôn như vậy vì người học").
      Thư viện pinyin-pro (CDN, chỉ tải khi học tiếng Trung); có dấu thanh, xử lý chữ đa âm (重要 zhòng, 行业 háng). */
@@ -582,6 +587,7 @@
       var T0 = tgt(), L = myMean(), tx = q.texts || {}; if (L === T0) L = "en";
       return L === "en" ? (T0 === "en" ? tx.en || "" : q.tt.en) : tx[L] || (T0 === "en" ? tx.en : q.tt.en) || "";   /* học tiếng Anh: thiếu nghĩa thì dùng định nghĩa, KHÔNG dùng chính từ cần gõ (audit) */
     }
+    if (q && q.ot && myTg0() !== "en" && G.view !== "screen") { var l0 = effLang(G.myLang, G.st, q.type), t0 = q.texts || {}; if (l0 === myTg0()) return t0.en || t0.vi || ""; }   /* đấu khác tiếng: nghĩa trùng tiếng đang học (lộ đáp án) -> dùng định nghĩa tiếng Anh */
     var t = q.texts || {}; return t[effLang(G.view === "screen" ? "room" : G.myLang, G.st, q.type)] || t.en || t.vi || ""; }
   function myFlag(q) { var t = q.texts || {}, l = effLang(G.myLang, G.st, q.type); return FLAG[t[l] ? l : t.en ? "en" : "vi"]; }
 
@@ -1976,6 +1982,27 @@
     var w = draw(t + lang + (langs || []).join("") + (tls ? tls.join("") : ""), p);
     var q = { type: t === "recall" ? "recall" : t === "en2m" ? "en2m" : "meaning", wid: w.wid, ans: w.term, lv: w.lv, texts: w.m };
     if (q.type === "meaning") { q.opts = distractors(w, p, "meaning"); q.traps = lastTraps; }
+    if (q.type === "meaning" && mixOn() && !each()) {
+      var mls = (G.isHost && G.st && G.st.mode === "kahoot" ? mixTgts() : [myTg0()]).filter(function (l) { return l !== "en"; });
+      if (mls.length && !mls.every(function (l) { return tgtWord(w, l); })) {   /* từ đã bốc thiếu bản dịch -> bốc lại từ có đủ */
+        var pm = p.filter(function (x) { return mls.every(function (l) { return tgtWord(x, l); }); });
+        if (pm.length >= 4) { w = draw("mix" + mls.join(""), pm); q = { type: "meaning", wid: w.wid, ans: w.term, lv: w.lv, texts: w.m }; q.opts = distractors(w, pm, "meaning"); q.traps = lastTraps; p = pm; }
+      }
+      if (mls.length) {
+        var byT = function (o) { return p.find(function (y) { return norm(y.term) === norm(o); }) || G.pool.find(function (y) { return norm(y.term) === norm(o); }); };
+        var okT = function (o) { var x = byT(o); return !!x && mls.every(function (l) { return tgtWord(x, l); }); };
+        var seen = {}; mls.forEach(function (l) { seen[l] = {}; });
+        var keep = function (o) { var x = byT(o); return mls.every(function (l) { var k = norm(tgtWord(x, l)); if (!k || seen[l][k]) return false; return true; }); };
+        var mark = function (o) { var x = byT(o); mls.forEach(function (l) { seen[l][norm(tgtWord(x, l))] = 1; }); };
+        var out = [q.ans]; mark(q.ans);
+        q.opts.forEach(function (o) { if (out.length < 4 && norm(o) !== norm(q.ans) && okT(o) && keep(o)) { out.push(o); mark(o); } });
+        shuffle(p.slice()).forEach(function (x) { if (out.length < 4 && x.wid !== w.wid && okT(x.term) && keep(x.term) && !out.some(function (o) { return norm(o) === norm(x.term); })) { out.push(x.term); mark(x.term); } });
+        if (out.length === 4) {
+          q.opts = shuffle(out); q.traps = null; q.ot = {};
+          q.opts.forEach(function (o) { var x = byT(o), m = {}; mls.forEach(function (l) { m[l] = tgtWord(x, l); }); q.ot[o] = m; });
+        }
+      }
+    }
     if (q.type === "en2m") {   /* hiện TỪ tiếng Anh, 4 lựa chọn = NGHĨA (mỗi người thấy theo tiếng mẹ đẻ của mình) */
       q.word = w.term; q.opts = distractors(w, p, "en2m"); q.traps = lastTraps; q.optTexts = {};
       q.opts.forEach(function (o) { var tr = q.traps && q.traps[norm(o)]; var x = tr ? { m: tr.m } : (p.find(function (y) { return norm(y.term) === norm(o); }) || G.pool.find(function (y) { return norm(y.term) === norm(o); })); q.optTexts[o] = lastMs[norm(o)] || (x ? x.m : {}); });
@@ -2536,7 +2563,7 @@
   }
   function pubQ(q) {
       var rev = !!q.revealed;
-      return { qn: q.qn, n: q.n, wids: q.wids, word: q.word, lv: q.lv, aud: q.aud, tiles: q.tiles, sep: q.sep, reg: q.reg, ctx: q.ctx, full: q.full, optTexts: q.optTexts, type: q.type, listen: q.listen, lmode: q.lmode, tt: q.tt, hw: !rev && hintMax() > 0 && (q.type === "recall" || oneWord(q.type)) ? q.ans : undefined, texts: q.texts, sent: q.sent, opts: q.opts, len: q.len, wid: q.wid, term: q.term, text: q.text, bank: q.bank, say: q.say, def: q.def, limit: q.limit, lead: q.lead || 0, grading: !!q.grading, num: q.num, passage: q.passage, tag: rev ? q.tag : null, expl: rev ? q.expl : null, vi: rev ? q.vi : null, i18n: rev ? q.i18n : null, vocab: rev ? q.vocab : null, test: q.test, part: q.part, asrc: q.asrc, pend: q.pend, gEnd: q.gEnd, nxt: q.nxt,
+      return { qn: q.qn, n: q.n, wids: q.wids, word: q.word, lv: q.lv, aud: q.aud, tiles: q.tiles, sep: q.sep, reg: q.reg, ctx: q.ctx, full: q.full, optTexts: q.optTexts, ot: q.ot, type: q.type, listen: q.listen, lmode: q.lmode, tt: q.tt, hw: !rev && hintMax() > 0 && (q.type === "recall" || oneWord(q.type)) ? q.ans : undefined, texts: q.texts, sent: q.sent, opts: q.opts, len: q.len, wid: q.wid, term: q.term, text: q.text, bank: q.bank, say: q.say, def: q.def, limit: q.limit, lead: q.lead || 0, grading: !!q.grading, num: q.num, passage: q.passage, tag: rev ? q.tag : null, expl: rev ? q.expl : null, vi: rev ? q.vi : null, i18n: rev ? q.i18n : null, vocab: rev ? q.vocab : null, test: q.test, part: q.part, asrc: q.asrc, pend: q.pend, gEnd: q.gEnd, nxt: q.nxt,
               subs: q.subs ? q.subs.map(function (x) { return { num: x.num, part: x.part, test: x.test, sent: x.sent, opts: x.opts, ans: rev ? x.ans : null }; }) : null,
               res: rev ? q.res : null, traps: rev ? q.traps : null, ip: rev ? q.ip : null, revealed: rev, ans: rev ? q.ans : null, cnt: Object.keys(q.got).length,
               picks: rev ? Object.keys(q.got).reduce(function (o, pid) { o[pid] = q.got[pid].c; return o; }, {}) : null,
@@ -3925,7 +3952,9 @@
     } else {
       if (optsEl === "#p-opts") $("#p-type").hidden = true;
       var zh = tgt() === "zh";
-      $(optsEl).innerHTML = q.opts.map(function (o) { return '<button class="g-opt" data-opt="' + esc(o) + '"' + (zh ? ' data-zh="' + esc(o) + '"' : "") + '><span class="g-otext">' + esc(o) + '</span><span class="g-pickers"></span></button>'; }).join("");
+      var myL = q.ot ? myTg0() : null;   /* 🌐 đấu khác tiếng: nút hiện từ ở tiếng mình học, data-opt vẫn là từ gốc để chấm */
+      if (myL && myL !== "en") zh = myL === "zh";
+      $(optsEl).innerHTML = q.opts.map(function (o) { var tx = myL && myL !== "en" && q.ot[o] && q.ot[o][myL] ? q.ot[o][myL] : o; return '<button class="g-opt" data-opt="' + esc(o) + '"' + (zh ? ' data-zh="' + esc(tx) + '"' : "") + '><span class="g-otext">' + esc(tx) + '</span><span class="g-pickers"></span></button>'; }).join("");
     }
     decoratePy($(textEl).parentNode); $(optsEl).classList.remove("g-opts-1", "g-tabcd");   /* từ vựng: luôn 2×2 (TJ 2026-10-16) — markLongOpts chỉ cho đề TOEIC */
   }
@@ -6119,7 +6148,7 @@
     var r = roomRules(), child = !!(r && r.parent);
     document.body.classList.toggle("g-pzlock", plazaLocked()); document.body.classList.toggle("g-pznodict", plazaLocked() && !gameAllowed("dict")); document.body.classList.toggle("g-pznovocab", plazaLocked() && !gameAllowed("vocab"));   /* phòng trong Sảnh: phòng chờ tối giản (TJ 2026-12-07 "vào trong nhìn rối") */
     $("#l-plazabar").hidden = !child || plazaLocked(); var ts = $("#g-tosanh"); if (ts) ts.hidden = !child || !plazaLocked(); try { paintDuel(); } catch (e) {} var stb = $('#l-tabs [data-lt="set"]'); if (stb) { stb.hidden = plazaLocked(); if (plazaLocked() && G.ltab === "set") { var lb = $('#l-tabs [data-lt="lesson"]'); if (lb) lb.click(); } } $("#l-closeroom").hidden = !(child && G.isHost);
-    if (child && G.isHost && r.tgt && G.st && G.st.phase === "lobby" && G.tgtSet !== r.tgt) {
+    if (false && child && G.isHost && r.tgt && G.st && G.st.phase === "lobby" && G.tgtSet !== r.tgt) {   /* bỏ 2026-12-07: đấu khác tiếng -> phòng giữ tiếng Anh gốc, mỗi máy tự hiện tiếng mình */
       G.tgtSet = r.tgt; var tsel = $("#l-target"); if (tsel && tsel.value !== r.tgt && [].some.call(tsel.options, function (o) { return o.value === r.tgt; })) { tsel.value = r.tgt; tsel.dispatchEvent(new Event("change")); }
     }
     if (child && G.isHost && isDuel() && !G.duelSet && G.st && G.st.phase === "lobby") {

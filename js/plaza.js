@@ -134,7 +134,7 @@
     box.innerHTML = rs.slice(0, hid ? MORE : rs.length).map(function (r) {
       var G1 = GAMES[r.g] || GAMES.vocab;
       var duel = r.kind === "duel", playing = r.phase === "play", n = r.n || 0, full = duel ? n >= 2 : n >= MAXP;
-      var head = (TG_ON ? '<span class="pz-flag" title="' + esc(t("lTg")) + '">' + flagOf(r.l || "en") + "</span> " : "") + (duel ? esc(r.owner) + esc(t("duelOf")) : esc(t("roomOf") + r.owner));
+      var head = (false ? '<span class="pz-flag" title="' + esc(t("lTg")) + '">' + flagOf(r.l || "en") + "</span> " : "") + (duel ? esc(r.owner) + esc(t("duelOf")) : esc(t("roomOf") + r.owner));
       var badge = duel ? (n >= 2 ? t("duelOn") : t("duelWait")) : playing ? t("play") : t("wait");
       var btn = duel ? (n >= 2 ? t("watch") : t("accept")) : t("join");
       var who = (r.who || []).slice(0, 5).map(function (w) { return '<span class="pz-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("") + (n > 5 ? '<span class="pz-more">+' + (n - 5) + "</span>" : "");
@@ -222,11 +222,11 @@
     if (k === "more") { P.more = true; return paint(); }
     if (k === "create") return createRoom("room");
     if (k === "duel") {   /* có người đang chờ đấu -> nhận luôn, không thì mở thẻ chờ */
-      var wd = listRooms().find(function (r) { return r.kind === "duel" && (r.n || 0) < 2 && (r.l || "en") === myTg(); });
+      var wd = listRooms().find(function (r) { return r.kind === "duel" && (r.n || 0) < 2; });   /* đấu khác tiếng được -> không lọc theo tiếng */
       return wd ? go(wd.code) : createRoom("duel");
     }
     if (k === "quick") {   /* phòng đang chờ còn chỗ -> phòng đang chơi còn chỗ -> tạo mới */
-      var rs = listRooms().filter(function (r) { return r.kind !== "duel" && (r.n || 0) < MAXP && (r.l || "en") === myTg(); });
+      var rs = listRooms().filter(function (r) { return r.kind !== "duel" && (r.n || 0) < MAXP; });
       rs.forEach(function (r) { r._k = (r.n || 0) + Math.random() * 0.9; });   /* ghép kiểu Quick play: phòng đông người trước (vui hơn, đủ đối thủ), bằng nhau thì ngẫu nhiên; đang chơi cũng vào chơi tiếp */
       var pick = rs.sort(function (a, b) { return b._k - a._k; })[0];
       return pick ? go(pick.code) : createRoom("room");
@@ -259,7 +259,7 @@
     var me = a.G.room.code, mm = Date.parse(a.G.room.created_at) || 0, ps = P.rch.presenceState(), best = null;
     Object.keys(ps).forEach(function (k) {
       if (k.indexOf("r:") !== 0) return; var x = ps[k][ps[k].length - 1];
-      if (!x || x.kind !== "duel" || x.code === me || (x.n || 0) !== 1 || x.phase === "play" || (x.l || "en") !== (rulesOf(a.G.room).tgt || "en")) return;
+      if (!x || x.kind !== "duel" || x.code === me || (x.n || 0) !== 1 || x.phase === "play") return;
       var xm = x.made || 0; if (!(xm < mm || (xm === mm && x.code < me))) return;
       if (!best || xm < (best.made || 0)) best = x;
     });
