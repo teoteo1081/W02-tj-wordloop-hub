@@ -6247,6 +6247,7 @@
         '<span class="g-chip">' + esc(r.code) + "</span>" + (isPz ? (ru.hidden ? '<span class="g-chip rm-off">⏸ Tạm đóng</span>' : '<span class="g-chip rm-on">✅ Active</span>') : '<span class="g-chip" title="Ngôn ngữ chủ phòng chọn">🌐 ' + esc(p.lang || "en") + "</span>") +
         '<span class="rm-sum g-sub">' + esc(sum) + "</span>" +
         '<span class="rm-acts">' + (isPz ? (ru.group ? '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmBase() + "game.html?hall=1&sanh=" + encodeURIComponent(r.code)) + '" title="Mở sảnh, người chơi chọn level">🏢 Link sảnh</button>' : "") + '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Vào thẳng level này">🔗 ' + (ru.group ? "Link level" : "Link sảnh") + "</button>" : '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmBase() + "?u=" + r.host_id) + '" title="Link đăng nhập riêng của chủ phòng — chỉ gửi đúng người đó">🔑 Link chủ phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Gửi cho người chơi — vào thẳng phòng này">🔗 Link phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmGuide(p.lang)) + '" title="Hướng dẫn theo ngôn ngữ chủ phòng chọn">📘 Hướng dẫn</button>') +
+        (isPz ? '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmclone="' + i + '" title="Tạo sảnh mới giống hệt sảnh này (game, bộ từ, bộ đề, giây/câu…) — sảnh mới TẮT sẵn để TJ đổi nội dung rồi mới bật">📋 Nhân bản</button>' : "") +
         '<button type="button" class="g-btn g-btn-soft g-btn-xs rm-tog" data-rmtog aria-expanded="false">⚙ Quy định ▾</button></span></div>' +
         '<div class="rm-detail" hidden>' + (isPz ? hallCfg(ru, r) : "") +
         '<h3>🔒 Chế độ</h3><label class="rm-ck rm-all"><input type="checkbox" data-ronly' + (!ru || ru.onlyGame !== false ? " checked" : "") + '> Chỉ Game — chủ phòng mở link là vào thẳng Game; ẩn Trang chủ, Journey, Ôn riêng, Fix lỗi sai, Khoá học, Learning và mọi nút sửa / xoá / thêm</label>' +
@@ -6351,6 +6352,22 @@
         if (rr.error) bad.push(c2 + ": " + rr.error.message);
       }
       if (bad.length) alert("Có sảnh chưa tạo được:\n" + bad.join("\n"));
+      renderRooms(); return;
+    }
+    var cl = e.target.closest("[data-rmclone]");
+    if (cl) {   /* 📋 Nhân bản sảnh (TJ 2026-12-07): chép TOÀN BỘ quy định sang mã mới + tên sảnh mới; TẮT sẵn (hidden) để đổi bộ từ / bộ đề rồi mới bật */
+      var src0 = RM.rooms[+cl.dataset.rmclone]; if (!src0) return;
+      var r0 = src0.rules && typeof src0.rules === "object" ? JSON.parse(JSON.stringify(src0.rules)) : {};
+      var nc = rmCode(prompt("Mã sảnh MỚI (3–8 chữ / số, không trùng):", "") || ""); if (!nc) return;
+      if (nc.length < 3) { alert("Mã sảnh cần 3–8 chữ / số."); return; }
+      var ng = prompt("Tên sảnh mới người chơi thấy (khác tên cũ, nếu trùng sẽ gộp chung 1 thẻ với sảnh cũ):", (r0.group || r0.name || "Sảnh") + " 2"); if (ng == null) return; ng = ng.trim();
+      if (!ng) { alert("Cần tên sảnh."); return; }
+      delete r0.owner; delete r0.parent; delete r0.codeHash;   /* mã mở cũ băm theo mã sảnh cũ -> không dùng được; sảnh "Cần mã" phải đặt mã mới */
+      r0.plaza = true; r0.hidden = true; if (r0.group) r0.group = ng; else r0.name = ng;
+      var ins0 = { code: nc, host_id: null, title: src0.title || "", scope: src0.scope || [], mode: src0.mode || "kahoot", qtype: src0.qtype || "meaning", minutes: src0.minutes || 5, q_seconds: src0.q_seconds || 15, meaning_lang: src0.meaning_lang || "vi", rules: r0 };
+      var rc = await sb.from("game_rooms").insert(ins0);
+      if (rc.error) { alert(/duplicate|unique/i.test(rc.error.message) ? "Mã " + nc + " đã có phòng khác dùng, chọn mã khác." : "Không nhân bản được: " + rc.error.message); return; }
+      alert("Đã tạo sảnh " + ng + " (mã " + nc + "), đang TẮT.\nMở ⚙ Quy định của dòng " + nc + " để đổi bộ từ / bộ đề / game, rồi bật Active." + (r0.access === "code" ? "\nSảnh này cần mã: nhớ đặt MÃ MỞ mới." : ""));
       renderRooms(); return;
     }
     if (e.target.closest("#rm-pcreate")) {
