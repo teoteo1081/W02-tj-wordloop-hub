@@ -47,7 +47,7 @@
   var META_SEP = "\n<<<TJWL_META>>>\n";          /* = Context.META_SEP (js/context.js) */
   var AVATARS = ["🐣","🦊","🐼","🐨","🦁","🐯","🐸","🐙","🦉","🐝","🌟","🚀","📚","🎯","🔥","💎","🍀","⚡","🐧","🦄","🐶","🐱","🐰","🐻","🐵","🦋","🌈","🍉","🍩","🎸"];
   var TEAM_C = [null, { c: "#d9695f", e: "🔴", k: "team_red" }, { c: "#5b9bd9", e: "🔵", k: "team_blue" }, { c: "#4fae82", e: "🟢", k: "team_green" }, { c: "#d9a03c", e: "🟡", k: "team_yellow" }];
-  var FLAG = /Windows/.test(navigator.userAgent) ? { vi: "VI", en: "EN", es: "ES", zh: "ZH" } : { vi: "🇻🇳", en: "🇺🇸", es: "🇪🇸", zh: "🇨🇳" };   /* Windows không vẽ cờ -> hiện chữ "US"/"VN" */
+  var FLAG = /Windows/.test(navigator.userAgent) ? { vi: "VN", en: "US", es: "ES", zh: "CN" } : { vi: "🇻🇳", en: "🇺🇸", es: "🇪🇸", zh: "🇨🇳" };   /* Windows không vẽ cờ -> hiện chữ "US"/"VN" */
   var MASTER_T = cfg.MASTER_THRESHOLD || 0.8, MASTER_N = cfg.MASTER_MIN_ATTEMPTS || 3;
   var DEFAULT_ROOM = "TJ";
   /* CHỈ hồ sơ TJ được làm host + ghi tiến trình học từ game (TJ chốt 2026-09-30). KHÔNG dùng is_admin:
