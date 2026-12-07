@@ -2523,6 +2523,34 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 .hl-pv .g-btn{min-height:44px}
 @media (max-width:560px){#hl-pv{align-items:flex-end;padding:0}.hl-pv{max-width:none;border-radius:20px 20px 0 0;max-height:88dvh;overflow:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom));animation-name:hl-sheet}@keyframes hl-sheet{from{transform:translateY(100%)}to{transform:none}}}
 @media (prefers-reduced-motion:reduce){.hl-in,.hl-pv,.hl-skel .hl-cover,.hl-skel i{animation:none!important}}
+/* Các Sảnh v2 (TJ 2026-12-07 "đang xấu quá"): cả thẻ phủ màu sảnh, ô biểu tượng kiểu icon app, nút Vào rõ ràng, quầng sáng sau tiêu đề */
+.hl-head{position:relative;margin:10px 0 22px;padding:6px 0}
+.hl-head::before{content:"";position:absolute;z-index:-1;left:-40px;top:-50px;width:420px;height:200px;background:radial-gradient(closest-side,rgba(217,119,87,.28),transparent);filter:blur(10px);pointer-events:none}
+.hl-title{font-size:34px;font-weight:800}
+.hl-sub{font-size:15px;color:rgba(255,255,255,.62);margin-top:4px}
+.hl-total{display:inline-flex;margin-top:10px;font-size:13px;font-weight:600;color:#3fb950;background:rgba(63,185,80,.12);padding:4px 10px;border-radius:99px;font-variant-numeric:tabular-nums}
+.hl-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;padding-top:4px}
+.hl-card{flex-direction:column;gap:10px;padding:18px 18px 16px;min-height:220px;border-radius:22px;isolation:isolate;
+  background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--hc) 42%,transparent),transparent 62%),linear-gradient(165deg,color-mix(in srgb,var(--hc) 20%,#1f1e1c),#1c1b19 75%)!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hc) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.06),0 10px 28px rgba(0,0,0,.32)!important}
+.hl-card:hover,.hl-card:focus-visible{transform:translateY(-4px)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hc) 55%,transparent),0 18px 40px color-mix(in srgb,var(--hc) 28%,rgba(0,0,0,.45))!important}
+.hl-card:active{transform:scale(.97)!important}
+.hl-top{display:flex;justify-content:space-between;align-items:flex-start}
+.hl-tile{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:31px;background:linear-gradient(140deg,color-mix(in srgb,var(--hc) 90%,#fff),color-mix(in srgb,var(--hc) 55%,#000));box-shadow:0 8px 18px color-mix(in srgb,var(--hc) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+.hl-pill{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.09);color:rgba(255,255,255,.85);backdrop-filter:blur(6px)}
+.hl-name{font-size:20px;font-weight:800;letter-spacing:-.01em;color:#fff;margin-top:4px;text-wrap:balance}
+.hl-desc{font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.68);text-wrap:pretty}
+.hl-chip{background:rgba(255,255,255,.08);color:rgba(255,255,255,.8)}
+.hl-foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hl-foot .hl-live{min-width:0}.hl-avs~.hl-rm{display:none!important}
+.hl-cta{flex:none;font-size:13px;font-weight:800;padding:9px 15px;border-radius:99px;background:var(--hc);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--hc) 45%,transparent);text-shadow:0 1px 1px rgba(0,0,0,.2)}
+.hl-locked .hl-cta{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#fff}
+.hl-hot{box-shadow:inset 0 0 0 2px #ffb347,0 14px 34px rgba(255,150,70,.25)!important}
+.hl-hotchip{top:-10px!important;right:16px!important}.hl-card{overflow:visible!important}
+.hl-skel .hl-tile{background:#34322e;box-shadow:none}.hl-skel{min-height:220px}
+.hl-skel .hl-tile,.hl-skel i{background:linear-gradient(90deg,#34322e 25%,#403d38 50%,#34322e 75%);background-size:200% 100%;animation:hl-shim 1.2s linear infinite}
+.hl-skel i{display:block;height:12px;border-radius:6px;margin:2px 0}.hl-skel i:nth-of-type(1){width:55%;height:18px;margin-top:8px}.hl-skel i:nth-of-type(3){width:35%}
+@media (max-width:560px){.hl-grid{grid-template-columns:1fr;gap:14px}.hl-card{min-height:0;padding:16px}.hl-tile{width:50px;height:50px;font-size:27px;border-radius:15px}.hl-title{font-size:27px}.hl-hotchip{top:-10px!important;right:14px!important}.hl-rm{display:inline}}
 .pz-acts+.pz-msg{text-align:center;margin:-8px 0 12px;min-height:1em}
 .pz-in .g-input.pz-wait{border-color:#e5534b}
 @media (max-width:560px){.pz-acts .g-btn[data-pz="create"]{flex:1 1 100%;order:-1}.pz-acts .g-btn[data-pz="quick"],.pz-acts .g-btn[data-pz="duel"]{flex:1 1 calc(50% - 4px);white-space:nowrap}}

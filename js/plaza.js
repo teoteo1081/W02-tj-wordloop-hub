@@ -21,7 +21,7 @@
       players: "người", full: "đủ người", wait2: "Chờ 2 giây rồi gửi tiếp…",
       hall: "🏠 Các Sảnh", hallSub: "Chọn một sảnh để chơi cùng mọi người", back: "← Các Sảnh", aOpen: "🟢 Mở", aCode: "🔑 Cần mã", aMember: "💎 Thành viên", aAdmin: "👑 bạn là admin",
       live: "đang online", rooms: "phòng", playing: "đang chơi", noPz: "Chưa có sảnh nào.", enter: "Vào sảnh →", unlocked: "🔓 Đã mở khoá",
-      pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
+      pvLive: "Đang diễn ra", pvNone: "Chưa có ván nào đang chơi. Lát quay lại nhé!", hot: "🔥 Đông nhất", ctaGo: "Vào chơi →", ctaCode: "🔑 Nhập mã", ctaAsk: "💎 Xin vào", empty: "Chưa có sảnh nào mở. TJ sẽ mở sớm thôi!", pvWatch: "👀 Xem", codeP: "Nhập mã sảnh", unlock: "Mở khoá", badCode: "Mã chưa đúng.",
       askH: "💎 Xin vào sảnh này", askP: "Lời nhắn cho TJ (tên, bạn muốn học gì…)", askSend: "Gửi TJ", askOk: "✓ Đã gửi. TJ sẽ gửi mã cho bạn.", close: "Đóng", vocabOf: "Từ vựng: " },
     en: { title: "🏠 Plaza", online: "online", none: "No rooms yet — tap ＋ New room to open the first one.", create: "＋ New room", quick: "⚡ Quick join", duel: "⚔ Challenge",
       wait: "WAITING", play: "PLAYING", join: "Join →", watch: "👀 Watch", accept: "⚔ Accept →", roomOf: "Room of ", duelOf: " challenges", duelWait: "waiting for an opponent", duelOn: "in a duel",
@@ -30,7 +30,7 @@
       players: "players", full: "full", wait2: "Wait 2 seconds before sending again…",
       hall: "🏠 Plazas", hallSub: "Pick a plaza to play with everyone", back: "← Plazas", aOpen: "🟢 Open", aCode: "🔑 Code needed", aMember: "💎 Members", aAdmin: "👑 you are admin",
       live: "online", rooms: "rooms", playing: "playing", noPz: "No plazas yet.", enter: "Enter plaza →", unlocked: "🔓 Unlocked",
-      pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
+      pvLive: "Happening now", pvNone: "No games running right now. Check back soon!", hot: "🔥 Busiest", ctaGo: "Play →", ctaCode: "🔑 Enter code", ctaAsk: "💎 Ask to join", empty: "No plazas open yet. TJ will open one soon!", pvWatch: "👀 Watch", codeP: "Plaza code", unlock: "Unlock", badCode: "Wrong code.",
       askH: "💎 Ask to join", askP: "Message to TJ (your name, what you want to learn…)", askSend: "Send to TJ", askOk: "✓ Sent. TJ will send you a code.", close: "Close", vocabOf: "Vocabulary: " }
   };
   function t(k) { var a = A(), l = a ? a.uiLang() : "vi"; return (L[l] || L.en)[k] || L.en[k] || k; }
@@ -219,12 +219,12 @@
     var s = $("#s-hall");
     if (!s.dataset.built) {
       s.dataset.built = "1";
-      s.innerHTML = '<div class="hl-head"><h1 class="hl-title"></h1><div class="g-sub hl-sub"></div></div><div class="hl-grid" id="hl-grid"></div>';
+      s.innerHTML = '<div class="hl-head"><h1 class="hl-title"></h1><div class="hl-sub"></div><div class="hl-total" hidden></div></div><div class="hl-grid" id="hl-grid"></div>';
       s.addEventListener("click", function (e) { var c = e.target.closest("[data-hl]"); if (c) cardClick(c.dataset.hl); });
     }
     $(".hl-title").textContent = t("hall"); $(".hl-sub").textContent = t("hallSub");
     a.show("s-hall");
-    $("#hl-grid").innerHTML = '<div class="hl-card hl-skel"><span class="hl-cover"></span><span class="hl-body"><i></i><i></i><i></i></span></div>'.repeat(3);
+    $("#hl-grid").innerHTML = '<div class="hl-card hl-skel"><span class="hl-tile"></span><i></i><i></i><i></i></div>'.repeat(3);
     var r = await a.sb.from("game_rooms").select("id,code,title,scope,rules,created_at").eq("rules->>plaza", "true").order("created_at");
     HL.rows = (r.data || []).filter(function (x) { return !rulesOf(x).hidden; });
     paintHall();
@@ -241,21 +241,24 @@
     if (!HL.rows.length) { g.innerHTML = '<div class="hl-none"><span>🏠</span><p>' + esc(t("empty")) + "</p></div>"; return; }
     var anim = !HL.shown; HL.shown = true;   /* chỉ lần vẽ đầu có hiệu ứng hiện lần lượt (presence vẽ lại liên tục) */
     var hot = null, mx = 0; HL.rows.forEach(function (r) { var n0 = statsOf(HL.chs[r.code]).online; if (n0 > mx) { mx = n0; hot = r.code; } });
+    var tot = 0; HL.rows.forEach(function (r) { tot += statsOf(HL.chs[r.code]).online; });
+    var tt = $(".hl-total"); if (tt) { tt.textContent = tot ? "🟢 " + tot + " " + t("live") : ""; tt.hidden = !tot; }
     g.innerHTML = HL.rows.map(function (row, idx) {
       var ru = rulesOf(row), st = statsOf(HL.chs[row.code]), acc = access(row), ok = canEnter(row), col = colorOf(row);
       var sc = (row.scope || []).map(function (x) { return x.title; }).filter(Boolean).slice(0, 3);
       var lock = acc !== "open" && !ok;
       var avs = st.av.map(function (w) { return '<span class="hl-av" title="' + esc(w.n) + '">' + av(w.a) + "</span>"; }).join("");
+      var pill = acc !== "open" && ok ? (isAdm() && !keys()[row.code] ? t("aAdmin") : t("unlocked")) : badgeOf(row);
+      var cta = !lock ? t("ctaGo") : acc === "member" ? t("ctaAsk") : t("ctaCode");
       return '<button type="button" class="hl-card hl-' + acc + (lock ? " hl-locked" : "") + (anim ? " hl-in" : "") + (row.code === hot ? " hl-hot" : "") + '" data-hl="' + esc(row.code) + '" style="--hc:' + esc(col) + ";--i:" + idx + '">' +
         (row.code === hot ? '<span class="hl-hotchip">' + esc(t("hot")) + "</span>" : "") +
-        '<span class="hl-cover"><span class="hl-ic">' + esc(ru.icon || "🎮") + "</span>" +
-        '<span class="hl-badge">' + esc(acc !== "open" && ok ? (isAdm() && !keys()[row.code] ? t("aAdmin") : t("unlocked")) : badgeOf(row)) + "</span>" +
-        (lock ? '<span class="hl-lock">' + (acc === "member" ? "💎" : "🔒") + "</span>" : "") + "</span>" +
-        '<span class="hl-body"><b class="hl-name">' + esc(ru.name || row.code) + "</b>" +
-        (ru.desc ? '<span class="g-sub hl-desc">' + esc(ru.desc) + "</span>" : "") +
+        '<span class="hl-top"><span class="hl-tile">' + esc(ru.icon || "🎮") + '</span><span class="hl-pill">' + esc(pill) + "</span></span>" +
+        '<b class="hl-name">' + esc(ru.name || row.code) + "</b>" +
+        (ru.desc ? '<span class="hl-desc">' + esc(ru.desc) + "</span>" : "") +
         '<span class="hl-chips"><span class="hl-chip">' + esc(t("vocab")) + "</span>" + sc.map(function (x) { return '<span class="hl-chip">' + esc(x) + "</span>"; }).join("") + "</span>" +
-        '<span class="hl-live' + (st.online ? " on" : "") + '"><i></i>' + (avs ? '<span class="hl-avs">' + avs + "</span>" : "") + st.online + " " + esc(t("live")) + '<span class="hl-rm"> · ' + st.rooms.length + " " + esc(t("rooms")) + (st.playing ? " · " + st.playing + " " + esc(t("playing")) : "") + "</span>" + "</span>" +
-        "</span></button>";
+        '<span class="hl-foot"><span class="hl-live' + (st.online ? " on" : "") + '"><i></i>' + (avs ? '<span class="hl-avs">' + avs + "</span>" : "") + st.online + " " + esc(t("live")) + '<span class="hl-rm"> · ' + st.rooms.length + " " + esc(t("rooms")) + "</span></span>" +
+        '<span class="hl-cta">' + esc(cta) + "</span></span>" +
+        "</button>";
     }).join("");
   }
   function cardClick(code) {
