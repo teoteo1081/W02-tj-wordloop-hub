@@ -2835,3 +2835,11 @@ label.rm-active{display:block;line-height:1.5}label.rm-active input{vertical-ali
 #s-hall .hl-groups .hl-shero .hl-name{align-self:flex-start;text-align:left}
 #fx-snowbtn{left:auto;right:14px;bottom:auto;top:70px;width:36px;height:36px;font-size:18px}
 body:not(:has(#s-hall:not([hidden]))) #fx-snowbtn{display:none}
+/* 🏠 Phòng trong Sảnh (người chơi): phòng chờ tối giản — chỉ Mã phòng + người chơi, nghĩa hiển thị bằng, ▶ Bắt đầu, danh sách Block (TJ 2026-12-07) */
+body.g-pzlock #l-tabs,body.g-pzlock #l-grp-room,body.g-pzlock #l-hist,body.g-pzlock #l-tstats,body.g-pzlock #l-ttips,body.g-pzlock #l-tmarks,body.g-pzlock #l-review,
+body.g-pzlock .g-sndrow,body.g-pzlock #l-host>h2,body.g-pzlock #h-picked,body.g-pzlock #h-sideopen,body.g-pzlock #l-levels,body.g-pzlock #l-meav,body.g-pzlock #l-mename{display:none!important}
+body.g-pzlock #l-grp-me{border-top:0;padding-top:0;margin-top:0}
+body.g-pzlock #l-tgtrow,body.g-pzlock #l-rlrow,body.g-pzlock #l-lforce,body.g-pzlock #l-lforce2,body.g-pzlock #l-grp-me,body.g-pzlock #l-pool{display:none!important}
+body.g-pzlock #l-blocks{max-width:608px;margin-left:auto;margin-right:auto}
+body.g-pzlock #l-blocks .g-bph .g-sub,body.g-pzlock [data-bpboard]{display:none!important}
+body.g-pznodict [data-bpdict],body.g-pznovocab [data-bpplay]{display:none!important}
