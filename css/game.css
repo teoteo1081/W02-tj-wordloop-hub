@@ -2655,7 +2655,7 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
   #s-plaza .pz-acts{grid-template-columns:1fr 1fr}#s-plaza .pz-acts .pz-go{grid-column:1/-1}#s-plaza .pz-acts button{min-height:56px}#s-plaza .pz-rooms{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#s-plaza .pz-on .pz-badge::before{animation:none}#s-plaza .pz-acts button,#s-plaza .pz-room,.pz-join{transition:none}}
 /* Sảnh kiểu app học tập (TJ 2026-12-07 "app-like design education"): nút khối 3D bấm lún, màu theo vai trò (xanh lá = chơi, xanh dương = vào, đỏ = thách đấu), bo tròn lớn, chữ đậm */
-:root{--edu-go:#58cc02;--edu-go-d:#46a302;--edu-blue:#1cb0f6;--edu-blue-d:#1899d6;--edu-red:#ff4b4b;--edu-red-d:#d33131;--edu-gold:#ffc800;--edu-card:#2b2a27;--edu-edge:#151413;--edu-gray:#3b3936;--edu-gray-d:#1f1e1c}
+:root{--edu-go:#2e8b10;--edu-go-d:#1f6408;--edu-blue:#0a78b8;--edu-blue-d:#06557f;--edu-red:#ff4b4b;--edu-red-d:#d33131;--edu-gold:#ffc800;--edu-card:#2b2a27;--edu-edge:#151413;--edu-gray:#3b3936;--edu-gray-d:#1f1e1c}
 #s-hall .hl-head::before{display:none}
 #s-hall .hl-title{font-size:32px;font-weight:900;letter-spacing:-.02em}
 #s-hall .hl-sub{font-size:16px;font-weight:600;color:rgba(255,255,255,.7)}
@@ -2770,7 +2770,7 @@ label.rm-active{display:block;line-height:1.5}label.rm-active input{vertical-ali
 #s-hall .hl-lvpills{display:flex;flex-wrap:wrap;gap:6px}
 #s-hall .hl-lvpill{font-size:12px;font-weight:800;padding:5px 9px;border-radius:10px;background:color-mix(in srgb,var(--hc) 20%,#2f2d2a);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--hc) 55%,transparent);color:#fff}
 #s-hall .hl-lvpill.lk{opacity:.75}
-#s-hall .hl-sanh .hl-cta{background:linear-gradient(135deg,var(--hc),var(--hc2,var(--hc)));box-shadow:0 4px 0 color-mix(in srgb,var(--hc2,var(--hc)) 55%,#000)}
+#s-hall .hl-sanh .hl-cta{background:var(--edu-go);box-shadow:0 4px 0 var(--edu-go-d)}
 #s-hall .hl-sback{display:inline-block;margin:0 0 10px;font-size:14px}
 #s-hall .hl-shero{display:flex;align-items:center;gap:14px;padding:18px;border-radius:24px;margin-bottom:22px;background:var(--edu-card,#2b2a27);box-shadow:inset 0 0 0 2px rgba(255,255,255,.07),0 6px 0 var(--edu-edge,#151413)}
 #s-hall .hl-shero .hl-tile{width:64px;height:64px;font-size:34px;border-radius:20px;flex:none}
