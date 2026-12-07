@@ -2841,7 +2841,7 @@ body.g-pzlock .g-sndrow,body.g-pzlock #l-host>h2,body.g-pzlock #h-picked,body.g-
 body.g-pzlock #l-grp-me{border-top:0;padding-top:0;margin-top:0}
 body.g-pzlock #l-tgtrow,body.g-pzlock #l-rlrow,body.g-pzlock #l-lforce,body.g-pzlock #l-lforce2,body.g-pzlock #l-grp-me,body.g-pzlock #l-pool{display:none!important}
 body.g-pzlock #l-blocks{max-width:608px;margin-left:auto;margin-right:auto}
-body.g-pzlock #l-blocks .g-bph .g-sub,body.g-pzlock [data-bpboard]{display:none!important}
+body.g-pzlock #l-blocks .g-bph .g-sub{display:none!important}
 body.g-pznodict [data-bpdict],body.g-pznovocab [data-bpplay]{display:none!important}
 /* 🎮 Màn sảnh tối giản + bắt mắt (TJ 2026-12-07 "chỉ từ vựng, đơn giản hoá tất cả"): 1 nút CHƠI NGAY to, danh sách phòng đang mở; bỏ Tạo phòng / Thách đấu / chat */
 #s-plaza [data-pz="create"],#s-plaza [data-pz="duel"],#s-plaza .pz-chat{display:none!important}
@@ -2868,3 +2868,4 @@ body.g-pznodict [data-bpdict],body.g-pznovocab [data-bpplay]{display:none!import
 .g-bcard [data-bpdict]{background:#0f8a7e!important;color:#fff!important;border:0!important;box-shadow:none!important}
 .g-bcard .g-bw{border-color:rgba(255,255,255,.14);background:#232220;color:#e8e6e3;font-size:13px;padding:3px 9px}
 .g-bcard{display:flex;flex-direction:column}.g-bcard .g-bbtns{order:9;margin-top:10px}.g-bcard .g-bwords{order:5}
+.g-bcard [data-bpboard]{background:#3a3936!important;color:#fff!important;border:1px solid #5a4632!important;box-shadow:none!important}
