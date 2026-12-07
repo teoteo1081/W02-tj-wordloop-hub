@@ -791,7 +791,7 @@
       var q = await Promise.all([all("hubs", "id,name,sort", "sort"), all("notebooks", "id,name,sort,hub_id,parent_notebook_id,visibility", "sort"), all("sections", "id,name,sort,notebook_id", "sort"),
         all("pages", "id,name,sort,section_id", "sort"), all("batches", "id,name,sort,page_id", "sort"), all("blocks", "id,name,global_index,batch_id", "global_index")]);
       TREE = { hubs: q[0], notebooks: q[1], sections: q[2], pages: q[3], batches: q[4], blocks: q[5] };
-      if (!isTJ() && G.profile) { try { var ac = await sb.from("notebook_access").select("notebook_id").eq("user_id", G.profile.id); G.nbAccess = (ac.data || []).map(function (x) { return x.notebook_id; }); } catch (e) { G.nbAccess = []; } filterTreeByRules(); }
+      if (!isTJ()) { if (G.profile) { try { var ac = await sb.from("notebook_access").select("notebook_id").eq("user_id", G.profile.id); G.nbAccess = (ac.data || []).map(function (x) { return x.notebook_id; }); } catch (e) { G.nbAccess = []; } } else G.nbAccess = []; filterTreeByRules(); }   /* TJ 2026-12-07: người chơi ẩn danh (không hồ sơ) trước đây KHÔNG bị lọc -> thấy cả cây */
     } catch (err) { $("#h-tree").innerHTML = '<p class="g-err">Không tải được cây: ' + esc(err.message || err) + "</p>"; return; }
     if (!fresh) paintTree();
     loadDue();
@@ -805,8 +805,9 @@
     if (!TREE._all) TREE._all = { hubs: TREE.hubs, notebooks: TREE.notebooks, sections: TREE.sections, pages: TREE.pages };
     var A = TREE._all, by = {}, adm = !!(G.profile && G.profile.is_admin), acc = G.nbAccess || [];
     A.notebooks.forEach(function (n) { by[n.id] = n; });
-    function seen(n, d) { if (!n || d > 20) return true; if (!adm && n.visibility === "restricted" && acc.indexOf(n.id) < 0) return false; return n.parent_notebook_id ? seen(by[n.parent_notebook_id], d + 1) : true; }
-    function allow(n, d) { return !!n && d < 20 && (nbRuleOk(n) || (!!n.parent_notebook_id && allow(by[n.parent_notebook_id], d + 1))); }
+    var rr = roomRules(), pz = !!(rr && (rr.parent || rr.plaza));   /* phòng trong Sảnh: TJ đã chọn bộ từ -> chỉ đúng bộ đó, bỏ qua riêng tư; chưa chọn gì -> KHÔNG thấy gì (TJ 2026-12-07) */
+    function seen(n, d) { if (!n || d > 20) return true; if (pz) return true; if (!adm && n.visibility === "restricted" && acc.indexOf(n.id) < 0) return false; return n.parent_notebook_id ? seen(by[n.parent_notebook_id], d + 1) : true; }
+    function allow(n, d) { if (pz && !rScoped()) return false; return !!n && d < 20 && (nbRuleOk(n) || (!!n.parent_notebook_id && allow(by[n.parent_notebook_id], d + 1))); }
     var nbAny = rArr("nbsAny"), full = {}, NE = nonEmpty(A);
     TREE.notebooks = A.notebooks.filter(function (n) {
       if (String(n.id).indexOf("nb_onr_") === 0 && !(G.profile && n.id === "nb_onr_" + G.profile.id)) return false;
