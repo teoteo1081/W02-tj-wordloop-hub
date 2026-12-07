@@ -3371,7 +3371,7 @@
         var lost = !(hostHere && Date.now() - G.lastState <= HOST_LOST_MS);
         $("#p-hostlost").hidden = !lost;
         if (lost) $("#p-hostlost").textContent = T(G.st && G.st.mode === "free" ? "host_lost_free" : "host_lost");
-      }
+      } else $("#p-hostlost").hidden = true;   /* vừa nhận lại quyền host (tải lại trang) -> tắt cảnh báo còn sót */
     }, 200);
     if (!iPlay()) $("#p-msg").textContent = T("mc");
     if (s.mode === "free" && iPlay()) {
