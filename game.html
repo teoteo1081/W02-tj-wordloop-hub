@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6X5S109XKM"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6X5S109XKM',{site:'wordloop'});</script>
 <script>window.ga4=function(n,p){try{if(window.gtag)gtag('event',n,p||{});}catch(e){}};</script>
-<link rel="stylesheet" href="css/game.css?v=341">
+<link rel="stylesheet" href="css/game.css?v=342">
 </head>
 <body>
 <!-- 🎮 Phòng game chơi chung — xem README.md "Việc còn dang dở" > PHÒNG GAME, bảng: tools/game_schema.sql.
@@ -108,8 +108,8 @@
   <!-- 🛠 Quản lý phòng (chỉ TJ) — cấp phòng riêng cố định + quy định game / Hub / Notebook -->
   <section class="g-screen" id="s-rooms" hidden>
     <div class="g-row g-xwrap" style="margin-top:0"><button class="g-btn g-back g-back-lobby" id="rm-back">← Về phòng chờ</button><button class="g-btn g-btn-soft" id="rm-reload">🔄 Tải lại</button></div>
-    <h1>🛠 Quản lý phòng</h1>
-    <p class="g-sub">Mỗi phòng riêng đứng tên 1 tài khoản WordLoop, mã cố định. Chọn cho từng phòng: được chơi game nào, thấy Hub / Notebook nào.</p>
+    <h1>🛠 Quản lý sảnh</h1>
+    <p class="g-sub">Mỗi sảnh là 1 thẻ ở màn Các Sảnh. Ai vào sảnh cũng tự mở phòng và làm host. Bấm ⚙ Quy định để đặt tên, biểu tượng, kiểu vào (Mở / Cần mã / Thành viên) và bộ từ vựng của sảnh.</p>
     <div id="rm-body"></div>
   </section>
   <!-- 3. Phòng chờ -->
@@ -120,7 +120,7 @@
     <div class="g-card" id="l-roomcard" hidden>
       <div class="g-lobby-head">
         <div><div class="g-sub" data-t="room_code">Mã phòng</div><div class="g-bigcode" id="l-code"></div></div>
-        <div id="l-toprow"><button class="g-btn g-btn-soft g-btn-sm" id="l-closeroom" hidden>✕ Đóng phòng</button><button class="g-btn g-btn-soft g-btn-sm" id="l-rooms" hidden>🛠 Quản lý phòng</button><button class="g-btn g-btn-soft g-btn-sm" id="l-users" hidden>👥 Quản lý người chơi</button><button class="g-btn g-btn-soft g-btn-sm" id="l-guide" hidden>📘 Hướng dẫn</button><div class="g-row g-row-tight" id="l-hostbtns" hidden><button class="g-btn g-btn-soft g-btn-sm" id="l-copy">🔗 Copy link mời</button></div></div>
+        <div id="l-toprow"><button class="g-btn g-btn-soft g-btn-sm" id="l-closeroom" hidden>✕ Đóng phòng</button><button class="g-btn g-btn-soft g-btn-sm" id="l-rooms" hidden>🛠 Quản lý sảnh</button><button class="g-btn g-btn-soft g-btn-sm" id="l-users" hidden>👥 Quản lý người chơi</button><button class="g-btn g-btn-soft g-btn-sm" id="l-guide" hidden>📘 Hướng dẫn</button><div class="g-row g-row-tight" id="l-hostbtns" hidden><button class="g-btn g-btn-soft g-btn-sm" id="l-copy">🔗 Copy link mời</button></div></div>
       </div>
       <div class="g-sub" id="l-info"></div>
       <div class="g-players" id="l-players"></div>
@@ -321,10 +321,10 @@
 <script src="js/voice.js?v=16"></script>
 <script src="js/chat.js?v=16"></script>
 <script src="js/swclass.js?v=84"></script>
-<script src="js/hosti18n.js?v=7"></script>
+<script src="js/hosti18n.js?v=8"></script>
 <script src="js/guide.js?v=2"></script>
 <script src="js/plaza.js?v=40"></script>
-<script src="js/game.js?v=449"></script>
+<script src="js/game.js?v=451"></script>
 <script src="js/learn.js?v=128"></script>
 </body>
 </html>

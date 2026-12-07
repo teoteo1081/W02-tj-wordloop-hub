@@ -2712,3 +2712,4 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 @media (max-width:560px){#s-hall .hl-tile{width:54px;height:54px;font-size:29px;border-radius:17px}#s-hall .hl-title{font-size:26px}}
 @media (prefers-reduced-motion:reduce){#s-hall .hl-card,#s-plaza .pz-acts button,#s-plaza .pz-join{transition:none}}
 #s-hall .hl-foot .hl-live{flex-wrap:wrap;row-gap:3px}#s-hall .hl-rm{display:block!important;flex-basis:100%;font-size:12px;opacity:.75}
+#s-rooms .rm-old{margin-top:18px}#s-rooms .rm-old>summary{cursor:pointer;padding:4px 0;min-height:32px}#s-rooms .rm-old[open]>summary{margin-bottom:10px}

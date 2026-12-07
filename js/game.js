@@ -6147,12 +6147,12 @@
       '<div class="g-card rm-new"><b>＋ Cấp phòng riêng</b><div class="g-row"><select id="rm-prof" class="g-input">' + free.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc((p.avatar_emoji || "🐣") + " " + (p.display_name || p.id)) + "</option>"; }).join("") +
       '</select><input id="rm-code" class="g-input" maxlength="8" placeholder="MÃ PHÒNG"><button type="button" class="g-btn" id="rm-create"' + (free.length ? "" : " disabled") + '>Cấp phòng</button></div><div class="g-sub">Mã phòng cố định (tối đa 8 chữ / số, không dấu). Chủ phòng chơi y như TJ trong phòng của mình; ai được mời thì lần sau vào lại đúng phòng này.</div></div>';
     /* 🏠 Sảnh (TJ 2026-12-07): link chung, người chơi tự tạo phòng / thách đấu theo đúng quy định của sảnh */
-    h += '<div class="g-card rm-new"><b>🏠 Tạo sảnh</b><div class="g-row"><input id="rm-pcode" class="g-input" maxlength="8" placeholder="MÃ SẢNH"><select id="rm-pfrom" class="g-input"><option value="">Chép quy định từ… (không chép)</option>' +
+    var hRoomNew = h; h = '<div class="g-card rm-new"><b>🏠 Tạo sảnh</b><div class="g-row"><input id="rm-pcode" class="g-input" maxlength="8" placeholder="MÃ SẢNH"><select id="rm-pfrom" class="g-input"><option value="">Chép quy định từ… (không chép)</option>' +
       RM.owned.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.code) + "</option>"; }).join("") +
       '</select><button type="button" class="g-btn" id="rm-pcreate">Tạo sảnh</button><button type="button" class="g-btn g-btn-soft" data-rmcopy="' + esc(rmBase() + "game.html?hall=1") + '" title="Link màn Các Sảnh — gửi cho mọi người">🔗 Link Các Sảnh</button></div><div class="g-sub">Người chơi mở link sảnh → thấy các phòng đang chơi, bấm ＋ Tạo phòng / ⚔ Thách đấu. Tạm thời chỉ game Từ vựng.</div></div>';
-    if (!RM.rooms.length) h += '<p class="g-sub">Chưa cấp phòng riêng nào.</p>';
-    RM.rooms.forEach(function (r, i) {
-      var ru = r.rules && typeof r.rules === "object" ? r.rules : null, isPz = !!(ru && ru.plaza), p = isPz ? { avatar_emoji: "🏠", display_name: "Sảnh", lang: "vi" } : pById[r.host_id] || {};
+    var hOwn = "";   /* TJ 2026-12-07: quản trị SẢNH là chính; phòng riêng (cách cũ) gập xuống cuối */
+    RM.rooms.forEach(function (r, i) { var hBefore = h;
+      var ru = r.rules && typeof r.rules === "object" ? r.rules : null, isPz = !!(ru && ru.plaza), p = isPz ? { avatar_emoji: ru.icon || "🏠", display_name: ru.name || "Sảnh", lang: "vi" } : pById[r.host_id] || {};
       var allNb = !ru || (!Array.isArray(ru.hubs) && !Array.isArray(ru.nbs)), gs = ru && Array.isArray(ru.games) ? ru.games : null;
       /* TJ 2026-12-07: 1 hàng = 1 chủ phòng (kiểu bảng Quản lý người chơi); bấm ⚙ Quy định mới bung chi tiết */
       var nG = rmGames().length, sum = [(!ru || ru.onlyGame !== false) ? "🔒 Chỉ Game" : "Đầy đủ menu", (gs ? gs.length : nG) + "/" + nG + " game",
@@ -6169,7 +6169,10 @@
         '<h3>📚 Từ vựng được thấy</h3><label class="rm-ck rm-all"><input type="checkbox" data-rall' + (allNb ? " checked" : "") + "> Tất cả Hub & Notebook (kể cả thêm sau này)</label>" +
         '<div class="rm-hubs"><div class="g-sub">Bỏ tick Hub nào = phòng này không thấy Hub đó · tick Notebook = cả Notebook · bấm ▸ để chọn từng Section / Page.</div>' + rmTree(ru, allNb) + "</div>" +
         '<div class="g-row"><button type="button" class="g-btn" data-rmsave="' + i + '"' + (hasCol ? "" : " disabled") + '>💾 Lưu quy định</button><span class="g-sub" data-rmmsg></span></div></div></div>';
+      if (!isPz) { hOwn += h.slice(hBefore.length); h = hBefore; }
     });
+    if (!RM.rooms.some(function (x) { return x.rules && x.rules.plaza; })) h += '<p class="g-sub">Chưa có sảnh nào. Tạo sảnh đầu tiên ở khung trên.</p>';
+    h += '<details class="g-card rm-old"><summary><b>🔑 Phòng riêng (cách cũ)</b> <span class="g-sub">' + RM.owned.length + ' phòng · chủ phòng tự làm host</span></summary>' + hRoomNew + (hOwn || '<p class="g-sub">Chưa cấp phòng riêng nào.</p>') + "</details>";
     box.innerHTML = h;
     var pf = $("#rm-prof"); if (pf) { var fill = function () { var p = pById[pf.value]; $("#rm-code").value = rmCode(p && p.display_name); }; pf.addEventListener("change", fill); fill(); }
   }
