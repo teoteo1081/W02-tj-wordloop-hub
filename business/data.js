@@ -21,9 +21,9 @@ window.BIZ_DATA = {
     ["Onboarding + chăm sóc","CX","Claude chính","—","tab Chăm sóc, OPERATIONS §5","PASS","AUDIT #9"],
     ["Mô phỏng kinh tế","Finance","Claude chính","Nghiên cứu (giá/phí)","lib/economics.js, tab Tài chính","PASS (kiểm lại đợt 2)","AUDIT F7: hoà vốn nay gồm CAC"],
     ["Dashboard","Engineer","Claude chính","Tất cả","business/index.html","PASS","AUDIT #11: 0 lỗi JS, không tràn 1280/390"],
-    ["Harness + handoff","Orchestrator","Claude chính","—","HARNESS.md, README.md","FAIL → đã sửa, chờ kiểm lại","AUDIT #17: sai đường dẫn/lệnh — đã sửa"],
+    ["Harness + handoff","Orchestrator","Claude chính","—","HARNESS.md, README.md","PASS (kiểm lại đợt 2)","AUDIT #17: sai đường dẫn/lệnh — đã sửa"],
     ["Kiểm định độc lập","Auditor + Security","Subagent kiểm định","Tất cả","AUDIT.md (9 PASS/5 FAIL/2 BLOCKED/2 UNKNOWN)","PASS (kiểm lại đợt 2)","Đợt 2: 6/6 mutation bị bắt; F3, F9 còn PARTIAL (AUDIT §8)"],
-    ["Nhánh + PR","Engineer","Claude chính","Sửa F2","PR #7 (draft, không merge)","UNKNOWN","github.com/teoteo1081/W02-tj-wordloop-hub/pull/7"],
+    ["Nhánh + PR","Engineer","Claude chính","Sửa F2","PR #7 (draft, không merge)","PASS (kiểm lại đợt 2)","github.com/teoteo1081/W02-tj-wordloop-hub/pull/7"],
     ["Bảo mật trước khi thu tiền","Security/Engineer","Chưa giao","TJ quyết","Đăng nhập thật + RLS","BLOCKED","README 2026-10-02"],
     ["Liên hệ khách thật","Acquisition","TJ","TJ duyệt","—","BLOCKED","Luật pilot"]]
 };
