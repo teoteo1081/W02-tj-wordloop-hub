@@ -5624,13 +5624,15 @@
     if (!word) return;
     if (q.qn != null) { var k = when + ":" + q.qn; if (spoke[k]) return; spoke[k] = 1; }   /* Kahoot: mỗi câu có số qn, trạng thái gửi lại nhiều lần */
     else { var f = "_spoke_" + when; if (q[f]) return; q[f] = 1; }                         /* Tự do: mỗi câu là 1 object riêng */
+    var mw = mixSay(q); if (mw && when === "ans") { word = mw.w; sayIt._lang = mw.l; }   /* 🌐 đấu khác tiếng: đọc từ ở tiếng MÁY NÀY học, đúng giọng */
     sayIt(baseTerm(word));
   }
+  function mixSay(q) { var l = myTg0(), m = q && q.ot && typeof q.ans === "string" && q.ot[q.ans]; return m && l !== "en" && m[l] ? { w: m[l], l: l } : null; }
   /* loa nhỏ cạnh từ tiếng Anh: bấm = nghe lại (luôn được, kể cả khi đang tắt tự đọc) */
   /* 🔊 nghe lại (nút ngoài khung câu): Từ->Nghĩa = từ đang hỏi; dạng khác chỉ sau khi lộ đáp án (không lộ đáp án) */
   function replayWord(q) { if (!q) return null; if (q.type === "en2m") return q.word; if (q.listen) return sayOf(q); if (isDict(q.type)) return null; return q.revealed || q._shown ? ansOf(q) : null; }
   function paintReplay(q) { var b = $("#p-replay"); if (b) b.disabled = !replayWord(q); }   /* luôn hiện (hàng 3 nút không nhảy), chỉ mờ khi chưa nghe được */
-  $("#p-replay").addEventListener("click", function () { var q = curQ(), w = replayWord(q); if (w) { var rl = sayLangOf(q); if (rl) sayIt._lang = rl; sayIt(baseTerm(w), true); } });
+  $("#p-replay").addEventListener("click", function () { var q = curQ(), w = replayWord(q); if (w) { var mw = mixSay(q); if (mw) w = mw.w; var rl = mw ? mw.l : sayLangOf(q); if (rl) sayIt._lang = rl; sayIt(baseTerm(w), true); } });
   /* 🐢 TỐC ĐỘ NGHE (TJ 2026-11-22): nút cạnh 🔊 Nghe — 1× -> 0.75× -> 0.5×, RIÊNG máy này (nhớ lại), áp cho nút Nghe + lần tự phát
      (giọng máy lẫn file mp3). Không đổi tốc độ đọc ở chỗ khác. */
   var LS_DRATE = "tjwl_game_drate_v1";
@@ -6730,6 +6732,7 @@
     var r = await sb.from("profiles").select("id,display_name,is_admin").eq("id", id).maybeSingle();
     if (!r.data) return;
     G.profile = r.data;
+    if (isTJ()) try { localStorage.setItem("tjwl_no_ga_v1", "1"); } catch (e) {}   /* 📊 máy của TJ (thử/quản lý) không tính vào GA4 (TJ 2026-12-07) */
     G.ownRoom = null;
     if (!isTJ()) { try { var orm = await sb.from("game_rooms").select("code").eq("host_id", G.profile.id).order("created_at").limit(1); G.ownRoom = orm.data && orm.data[0] ? orm.data[0].code : null; } catch (e) {} }
     if (qid) {
