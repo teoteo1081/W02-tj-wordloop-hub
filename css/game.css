@@ -3025,3 +3025,11 @@ body.g-pzlock #l-code{font-size:20px!important;letter-spacing:.12em}
 #s-hall .hl-card.hl-off:hover{opacity:.9;filter:none}
 #s-hall .hl-offp,#s-hall .hl-off .hl-pill{background:rgba(255,255,255,.10)!important;color:rgba(255,255,255,.8)!important}
 #s-hall .hl-lvpill.off{opacity:.45;text-decoration:line-through}
+/* 🗑 TJ xoá sảnh (TJ 2026-12-07): nút nhỏ góc thẻ, bấm lần 1 hiện "Bấm lần nữa để xoá" (đỏ), lần 2 mới xoá */
+#s-hall .hl-top{position:relative}
+#s-hall .hl-del{margin-left:auto;margin-right:6px;display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 8px;border-radius:9px;font-size:14px;line-height:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.75);cursor:pointer;opacity:.7;transition:opacity .15s,background .15s}
+#s-hall .hl-card:hover .hl-del,#s-hall .hl-del:focus{opacity:1}
+#s-hall .hl-del:hover{background:rgba(229,72,77,.18);border-color:rgba(229,72,77,.5)}
+#s-hall .hl-del.arm{opacity:1;background:#e5484d;border-color:#e5484d;color:#fff;font-size:12px;font-weight:800}
+#s-hall .hl-admmsg{flex-basis:100%;color:#9be29b;font-weight:700}
+@media (max-width:560px){#s-hall .hl-groups .hl-card{position:relative}#s-hall .hl-groups .hl-del{position:absolute;top:6px;left:6px;z-index:2;min-width:24px;height:24px;padding:0 5px;margin:0;font-size:12px;opacity:.85}#s-hall .hl-groups .hl-del.arm{font-size:11px}}
