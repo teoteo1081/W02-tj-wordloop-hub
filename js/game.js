@@ -2781,6 +2781,7 @@
     var need = readyMsg(G.st.qtype, G.st.lang);
     if (need) { alert(need); return; }
     if (!players().length) { alert("Chưa có người chơi nào."); return; }
+    plazaFix();
     fillTeams();
     G.st.phase = "play"; G.st.scores = {}; G.st.q = null; G.st.tsheet = null; G.st.exSubmitAt = null; G.tSheet = null; G.tKeyMsg = ""; G.answers = []; G.myAns = []; G.srsHtml = "";
     G.st.total = G.st.qtype === "toeic" ? (G.tItems || []).length : G.st.race ? 0 : autoCount();   /* ⚡ Đua đề thi cũng tự kết thúc khi cả phòng làm xong (QA) */
@@ -6058,9 +6059,18 @@
   $("#l-users").addEventListener("click", function () { renderUsers(); });
   /* 🏠 phòng con của Sảnh: nút về Sảnh (mọi người) + Đóng phòng (chủ phòng); ⚔ thách đấu: đua, đủ 2 người tự bắt đầu, người vào sau chỉ xem */
   function isDuel() { var r = roomRules(); return !!(r && r.parent && r.kind === "duel"); }
+  /* 🔒 phòng trong Sảnh (không phải TJ): cài đặt CỐ ĐỊNH theo level — ẩn ⚙ Cài đặt, lúc bắt đầu luôn dùng giây/câu + kiểu chơi của level (TJ 2026-12-07; phòng của TJ vẫn chỉnh bình thường) */
+  function plazaLocked() { var r = roomRules(); return !!(r && r.parent) && !isTJ(); }
+  function plazaFix() {
+    if (!plazaLocked() || !G.st) return;
+    var R = G.room || {};
+    G.st.qs = +R.q_seconds || 15; G.st.calm = false; G.st.auto = true;
+    if (isDuel()) { G.st.mode = "race"; G.st.race = true; G.st.auto = false; G.st.minutes = 3; }
+    else { G.st.mode = R.mode && R.mode !== "free" ? R.mode : "kahoot"; G.st.race = false; G.st.minutes = +R.minutes || 5; }
+  }
   function paintPlazaBtns() {
     var r = roomRules(), child = !!(r && r.parent);
-    $("#l-plazabar").hidden = !child; $("#l-closeroom").hidden = !(child && G.isHost);
+    $("#l-plazabar").hidden = !child; var stb = $('#l-tabs [data-lt="set"]'); if (stb) { stb.hidden = plazaLocked(); if (plazaLocked() && G.ltab === "set") { var lb = $('#l-tabs [data-lt="lesson"]'); if (lb) lb.click(); } } $("#l-closeroom").hidden = !(child && G.isHost);
     if (child && G.isHost && isDuel() && !G.duelSet && G.st && G.st.phase === "lobby") {
       G.duelSet = true; var m = $("#l-mode"); if (m && m.value !== "race") { m.value = "race"; m.dispatchEvent(new Event("change")); }
     }
@@ -6164,7 +6174,7 @@
         '<span class="rm-sum g-sub">' + esc(sum) + "</span>" +
         '<span class="rm-acts">' + (isPz ? (ru.group ? '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmBase() + "game.html?hall=1&sanh=" + encodeURIComponent(r.code)) + '" title="Mở sảnh, người chơi chọn level">🏢 Link sảnh</button>' : "") + '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Vào thẳng level này">🔗 ' + (ru.group ? "Link level" : "Link sảnh") + "</button>" : '<button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmBase() + "?u=" + r.host_id) + '" title="Link đăng nhập riêng của chủ phòng — chỉ gửi đúng người đó">🔑 Link chủ phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(roomLink(r.code)) + '" title="Gửi cho người chơi — vào thẳng phòng này">🔗 Link phòng</button><button type="button" class="g-btn g-btn-soft g-btn-xs" data-rmcopy="' + esc(rmGuide(p.lang)) + '" title="Hướng dẫn theo ngôn ngữ chủ phòng chọn">📘 Hướng dẫn</button>') +
         '<button type="button" class="g-btn g-btn-soft g-btn-xs rm-tog" data-rmtog aria-expanded="false">⚙ Quy định ▾</button></span></div>' +
-        '<div class="rm-detail" hidden>' + (isPz ? hallCfg(ru) : "") +
+        '<div class="rm-detail" hidden>' + (isPz ? hallCfg(ru, r) : "") +
         '<h3>🔒 Chế độ</h3><label class="rm-ck rm-all"><input type="checkbox" data-ronly' + (!ru || ru.onlyGame !== false ? " checked" : "") + '> Chỉ Game — chủ phòng mở link là vào thẳng Game; ẩn Trang chủ, Journey, Ôn riêng, Fix lỗi sai, Khoá học, Learning và mọi nút sửa / xoá / thêm</label>' +
         '<h3>🎮 Game được chơi <span class="rm-sa rm-gsa"><button type="button" class="g-bplnk" data-rgsel="1">chọn hết</button><button type="button" class="g-bplnk" data-rgsel="0">bỏ hết</button></span></h3><div class="rm-grid">' + rmGames().map(function (x) { return '<label class="rm-ck"><input type="checkbox" data-rg="' + esc(x.k) + '"' + (!gs || gs.indexOf(x.k) >= 0 ? " checked" : "") + "> " + esc(x.t) + "</label>"; }).join("") + "</div>" +
         '<h3>📚 Từ vựng được thấy</h3><label class="rm-ck rm-all"><input type="checkbox" data-rall' + (allNb ? " checked" : "") + "> Tất cả Hub & Notebook (kể cả thêm sau này)</label>" +
@@ -6179,7 +6189,7 @@
     box.innerHTML = h;
     var pf = $("#rm-prof"); if (pf) { var fill = function () { var p = pById[pf.value]; $("#rm-code").value = rmCode(p && p.display_name); }; pf.addEventListener("change", fill); fill(); }
   }
-  function hallCfg(ru) {   /* 🏠 thẻ sảnh ở màn Các Sảnh (TJ 2026-12-07) */
+  function hallCfg(ru, row) {   /* 🏠 thẻ sảnh ở màn Các Sảnh (TJ 2026-12-07) */
     ru = ru || {}; var acc = ru.access || "open";
     var TH = (window.Plaza && Plaza.THEMES) || {}, th = ru.theme || "auto";
     return '<h3>🏠 Thẻ sảnh (màn Các Sảnh)</h3><label class="rm-ck rm-all rm-active"><input type="checkbox" data-hlactive' + (ru.hidden ? "" : " checked") + '> ✅ <b>Active</b>: hiện ở màn Các Sảnh và cho vào chơi. Bỏ tick = tạm đóng sảnh (ẩn khỏi Các Sảnh, mở link sảnh cũng không vào được, trừ TJ)</label><div class="rm-hl">' +
@@ -6188,6 +6198,7 @@
       '<label class="rm-hlw">Mô tả sảnh<input class="g-input" data-hlgdesc maxlength="120" value="' + esc(ru.gDesc || "") + '" placeholder="vd Ghé chơi, học vài từ cùng bạn bè khắp thế giới (1 level ghi là đủ)"></label>' +
       '<label>Tên level / tên thẻ<input class="g-input" data-hlname maxlength="40" value="' + esc(ru.name || "") + '" placeholder="vd Silver"></label>' +
       '<label>Biểu tượng<input class="g-input" data-hlicon maxlength="4" value="' + esc(ru.icon || "") + '" placeholder="để trống = theo kiểu thẻ"></label>' +
+      '<label>⏱ Giây mỗi câu (cố định; tổng giờ ván = số từ × giây)<input class="g-input" type="number" min="5" max="120" data-hlqs value="' + esc(String((row && row.q_seconds) || 15)) + '"></label>' +
       '<label>🎨 Kiểu thẻ / Level<select class="g-input" data-hltheme>' + Object.keys(TH).map(function (k) { return '<option value="' + k + '"' + (th === k ? " selected" : "") + ">" + esc(TH[k].n) + "</option>"; }).join("") + "</select></label>" +
       '<label class="rm-hlw">Mô tả ngắn<input class="g-input" data-hldesc maxlength="120" value="' + esc(ru.desc || "") + '" placeholder="để trống = tự ghi các game trong sảnh"></label>' +
       '<label>Ai được vào<select class="g-input" data-hlacc>' + [["open", "🟢 Mở — ai cũng vào"], ["code", "🔑 Cần mã — có mã mới vào"], ["member", "💎 Thành viên — nhắn TJ xin mã"]].map(function (o) { return '<option value="' + o[0] + '"' + (acc === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
@@ -6312,9 +6323,11 @@
       if (rules.access !== "open" && !rules.codeHash) { msg.textContent = "Sảnh khoá cần đặt mã mở khoá."; return; }
     }
     sv.disabled = true; msg.textContent = "Đang lưu…";
-    var u = await sb.from("game_rooms").update({ rules: rules }).eq("id", room.id);
+    var upd = { rules: rules };
+    if (isPlaza) { upd.q_seconds = Math.max(5, Math.min(120, parseInt(hf("qs"), 10) || 15)); }
+    var u = await sb.from("game_rooms").update(upd).eq("id", room.id);
     sv.disabled = false; msg.textContent = u.error ? "Không lưu được: " + u.error.message : "✓ Đã lưu — chủ phòng tải lại trang là thấy.";
-    if (!u.error) room.rules = rules;
+    if (!u.error) { room.rules = rules; if (upd.q_seconds) room.q_seconds = upd.q_seconds; }
   });
   document.addEventListener("click", function (e) { var x = e.target.closest && e.target.closest("[data-xfor]"); if (!x) return; var t = document.getElementById(x.dataset.xfor); if (t) t.click(); });   /* ✕ góc phải trên = làm đúng việc của nút "← Về …" của màn đó (TJ 2026-10-08) */
   window.addEventListener("message", function (e) { if (e.origin === location.origin && e.data && e.data.type === "tjwl-game-users") renderUsers(); });   /* menu TJ · Admin của WordLoop (gamelayer.openUsers) */
