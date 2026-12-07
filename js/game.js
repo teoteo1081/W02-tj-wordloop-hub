@@ -2022,6 +2022,9 @@
     G.joinAt = Date.now();   /* mốc VÀO PHÒNG lần này (G.since có thể là mốc cũ nhớ qua F5) */
     if (G.view !== "screen" && !G.asleep && !G.room && !(await claimTab(false))) return;
     var r = await sb.from("game_rooms").select("*").eq("code", code).maybeSingle();
+    if (r.data && r.data.rules && r.data.rules.parent) {   /* phòng con của Sảnh: game / bộ từ / bộ đề luôn theo level HIỆN TẠI (TJ đổi quy định -> phòng cũ cũng đổi) */
+      try { var pr = await sb.from("game_rooms").select("rules").eq("code", r.data.rules.parent).maybeSingle(); var PR = pr.data && pr.data.rules; if (PR) ["games", "tbook", "nbs", "hubs", "secs", "pages", "nbsAny", "secsAny"].forEach(function (k) { if (PR[k] === undefined) delete r.data.rules[k]; else r.data.rules[k] = PR[k]; }); } catch (e) {}
+    }
     if (r.error && G.view !== "screen") {   /* lỗi MẠNG (không phải "không có phòng") -> thử lại, không đá về màn hình chính (QA 2026-10-04) */
       show("s-home"); $("#h-err").textContent = "⏳ Mất mạng — đang thử vào lại phòng " + code + "…";
       clearTimeout(G.joinRetry); G.joinRetry = setTimeout(function () { if (!G.room) joinRoom(code); }, 3000); return;
