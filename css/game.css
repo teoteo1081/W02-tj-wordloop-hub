@@ -3077,3 +3077,5 @@ body.has-cbar .bd-dock{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   .g-tosanh{display:inline-flex;align-items:center;min-height:36px;box-sizing:border-box}
   body.g-playing .g-clock .g-mute,body.g-playing .g-clock .g-vol{height:36px}
 }
+/* điện thoại xoay ngang (thấp ≤500px, màn cảm ứng): ẩn nút mở/thu nhỏ Bảng như màn dọc (luật ≤759px) — trước hiện nút "Bảng" nổi đè góc màn đang chơi */
+@media (max-height:500px) and (pointer:coarse){ .bd-dock,#bd-open,#bd-min{display:none!important} }
