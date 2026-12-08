@@ -3099,4 +3099,4 @@ body.has-cbar .bd-dock{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   .g-learn button{min-height:36px}
   .g-mute{min-height:36px;display:inline-flex;align-items:center}
 }
-@media (max-width:640px){ #l-roomcard .g-row-tight .g-btn{white-space:normal;line-height:1.2} }   /* nút "📜 Lịch sử & Xếp hạng" ở màn 360px lố 5px -> cho xuống dòng */
+@media (max-width:640px){ #s-lobby .g-row-tight .g-btn{white-space:normal;line-height:1.2} }   /* nút "📜 Lịch sử & Xếp hạng" ở màn 360px lố 5px -> cho xuống dòng */
