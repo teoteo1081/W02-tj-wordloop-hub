@@ -3054,3 +3054,26 @@ body.g-pzlock #l-code{font-size:20px!important;letter-spacing:.12em}
 /* Thanh chat/mic/CC dưới đáy: chừa chỗ để cuộn được hết nội dung lên trên thanh; nút 🖍 Bảng nổi nằm TRÊN thanh, không bị che */
 body.has-cbar{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 body.has-cbar .bd-dock{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+/* ===== 📱 Điện thoại vòng 2 (fix/mobile-ui-2, 2026-12-08): màn đang chơi ===== */
+/* dải 6 ô thống kê màn dọc: số trên, nhãn dưới (trước "0/12 Đã làm" cùng 1 dòng bị cắt thành "Đã làr") */
+@media (max-width:520px){
+  .g-play .g-stat b,.g-play .g-stat span{display:block;margin-left:0}
+  .g-play .g-stat span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* màn ngang điện thoại: dải thống kê bị nhét vào cột hẹp 159px, 2/3 số ô bị giấu -> cho xuống trọn 1 hàng */
+@media (min-width:700px) and (max-height:500px){
+  body.g-playing .g-play > .g-statbar{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible}
+  body.g-playing .g-play .g-stat{min-width:0}
+  body.g-playing #p-opts .g-opt,body.g-playing #p-opts>button{min-height:44px;padding-top:8px;padding-bottom:8px}   /* bù chiều cao hàng thống kê, 2 hàng đáp án không lọt dưới thanh chat */
+}
+/* 3 người dẫn đầu: không tràn mép màn, tên dài tự rút gọn */
+.g-top3{max-width:100%;gap:8px}
+.g-t3{flex:0 1 auto;min-width:0}
+.g-t3 .g-t3n{min-width:0;flex:0 1 auto}
+.g-t3 .g-av-md,.g-t3 b{flex:none}
+@media (max-width:420px){ .g-t3:not(.me) .g-t3n{display:none} .g-t3 .g-t3n{max-width:120px} }   /* màn hẹp: chip người khác chỉ avatar + điểm (tên ở bảng xếp hạng ngay dưới, title vẫn có) */
+/* nút nhỏ dễ bấm hơn trên điện thoại */
+@media (pointer:coarse){
+  .g-tosanh{display:inline-flex;align-items:center;min-height:36px;box-sizing:border-box}
+  body.g-playing .g-clock .g-mute,body.g-playing .g-clock .g-vol{height:36px}
+}
