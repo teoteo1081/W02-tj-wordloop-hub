@@ -330,7 +330,7 @@
       hosts.map(function (x) { return '<span class="bd-pp on bd-phost">👑 ' + esc(x.name || "Host") + " · host</span>"; }).join("") + (list.length ? list.map(function (x) {
       return '<button type="button" class="bd-pp' + (p[x.id] ? " on" : "") + '" data-perm="' + esc(x.id) + '">' + (p[x.id] ? "🛡 " : "👤 ") + esc(x.name || "?") + "</button>"; }).join("") : '<span class="bd-ph">' + esc(t("none")) + "</span>");
   }
-  function phoneScreen() { return window.innerWidth < 760; }
+  function phoneScreen() { return window.innerWidth < 760 || (window.innerHeight < 500 && !!window.matchMedia && window.matchMedia("(pointer:coarse)").matches); }   /* điện thoại xoay ngang (thấp, cảm ứng) bố cục Bảng như cầm dọc: chiếm trọn vùng giữa, không thu nhỏ — trước bảng cỡ máy tính bị khung CC đè */
   function wantBig(d) { return document.body.classList.contains("embed") || phoneScreen() ? true : (bigPref != null ? bigPref : (!!d || !!(api && !api.isHost() && api.inLobby && api.inLobby()))); }   /* TJ 2026-10-06: người chơi ở phòng chờ + bảng mở (chưa có nội dung) = form riêng toàn màn hình, không lòi phòng chờ bên dưới */   /* điện thoại: bảng luôn FULL MÀN HÌNH (TJ 2026-10-05) */   /* embed = trong thẻ của Learning: luôn là bảng to (TJ 2026-10-05: "vào chế độ bảng thì bỏ giao diện chính") */
   function notifyParent(show) {
     if (!(window.parent && window.parent !== window)) return;
