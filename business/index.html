@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WordLoop Business Pilot</title>
+<style>
+/* VOICE: bàn làm việc của chủ doanh nghiệp — thẳng, số trước, việc cần quyết ngay dưới.
+   IDEA: sổ cái của một tiệm nhỏ — mỗi con số có nhãn THẬT hay MÔ PHỎNG như dấu mộc.
+   PICTURE: dải "khoảng cách tới khách trả tiền đầu tiên" + phễu khách ở màn đầu.
+   COLOUR/TYPE: hệ màu WordLoop (nền nâu than ấm, cam đất #d97757, xanh lá cho tiền thật), font hệ thống như app.
+   LAYOUT: thanh tab cuộn ngang; mỗi tab một cột rộng ≤1180px; bảng .stack trên điện thoại. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5f0,#262624);--card:light-dark(#fff,#30302e);--soft:light-dark(#efece4,#2b2a28);--line:light-dark(#ddd8cc,#3d3b37);
+--ink:light-dark(#22211f,#f5f4ef);--ink2:light-dark(#5d584f,#a8a296);--acc:#d97757;--acc2:light-dark(#b85a3a,#e2916f);
+--ok:light-dark(#2f8a62,#6ec69c);--warn:light-dark(#a8741a,#e6b968);--bad:light-dark(#b8463c,#e8938b);--sim:light-dark(#6b5fa8,#b0a6e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+header{padding:20px max(4vw,16px) 0;max-width:1240px;margin:auto}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
+h2{font-size:20px;margin:28px 0 10px}h3{font-size:16px;margin:16px 0 6px}
+.sub{color:var(--ink2);font-size:14px;margin:0}
+nav{display:flex;gap:4px;overflow-x:auto;padding:14px max(4vw,16px) 0;max-width:1240px;margin:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;padding:10px 14px;border-radius:10px 10px 0 0;color:var(--ink2);text-decoration:none;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--card);color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
+main{max-width:1240px;margin:auto;padding:8px max(4vw,16px) 60px}
+section[hidden]{display:none}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.k{font-size:13px;color:var(--ink2)}.v{font-size:clamp(22px,3vw,30px);font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;border:1px solid currentColor;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.real{color:var(--ok)}.sim{color:var(--sim)}.asm{color:var(--warn)}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.gap{position:relative;height:18px;border-radius:9px;background:var(--soft);overflow:hidden;margin:10px 0 4px}
+.gap i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:9px}
+.steps{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);gap:4px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--ink2);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px}
+button{cursor:pointer;background:var(--card)}button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.bar{height:10px;border-radius:5px;background:var(--acc)}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.log{font:13px/1.45 ui-monospace,Consolas,monospace;background:var(--soft);border-radius:8px;padding:10px;max-height:240px;overflow:auto;white-space:pre-wrap}
+.muted{color:var(--ink2);font-size:14px}.pill{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);white-space:nowrap}
+label.f{display:grid;gap:2px;font-size:13px;color:var(--ink2)}label.f input{width:100%}
+details{margin-top:10px}summary{cursor:pointer;min-height:32px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--ink2)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.gap i{transition:width .6s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<h1>Chưa có khách trả tiền — việc kế tiếp là 5 cuộc phỏng vấn, không phải tính năng mới</h1>
+<p class="sub">Bàn điều hành thử nghiệm kinh doanh WordLoop · nhánh <b>feat/business-pilot</b> · số có nhãn <span class="tag real">THẬT</span> <span class="tag sim">MÔ PHỎNG</span> <span class="tag asm">GIẢ THUYẾT</span></p>
+</header>
+<nav id="nav"></nav>
+<main>
+<section id="tong-quan">
+  <div class="card" style="margin-top:14px">
+    <div class="k">Khoảng cách tới khách trả tiền đầu tiên <span class="tag real">THẬT</span></div>
+    <div class="gap"><i id="gapbar" style="width:0"></i></div>
+    <div class="steps"><span>Có sản phẩm chạy</span><span>Có người dùng thật</span><span>Phỏng vấn ≥5</span><span>Có cách thu tiền an toàn</span><span>Khách trả tiền #1</span></div>
+  </div>
+  <div class="grid" style="margin-top:12px" id="kpis"></div>
+  <h2>Quyết định cần TJ</h2>
+  <div class="scroll"><table class="stack" id="decisions"><thead><tr><th>#</th><th>Quyết định</th><th>Đề xuất</th><th>Vì sao</th><th>Mức</th></tr></thead><tbody></tbody></table></div>
+  <h2>Rủi ro & điểm chặn</h2>
+  <div class="scroll"><table class="stack" id="risks"><thead><tr><th>Rủi ro</th><th>Ảnh hưởng</th><th>Xử lý</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="co-hoi" hidden>
+  <h2>Xếp hạng phân khúc (điểm 1–5, trọng số trong cột)</h2>
+  <p class="muted">Điểm dựa trên bằng chứng ở <code>W02_COORDINATION/business/MARKET_EVIDENCE.md</code> (repo riêng tư). Đổi trọng số để xem thứ hạng thay đổi.</p>
+  <div class="row" id="wts"></div>
+  <div class="scroll"><table class="stack" id="segs"><thead><tr><th>Phân khúc</th><th class="n">Tổng</th><th>Nỗi đau</th><th>Sẵn trả</th><th>Tiếp cận</th><th>Khớp SP</th><th>Chi phí phục vụ</th><th>Bằng chứng chính</th></tr></thead><tbody></tbody></table></div>
+  <h2>Thí nghiệm đề xuất</h2>
+  <div class="scroll"><table class="stack" id="exps"><thead><tr><th>Thí nghiệm</th><th>Giả thuyết</th><th>Chỉ số đạt</th><th>Chi phí</th><th>Trạng thái</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="goi" hidden>
+  <h2>Bản thử sản phẩm thương mại: khách nhìn thấy gì <span class="tag sim">MÔ PHỎNG</span></h2>
+  <p class="muted">Màn khách hàng (host) chọn gói → chuyển khoản → được mở quyền. Chạy trên cùng máy trạng thái thanh toán và hàm quyền <code>entitlements()</code> đã có test. Giá và hạn mức là GIẢ THUYẾT chờ phỏng vấn.</p>
+  <div class="row"><label class="f">Vai đang xem<select id="gvai"><option value="host">Chủ phòng / CLB (host)</option><option value="player">Người chơi</option><option value="center">Trung tâm</option></select></label></div>
+  <div class="grid" id="gcards"></div>
+  <div class="card" id="gcheck" hidden style="margin-top:12px"></div>
+  <h3>Quyền hiện tại của khách demo</h3>
+  <div class="scroll"><table id="gent"><thead><tr><th>Quyền</th><th>Free</th><th>Đang có</th></tr></thead><tbody></tbody></table></div>
+  <div class="row"><button id="gexp">Tua tới ngày hết hạn</button><button id="greset">Bắt đầu lại</button></div>
+</section>
+
+<section id="crm" hidden>
+  <h2>Phễu khách hàng</h2>
+  <div class="row"><label class="muted"><input type="radio" name="crmf" value="all" checked> Tất cả</label><label class="muted"><input type="radio" name="crmf" value="real"> Chỉ thật</label><label class="muted"><input type="radio" name="crmf" value="sim"> Chỉ mô phỏng</label></div>
+  <div id="funnel"></div>
+  <div class="row">
+    <input id="ln" placeholder="Tên tổ chức / kênh" aria-label="Tên"><select id="ls" aria-label="Phân khúc"></select>
+    <input id="lu" placeholder="Link nguồn công khai" aria-label="Nguồn"><button class="pri" id="ladd">+ Thêm (mô phỏng)</button>
+    <label class="pill" style="min-height:44px;display:flex;align-items:center;cursor:pointer">Nhập PROSPECTS.csv<input type="file" id="lcsv" accept=".csv" hidden></label>
+  </div>
+  <p class="muted" id="crmmsg"></p>
+  <div class="scroll"><table class="stack" id="leads"><thead><tr><th>Khách</th><th>Phân khúc</th><th class="n">Điểm</th><th>Bước</th><th>Hẹn theo dõi</th><th>Hành động</th></tr></thead><tbody></tbody></table></div>
+  <p class="muted">Bước “Đã liên hệ” bị khoá tới khi TJ bấm <b>Duyệt liên hệ</b> — luật pilot: không ai nhắn khách khi TJ chưa đồng ý.</p>
+</section>
+
+<section id="thanh-toan" hidden>
+  <h2>Thanh toán mô phỏng <span class="tag sim">KHÔNG CÓ TIỀN THẬT</span></h2>
+  <p class="muted">Đơn → yêu cầu chuyển khoản (mã nội dung) → cổng gửi webhook có chữ ký HMAC → xác minh → kích hoạt gói → đối soát. Cùng mã với <code>business/lib/payment.js</code> (có bài test hồi quy trong <code>tests/run.js</code>).</p>
+  <div class="row"><select id="pplan" aria-label="Gói"></select><input id="pcust" value="kh_demo1" aria-label="Mã khách"><button class="pri" id="pnew">Tạo đơn + yêu cầu trả</button></div>
+  <div class="row" id="pact"></div>
+  <div class="grid"><div class="card"><h3>Đơn</h3><div class="scroll"><table id="ords"><thead><tr><th>Đơn</th><th>Mã CK</th><th class="n">Số tiền</th><th>Trạng thái</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="card"><h3>Hội viên</h3><div id="mems" class="muted"></div><h3>Chờ xem xét</h3><div id="rev" class="muted"></div></div></div>
+  <h3>Nhật ký</h3><div class="log" id="plog"></div>
+  <div class="row"><button id="prec">Đối soát với sao kê giả</button><button id="ptick">Chạy việc định kỳ (+1 ngày)</button><button id="preset">Xoá dữ liệu mô phỏng</button></div>
+</section>
+
+<section id="cham-soc" hidden>
+  <h2>Onboarding khách mới (7 ngày đầu)</h2>
+  <div class="scroll"><table class="stack" id="onb"><thead><tr><th>Ngày</th><th>Việc</th><th>Kênh</th><th>Đo bằng</th></tr></thead><tbody></tbody></table></div>
+  <h2>Ticket hỗ trợ <span class="tag sim">MÔ PHỎNG</span></h2>
+  <div class="row"><input id="tsub" placeholder="Vấn đề (vd: không nghe được voice)" aria-label="Vấn đề"><select id="tpri" aria-label="Ưu tiên"><option value="high">Cao (4 giờ)</option><option value="normal" selected>Thường (24 giờ)</option><option value="low">Thấp (72 giờ)</option></select><button class="pri" id="tadd">Mở ticket</button><button id="tsla">Quét SLA (+6 giờ)</button></div>
+  <div class="scroll"><table class="stack" id="tks"><thead><tr><th>Ticket</th><th>Vấn đề</th><th>Mức</th><th>Hạn</th><th>Trạng thái</th><th></th></tr></thead><tbody></tbody></table></div>
+  <p class="muted" id="csat"></p>
+</section>
+
+<section id="tai-chinh" hidden>
+  <h2>Mô phỏng kinh tế</h2>
+  <p class="muted">Mọi ô là <span class="tag asm">GIẢ THUYẾT</span> trừ khi ghi khác — nguồn từng số ở <code>business/OPERATIONS.md</code>.</p>
+  <div class="grid" id="econin"></div>
+  <div class="grid" style="margin-top:12px" id="econout"></div>
+  <h3>Dự phóng 24 tháng — lãi luỹ kế</h3>
+  <div class="fig card"><svg id="proj" role="img" aria-label="Lãi luỹ kế theo tháng"></svg></div>
+  <h3>Kịch bản</h3><div class="scroll"><table id="scen"><thead><tr><th>Kịch bản</th><th class="n">Doanh thu/tháng</th><th class="n">Lãi/tháng</th><th class="n">Hoà vốn (khách)</th><th class="n">LTV/CAC</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="dieu-phoi" hidden>
+  <h2>Điều phối AI — ai làm gì, đã kiểm chưa</h2>
+  <div class="scroll"><table class="stack" id="ws"><thead><tr><th>Luồng việc</th><th>Vai</th><th>Người làm</th><th>Phụ thuộc</th><th>Kết quả</th><th>Kiểm định</th><th>Bằng chứng</th></tr></thead><tbody></tbody></table></div>
+  <p class="muted">PASS = có bằng chứng và người kiểm khác người làm · FAIL = kiểm ra lỗi · BLOCKED = chờ TJ/điều kiện ngoài · UNKNOWN = chưa kiểm.</p>
+</section>
+</main>
+<script src="data.js"></script><script src="lib/payment.js"></script><script src="lib/crm.js"></script><script src="lib/economics.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vnd=n=>isFinite(n)?Math.round(n).toLocaleString('vi-VN')+'đ':'∞';
+const store={get(k,d){try{const v=localStorage.getItem('wlbiz_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wlbiz_'+k,JSON.stringify(v))}catch(e){}}};
+const TABS=[['tong-quan','Tổng quan'],['co-hoi','Cơ hội'],['goi','Gói & nâng cấp'],['crm','Khách & CRM'],['thanh-toan','Thanh toán'],['cham-soc','Chăm sóc'],['tai-chinh','Tài chính'],['dieu-phoi','Điều phối AI']];
+$('#nav').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-t="${t[0]}">${t[1]}</a>`).join('');
+function route(){const h=(location.hash||'#tong-quan').slice(1),ok=TABS.some(t=>t[0]===h)?h:'tong-quan';TABS.forEach(t=>{$('#'+t[0]).hidden=t[0]!==ok});document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===ok));if(ok==='tai-chinh')econ()}
+addEventListener('hashchange',route);
+
+// ===== DỮ LIỆU THẬT (chỉ những gì có bằng chứng) =====
+const D=window.BIZ_DATA||{};
+const REAL=Object.assign({payers:0,revenue:0,realHosts:1,interviews:0,matches30:0,players30:0},D.real||{});
+const DECISIONS=D.decisions||[
+ ['Cho phép phỏng vấn chủ phòng riêng ngoài TJ (đang dùng thật) về việc có sẵn sàng trả tiền','Đồng ý — 1 cuộc gọi 20 phút, kịch bản ở OPERATIONS.md','Đây là người dùng host thật duy nhất; bằng chứng rẻ nhất, nhanh nhất','Cao'],
+ ['Chọn 5–10 prospect trong danh sách để TJ tự nhắn (tin soạn sẵn)','Chọn từ nhóm điểm 4–5','Chưa có cuộc phỏng vấn nào; giá 99k chưa được ai xác nhận','Cao'],
+ ['Làm đăng nhập thật + khoá quyền dữ liệu TRƯỚC khi thu tiền','Bắt buộc','README 02/10: link ?u= chiếm được tài khoản, RLS mở — thu tiền khi chưa sửa là rủi ro pháp lý và uy tín','Cao'],
+ ['Cách thu tiền đầu tiên','VietQR chuyển khoản + kích hoạt tay (0đ phí) → PayOS khi >20 đơn/tháng','Không cần tích hợp ngay; luồng đã mô phỏng và test','Vừa'],
+ ['Nơi lưu dữ liệu khách tiềm năng','Repo riêng W02_COORDINATION (private), không phải repo công khai','Repo W02 là PUBLIC','Vừa'],
+ ['Đăng ký hộ kinh doanh / hỏi chi cục thuế','Hỏi trước khi nhận khoản đầu','Hoá đơn và ngưỡng thuế','Vừa']];
+const RISKS=D.risks||[
+ ['Bảo mật: đăng nhập bằng link, RLS mở, AI proxy không bắt JWT','Không được bán cho khách trả tiền','Làm bước A+B trong README trước khi thu tiền'],
+ ['Chưa có bằng chứng sẵn sàng trả tiền','Có thể xây nhầm thứ không ai mua','Phỏng vấn trước, trang bán sau'],
+ ['Thời gian của TJ (một mình vận hành)','Chăm sóc khách chậm','Giới hạn 10 khách thử; ticket SLA 24 giờ'],
+ ['Bản quyền nội dung (ETS, sách)','Không bán được nội dung có bản quyền','Chỉ bán công cụ; khách tự đưa tài liệu của họ'],
+ ['Nhãn hiệu TOEIC/IELTS','Không dùng trong tên sản phẩm','"luyện từ vựng cho kỳ thi…"']];
+function overview(){
+  const steps=[1,REAL.realHosts>0?1:0,REAL.interviews>=5?1:0,0,REAL.payers>0?1:0];
+  $('#gapbar').style.width=(steps.reduce((a,b)=>a+b,0)/steps.length*100)+'%';
+  const crm=getCRM(),pipe=BizCRM.pipeline(crm,{sim:false}),realLeads=Object.values(crm.leads).filter(l=>!l.sim).length;
+  const k=[['Khách trả tiền',REAL.payers,'real'],['Doanh thu',vnd(REAL.revenue),'real'],['Ván game 30 ngày (≥2 người: '+(REAL.multi30||0)+')',REAL.matches30,'real'],['Người chơi 30 ngày (cận dưới)','≥'+REAL.players30,'real'],['Chủ phòng ngoài TJ (chưa trả)',REAL.realHosts,'real'],['Phỏng vấn đã làm',REAL.interviews,'real'],['Khách tiềm năng có nguồn',realLeads||'nhập CSV','real'],['Đang ở bước demo/dùng thử',pipe.demo.count+pipe.trial.count,'real'],['Đơn mô phỏng đã test',Object.keys(getPay().orders).length,'sim']];
+  $('#kpis').innerHTML=k.map(x=>`<div class="card"><div class="k">${esc(x[0])}<span class="tag ${x[2]}">${x[2]==='real'?'THẬT':'MÔ PHỎNG'}</span></div><div class="v">${esc(x[1])}</div></div>`).join('');
+  $('#decisions tbody').innerHTML=DECISIONS.map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d[0])}</td><td>${esc(d[1])}</td><td>${esc(d[2])}</td><td><span class="pill">${esc(d[3])}</span></td></tr>`).join('');
+  $('#risks tbody').innerHTML=RISKS.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+}
+
+// ===== CƠ HỘI =====
+const W=store.get('w',{pain:25,pay:25,reach:20,fit:20,cost:10});
+const SEGS=D.segments||[];
+const EXPS=D.experiments||[];
+function opps(){
+  const names={pain:'Nỗi đau',pay:'Sẵn trả',reach:'Tiếp cận',fit:'Khớp SP',cost:'Chi phí phục vụ'};
+  $('#wts').innerHTML=Object.keys(W).map(k=>`<label class="f">${names[k]} ${W[k]}%<input type="range" min="0" max="50" value="${W[k]}" data-w="${k}"></label>`).join('');
+  const tot=Object.values(W).reduce((a,b)=>a+b,0)||1;
+  const rows=SEGS.map(s=>({...s,total:Object.keys(W).reduce((a,k)=>a+(s[k]||0)*W[k],0)/tot})).sort((a,b)=>b.total-a.total);
+  $('#segs tbody').innerHTML=rows.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td class="n"><b>${s.total.toFixed(2)}</b></td>${['pain','pay','reach','fit','cost'].map(k=>`<td><div class="bar" style="width:${(s[k]||0)*20}%" title="${s[k]}"></div>${s[k]}</td>`).join('')}<td class="muted">${esc(s.ev)}</td></tr>`).join('')||'<tr><td colspan="8" class="muted">Chưa có dữ liệu xếp hạng.</td></tr>';
+  $('#exps tbody').innerHTML=EXPS.map(e=>`<tr><td><b>${esc(e[0])}</b></td><td>${esc(e[1])}</td><td>${esc(e[2])}</td><td>${esc(e[3])}</td><td><span class="pill">${esc(e[4])}</span></td></tr>`).join('');
+}
+$('#wts').addEventListener('input',e=>{const k=e.target.dataset.w;if(!k)return;W[k]=+e.target.value;store.set('w',W);opps()});
+
+// ===== CRM =====
+const OWNER={id:'TJ',role:'owner'};
+const STG={new:'Mới',qualified:'Đủ điều kiện',contacted:'Đã liên hệ',demo:'Demo',trial:'Dùng thử',won:'Trả tiền',lost:'Dừng'};
+const SEGN={learner:'Người tự học',tutor:'Giáo viên/gia sư',creator:'Nhà sáng tạo',community_host:'Chủ cộng đồng/CLB',center:'Trung tâm',corporate:'Doanh nghiệp'};
+let crmDB=null;
+function getCRM(){if(crmDB)return crmDB;crmDB=store.get('crm',null);if(!crmDB){crmDB=BizCRM.createDB();const t=Date.now();[['CLB tiếng Anh mẫu A','community_host','sim://a',4],['Gia sư mẫu B','tutor','sim://b',3],['Trung tâm mẫu C','center','sim://c',4]].forEach((x,i)=>{const L=BizCRM.addLead(crmDB,{name:x[0],segment:x[1],source:x[2],score:x[3],now:t,nextAt:t+i*BizCRM.DAY,value:99000});});}return crmDB}
+function saveCRM(){store.set('crm',crmDB)}
+$('#ls').innerHTML=Object.keys(SEGN).map(k=>`<option value="${k}">${SEGN[k]}</option>`).join('');
+function crm(){
+  const db=getCRM(),f=document.querySelector('input[name=crmf]:checked').value,keep=l=>f==='all'||(f==='real')===!l.sim;
+  const leads=Object.values(db.leads).filter(keep),max=Math.max(1,...BizCRM.STAGES.map(s=>leads.filter(l=>l.stage===s).length));
+  $('#funnel').innerHTML=BizCRM.STAGES.map(s=>{const n=leads.filter(l=>l.stage===s).length;return `<div class="row" style="margin:3px 0"><span style="width:8.5em" class="muted">${STG[s]}</span><div class="bar" style="width:${n/max*60}%;min-width:2px"></div><b>${n}</b></div>`}).join('');
+  const now=Date.now();
+  $('#leads tbody').innerHTML=leads.sort((a,b)=>b.score-a.score).map(l=>{
+    const nx=BizCRM.STAGES.filter(s=>({new:['qualified','lost'],qualified:['contacted','lost'],contacted:['demo','trial','lost'],demo:['trial','won','lost'],trial:['won','lost'],won:['lost'],lost:['qualified']})[l.stage].includes(s));
+    const due=l.nextAt&&l.nextAt<=now;
+    return `<tr><td><b>${esc(l.name)}</b> <span class="tag ${l.sim?'sim':'real'}">${l.sim?'MÔ PHỎNG':'THẬT'}</span>${l.source&&/^https?:/.test(l.source)?`<br><a href="${esc(l.source)}" class="muted">nguồn</a>`:''}${l.need?`<br><span class="muted">${esc(l.need)}</span>`:''}</td><td>${esc(SEGN[l.segment]||l.segment)}</td><td class="n">${l.score}</td><td>${STG[l.stage]}${l.approvedToContact?' ✓':''}</td><td class="${due?'bad':''}">${l.nextAt?new Date(l.nextAt).toLocaleDateString('vi-VN'):''}</td><td><div class="row" style="margin:0">${nx.map(s=>`<button data-mv="${l.id}" data-s="${s}">→ ${STG[s]}</button>`).join('')}${l.approvedToContact?'':`<button data-ap="${l.id}">Duyệt liên hệ</button>`}${l.intro?`<button data-cp="${l.id}">Copy lời chào</button>`:''}</div></td></tr>`}).join('');
+  overview();
+}
+$('#leads').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const db=getCRM();try{
+  if(b.dataset.mv){BizCRM.moveStage(db,b.dataset.mv,b.dataset.s,Date.now());if(b.dataset.s==='contacted')BizCRM.logInteraction(db,b.dataset.mv,{now:Date.now(),channel:'note',summary:'TJ đã liên hệ',nextAt:Date.now()+3*BizCRM.DAY});}
+  if(b.dataset.ap)BizCRM.approveContact(db,b.dataset.ap,OWNER);
+  if(b.dataset.cp){await navigator.clipboard.writeText(db.leads[b.dataset.cp].intro);$('#crmmsg').textContent='Đã copy lời chào — TJ tự gửi, công cụ không gửi gì.';}
+  saveCRM();crm();}catch(x){$('#crmmsg').textContent=x.code==='NEEDS_TJ_APPROVAL'?'Cần TJ bấm "Duyệt liên hệ" trước.':'Lỗi: '+(x.code||x.message)}});
+$('#ladd').onclick=()=>{try{BizCRM.addLead(getCRM(),{name:$('#ln').value.trim(),segment:$('#ls').value,source:$('#lu').value.trim()||'sim://'+Date.now(),now:Date.now(),score:3});saveCRM();crm();$('#ln').value='';$('#lu').value=''}catch(x){$('#crmmsg').textContent='Lỗi: '+x.code}};
+$('#lcsv').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const r=BizCRM.importProspects(getCRM(),t,Date.now());saveCRM();crm();$('#crmmsg').textContent=`Đã nhập ${r.added} khách thật (chỉ lưu trên máy này).`+(r.skipped.length?` Bỏ qua ${r.skipped.length}: ${r.skipped.slice(0,3).join('; ')}`:'')})};
+document.querySelectorAll('input[name=crmf]').forEach(r=>r.onchange=crm);
+
+// ===== THANH TOÁN MÔ PHỎNG =====
+const SECRET='sim-secret-not-real';let pay=null,clock=Date.now(),lines=[];
+function getPay(){if(!pay)pay=store.get('pay',null)||BizPay.createStore();return pay}
+function savePay(){store.set('pay',pay)}
+function plog(t){lines.unshift(new Date(clock).toLocaleString('vi-VN')+'  '+t);$('#plog').textContent=lines.slice(0,60).join('\n')}
+$('#pplan').innerHTML=Object.values(BizPay.PLANS).map(p=>`<option value="${p.id}">${p.name} — ${vnd(p.price)}</option>`).join('');
+let cur=null,txn=1;
+function wh(kind){const st=getPay(),o=st.orders[cur];if(!o)return plog('Chưa có đơn.');
+  const base={txnId:'SIM'+(kind==='dup'?txn-1:txn++),ref:o.ref,amount:o.amount,status:'PAID'};
+  if(kind==='less')base.amount=Math.round(o.amount/10);if(kind==='fail')base.status='CANCELLED';if(kind==='late')clock+=BizPay.PAY_TTL_MS+60000;
+  const sig=BizPay.sign(base,kind==='forge'?'attacker-key-long-enough-0':SECRET);
+  const r=BizPay.handleWebhook(st,{data:base},sig,SECRET,clock);plog(`Webhook ${kind} (${base.txnId}, ${vnd(base.amount)}) → ${r.code}`);savePay();payUI()}
+$('#pact').innerHTML=[['ok','✓ Trả đúng'],['dup','↻ Gửi lại webhook'],['less','Chuyển thiếu'],['forge','Chữ ký giả'],['fail','Thất bại'],['late','Trả trễ >15 phút']].map(b=>`<button data-k="${b[0]}">${b[1]}</button>`).join('')+'<button data-k="manual">Owner kích hoạt tay</button><button data-k="staff">Staff kích hoạt tay</button><button data-k="refund">Hoàn tiền</button>';
+$('#pact').onclick=e=>{const k=e.target.dataset.k;if(!k)return;const st=getPay();
+  if(['ok','dup','less','forge','fail','late'].includes(k))return wh(k);
+  try{if(k==='manual')BizPay.manualActivate(st,cur,OWNER,'đã kiểm sao kê, khách trả đủ',clock);if(k==='staff')BizPay.manualActivate(st,cur,{id:'helper',role:'staff'},'thử quyền',clock);if(k==='refund')BizPay.refund(st,cur,OWNER,'khách xin hoàn trong 7 ngày',clock);plog(k+' → OK')}catch(x){plog(k+' → BỊ CHẶN: '+x.code)}savePay();payUI()};
+$('#pnew').onclick=()=>{const st=getPay(),o=BizPay.createOrder(st,{customerId:$('#pcust').value.trim()||'kh_demo',planId:$('#pplan').value,now:clock});const q=BizPay.requestPayment(st,o.id,clock);cur=o.id;plog(`Tạo ${o.id}: chuyển ${vnd(q.amount)} tới ${q.bank} ${q.account}, nội dung "${q.memo}", hạn 15 phút`);savePay();payUI()};
+$('#prec').onclick=()=>{const st=getPay(),stmt=st.ledger.map(l=>({txnId:l.txnId,amount:l.amount}));if(stmt.length)stmt[0]={...stmt[0],amount:stmt[0].amount+1000};stmt.push({txnId:'BANK-ONLY',amount:50000});const r=BizPay.reconcile(st,stmt);plog(`Đối soát (sao kê giả có 1 dòng lệch +1.000đ và 1 dòng lạ): khớp ${r.matched.length}, lệch tiền ${r.amountDiff.join(',')||0}, thiếu trong sổ ${r.missingInLedger.join(',')||0}, không khớp đơn ${r.unmatchedOrders.join(',')||0} → ${r.ok?'OK':'CẦN XỬ LÝ'}`)};
+$('#ptick').onclick=()=>{clock+=BizPay.DAY;const r=BizPay.tick(getPay(),clock);plog(`+1 ngày: đơn hết hạn ${r.expiredOrders.length}, gói hết hạn ${r.expiredMembers.length}, nhắc gia hạn ${r.remind.map(x=>x.customerId+' ('+x.daysLeft+' ngày)').join(', ')||0}`);savePay();payUI()};
+$('#preset').onclick=()=>{pay=BizPay.createStore();cur=null;lines=[];savePay();plog('Đã xoá dữ liệu mô phỏng.');payUI()};
+function payUI(){const st=getPay();if(!cur){const ks=Object.keys(st.orders);cur=ks[ks.length-1]||null}
+  $('#ords tbody').innerHTML=Object.values(st.orders).reverse().map(o=>`<tr${o.id===cur?' style="background:var(--soft)"':''}><td>${o.id}</td><td>${esc(o.ref)}</td><td class="n">${vnd(o.amount)}</td><td class="${/activated|paid/.test(o.status)?'ok':/review|failed|refunded/.test(o.status)?'bad':''}">${o.status}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Chưa có đơn.</td></tr>';
+  $('#mems').innerHTML=Object.values(st.members).map(m=>`${esc(m.customerId)}: <b class="${m.status==='active'?'ok':'bad'}">${m.status}</b> tới ${new Date(m.expiresAt).toLocaleDateString('vi-VN')}`).join('<br>')||'Chưa có.';
+  $('#rev').innerHTML=st.review.slice(-5).map(r=>`${esc(r.reason)} · ${esc(r.orderId||r.txnId)}${r.amount?' · '+vnd(r.amount):''}`).join('<br>')||'Trống.';overview()}
+
+// ===== GÓI & NÂNG CẤP (góc nhìn khách) =====
+const GC='kh_host_demo';let gclock=Date.now(),gord=null;
+const ENTL={rooms:'Số phòng riêng',maxPlayers:'Người/ván tối đa',aiPerDay:'Lượt AI tạo bộ từ/ngày',history:'Lịch sử & điểm học viên',plazaLink:'Link sảnh riêng (người chơi tự tạo phòng, thách đấu)',customRules:'Quy định game/Notebook riêng',reports:'Báo cáo nhiều giáo viên'};
+const GOI={player:[['Người chơi','0đ','Mãi mãi miễn phí: vào phòng bằng link, chơi, chat, voice',null]],
+ host:[['Host Free','0đ','1 phòng, ≤20 người/ván, 3 lượt AI/ngày',null],['Host Pro tháng',vnd(BizPay.PLANS.host_month.price)+'/tháng','Phòng riêng + link sảnh + quy định riêng + lịch sử','host_month'],['Host Pro năm',vnd(BizPay.PLANS.host_year.price)+'/năm','Như Pro tháng, rẻ hơn ~33%','host_year']],
+ center:[['Trung tâm',vnd(BizPay.PLANS.center_year.price)+'/năm','Nhiều host, ≤200 người/ván, báo cáo','center_year']]};
+const fv=v=>v===true?'✓':v===false?'—':String(v);
+function goi(){const v=$('#gvai').value,st=getPay(),e=BizPay.entitlements(st,GC,gclock);
+  $('#gcards').innerHTML=GOI[v].map(g=>{const cur=g[3]&&e.active&&e.plan===g[3];return `<div class="card"><div class="k">${esc(g[0])}</div><div class="v">${esc(g[1])}</div><p class="muted">${esc(g[2])}</p>${g[3]?(cur?'<b class="ok">Đang dùng</b>':`<button class="pri" data-buy="${g[3]}">Nâng cấp</button>`):''}</div>`}).join('');
+  $('#gent tbody').innerHTML=Object.keys(ENTL).map(k=>`<tr><td>${ENTL[k]}</td><td>${fv(BizPay.FREE[k])}</td><td class="${e[k]!==BizPay.FREE[k]?'ok':''}"><b>${fv(e[k])}</b></td></tr>`).join('')+`<tr><td>Trạng thái</td><td></td><td>${e.active?'Pro tới '+new Date(e.expiresAt).toLocaleDateString('vi-VN'):'Free'}</td></tr>`;}
+$('#gvai').onchange=goi;
+$('#gcards').onclick=e=>{const p=e.target.dataset.buy;if(!p)return;const st=getPay();const o=BizPay.createOrder(st,{customerId:GC,planId:p,now:gclock});const q=BizPay.requestPayment(st,o.id,gclock);gord=o.id;savePay();
+  $('#gcheck').hidden=false;$('#gcheck').innerHTML=`<h3>Chuyển khoản để kích hoạt</h3><p>Số tiền <b>${vnd(q.amount)}</b> · Ngân hàng <b>${q.bank}</b> · STK <b>${q.account}</b> · Nội dung <b>${esc(q.memo)}</b> · hạn 15 phút</p><p class="muted">Bản thật: mã VietQR của TJ; quyền mở sau khi TJ (hoặc webhook cổng) xác nhận.</p><div class="row"><button class="pri" id="gpaid">Mô phỏng: khách đã chuyển đúng</button><button id="gless">Mô phỏng: chuyển thiếu</button></div><p id="gmsg"></p>`;goi()};
+$('#gcheck').onclick=e=>{const id=e.target.id;if(id!=='gpaid'&&id!=='gless')return;const st=getPay(),o=st.orders[gord];const d={txnId:'G'+Date.now(),ref:o.ref,amount:id==='gless'?o.amount-1000:o.amount,status:'PAID'};const r=BizPay.handleWebhook(st,{data:d},BizPay.sign(d,SECRET),SECRET,gclock+60000);savePay();
+  $('#gmsg').innerHTML=r.code==='ACTIVATED'?'<b class="ok">Đã kích hoạt — quyền mở ngay bên dưới. Gửi tin cảm ơn + hướng dẫn ngày 0 (tab Chăm sóc).</b>':`<b class="bad">${esc(r.code)}: chưa mở quyền — đơn vào hàng "Chờ xem xét" để TJ kiểm.</b>`;goi();payUI()};
+$('#gexp').onclick=()=>{const e=BizPay.entitlements(getPay(),GC,gclock);if(e.active)gclock=e.expiresAt+1;goi()};
+$('#greset').onclick=()=>{const st=getPay();delete st.members[GC];savePay();gclock=Date.now();$('#gcheck').hidden=true;goi()};
+
+// ===== CHĂM SÓC =====
+const ONB=D.onboarding||[['0','Chào mừng + link phòng riêng + video 60 giây','Zalo/Email','Mở link trong 24 giờ'],['1','Cùng tạo bộ từ đầu tiên từ tài liệu của khách (15 phút)','Gọi video','Có ≥1 Block'],['2','Chạy 1 ván game với học viên của họ','Khách tự làm','Ván có ≥3 người'],['4','Hỏi 3 câu: dùng gì, vướng gì, đáng giá bao nhiêu','Tin nhắn','Phản hồi'],['7','Tổng kết tuần + đề xuất gói','Gọi','Đồng ý trả / lý do không']];
+$('#onb tbody').innerHTML=ONB.map(r=>`<tr><td>Ngày ${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+let tclock=Date.now();
+function care(){const db=getCRM();$('#tks tbody').innerHTML=Object.values(db.tickets).reverse().map(t=>`<tr><td>${t.id}</td><td>${esc(t.subject)}</td><td>L${t.level}</td><td class="${t.status==='open'&&tclock>t.dueAt?'bad':''}">${new Date(t.dueAt).toLocaleString('vi-VN')}</td><td>${t.status}${t.csat?' · '+t.csat+'★':''}</td><td>${t.status==='open'?[5,4,3,2,1].map(s=>`<button data-rs="${t.id}" data-c="${s}">${s}★</button>`).join(''):''}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">Chưa có ticket.</td></tr>';const c=BizCRM.csat(db);$('#csat').textContent=c==null?'CSAT: chưa có đánh giá.':`CSAT trung bình: ${c.toFixed(2)}/5 (${db.feedback.length} đánh giá, mô phỏng)`}
+$('#tadd').onclick=()=>{BizCRM.openTicket(getCRM(),{subject:$('#tsub').value.trim()||'Không vào được phòng',priority:$('#tpri').value,now:tclock});saveCRM();care()};
+$('#tsla').onclick=()=>{tclock+=6*3600000;const e=BizCRM.slaSweep(getCRM(),tclock);saveCRM();care();$('#csat').textContent+=e.length?` · Leo thang: ${e.join(', ')}`:''};
+$('#tks').onclick=e=>{const b=e.target.closest('button');if(!b)return;BizCRM.resolveTicket(getCRM(),b.dataset.rs,tclock,+b.dataset.c);saveCRM();care()};
+
+// ===== TÀI CHÍNH =====
+const EP=store.get('econ',{});const LBL={price:'Giá/tháng (đ)',payers:'Khách trả tiền',newPerMonth:'Khách mới/tháng',churn:'Rời bỏ/tháng (0–1)',feePct:'Phí cổng (%/đơn, 0–1)',feeFixed:'Phí cố định/đơn (đ)',aiCallsPerPayer:'Lượt AI/khách/tháng',aiCostPerCallUsd:'USD/lượt AI',usdVnd:'Tỉ giá',infraUsd:'Hạ tầng USD/tháng',otherFixedVnd:'Cố định khác (đ)',cacVnd:'CAC (đ/khách)',supportHoursPerPayer:'Giờ hỗ trợ/khách',hourValueVnd:'Giá trị 1 giờ TJ (đ)'};
+$('#econin').innerHTML=Object.keys(LBL).map(k=>{const d=BizEcon.DEFAULTS[k];return `<label class="f" title="${esc(d.note)}">${LBL[k]} <span class="tag ${d.src==='VERIFIED'?'real':'asm'}">${d.src==='VERIFIED'?'CÓ NGUỒN':'GIẢ THUYẾT'}</span><input type="number" step="any" data-e="${k}" value="${EP[k]??d.v}"></label>`}).join('');
+$('#econin').addEventListener('input',e=>{const k=e.target.dataset.e;if(!k)return;EP[k]=+e.target.value;store.set('econ',EP);econ()});
+function econ(){const r=BizEcon.compute(EP),pct=x=>(x*100).toFixed(0)+'%';
+  $('#econout').innerHTML=[['Doanh thu/tháng',vnd(r.revenue)],['Biên đóng góp',pct(r.contributionMarginPct)],['Lãi/lỗ/tháng',vnd(r.profit)],['Hoà vốn (gồm chi phí có khách mới)',isFinite(r.breakEvenPayers)?r.breakEvenPayers+' khách':'không đạt'],['LTV',vnd(r.ltv)],['LTV/CAC',isFinite(r.ltvToCac)?r.ltvToCac.toFixed(1)+'×':'∞'],['Hoàn vốn CAC',isFinite(r.paybackMonths)?r.paybackMonths.toFixed(1)+' tháng':'—'],['Chi phí AI/tháng',vnd(r.aiCost)]].map(x=>`<div class="card"><div class="k">${x[0]}</div><div class="v ${/Lãi/.test(x[0])?(r.profit>=0?'ok':'bad'):''}">${x[1]}</div></div>`).join('');
+  const sc=BizEcon.scenarios(EP);$('#scen tbody').innerHTML=[['Bi quan',sc.pessimistic],['Cơ sở (số đang nhập)',sc.base],['Lạc quan',sc.optimistic]].map(s=>`<tr><td>${s[0]}</td><td class="n">${vnd(s[1].revenue)}</td><td class="n ${s[1].profit>=0?'ok':'bad'}">${vnd(s[1].profit)}</td><td class="n">${isFinite(s[1].breakEvenPayers)?s[1].breakEvenPayers:'—'}</td><td class="n">${isFinite(s[1].ltvToCac)?s[1].ltvToCac.toFixed(1)+'×':'∞'}</td></tr>`).join('');
+  drawProj()}
+const svg=$('#proj');function drawProj(){const W2=svg.clientWidth,H=svg.clientHeight;if(!W2)return;const rows=BizEcon.project(EP,24),ys=rows.map(r=>r.cumProfit),mn=Math.min(0,...ys),mx=Math.max(0,...ys),pad=W2<520?28:56,y=v=>12+(H-36)*(1-(v-mn)/((mx-mn)||1)),x=i=>pad+(W2-pad-12)*i/23;
+  const pts=ys.map((v,i)=>x(i)+','+y(v)).join(' '),z=y(0);
+  svg.innerHTML=`<line x1="${pad}" x2="${W2-12}" y1="${z}" y2="${z}" stroke="currentColor" opacity=".3"/><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`+(W2<520?'':`<text x="${pad-6}" y="${y(mx)+4}" text-anchor="end" font-size="12" fill="currentColor">${(mx/1e6).toFixed(1)}tr</text><text x="${pad-6}" y="${y(mn)+4}" text-anchor="end" font-size="12" fill="currentColor">${(mn/1e6).toFixed(1)}tr</text>`)+`<text x="${x(23)}" y="${H-6}" text-anchor="end" font-size="12" fill="currentColor">tháng 24: ${(ys[23]/1e6).toFixed(1)} triệu</text><text x="${pad}" y="${H-6}" font-size="12" fill="currentColor">tháng 1</text>`}
+const ro=new ResizeObserver(drawProj);ro.observe(svg);
+
+// ===== ĐIỀU PHỐI =====
+const WS=D.workstreams||[];
+$('#ws tbody').innerHTML=WS.map(w=>`<tr><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td><td>${esc(w[3])}</td><td>${esc(w[4])}</td><td class="${(/^PASS/.test(w[5])?'ok':/^FAIL/.test(w[5])?'bad':/^BLOCKED/.test(w[5])?'asm':'muted')}"><b>${esc(w[5])}</b></td><td class="muted">${esc(w[6])}</td></tr>`).join('');
+
+route();overview();opps();crm();payUI();care();econ();goi();
+}
+</script>
+</body>
+</html>
