@@ -3033,3 +3033,24 @@ body.g-pzlock #l-code{font-size:20px!important;letter-spacing:.12em}
 #s-hall .hl-del.arm{white-space:nowrap;opacity:1;background:#e5484d;border-color:#e5484d;color:#fff;font-size:12px;font-weight:800}
 #s-hall .hl-admmsg{flex-basis:100%;color:#9be29b;font-weight:700}
 @media (max-width:560px){#s-hall .hl-groups .hl-card{position:relative}#s-hall .hl-groups .hl-del{position:absolute;top:6px;left:6px;z-index:2;min-width:24px;height:24px;padding:0 5px;margin:0;font-size:12px;opacity:.85}#s-hall .hl-groups .hl-del.arm{font-size:11px}}
+/* ===== 📱 Điện thoại vòng 1 (fix/mobile-ui, QA AGY 2026-12-08) ===== */
+/* Sảnh: thẻ "phòng đang mở" không được rộng hơn màn hình — tên bài dài từng đẩy nút Vào → ra ngoài mép phải (360–390px) */
+#s-plaza .pz-rooms{grid-template-columns:minmax(0,1fr)!important}
+#s-plaza .pz-room,#s-plaza .pz-room .pz-rh,#s-plaza .pz-room .pz-rhead{min-width:0}
+/* iPhone tự phóng to khi chạm ô nhập/ô chọn chữ < 16px: máy cảm ứng thì mọi ô nhập/chọn của game tối thiểu 16px */
+@media (pointer:coarse){
+  select,textarea,input:not([type]),input[type=text],input[type=search],input[type=number],input[type=email],input[type=url]{font-size:16px!important}
+  .g-mylang{padding:4px 10px;min-height:36px}
+}
+/* Thẻ Mã phòng của host: mã phòng 1 hàng trên, các nút quản lý chia lưới 2 cột bên dưới — hết khoảng trống lớn dưới mã phòng */
+@media (max-width:640px){
+  #l-roomcard .g-lobby-head{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:8px}
+  #l-roomcard .g-lobby-head>div:first-child{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  #l-roomcard #l-toprow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0;max-width:none;width:100%}
+  #l-roomcard #l-toprow .g-btn,#l-roomcard #l-toprow #l-hostbtns{width:100%;min-height:44px;justify-content:center;white-space:normal;line-height:1.2;text-align:center}
+  #l-roomcard #l-toprow #l-hostbtns{margin:0;display:flex}
+  #l-roomcard #l-toprow #l-hostbtns .g-btn{flex:1}
+}
+/* Thanh chat/mic/CC dưới đáy: chừa chỗ để cuộn được hết nội dung lên trên thanh; nút 🖍 Bảng nổi nằm TRÊN thanh, không bị che */
+body.has-cbar{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body.has-cbar .bd-dock{bottom:calc(70px + env(safe-area-inset-bottom,0px))}

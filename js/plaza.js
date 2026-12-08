@@ -612,5 +612,5 @@
       if (document.body) go0(); else document.addEventListener("DOMContentLoaded", go0);
     } catch (e) {}
   })();
-  window.Plaza = { GAMES: GAMES, THEMES: THEMES, open: open, hall: hall, hash: hash, roomTick: roomTick, duelPeer: duelPeer, report: report, repaint: function () { if (P.row) { paint(); paintChat(); } } };
+  window.Plaza = { GAMES: GAMES, THEMES: THEMES, open: open, hall: hall, hash: hash, roomTick: roomTick, duelPeer: duelPeer, report: report, repaint: function () { if (P.row) { paintLang(); paint(); paintChat(); } } };
 })();
