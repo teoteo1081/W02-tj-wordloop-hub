@@ -61,6 +61,9 @@
   /* 🛠 quy định của phòng (cột game_rooms.rules, TJ đặt ở "Quản lý phòng"):
      {games:[khoá thẻ]|null, hubs, nbs, secs, pages: [id] (cho NGUYÊN mục đó), nbsAny, secsAny: [id] (mục chỉ cho 1 phần bên trong — để hiện đường vào)} — null / thiếu = cho hết */
   function roomRules() { var r = G.room && G.room.rules; return r && typeof r === "object" ? r : null; }
+  /* 🦊 PHÒNG TJ (TJ 2026-12-14: "setting cách chơi, phòng TJ giữ nguyên như trước"): phòng đứng tên TJ, KHÔNG phải phòng con của Sảnh -> phòng chờ bố cục cũ:
+     1 trang (không chia tab Bài học | Cài đặt), ngôn ngữ cả phòng nằm trong khung cài đặt. Sảnh / phòng riêng giữ bố cục của chúng. */
+  function tjRoom() { var r = roomRules(); return !!(G.room && G.room.host_id === HOST_PROFILE_ID && !(r && (r.parent || r.plaza))); }
   function rArr(k) { var r = roomRules(); return r && Array.isArray(r[k]) ? r[k] : []; }
   function rScoped() { var r = roomRules(); return !!r && ["hubs", "nbs", "secs", "pages"].some(function (k) { return Array.isArray(r[k]); }); }
   function gameAllowed(k) { var r = roomRules(); return !r || !Array.isArray(r.games) || r.games.indexOf(k || "vocab") >= 0; }
@@ -627,6 +630,21 @@
     $("#l-tgtrow-n").textContent = G.isHost ? "" : free ? "" : "(host chọn cho cả phòng)";
     paintRoomLangRow();
   }
+  /* 🦊 phòng TJ: các ô ngôn ngữ (cùng 1 bộ ô, không nhân đôi) nằm trong nhóm "🌐 Ngôn ngữ cả phòng" của khung cài đặt; phòng khác: trả về thẻ ngôn ngữ */
+  var LANG_HOME = null;
+  function paintTjRoom() {
+    var tj = tjRoom(), ids = ["l-target", "l-force-wrap", "l-lang", "l-tforce-wrap"];
+    document.body.classList.toggle("g-tjroom", tj);
+    if (!LANG_HOME) LANG_HOME = ids.map(function (id) { var e = $("#" + id); return { e: e, p: e.parentNode, n: e.nextSibling }; });
+    $("#l-langgrp").hidden = !tj;
+    if (tj !== !!G.langMoved) {
+      G.langMoved = tj;
+      if (tj) { $("#lg-target").appendChild($("#l-target")); $("#lg-lang").appendChild($("#l-force-wrap")); $("#lg-lang").appendChild($("#l-lang")); $("#lg-tforce").appendChild($("#l-tforce-wrap")); }
+      else LANG_HOME.slice().reverse().forEach(function (h) { h.p.insertBefore(h.e, h.n); });
+    }
+    if (tj) $("#l-mymean").value = G.myLang && G.myLang !== "room" ? G.myLang : roomLang(G.st);
+  }
+  $("#l-mymean").addEventListener("change", function () { setMyLang(this.value); });
   /* 📺 Tiếng chung + 2 ô 🔒 ép (TJ 2026-12-07: dời từ Cài đặt lên thẻ ngôn ngữ — host 3 hàng, người chơi 2 hàng). Nguồn dữ liệu vẫn là #l-lang / #l-force / #l-tforce */
   function paintRoomLangRow() {
     var host = !!(G.isHost && G.st && G.view !== "screen");
@@ -1231,7 +1249,7 @@
         ids.push(b.id);
         var ws = BPD.words[b.id] || [], lv = {}; ws.forEach(function (w) { var k = lvKey(w.level); lv[k] = (lv[k] || 0) + 1; });
         var chips = Object.keys(lv).sort().map(function (k) { return '<span class="g-blv">' + lv[k] + " " + (k === "-" ? "?" : k) + "</span>"; }).join("");
-        h += '<div class="g-bcard' + (ex && sel[b.id] ? " on" : "") + '" data-bk="' + esc(b.id) + '" role="button" tabindex="0"><div class="g-bpath">' + esc(pathOf({ table: "blocks", id: b.id, title: b.name })) + "</div>" +
+        h += '<div class="g-bcard' + ((ex || tjRoom()) && sel[b.id] ? " on" : "") + '" data-bk="' + esc(b.id) + '" role="button" tabindex="0"><div class="g-bpath">' + esc(pathOf({ table: "blocks", id: b.id, title: b.name })) + "</div>" +
           '<div class="g-bhead"><input type="checkbox" class="g-bck" tabindex="-1"' + (ex && sel[b.id] ? " checked" : "") + '><b>' + esc(b.name) + "</b>" + chips + (BPD.star[b.id] ? '<span class="g-blv star">⭐ ' + BPD.star[b.id] + "</span>" : "") + (BPD.wrong[b.id] ? '<span class="g-blv bad">❌ ' + BPD.wrong[b.id] + "</span>" : "") + bpStatus(b.id) + (ex && sel[b.id] ? '<span class="g-bsel">✓ Đã chọn</span>' : "") + "</div>" +
           /* TJ 2026-10-15: danh sách đơn giản này (Block ở Notebook KHÁC màn Learning đang mở) trước đây KHÔNG có nút — nay có 🎮/🖤 như thẻ Learning */
           '<div class="g-bbtns"><button type="button" class="g-btn g-btn-soft g-btn-sm" data-bpboard="' + esc(b.id) + '">🖤 Mở bảng</button><button type="button" class="g-btn g-btn-sm" data-bpplay="' + esc(b.id) + '">🎮 Chơi game →</button><button type="button" class="g-btn g-btn-sm g-bpdict" data-bpdict="' + esc(b.id) + '">🎧 Dictation →</button></div>' +
@@ -2445,7 +2463,8 @@
     $("#l-rooms").hidden = !(G.isHost && isTJ());
     paintSoundBtn();
     paintSide();
-    $("#l-mecard").hidden = false; $("#l-wait").hidden = true;   /* TJ 2026-12-07: thẻ "Nghĩa hiển thị bằng (tiếng mẹ đẻ)" hiện cho MỌI người — cả host TJ lẫn chủ phòng riêng */
+    paintTjRoom();
+    $("#l-mecard").hidden = tjRoom() && G.isHost; $("#l-wait").hidden = true;   /* TJ 2026-12-07: thẻ "Nghĩa hiển thị bằng (tiếng mẹ đẻ)" hiện cho MỌI người — cả host TJ lẫn chủ phòng riêng */
     $("#l-wait2").hidden = G.isHost;   /* host thì không "chờ host" */
     if (!G.isHost && G.me) { $("#l-meav").innerHTML = avatar(G.me.avatar); $("#l-mename").innerHTML = label({ name: G.me.name, no: G.me.name_no }); }
     if (G.isHost) {
@@ -6210,7 +6229,7 @@
   var LS_LTAB = "tjwl_game_ltab_v1";
   G.ltab = readLS(LS_LTAB) === "set" ? "set" : "lesson";
   function paintLTabs() {
-    var on = !!(G.isHost && G.st && G.st.phase === "lobby" && G.hub !== "test"), lob = $("#s-lobby");
+    var on = !!(G.isHost && G.st && G.st.phase === "lobby" && G.hub !== "test" && !tjRoom()), lob = $("#s-lobby");
     $("#l-tabs").hidden = !on;
     lob.classList.toggle("lt-lesson", on && G.ltab === "lesson"); lob.classList.toggle("lt-set", on && G.ltab === "set");
     $$("#l-tabs [data-lt]").forEach(function (b) { var a = b.dataset.lt === G.ltab; b.classList.toggle("on", a); b.setAttribute("aria-selected", String(a)); });

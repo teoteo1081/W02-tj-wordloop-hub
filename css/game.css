@@ -2453,24 +2453,24 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 .g-guide ol,.g-guide ul{margin:0;padding-left:22px}
 .g-guide li{margin:4px 0}
 /* 🌐 thẻ ngôn ngữ gọn 2 dòng (TJ 2026-12-07): [nhãn | 4 nút] — cùng 1 thẻ hiện ở cả tab Bài học lẫn Cài đặt */
-#l-mecard{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;padding:10px 14px}
-#l-mecard>.g-mehead{grid-column:1/-1}
-#l-mecard .g-mehead .g-av{width:34px;height:34px;font-size:20px}
-#l-mecard #l-tgtrow{display:contents}
-#l-mecard #l-tgtrow[hidden]{display:none}
-#l-mecard #l-tgtrow-h,#l-mecard #l-langs-h{margin:0;font-size:13px;max-width:190px;line-height:1.25}
-#l-mecard .g-langs{grid-template-columns:repeat(4,1fr);gap:5px}
-#l-mecard .g-langs button{padding:6px 2px;font-size:13px;border-width:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#l-mecard .g-langs button.on{font-weight:600}
-@media (max-width:560px){#l-mecard{grid-template-columns:1fr;gap:4px}#l-mecard .g-langs{margin-bottom:6px}#l-mecard .g-langs button{font-size:12.5px;padding:7px 2px}}
-#l-mecard #l-rlrow{display:contents}
-#l-mecard #l-rlrow[hidden],#l-mecard #l-lforce[hidden],#l-mecard #l-lforce2[hidden],#l-mecard .g-lforce [hidden]{display:none}
-#l-mecard .g-lforce .g-off input{opacity:.45}
-#l-mecard .g-lforce .g-check{display:inline-flex;align-items:flex-start;gap:8px}
-#l-mecard .g-lforce .g-check input{flex:none;margin-top:2px}
-#l-mecard .g-langs button:disabled{cursor:not-allowed}
-#l-mecard .g-lgrp+#l-tgtrow{margin-top:0}
-@media (max-width:440px){#l-mecard .g-langs{grid-template-columns:repeat(2,minmax(0,1fr))}#l-mecard .g-langs button{min-height:40px;padding:8px 6px}}
+body:not(.g-tjroom) #l-mecard{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;padding:10px 14px}
+body:not(.g-tjroom) #l-mecard>.g-mehead{grid-column:1/-1}
+body:not(.g-tjroom) #l-mecard .g-mehead .g-av{width:34px;height:34px;font-size:20px}
+body:not(.g-tjroom) #l-mecard #l-tgtrow{display:contents}
+body:not(.g-tjroom) #l-mecard #l-tgtrow[hidden]{display:none}
+body:not(.g-tjroom) #l-mecard #l-tgtrow-h,body:not(.g-tjroom) #l-mecard #l-langs-h{margin:0;font-size:13px;max-width:190px;line-height:1.25}
+body:not(.g-tjroom) #l-mecard .g-langs{grid-template-columns:repeat(4,1fr);gap:5px}
+body:not(.g-tjroom) #l-mecard .g-langs button{padding:6px 2px;font-size:13px;border-width:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body:not(.g-tjroom) #l-mecard .g-langs button.on{font-weight:600}
+@media (max-width:560px){body:not(.g-tjroom) #l-mecard{grid-template-columns:1fr;gap:4px}body:not(.g-tjroom) #l-mecard .g-langs{margin-bottom:6px}body:not(.g-tjroom) #l-mecard .g-langs button{font-size:12.5px;padding:7px 2px}}
+body:not(.g-tjroom) #l-mecard #l-rlrow{display:contents}
+body:not(.g-tjroom) #l-mecard #l-rlrow[hidden],body:not(.g-tjroom) #l-mecard #l-lforce[hidden],body:not(.g-tjroom) #l-mecard #l-lforce2[hidden],body:not(.g-tjroom) #l-mecard .g-lforce [hidden]{display:none}
+body:not(.g-tjroom) #l-mecard .g-lforce .g-off input{opacity:.45}
+body:not(.g-tjroom) #l-mecard .g-lforce .g-check{display:inline-flex;align-items:flex-start;gap:8px}
+body:not(.g-tjroom) #l-mecard .g-lforce .g-check input{flex:none;margin-top:2px}
+body:not(.g-tjroom) #l-mecard .g-langs button:disabled{cursor:not-allowed}
+body:not(.g-tjroom) #l-mecard .g-lgrp+#l-tgtrow{margin-top:0}
+@media (max-width:440px){body:not(.g-tjroom) #l-mecard .g-langs{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.g-tjroom) #l-mecard .g-langs button{min-height:40px;padding:8px 6px}}
 /* 🏠 Sảnh: audit UI agy 2026-12-07 */
 .pz-rooms .pz-none{grid-column:1/-1;text-align:center;padding:24px 8px}
 #g-main:has(#s-plaza:not([hidden])){max-width:852px}
@@ -2554,17 +2554,17 @@ body.side-pinned .g-blocks{width:min(1180px,calc(100vw - var(--sidew,280px) - 32
 .pz-acts+.pz-msg{text-align:center;margin:-8px 0 12px;min-height:1em}
 .pz-in .g-input.pz-wait{border-color:#e5534b}
 @media (max-width:560px){.pz-acts .g-btn[data-pz="create"]{flex:1 1 100%;order:-1}.pz-acts .g-btn[data-pz="quick"],.pz-acts .g-btn[data-pz="duel"]{flex:1 1 calc(50% - 4px);white-space:nowrap}}
-#l-mecard #l-rlrow-h{margin:0;font-size:13px;max-width:190px;line-height:1.25}
-#l-mecard #l-rlrow-h .g-sub{font-size:11.5px}
-#l-mecard .g-lforce{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
-#l-mecard .g-lforce .g-check{margin:0}
+body:not(.g-tjroom) #l-mecard #l-rlrow-h{margin:0;font-size:13px;max-width:190px;line-height:1.25}
+body:not(.g-tjroom) #l-mecard #l-rlrow-h .g-sub{font-size:11.5px}
+body:not(.g-tjroom) #l-mecard .g-lforce{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
+body:not(.g-tjroom) #l-mecard .g-lforce .g-check{margin:0}
 /* 👥 Cả phòng | 👤 Riêng máy tôi (audit nhãn thẻ ngôn ngữ 2026-12-07) */
-#l-mecard .g-lgrp{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.02em;opacity:.9;margin-top:2px}
-#l-mecard .g-lgrp .g-sub{font-weight:400}
-#l-mecard .g-lgrp-me{border-top:1px solid rgba(255,255,255,.12);padding-top:8px;margin-top:6px}
-#l-mecard .g-lgrp[hidden],#l-mecard .g-lfnote[hidden]{display:none}
-#l-mecard .g-lfnote{grid-column:1/-1;font-size:12px;color:#e3b341}
-#l-mecard .g-lforce .g-sub{font-size:11.5px}
+body:not(.g-tjroom) #l-mecard .g-lgrp{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.02em;opacity:.9;margin-top:2px}
+body:not(.g-tjroom) #l-mecard .g-lgrp .g-sub{font-weight:400}
+body:not(.g-tjroom) #l-mecard .g-lgrp-me{border-top:1px solid rgba(255,255,255,.12);padding-top:8px;margin-top:6px}
+body:not(.g-tjroom) #l-mecard .g-lgrp[hidden],body:not(.g-tjroom) #l-mecard .g-lfnote[hidden]{display:none}
+body:not(.g-tjroom) #l-mecard .g-lfnote{grid-column:1/-1;font-size:12px;color:#e3b341}
+body:not(.g-tjroom) #l-mecard .g-lforce .g-sub{font-size:11.5px}
 /* 🏠 Sảnh (js/plaza.js, TJ 2026-12-07) */
 #s-plaza{max-width:820px;margin:0 auto}
 .pz-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
@@ -2859,16 +2859,16 @@ body.g-pznodict [data-bpdict],body.g-pznovocab [data-bpplay]{display:none!import
 @media (max-width:560px){#s-plaza .pz-acts .pz-go{min-height:96px;padding:16px 18px}#s-plaza .pz-acts .pz-go .pz-go-t{font-size:24px}#s-plaza .pz-acts .pz-go .pz-go-ic{font-size:36px}}
 #s-plaza .pz-acts .pz-go{position:relative!important;isolation:isolate}#s-plaza .pz-acts .pz-go.fx-wave::before,#s-plaza .pz-acts .pz-go.fx-wave::after{border-radius:24px}
 /* Danh sách Block đơn giản (người chơi không có thẻ Learning) — trông như thẻ Block của Learning: không mờ, dải màu trái, nút 🎮 tím / 🎧 xanh ngọc (TJ 2026-12-07 "sao đổi giao diện") */
-.g-bcard{opacity:1;background:#2b2a27;border:1px solid rgba(255,255,255,.09);border-left:4px solid #c9727b;border-radius:12px}
-.g-bcard:hover{border-color:rgba(255,255,255,.18);border-left-color:#c9727b}
-.g-bcard.on{border-left-color:#d9776a;background:#322b3d}
-.g-bcard .g-bbtns{display:flex;justify-content:flex-end;gap:.4rem;flex-wrap:nowrap}
-.g-bcard [data-bpplay]{background:#8b5cf6!important;color:#fff!important;border:0!important;box-shadow:none!important;opacity:1!important}
-.g-bcard [data-bpplay]:hover{background:#7c3aed!important}
-.g-bcard [data-bpdict]{background:#0f8a7e!important;color:#fff!important;border:0!important;box-shadow:none!important}
-.g-bcard .g-bw{border-color:rgba(255,255,255,.14);background:#232220;color:#e8e6e3;font-size:13px;padding:3px 9px}
-.g-bcard{display:flex;flex-direction:column}.g-bcard .g-bbtns{order:9;margin-top:10px}.g-bcard .g-bwords{order:5}
-.g-bcard [data-bpboard]{background:#3a3936!important;color:#fff!important;border:1px solid #5a4632!important;box-shadow:none!important}
+body:not(.g-tjroom) .g-bcard{opacity:1;background:#2b2a27;border:1px solid rgba(255,255,255,.09);border-left:4px solid #c9727b;border-radius:12px}
+body:not(.g-tjroom) .g-bcard:hover{border-color:rgba(255,255,255,.18);border-left-color:#c9727b}
+body:not(.g-tjroom) .g-bcard.on{border-left-color:#d9776a;background:#322b3d}
+body:not(.g-tjroom) .g-bcard .g-bbtns{display:flex;justify-content:flex-end;gap:.4rem;flex-wrap:nowrap}
+body:not(.g-tjroom) .g-bcard [data-bpplay]{background:#8b5cf6!important;color:#fff!important;border:0!important;box-shadow:none!important;opacity:1!important}
+body:not(.g-tjroom) .g-bcard [data-bpplay]:hover{background:#7c3aed!important}
+body:not(.g-tjroom) .g-bcard [data-bpdict]{background:#0f8a7e!important;color:#fff!important;border:0!important;box-shadow:none!important}
+body:not(.g-tjroom) .g-bcard .g-bw{border-color:rgba(255,255,255,.14);background:#232220;color:#e8e6e3;font-size:13px;padding:3px 9px}
+body:not(.g-tjroom) .g-bcard{display:flex;flex-direction:column}body:not(.g-tjroom) .g-bcard .g-bbtns{order:9;margin-top:10px}body:not(.g-tjroom) .g-bcard .g-bwords{order:5}
+body:not(.g-tjroom) .g-bcard [data-bpboard]{background:#3a3936!important;color:#fff!important;border:1px solid #5a4632!important;box-shadow:none!important}
 body.g-pzlock #g-boardbtn{display:none!important}   /* phòng trong Sảnh: Bảng mở từ nút 🖤 trên thẻ Block (TJ 2026-12-07) */
 /* 🎯 Đề TOEIC trong Sảnh: chỉ Bộ đề · Đề · Part (TJ 2026-12-07 "đơn giản nhất có thể") */
 body.g-pzlock label:has(#t-scope),body.g-pzlock label:has(#t-mode),body.g-pzlock label:has(#t-qs),body.g-pzlock label:has(#t-from),body.g-pzlock label:has(#t-to),body.g-pzlock label:has(#t-tag),
@@ -3100,3 +3100,8 @@ body.has-cbar .bd-dock{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   .g-mute{min-height:36px;display:inline-flex;align-items:center}
 }
 @media (max-width:640px){ #s-lobby .g-row-tight .g-btn{white-space:normal;line-height:1.2} }   /* nút "📜 Lịch sử & Xếp hạng" ở màn 360px lố 5px -> cho xuống dòng */
+/* 🦊 Phòng TJ (body.g-tjroom, TJ 2026-12-14): phòng chờ giữ bố cục cũ. Kiểu của Sảnh / phòng riêng ở trên khoá bằng body:not(.g-tjroom) */
+body.g-tjroom #l-tgtrow,body.g-tjroom #l-rlrow,body.g-tjroom #l-lforce,body.g-tjroom #l-lforce2,body.g-tjroom #l-grp-room,body.g-tjroom #l-grp-me{display:none!important}
+body.g-tjroom .g-fw-new,body:not(.g-tjroom) .g-fw-old{display:none}
+body.g-tjroom #l-langgrp .g-settings{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+@media (max-width:560px){body.g-tjroom #l-langgrp .g-settings{grid-template-columns:1fr}}

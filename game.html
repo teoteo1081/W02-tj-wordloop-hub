@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6X5S109XKM"></script>
 <script>/* 📊 ván thử không vào GA4: trình duyệt tự động (Playwright) + máy của TJ (TJ 2026-12-07) */window.__noga=(function(){try{return !!navigator.webdriver||localStorage.getItem('tjwl_no_ga_v1')==='1';}catch(e){return !!navigator.webdriver;}})();window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}if(!window.__noga){gtag('js',new Date());gtag('config','G-6X5S109XKM',{site:'wordloop'});}</script>
 <script>window.ga4=function(n,p){try{if(window.gtag&&!window.__noga)gtag('event',n,p||{});}catch(e){}};</script>
-<link rel="stylesheet" href="css/game.css?v=388">
+<link rel="stylesheet" href="css/game.css?v=389">
 </head>
 <body>
 <!-- 🎮 Phòng game chơi chung — xem README.md "Việc còn dang dở" > PHÒNG GAME, bảng: tools/game_schema.sql.
@@ -135,7 +135,7 @@
       <div class="g-lforce" id="l-lforce" hidden><label class="g-check" id="l-tforce-wrap"><input type="checkbox" id="l-tforce"> 🔒 Ép cả phòng học tiếng này <span class="g-sub">(bỏ chọn: ở 🎧 Dictation mỗi người tự chọn tiếng mình học)</span></label><span class="g-sub" id="l-tforce-auto">🔒 Dạng câu này: cả phòng luôn học chung tiếng này (chỉ 🎧 Dictation mới cho mỗi người tự chọn)</span></div>
       <div id="l-rlrow" hidden><div class="g-sub" id="l-rlrow-h">💬 Tiếng nghĩa chung <span class="g-sub">(cho 🔒 bên dưới + 📺 màn hình chung)</span></div>
       <div class="g-langs" id="l-rlang"><button data-rl="en">🇺🇸 English</button><button data-rl="vi">🇻🇳 Tiếng Việt</button><button data-rl="zh">🇨🇳 中文</button><button data-rl="es">🇪🇸 Español</button></div></div>
-      <div class="g-lforce" id="l-lforce2" hidden><label class="g-check" id="l-force-wrap" title="Tick = MỌI chỗ hiện nghĩa (câu Nghĩa, gợi ý Gõ từ, Dictation, lời giải TOEIC) dùng tiếng nghĩa chung cho cả phòng, đè tiếng mẹ đẻ từng người. Bỏ tick = mỗi người xem nghĩa bằng tiếng mẹ đẻ của mình."><input type="checkbox" id="l-force"> 🔒 Ép cả phòng xem nghĩa bằng tiếng này <span class="g-sub" id="l-force-why" hidden>(chỉ khi cả phòng học tiếng Anh — học tiếng khác thì nghĩa luôn theo tiếng mẹ đẻ từng người)</span></label></div>
+      <div class="g-lforce" id="l-lforce2" hidden><label class="g-check" id="l-force-wrap" title="Tick = MỌI chỗ hiện nghĩa (câu Nghĩa, gợi ý Gõ từ, Dictation, lời giải TOEIC) dùng tiếng nghĩa chung cho cả phòng, đè tiếng mẹ đẻ từng người. Bỏ tick = mỗi người xem nghĩa bằng tiếng mẹ đẻ của mình."><input type="checkbox" id="l-force"> <span class="g-fw-new">🔒 Ép cả phòng xem nghĩa bằng tiếng này</span><span class="g-fw-old">Tiếng chung</span> <span class="g-sub" id="l-force-why" hidden>(chỉ khi cả phòng học tiếng Anh — học tiếng khác thì nghĩa luôn theo tiếng mẹ đẻ từng người)</span></label></div>
       <div hidden><select id="l-target"><option value="en">🇺🇸 English (mặc định)</option><option value="zh">🇨🇳 中文 — tiếng Trung</option><option value="es">🇪🇸 Español — tiếng Tây Ban Nha</option><option value="vi">🇻🇳 Tiếng Việt</option></select><select id="l-lang"><option value="vi">🇻🇳 Tiếng Việt</option><option value="en">🇺🇸 English (định nghĩa)</option><option value="es">🇪🇸 Español</option><option value="zh">🇨🇳 中文</option></select></div>
       <div class="g-lgrp g-lgrp-me" id="l-grp-me" hidden>👤 Riêng máy tôi <span class="g-sub">(không ảnh hưởng người khác)</span></div>
       <div class="g-sub" id="l-langs-h" data-t="mother_h">Nghĩa hiển thị bằng (tiếng mẹ đẻ)</div>
@@ -198,6 +198,14 @@
         <div class="g-fld g-full"><span class="g-fldl">Hình thức thi đấu</span><div class="g-seg g-segw" data-seg="l-teamn"></div>
           <select id="l-teamn" class="g-segsel"><option value="0">Chơi lẻ</option><option value="2">2 đội</option><option value="3">3 đội</option><option value="4">4 đội</option></select></div>
         <label class="g-check"><input type="checkbox" id="l-hostplay" checked> Host cũng chơi</label>
+      </div></div>
+      <!-- 🦊 chỉ phòng TJ (TJ 2026-12-14): nhóm ngôn ngữ ở chỗ cũ; các ô được paintTjRoom() (js/game.js) chuyển vào đây -->
+      <div class="g-grp" id="l-langgrp" hidden><div class="g-grph">🌐 Ngôn ngữ cả phòng</div>
+      <div class="g-settings">
+        <label id="lg-target">🎯 Ngôn ngữ đang học</label>
+        <div class="g-lang2" id="lg-lang"></div>
+        <label>💬 Nghĩa của tôi (chỉ máy này)<select id="l-mymean"><option value="vi">🇻🇳 Tiếng Việt</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option><option value="zh">🇨🇳 中文</option></select></label>
+        <div class="g-full" id="lg-tforce"></div>
       </div></div>
       <details class="g-grp g-adv"><summary class="g-grph">Nâng cao <span class="g-sub">(âm thanh mặc định của phòng)</span></summary>
       <div class="g-settings">
@@ -322,10 +330,10 @@
 <script src="js/voice.js?v=16"></script>
 <script src="js/chat.js?v=16"></script>
 <script src="js/swclass.js?v=84"></script>
-<script src="js/hosti18n.js?v=8"></script>
+<script src="js/hosti18n.js?v=9"></script>
 <script src="js/guide.js?v=2"></script>
 <script src="js/plaza.js?v=72"></script>
-<script src="js/game.js?v=485"></script>
+<script src="js/game.js?v=486"></script>
 <script src="js/learn.js?v=128"></script>
 </body>
 </html>
