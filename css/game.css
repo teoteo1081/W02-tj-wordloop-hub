@@ -3105,3 +3105,5 @@ body.g-tjroom #l-tgtrow,body.g-tjroom #l-rlrow,body.g-tjroom #l-lforce,body.g-tj
 body.g-tjroom .g-fw-new,body:not(.g-tjroom) .g-fw-old{display:none}
 body.g-tjroom #l-langgrp .g-settings{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
 @media (max-width:560px){body.g-tjroom #l-langgrp .g-settings{grid-template-columns:1fr}}
+.g-modewarn{margin:8px auto 4px;max-width:560px;text-align:center;font-size:13.5px;line-height:1.5;color:#e3b341}
+.g-modewarn[hidden]{display:none}

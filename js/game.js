@@ -1428,6 +1428,14 @@
     paintSegs(); paintDHold();
   }
   /* hàng nút bấm thay ô thả xuống (Kiểu chơi / Cách tính điểm / Hình thức thi đấu) — TJ 2026-11-24: "chữ bị cắt". Ô <select> gốc vẫn là nguồn dữ liệu */
+  /* ⚠ ván sắp chơi KHÔNG phải "Cùng 1 câu" -> nói rõ ngay dưới nút Bắt đầu, bấm 1 cái là đổi (TJ 2026-12-14: tưởng đang Cùng 1 câu mà mỗi người một từ) */
+  function paintModeWarn() {
+    var el = $("#l-modewarn"); if (!el || !G.st) return;
+    var on = G.hub !== "test" && !plazaLocked() && $("#l-mode").value !== "kahoot"; el.hidden = !on; if (!on) return;
+    var m = $("#l-mode").value, n = m === "race" ? bpT("⚡ Đua", "⚡ Race") : m === "calm" ? bpT("🐢 Thong thả", "🐢 Relaxed") : bpT("Tự do", "Free");
+    el.innerHTML = "⚠ " + esc(bpT("Đang chọn ", "Selected: ")) + "<b>" + esc(n) + "</b>" + esc(bpT(": mỗi người một từ khác nhau, không cùng lúc.", ": everyone gets different words at different times.")) + ' <button type="button" class="g-btn g-btn-soft g-btn-sm" data-tokahoot="1">' + esc(bpT("Đổi sang Cùng 1 câu", "Switch to Same question")) + "</button>";
+  }
+  $("#l-modewarn").addEventListener("click", function (e) { if (!e.target.closest("[data-tokahoot]") || !G.isHost) return; var s = $("#l-mode"); s.value = "kahoot"; s.dispatchEvent(new Event("change")); paintSegs(); });
   function paintSegs() {
     $$("#l-host [data-seg]").forEach(function (box) {
       var sel = $("#" + box.dataset.seg); if (!sel) return;
@@ -1436,6 +1444,7 @@
       var d = $('#l-host [data-segdesc="' + box.dataset.seg + '"]'), o = sel.options[sel.selectedIndex];
       if (d) d.textContent = o ? (o.dataset.d || o.textContent.split(" — ")[1] || "") : "";
     });
+    paintModeWarn();
     var sv = $("#l-savednote"); if (sv && G.st) sv.textContent = G.hub === "test" ? "" : "💾 nhớ riêng cho " + (isDictQ(G.st.qtype) ? "Dictation" : "game Từ vựng");
   }
   $("#l-host").addEventListener("click", function (e) {
@@ -1957,6 +1966,15 @@
     }
     return q;
   }
+  /* 🎧 kiểu chỉ có tiếng Anh, Cùng 1 câu, có người học tiếng khác: ưu tiên bốc từ có đủ bản dịch cho MỌI tiếng trong phòng -> câu phụ dùng được cùng từ đó */
+  function drawEn(key, list) {
+    var ls = G.isHost && G.st && G.st.mode === "kahoot" && each() ? roomTgts().filter(function (l) { return l !== "en"; }).sort() : [];
+    if (ls.length) {
+      var ok = {}; G.pool.forEach(function (x) { if (!x.sent && ls.every(function (l) { return tgtWord(x, l); })) ok[x.wid] = 1; });
+      var l2 = list.filter(function (x) { return ok[x.wid]; }); if (l2.length) return draw(key + ls.join(""), l2);
+    }
+    return draw(key, list);
+  }
   function makeQ0(qtype, lang, langs) {
     var t = qtype;
     if (t === "toeic") {   /* 🎯 đề thi: hỏi LẦN LƯỢT theo số câu (101, 102…) như làm đề thật; hết thì quay lại đầu */
@@ -1980,10 +1998,10 @@
       var sh = draw("sheet", G.sheets);
       return { type: "sheet", block: sh.block, text: sh.text, ans: sh.ans, wids: sh.wids, n: sh.ans.length, bank: shuffle(sh.ans.slice()) };
     }
-    if (t === "dict") { var d = draw("dict", G.dicts), dw = G.pool.find(function (x) { return x.wid === d.wid; }) || {}; return { type: "dict", wid: d.wid, term: d.term, lv: dw.lv, say: d.sent, ans: d.sent, n: d.sent.split(/\s+/).length }; }
-    if (t === "dictw" || t === "dictd") { var de = draw(t, t === "dictw" ? G.dictW : G.dictD), dsay = t === "dictw" ? de.say : de.def; var dpi = G.pool.find(function (x) { return x.wid === de.wid; }); return { type: t, wid: de.wid, term: de.term, def: de.def, lv: de.lv, say: dsay, ans: dsay, n: dsay.split(/\s+/).length, texts: dpi ? dpi.m : null }; }
+    if (t === "dict") { var d = drawEn("dict", G.dicts), dw = G.pool.find(function (x) { return x.wid === d.wid; }) || {}; return { type: "dict", wid: d.wid, term: d.term, lv: dw.lv, say: d.sent, ans: d.sent, n: d.sent.split(/\s+/).length }; }
+    if (t === "dictw" || t === "dictd") { var de = drawEn(t, t === "dictw" ? G.dictW : G.dictD), dsay = t === "dictw" ? de.say : de.def; var dpi = G.pool.find(function (x) { return x.wid === de.wid; }); return { type: t, wid: de.wid, term: de.term, def: de.def, lv: de.lv, say: dsay, ans: dsay, n: dsay.split(/\s+/).length, texts: dpi ? dpi.m : null }; }
     var lis = isListenQ(t) ? t : null; if (lis) t = "recall";   /* 🎧 Nghe từ -> gõ lại = Gõ từ + đọc to từ cần gõ (giọng tiếng đang học) */
-    if (t === "dictf") { var df = draw("dictf", G.dictW), fpi = G.pool.find(function (x) { return x.wid === df.wid; }); return { type: "dictf", wid: df.wid, term: df.term, def: df.def, lv: df.lv, say: df.def, ans: df.say, n: df.say.split(/\s+/).length, texts: fpi ? fpi.m : null }; }   /* 5 · nghe ĐỊNH NGHĨA -> gõ TỪ */
+    if (t === "dictf") { var df = drawEn("dictf", G.dictW), fpi = G.pool.find(function (x) { return x.wid === df.wid; }); return { type: "dictf", wid: df.wid, term: df.term, def: df.def, lv: df.lv, say: df.def, ans: df.say, n: df.say.split(/\s+/).length, texts: fpi ? fpi.m : null }; }   /* 5 · nghe ĐỊNH NGHĨA -> gõ TỪ */
     if (t === "write") { var ww = draw("write" + lang, poolFor(lang).length ? poolFor(lang) : G.pool); return { type: "write", wid: ww.wid, term: ww.term, lv: ww.lv, ans: ww.term, texts: ww.m }; }
     if (t === "mix") t = shuffle(["meaning", "en2m", "recall"].concat(G.gaps.length >= 4 ? ["gap"] : []))[0];
     if (t === "gap" && G.gaps.length >= 4) {
@@ -1997,7 +2015,9 @@
     if (lis) { var pw = p.filter(function (x) { return !x.sent; }); if (pw.length) p = pw; }   /* nghe-gõ TỪNG TỪ: bỏ câu mẫu */
     var tls = each() ? (G.isHost && G.st.mode === "kahoot" ? roomTgts() : [tgt()]) : null;
     if (tls) { var pe = p.filter(function (x) { return tls.every(function (l) { return tgtWord(x, l); }); }); if (pe.length) p = pe; }   /* 🌐 từ phải có ở MỌI tiếng người trong phòng đang học */
-    var w = draw(t + lang + (langs || []).join("") + (tls ? tls.join("") : ""), p);
+    var fixW = G.altWid ? p.find(function (x) { return x.wid === G.altWid; }) : null;   /* câu phụ q.alt: PHẢI là đúng từ của câu chính (TJ 2026-12-14: "mỗi người là một từ") */
+    if (G.altWid && !fixW) return null;
+    var w = fixW || draw(t + lang + (langs || []).join("") + (tls ? tls.join("") : ""), p);
     var q = { type: t === "recall" ? "recall" : t === "en2m" ? "en2m" : "meaning", wid: w.wid, ans: w.term, lv: w.lv, texts: w.m };
     if (q.type === "meaning") { q.opts = distractors(w, p, "meaning"); q.traps = lastTraps; }
     if (q.type === "meaning" && mixOn() && !each()) {
@@ -2873,7 +2893,7 @@
     if (each() && roomTgts().indexOf("zh") >= 0) loadPinyin();   /* chấm pinyin cho người học tiếng Trung */
     var q = makeQ(G.st.qtype, G.st.lang, roomLangs());
     if (EN2ANY[G.st.qtype] && each() && roomTgts().some(function (l) { return l !== "en"; })) {   /* có người học tiếng khác: thêm câu "mọi tiếng" cho họ (TJ 2026-12-07) */
-      try { var aq = makeQ(EN2ANY[G.st.qtype], G.st.lang, roomLangs()); if (aq && aq.tt) { aq.got = {}; aq.res = {}; q.alt = aq; } } catch (e) { console.warn("alt", e); }
+      try { G.altWid = q.wid; var aq = q.wid ? makeQ(EN2ANY[G.st.qtype], G.st.lang, roomLangs()) : null; if (aq && aq.tt && aq.wid === q.wid) { aq.got = {}; aq.res = {}; q.alt = aq; } } catch (e) { console.warn("alt", e); } finally { G.altWid = null; }   /* từ này chưa có bản dịch -> không có câu phụ, mọi người cùng làm câu tiếng Anh */
     }
     G.st.q = Object.assign(q, { qn: (G.st.q ? G.st.q.qn : 0) + 1, revealed: false, got: {}, fast: null, res: {} });
     G.st.q.limit = qLimit(G.st.q, G.st.qs);   /* vẫn dùng làm mốc điểm "theo tốc độ" */
@@ -3466,7 +3486,7 @@
   function tAudio() { if (!TAUD) { TAUD = new Audio(); TAUD.preload = "auto"; } tVol(); return TAUD; }
   /* audio đề nghe theo nút "🔇 Đã tắt tiếng" + thanh âm lượng của máy này (TJ 2026-10-04: tắt tiếng mà vẫn ra quá trời âm thanh).
      Tắt tiếng vẫn CHẠY ngầm (im lặng) để nhịp tự sang câu theo audio của host vẫn đúng. */
-  function tVol(force) { if (!TAUD) return; TAUD.muted = !force && !soundOn(); TAUD.volume = volLevel(); }
+  function tVol(force) { if (!TAUD) return; TAUD.muted = !force && !soundOn(); TAUD.volume = volLevel(); if (!TAUD.muted) tMuteHint(false); }
   /* mở khoá audio ở lần chạm đầu (iPhone cần): phát 1 tiếng IM LẶNG ngắn rồi trả lại — CHỈ khi chưa có lượt phát thật nào chen vào
      (QA v141: bản cũ play() khi chưa có nguồn, promise treo tới lúc tAutoPlay phát câu 1 rồi pause() luôn -> Part 1 câm, "theo audio" kẹt) */
   var T_SILENT = "data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
@@ -3483,7 +3503,14 @@
     b.textContent = "🔊 " + T("tap_listen"); b.hidden = false;
     b.onclick = function () { b.hidden = true; fn(); };
   }
-  function tStop() { tSeqTok++; if (TAUD) TAUD.pause(); }
+  /* 🔇 audio đề nghe đang chạy mà CHÍNH máy này đã tắt tiếng -> hiện nút bật lại (trước: chạy câm, không báo gì — TJ 2026-12-14 "lúc có tiếng lúc không") */
+  function tMuteHint(on) {
+    var b = $("#t-muted"); on = !!on && TAUD && TAUD.muted;
+    if (!b) { if (!on) return; b = document.createElement("button"); b.id = "t-muted"; b.type = "button"; b.className = "g-needtap"; document.body.appendChild(b);
+      b.onclick = function () { try { localStorage.setItem(LS_SOUND, "1"); } catch (e) {} paintSoundBtn(); }; }
+    b.textContent = "🔇 " + bpT("Máy này đang tắt tiếng — chạm để bật", "This device is muted — tap to turn on"); b.hidden = !on;
+  }
+  function tStop() { tSeqTok++; tMuteHint(false); if (TAUD) TAUD.pause(); }
   /* hết ván / về phòng chờ: dừng MỌI âm thanh còn đang đọc (đề thi Listening, đọc từ, giọng máy) — trước đây bấm Kết thúc vẫn nghe đọc tiếp */
   function stopAllSound() {
     tStop(); if (AP) { AP.live = false; try { apSync(); } catch (e) {} }
@@ -3495,18 +3522,18 @@
     document.body.classList.remove("g-exam");
   }
   function tPlaySeq(url, seq, onEnd) {   /* phát lần lượt các đoạn [từ, tới] của 1 file */
-    var a = tAudio(), tok = ++tSeqTok, i = 0;
+    var a = tAudio(), tok = ++tSeqTok, i = 0, iv = null;   /* iv chung cho cả chuỗi: hết 1 đoạn phải tắt canh mốc cũ, nếu không nó nhảy cóc -> câu hỏi Part 3–4 lúc có tiếng lúc không (2026-12-14) */
     a.playbackRate = 1; if (AP) AP.live = false;
     if (a.dataset.src !== url) { a.src = url; a.dataset.src = url; }
     function next() {
       if (tok !== tSeqTok) return;
-      if (i >= seq.length) { a.pause(); if (onEnd) onEnd(); return; }
+      if (i >= seq.length) { a.pause(); tMuteHint(false); if (onEnd) onEnd(); return; }
       var r = seq[i++];
       var go = function () { if (tok !== tSeqTok) return; try { a.currentTime = r[0]; } catch (e) {}
         /* timeupdate chỉ chạy ~250ms/lần -> audio phát lố vào chữ "Number" câu sau rồi mới bị cắt ("nghẹt", TJ 2026-10-13): canh mốc cuối mỗi 30ms */
-        var iv = setInterval(function () { if (tok !== tSeqTok) { clearInterval(iv); return; } if (!a.paused && a.currentTime >= r[1]) { clearInterval(iv); a.ontimeupdate = null; next(); } }, 30);
+        clearInterval(iv); iv = setInterval(function () { if (tok !== tSeqTok) { clearInterval(iv); return; } if (!a.paused && a.currentTime >= r[1]) { clearInterval(iv); a.ontimeupdate = null; next(); } }, 30);
         var p = a.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === "NotAllowedError" && tok === tSeqTok) { var rest = seq.slice(i - 1); tNeedTap(function () { tPlaySeq(url, rest, onEnd); tVol(); }); } }); };
-      a.ontimeupdate = function () { if (tok === tSeqTok && a.currentTime >= r[1]) { a.ontimeupdate = null; next(); } };
+      a.ontimeupdate = function () { if (tok === tSeqTok && a.currentTime >= r[1]) { clearInterval(iv); a.ontimeupdate = null; next(); } };
       if (a.readyState >= 1) go(); else a.addEventListener("loadedmetadata", go, { once: true });
     }
     next();
@@ -3542,6 +3569,7 @@
         var gap = gapS * 1000;
         setTimeout(function () { var cq = G.st && G.st.q; if (cq && cq.qn === qn && !cq.revealed && G.st.phase === "play") hostReveal(); }, gap);
       });
+      tMuteHint(true);
     };
     if (lead) G.tLeadT = setTimeout(go, lead * 1000); else go();
   }
@@ -4833,11 +4861,17 @@
   /* TJ 2026-10-13: "host chọn kiểu chơi, refresh hoặc qua đường dẫn bài học khác thì nhảy mất" -> nhớ cài đặt Hub từ vựng trên máy host (không gồm chủ đề/tên).
      TJ 2026-11-24: nhớ RIÊNG 2 nhóm "vocab" (game từ vựng) và "dict" (🎧 Dictation) — đổi kiểu chơi bên này không đè bên kia; Dictation chưa từng cài = Cùng 1 câu (Kahoot) + "Nghe từ, gợi ý định nghĩa". */
   var LS_VSET = "tjwl_game_vset_v1", LS_VSET2 = "tjwl_game_vset_v2";
-  var VDEF = { vocab: { qtype: "meaning" }, dict: { qtype: "dictw", mode: "kahoot", race: false, calm: false, dhold: DHOLD_DEF } };
+  var VDEF = { vocab: { qtype: "meaning", mode: "kahoot", race: false, calm: false }, dict: { qtype: "dictw", mode: "kahoot", race: false, calm: false, dhold: DHOLD_DEF } };
   function vCat(qt) { return isDictQ(qt) ? "dict" : "vocab"; }
   function vsetAll() {
-    var a = readLS(LS_VSET2); if (a && typeof a === "object") return a;
-    var o = readLS(LS_VSET); a = { last: "vocab" };   /* bản cũ (1 bộ chung) -> gán vào đúng nhóm của dạng câu đã lưu */
+    var a = readLS(LS_VSET2);
+    if (a && typeof a === "object") {
+      if (!a.k1) {   /* 1 lần (TJ 2026-12-14): game Từ vựng bị nhớ dính "Tự do" từ 2026-12-08 (ô chọn lúc đó nằm khuất ở tab Cài đặt) -> đưa về Cùng 1 câu; từ đây host tự chọn lại thì vẫn nhớ */
+        a.k1 = 1; if (a.vocab) { a.vocab.mode = "kahoot"; a.vocab.race = false; a.vocab.calm = false; } writeLS(LS_VSET2, a);
+      }
+      return a;
+    }
+    var o = readLS(LS_VSET); a = { last: "vocab", k1: 1 };   /* bản cũ (1 bộ chung) -> gán vào đúng nhóm của dạng câu đã lưu */
     if (o && o.qtype && o.qtype !== "toeic") { a[vCat(o.qtype)] = o; a.last = vCat(o.qtype); }
     return a;
   }
@@ -5577,7 +5611,7 @@
   /* 🔊 đọc to từ tiếng Anh: "1"/"0" = người này tự chọn trên máy; chưa chọn -> theo mặc định của phòng (host đặt) */
   var LS_SOUND = "tjwl_game_sound_v1";
   /* 🎧 Dictation LUÔN có tiếng (không nghe thì không làm được) — trừ khi CHÍNH máy này tự bấm tắt. Trước: host tắt âm thanh phòng (đang nói qua HelloTalk) thì máy người chơi cũng câm (TJ 2026-11-22) */
-  function soundOn() { var o = readLSraw(LS_SOUND); return o === "1" ? true : o === "0" ? false : G.st && isDictQ(G.st.qtype) ? true : !(G.st && G.st.sound === false); }
+  function soundOn() { var o = readLSraw(LS_SOUND); return o === "1" ? true : o === "0" ? false : G.st && (isDictQ(G.st.qtype) || (G.st.qtype === "toeic" && G.st.tplay)) ? true : !(G.st && G.st.sound === false); }   /* 2026-12-14: đề NGHE cũng vậy — trước đó host tắt âm thanh phòng ở game từ vựng là audio đề nghe chạy câm */
   /* 🔉 âm lượng đọc (0–100, nhớ theo máy; mặc định 100). iPhone/Safari có thể bỏ qua volume của giọng máy -> dùng nút âm lượng của máy */
   var LS_VOL = "tjwl_game_volume_v1";
   function volLevel() { var v = parseInt(readLSraw(LS_VOL), 10); return isNaN(v) ? 1 : Math.max(0, Math.min(100, v)) / 100; }

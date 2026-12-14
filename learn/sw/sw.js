@@ -15,11 +15,11 @@
   /* FORMAT 2 (đề prepedu / cấu trúc chuẩn ETS theo ZIM): Q1–2 đọc to · Q3–4 tả ảnh · Q5–7 trả lời · Q8–10 dựa vào thông tin · Q11 nêu ý kiến. Đề có "fmt":2 dùng bảng này, đề cũ (AI sinh) giữ nguyên */
   var TIME2 = { 1: [45, 45], 2: [45, 45], 3: [45, 30], 4: [45, 30], 5: [3, 15], 6: [3, 15], 7: [3, 30], 8: [3, 15], 9: [3, 15], 10: [3, 30], 11: [45, 60] };
   var MAXS2 = { 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 5 };
-  var GROUPS2 = [{ k: "all", t: "Cả bộ (~17 phút)", qs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }, { k: "read", t: "Q1–2 Đọc to", qs: [1, 2] }, { k: "desc", t: "Q3–4 Tả ảnh", qs: [3, 4] }, { k: "resp", t: "Q5–7 Trả lời câu hỏi", qs: [5, 6, 7] }, { k: "info", t: "Q8–10 Dựa vào thông tin", qs: [8, 9, 10] }, { k: "opin", t: "Q11 Nêu ý kiến", qs: [11] }];
+  var GROUPS2 = [{ k: "all", t: "Cả bộ (đề thật ~20 phút)", qs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }, { k: "read", t: "Q1–2 Đọc to", qs: [1, 2] }, { k: "desc", t: "Q3–4 Tả ảnh", qs: [3, 4] }, { k: "resp", t: "Q5–7 Trả lời câu hỏi", qs: [5, 6, 7] }, { k: "info", t: "Q8–10 Dựa vào thông tin", qs: [8, 9, 10] }, { k: "opin", t: "Q11 Nêu ý kiến", qs: [11] }];
   /* FORMAT 3 (IELTS Speaking): Q1–4 Part 1 · Q5 Part 2 (thẻ nói: chuẩn bị 1 phút, nói 2 phút) · Q6–9 Part 3. Điểm = band 0–9 mỗi câu */
   var TIME3 = { 1: [0, 30], 2: [0, 30], 3: [0, 30], 4: [0, 30], 5: [60, 120], 6: [0, 45], 7: [0, 45], 8: [0, 45], 9: [0, 45] };
   var MAXS3 = { 1: 9, 2: 9, 3: 9, 4: 9, 5: 9, 6: 9, 7: 9, 8: 9, 9: 9 };
-  var GROUPS3 = [{ k: "all", t: "Cả bài (~11 phút)", qs: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, { k: "p1", t: "Part 1 · Câu hỏi chung", qs: [1, 2, 3, 4] }, { k: "p2", t: "Part 2 · Thẻ nói 2 phút", qs: [5] }, { k: "p3", t: "Part 3 · Thảo luận", qs: [6, 7, 8, 9] }];
+  var GROUPS3 = [{ k: "all", t: "Cả bài (đề thật 11–14 phút)", qs: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, { k: "p1", t: "Part 1 · Câu hỏi chung", qs: [1, 2, 3, 4] }, { k: "p2", t: "Part 2 · Thẻ nói 2 phút", qs: [5] }, { k: "p3", t: "Part 3 · Thảo luận", qs: [6, 7, 8, 9] }];
   var TIPS3 = [["Part 1", "Trả lời thẳng câu hỏi trong 2–3 câu: đáp án + lý do + 1 ví dụ ngắn. Nói tự nhiên, không học thuộc."], ["Part 2", "1 phút chuẩn bị: ghi từ khoá cho từng gạch đầu dòng. Nói đủ 2 phút theo thứ tự các ý; dùng thì quá khứ nếu kể chuyện."], ["Part 3", "Trả lời dài hơn, trừu tượng hơn: nêu quan điểm → giải thích → ví dụ → so sánh (trước/nay, thành phố/nông thôn)."], ["Chấm điểm", "4 tiêu chí: Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation (AI chỉ chấm được 3 tiêu chí đầu qua chữ nhận được)."], ["Chung", "Nói liền mạch, tự sửa nhanh rồi nói tiếp. Dùng từ nối (however, as a result) và đa dạng cấu trúc câu."]];
   var TIME3W = { 1: [0, 1200], 2: [0, 2400] }, MAXS3W = { 1: 9, 2: 9 };
   var GROUPS3W = [{ k: "all", t: "Cả bài (60 phút)", qs: [1, 2] }, { k: "t1", t: "Task 1 · Mô tả biểu đồ (20 phút)", qs: [1] }, { k: "t2", t: "Task 2 · Bài luận (40 phút)", qs: [2] }];
@@ -32,7 +32,7 @@
   function tl(t) { return fmtN() === 3 && S.kind === "writing" ? "Task " + t.q : fmtN() === 3 ? (t.type === "cue" ? "Part 2 · thẻ nói" : t.q <= 4 ? "Part 1" : "Part 3") : String(t.type || "").replace("_", " "); }
   var MAXS = { speaking: { 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 10: 5, 11: 5 }, writing: { 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 4, 7: 4, 8: 5 } };
   var GROUPS = {
-    speaking: [{ k: "all", t: "Cả bộ 11 câu (~17 phút)", qs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }, { k: "read", t: "Q1–2 Đọc to", qs: [1, 2] }, { k: "desc", t: "Q3 Tả ảnh", qs: [3] }, { k: "resp", t: "Q4–6 Trả lời câu hỏi", qs: [4, 5, 6] }, { k: "info", t: "Q7–9 Dựa vào thông tin", qs: [7, 8, 9] }, { k: "sol", t: "Q10 Đề xuất giải pháp", qs: [10] }, { k: "opin", t: "Q11 Nêu ý kiến", qs: [11] }],
+    speaking: [{ k: "all", t: "Cả bộ 11 câu (đề thật ~20 phút)", qs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }, { k: "read", t: "Q1–2 Đọc to", qs: [1, 2] }, { k: "desc", t: "Q3 Tả ảnh", qs: [3] }, { k: "resp", t: "Q4–6 Trả lời câu hỏi", qs: [4, 5, 6] }, { k: "info", t: "Q7–9 Dựa vào thông tin", qs: [7, 8, 9] }, { k: "sol", t: "Q10 Đề xuất giải pháp", qs: [10] }, { k: "opin", t: "Q11 Nêu ý kiến", qs: [11] }],
     writing: [{ k: "all", t: "Cả bộ 8 câu (~60 phút)", qs: [1, 2, 3, 4, 5, 6, 7, 8] }, { k: "sent", t: "Q1–5 Viết câu theo ảnh", qs: [1, 2, 3, 4, 5] }, { k: "mail", t: "Q6–7 Trả lời email", qs: [6, 7] }, { k: "essay", t: "Q8 Bài luận ý kiến", qs: [8] }]
   };
   var SETS = { speaking: [], writing: [] }, ST = load(), S = { kind: QS.get("kind") === "writing" ? "writing" : "speaking", setId: "", group: "all", screen: "home" }, timerId = 0, rec = null, recOn = false, CTX = { inRoom: false, isHost: false, me: null, players: [] }, LIVE = null, liveTimer = 0, PENDING = null, KIND0 = QS.get("kind") || "", EX0 = QS.get("exam") === "ielts" ? "ielts" : "";
@@ -154,7 +154,7 @@
   var TIPS2 = [["Q1–2 Đọc to", "Ngắt ở dấu phẩy và dấu chấm, nhấn từ nội dung, đọc rõ số / ngày / tên riêng; 45 giây chuẩn bị để đọc thầm trước."], ["Q3–4 Tả ảnh", "Ảnh chụp ở đâu → chủ thể chính đang làm gì → vài chi tiết → cảm giác chung. 45 giây chuẩn bị, nói 30 giây."], ["Q5–7 Trả lời câu hỏi", "3 giây chuẩn bị: nói đáp án ngay, rồi lý do, rồi 1 ví dụ ngắn. Q5, Q6 có 15 giây, Q7 có 30 giây."], ["Q8–10 Dựa vào thông tin", "45 giây đọc bảng trước, rồi 3 giây chuẩn bị mỗi câu (15s, 15s, 30s). Tìm đúng thông tin, đừng đọc nguyên văn."], ["Q11 Nêu ý kiến", "45 giây chuẩn bị, nói 60 giây: ý kiến → 2 lý do → 1 ví dụ → câu kết."], ["Chung", "Nói đủ thời gian, không im lặng. Lỡ sai thì nói tiếp, đừng quay lại sửa."]];
   function guideHtml() {
     var tm = TMT(S.kind), gs = GRP(S.kind), tot = 0, cs = curSet(), nTask = cs ? cs.tasks.length : gs[0].qs.length, rows = gs.filter(function (g) { return g.k !== "all" && (!cs || cs.tasks.some(function (t) { return g.qs.indexOf(t.q) >= 0; })); }).map(function (g) {
-      var sec = 0; g.qs.forEach(function (q) { if (!cs || cs.tasks.some(function (t) { return t.q === q; })) sec += (tm[q] || [0, 0])[0] + (tm[q] || [0, 0])[1]; }); tot += sec;
+      var sec = 0; g.qs.forEach(function (q) { if (!cs || cs.tasks.some(function (t) { return t.q === q; })) sec += (tm[q] || [0, 0])[0] + (tm[q] || [0, 0])[1]; }); if (g.k === "info") sec += 45;   /* 45 giây đọc bảng thông tin */ tot += sec;
       return '<div class="gd-row"><span>' + esc(g.t) + "</span><span>" + (cs ? cs.tasks.filter(function (t) { return g.qs.indexOf(t.q) >= 0; }).length : g.qs.length) + " câu</span><span>" + mmss(sec) + "</span></div>";
     }).join("");
     return '<div class="guide"><p class="sub">Hub này để <b>làm đề thi</b> (' + (EX0 ? "IELTS" : "TOEIC") + ' ' + (S.kind === "speaking" ? "Speaking" : "Writing") + "): làm cả bộ, hoặc chọn từng Part / khoảng câu. Thời gian mặc định theo đề thi thật:</p>" +
@@ -355,7 +355,9 @@
   }
   function shortPrep() { return liveTimes()[0] <= 5; }   /* chuẩn bị chỉ ~3s (Q4–9): không có pha chuẩn bị chung — chạm tên là người đó nói luôn (3-2-1 chính là 3 giây đó) */
   function needPrep() { var L = LIVE; return !!L && S.kind === "speaking" && !shortPrep() && !L.pd; }
-  function liveTimes() { var t = curTask(); return TMT(S.kind)[t.q] || [0, 60]; }
+  /* câu ĐẦU nhóm "dựa vào thông tin": đề thật cho 45 giây đọc bảng trước khi nghe câu hỏi (trước 2026-12-14 chỉ chế độ làm một mình có, chế độ lớp thiếu) */
+  function infoRead(t) { return !!t && t.type === "info" && !!t.info && S.tasks.indexOf(t) === S.tasks.indexOf(S.tasks.filter(function (x) { return x.info; })[0]); }
+  function liveTimes() { var t = curTask(), tm = TMT(S.kind)[t.q] || [0, 60]; return S.kind === "speaking" && infoRead(t) ? [45, tm[1]] : tm; }
   function liveNext() {   /* host: hết giờ (hoặc bấm Dừng / Bỏ qua) pha hiện tại.
      Luồng mỗi câu Speaking: 3-2-1 -> CHUẨN BỊ CHUNG cả phòng (1 lần) -> chọn từng người: 3-2-1 -> người đó NÓI (không chuẩn bị riêng) -> ... -> Câu tiếp */
     var L = LIVE, tm = liveTimes(), st = { i: S.i, sp: L.sp, done: L.done, pd: L.pd ? 1 : 0 };
@@ -779,7 +781,7 @@
   function go() {
     var t = curTask(); stopSpeech();
     if (S.kind === "writing") return startResp();
-    if (t.type === "info" && t.info && S.tasks.indexOf(t) === S.tasks.indexOf(S.tasks.filter(function (x) { return x.info; })[0])) { S.phase = "read"; render(); return startTimer(45, startPrep); }
+    if (infoRead(t)) { S.phase = "read"; render(); return startTimer(45, startPrep); }
     startPrep();
   }
   function startPrep() { var t = curTask(), tm = TMT(S.kind)[t.q]; S.phase = "prep"; render(); if (!MOCK) { if (t.type === "respond" || t.type === "info" || t.type === "opinion") say(t.question); else if (t.type === "solution") say(t.message); } startTimer(tm[0], startResp); }
