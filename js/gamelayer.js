@@ -78,17 +78,27 @@
   }
   /* ⏳ lần mở bảng đầu mất vài giây (nạp game + vào phòng): báo để không tưởng bấm hụt (AGY thử 2026-12-15) */
   var waitEl = null, waitT = 0;
-  function boardWait(on) {
+  function boardPill(msg, ms, then) {
     clearTimeout(waitT);
-    if (!on) { if (waitEl) waitEl.hidden = true; return; }
     if (!waitEl) {
-      waitEl = document.createElement("div"); waitEl.setAttribute("role", "status"); waitEl.textContent = "⏳ Đang mở bảng…";
-      waitEl.style.cssText = "position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:400;padding:12px 18px;border-radius:12px;background:#2b2724;color:#fff;border:1px solid #5a4632;font-weight:600;pointer-events:none";
-      document.body.appendChild(waitEl);
+      waitEl = document.createElement("div"); waitEl.id = "board-pill"; waitEl.setAttribute("role", "status");
+      waitEl.style.cssText = "position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:400;box-sizing:border-box;width:max-content;max-width:min(86vw,420px);padding:14px 20px;border-radius:14px;background:#2b2724;color:#fff;border:1px solid #5a4632;box-shadow:0 8px 28px rgba(0,0,0,.45);font-weight:600;line-height:1.45;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s";
+      document.body.appendChild(waitEl); void waitEl.offsetWidth;
     }
-    waitEl.hidden = false;
-    waitT = setTimeout(function () { boardWait(false); if (w.toast) w.toast("Bảng chưa mở được — kiểm tra mạng rồi bấm lại nhé", "err"); }, 25000);
+    waitEl.textContent = msg; waitEl.style.opacity = "1";
+    waitT = setTimeout(then || function () { boardWait(false); }, ms);
   }
+  function boardWait(on) {
+    if (!on) { clearTimeout(waitT); if (waitEl) waitEl.style.opacity = "0"; return; }
+    boardPill("⏳ Đang mở bảng…", 25000, function () { boardPill("📶 Bảng mở lâu quá. Kiểm tra mạng rồi bấm lại giúp mình nhé!", 4500); });
+  }
+  /* game báo không mở được (mục rỗng / đang có ván): trả về đúng màn đang đứng rồi nhắc nhẹ */
+  w.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || e.data.type !== "tjwl-board-no") return;
+    if (e.data.on) { if (!fitOn) setBoardState(true, !!e.data.doc); }   /* bảng của phòng vẫn đang mở: giữ nguyên bài đang chiếu */
+    else if (boardMode) { var g0 = gameOpened; leaveBoard(); if (g0) open(); }
+    boardPill(String(e.data.msg || ""), 4500);
+  });
   function setFit(on) {
     on = (!!on || gameOpened) && isOpen();   /* thẻ 🎮 Game đang mở: LUÔN giữ 2 cột Notebooks / Pages như Bảng (TJ 2026-10-06) */
     if (on === fitOn) { if (on) fitRect(); return; }
@@ -142,7 +152,7 @@
     layer.style.visibility = ""; layer.style.pointerEvents = ""; layer.classList.remove("board-idle");
     document.body.classList.remove("board-skin", "board-mode"); if (bb) bb.classList.remove("active");
     layer.hidden = true;
-    if (!gameOpened) learn.hidden = boardLearnWas;
+    if (!gameOpened) { learn.hidden = boardLearnWas; document.body.classList.remove("game-focus"); }   /* về WordLoop: trả lại thanh trên + thanh đáy (game đang có ván từng giấu chúng) */
     refreshLb();
   }
   /* TJ 2026-10-06: "Admin bấm Bảng thì ở trên là avatar, bên dưới là những người đang trong phòng game" — màn danh sách Block (Learning trên nền bảng)

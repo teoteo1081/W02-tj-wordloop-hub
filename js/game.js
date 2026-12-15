@@ -2406,8 +2406,18 @@
     return all ? out : out.slice(0, 60);
   }
   /* 🖤 Mở bảng cho 1 mục: đặt chủ đề (nếu đang ở phòng chờ) + mở bảng cho cả phòng + đưa MỌI Block của mục lên bảng (TJ 2026-10-05) */
+  /* không mở được bảng: nhắc nhẹ ngay trên WordLoop (gamelayer.js thay dòng "Đang mở bảng…" bằng câu này), không dùng hộp thoại của trình duyệt */
+  function boardNo(msg) {
+    if (G.embed) { try { window.parent.postMessage({ type: "tjwl-board-no", msg: msg, on: !!(G.st && G.st.board), doc: !!(G.st && G.st.board && G.st.bdoc) }, location.origin); return; } catch (e) {} }
+    alert(msg);
+  }
+  /* đang có ván mà bảng chưa mở: mở từ WordLoop sẽ đè lên đáp án của cả phòng -> không mở (TJ 2026-12-15). Nút Bảng bên trong game (host cố ý bấm) vẫn dùng được. */
+  function boardBusy() {
+    if (!G.st || G.st.phase !== "play" || G.st.board) return false;
+    boardNo("🎮 Cả phòng đang chơi dở. Xong ván rồi mình mở Bảng nhé!"); return true;
+  }
   async function openBoardScope(sc) {
-    if (!(G.isHost || G.cand) || !G.st || !sc || !sc.length) return;   /* G.cand: máy thứ 2 của chính host (vd điện thoại TJ trong lúc máy tính đang giữ 👑) cũng đưa bài lên bảng được */
+    if (!(G.isHost || G.cand) || !G.st || !sc || !sc.length || boardBusy()) return;   /* G.cand: máy thứ 2 của chính host (vd điện thoại TJ trong lúc máy tính đang giữ 👑) cũng đưa bài lên bảng được */
     var my = G.obTok = (G.obTok || 0) + 1;
     if (!TREE) await loadTree(true);
     var list = []; sc.forEach(function (p) { list = list.concat(blocksUnder(p.table, p.id)); });
@@ -2416,7 +2426,8 @@
       sc.forEach(function (p) { list = list.concat(blocksUnder(p.table, p.id)); });
     }
     if (my !== G.obTok || !G.st) return;   /* bấm liền mục khác trong lúc tải cây -> chỉ mục bấm SAU CÙNG lên bảng */
-    if (!list.length) { alert("Mục này chưa có Block để mở lên bảng."); return; }
+    if (!list.length) { boardNo("📭 Mục này chưa có bài nào. Chọn mục khác giúp mình nhé!"); return; }
+    if (boardBusy()) return;   /* ván vừa bắt đầu trong lúc tải cây */
     if (G.isHost && G.st.phase === "lobby") { picked = sc.map(function (p) { return { table: p.table, id: p.id, title: p.title || p.id }; }); hostSetScope(); }
     if (!G.st.board) setBoardMeta({ board: true });
     setTimeout(function () { if (window.Board && my === G.obTok) Board.openBlocks(list.slice(0, 60), "wv", true); }, 350);
@@ -2432,7 +2443,7 @@
       var b = G.pendingBoard || param("board") === "1", idle = G.pendingIdle || param("boardidle") === "1";
       G.pendingScope = null; G.pendingBoard = false; G.pendingIdle = false;
       history.replaceState(null, "", "?room=" + G.room.code + embQ());
-      if (b && sc) openBoardScope(sc); else if (idle) setBoardMeta({ board: true, bdoc: null });
+      if (b && sc) openBoardScope(sc); else if (idle && !boardBusy()) setBoardMeta({ board: true, bdoc: null });
     }, 500);
   }
   if (param("board") === "1" || param("boardidle") === "1") boardWhenReady();
@@ -2449,6 +2460,7 @@
     if (e.origin !== location.origin || !e.data || (e.data.type !== "tjwl-game-boardopen" && e.data.type !== "tjwl-game-boardclose")) return;
     var on = e.data.type === "tjwl-game-boardopen";
     if (!(G.isHost || G.cand) || !G.st) { G.pendingIdle = on; if (on) boardWhenReady(); return; }
+    if (on && boardBusy()) return;
     setBoardMeta(on && window.Board && G.st.bdoc ? { bdoc: null, board: on } : { board: on });
   });
   /* 📁 "Mở file" ở màn danh sách Block (chế độ Bảng, chưa chọn Block): host mở thư viện file trên bảng ngay */
@@ -2479,7 +2491,7 @@
     renderLobby();
     await loadTree();
     if (wantBoard && picked.length) openBoardScope(picked.map(function (p) { return { table: p.table, id: p.id, title: p.title }; }));
-    else if (wantIdle) { setBoardMeta({ board: true, bdoc: null }); }
+    else if (wantIdle && !boardBusy()) { setBoardMeta({ board: true, bdoc: null }); }
   }
   function renderLobby() {
     if (G.inHist) return;
