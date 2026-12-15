@@ -393,6 +393,8 @@
   function writeLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function param(k) { return new URLSearchParams(location.search).get(k); }
   function inFrame() { try { return window.self !== window.top; } catch (e) { return true; } }   /* chạy trong iframe của Learning = chế độ nhúng, dù địa chỉ có mất ?embed=1 */
+  /* giữ lệnh đi kèm ?scope= (mở bảng / danh sách bảng / Dictation) khi viết lại địa chỉ lúc vào phòng — trước 2026-12-15 bị rơi mất -> bảng khôi phục bài CŨ thay vì bài vừa chọn */
+  function keepQ() { return ["board", "boardidle", "dmode"].map(function (k) { var v = param(k); return v ? "&" + k + "=" + encodeURIComponent(v) : ""; }).join(""); }
   function embQ() { return G.embed ? "&embed=1" : ""; }   /* đổi địa chỉ trang KHÔNG được làm mất embed=1 (trang tự tải lại khi có bản mới -> bật nhầm giao diện độc lập: cột Chủ đề + tiêu đề lòi ra trong Learning) */
   function roomLink(code, screen) { return location.origin + location.pathname + "?room=" + code + (screen ? "&view=screen" : ""); }
   function teamName(t) { return TEAM_C[t] ? T(TEAM_C[t].k) : ""; }
@@ -1313,7 +1315,7 @@
     var own = await sb.from("game_rooms").select("code").eq("code", DEFAULT_ROOM).eq("host_id", G.profile.id).maybeSingle();   /* phòng "TJ" ưu tiên */
     var code = own.data ? own.data.code : r.data && r.data[0] ? r.data[0].code : await createRoom([], "", { mode: "kahoot", qtype: "meaning", minutes: 5, q_seconds: 15, lang: "vi" });
     var sc = param("scope");   /* giữ chủ đề chọn từ chuột phải cho initHostLobby */
-    history.replaceState(null, "", "?room=" + code + (sc ? "&scope=" + encodeURIComponent(sc) + "&title=" + encodeURIComponent(param("title") || "") : "") + embQ());
+    history.replaceState(null, "", "?room=" + code + (sc ? "&scope=" + encodeURIComponent(sc) + "&title=" + encodeURIComponent(param("title") || "") : "") + keepQ() + embQ());
     return joinRoom(code);
   }
   /* host đổi chủ đề trong phòng chờ -> lưu vào phòng + tải trước kho từ để báo số từ/câu */
@@ -2405,23 +2407,40 @@
   }
   /* 🖤 Mở bảng cho 1 mục: đặt chủ đề (nếu đang ở phòng chờ) + mở bảng cho cả phòng + đưa MỌI Block của mục lên bảng (TJ 2026-10-05) */
   async function openBoardScope(sc) {
-    if (!G.isHost || !G.st || !sc || !sc.length) return;
+    if (!(G.isHost || G.cand) || !G.st || !sc || !sc.length) return;   /* G.cand: máy thứ 2 của chính host (vd điện thoại TJ trong lúc máy tính đang giữ 👑) cũng đưa bài lên bảng được */
+    var my = G.obTok = (G.obTok || 0) + 1;
     if (!TREE) await loadTree(true);
     var list = []; sc.forEach(function (p) { list = list.concat(blocksUnder(p.table, p.id)); });
     if (!list.length) {   /* cây đã tải từ trước -> Block/Batch mới dán bên WordLoop chưa có trong đó: tải lại cây mới rồi thử lại 1 lần (TJ 2026-10-06) */
       await loadTree(true);
       sc.forEach(function (p) { list = list.concat(blocksUnder(p.table, p.id)); });
     }
+    if (my !== G.obTok || !G.st) return;   /* bấm liền mục khác trong lúc tải cây -> chỉ mục bấm SAU CÙNG lên bảng */
     if (!list.length) { alert("Mục này chưa có Block để mở lên bảng."); return; }
-    if (G.st.phase === "lobby") { picked = sc.map(function (p) { return { table: p.table, id: p.id, title: p.title || p.id }; }); hostSetScope(); }
+    if (G.isHost && G.st.phase === "lobby") { picked = sc.map(function (p) { return { table: p.table, id: p.id, title: p.title || p.id }; }); hostSetScope(); }
     if (!G.st.board) setBoardMeta({ board: true });
-    setTimeout(function () { if (window.Board) Board.openBlocks(list.slice(0, 60), "wv"); }, 350);
+    setTimeout(function () { if (window.Board && my === G.obTok) Board.openBlocks(list.slice(0, 60), "wv", true); }, 350);
   }
+  /* máy thứ 2 của host (không giữ 👑): initHostLobby không chạy nên lệnh mở bảng phải được làm ở đây, đợi nhận trạng thái phòng xong (tối đa 20 giây) */
+  function boardWhenReady() {
+    clearInterval(G.bwT); var n = 0, seen = 0;
+    G.bwT = setInterval(function () {
+      if (++n > 40 || G.isHost) { clearInterval(G.bwT); return; }   /* thành host -> initHostLobby lo */
+      if (!G.cand || !G.st || ++seen < 5) return;   /* chờ ~2,5 giây cho chắc máy này không được nhận host */
+      clearInterval(G.bwT);
+      var q = param("scope"), i = q ? q.indexOf(":") : -1, sc = G.pendingScope || (i > 0 ? [{ table: q.slice(0, i), id: q.slice(i + 1), title: param("title") || "" }] : null);
+      var b = G.pendingBoard || param("board") === "1", idle = G.pendingIdle || param("boardidle") === "1";
+      G.pendingScope = null; G.pendingBoard = false; G.pendingIdle = false;
+      history.replaceState(null, "", "?room=" + G.room.code + embQ());
+      if (b && sc) openBoardScope(sc); else if (idle) setBoardMeta({ board: true, bdoc: null });
+    }, 500);
+  }
+  if (param("board") === "1" || param("boardidle") === "1") boardWhenReady();
   window.addEventListener("message", function (e) {
     if (e.origin !== location.origin || !e.data || e.data.type !== "tjwl-game-board") return;
     var sc = (e.data.scope || []).filter(function (p) { return p && p.table && p.id; });
     if (!sc.length) return;
-    if (!G.isHost || !G.st) { G.pendingScope = sc; G.pendingBoard = true; return; }
+    if (!(G.isHost || G.cand) || !G.st) { G.pendingScope = sc; G.pendingBoard = true; boardWhenReady(); return; }
     if (window.Board && Board.resetNotify) Board.resetNotify();
     openBoardScope(sc);
   });
@@ -2429,7 +2448,7 @@
   window.addEventListener("message", function (e) {
     if (e.origin !== location.origin || !e.data || (e.data.type !== "tjwl-game-boardopen" && e.data.type !== "tjwl-game-boardclose")) return;
     var on = e.data.type === "tjwl-game-boardopen";
-    if (!G.isHost || !G.st) { G.pendingIdle = on; return; }
+    if (!(G.isHost || G.cand) || !G.st) { G.pendingIdle = on; if (on) boardWhenReady(); return; }
     setBoardMeta(on && window.Board && G.st.bdoc ? { bdoc: null, board: on } : { board: on });
   });
   /* 📁 "Mở file" ở màn danh sách Block (chế độ Bảng, chưa chọn Block): host mở thư viện file trên bảng ngay */
@@ -2452,6 +2471,7 @@
       history.replaceState(null, "", "?room=" + G.room.code + embQ());
       hostSetScope(); wantMode(dmode);
     } else {
+      if (wantBoard || wantIdle || dmode) history.replaceState(null, "", "?room=" + G.room.code + embQ());   /* lệnh chỉ dùng 1 lần: F5 không chạy lại */
       picked = (G.st.scope || []).map(function (p) { return { table: p.table, id: p.id, title: p.title || p.id }; });
       await ensurePool(G.st.scope);
       if (wantsGap(G.st.qtype)) aiGaps();
@@ -2668,6 +2688,7 @@
     room: function () { return G.room && G.room.code; },   /* thư mục file tạm _tmp/<mã phòng> + dọn kho */
     ch: function () { return G.ch; }, me: function () { return G.me; }, st: function () { return G.st || G.bst || null; },
     lang: function () { return uiLang(); },
+    mlang: function () { return G.myLang && G.myLang !== "room" ? G.myLang : roomLang(G.st); },   /* tiếng của NGHĨA trên bảng = tiếng mẹ đẻ, không theo chữ giao diện (TJ 2026-12-15: giao diện English -> cột nghĩa thành tiếng Anh) */
     isHost: function () { return !!G.isHost; }, players: function () { return players(); },
     online: function () { return G.online || []; },
     hostHere: function () { return !!G.isHost || hostOnline(); },   /* host (kể cả máy host khác) đang có mặt trong phòng */   /* v201: dải avatar mọi người trong phòng dưới bảng (kể cả host làm MC) */
@@ -6751,7 +6772,7 @@
   });
   function setMyLang(v) {   /* hàng "Nghĩa hiển thị bằng (tiếng mẹ đẻ)" */
     G.myLang = v; G.langSet = true; writeLS(LS_LANG, G.myLang);
-    applyUI();
+    applyUI(); if (window.Board && Board.relang) Board.relang();
     if (G.ch && G.me && G.view !== "screen") track();
     if (G.st && G.st.phase === "lobby") paintLobbyPlayers();
     if (G.st && G.st.phase === "play") {
@@ -6831,7 +6852,7 @@
     if (isTJ()) return openHostRoom();   /* host: vào thẳng PHÒNG CỐ ĐỊNH (kể cả mở từ chuột phải ?scope=) */
     if (isOwner()) {   /* chủ phòng riêng: vào thẳng phòng của mình (giữ ?scope= như openHostRoom) */
       var osc = param("scope");
-      history.replaceState(null, "", "?room=" + G.ownRoom + (osc ? "&scope=" + encodeURIComponent(osc) + "&title=" + encodeURIComponent(param("title") || "") : "") + embQ());
+      history.replaceState(null, "", "?room=" + G.ownRoom + (osc ? "&scope=" + encodeURIComponent(osc) + "&title=" + encodeURIComponent(param("title") || "") : "") + keepQ() + embQ());
       return joinRoom(G.ownRoom);
     }
     return joinRoom(DEFAULT_ROOM);   /* người chơi: link trần = phòng của TJ */
@@ -6867,6 +6888,10 @@
     await loadMeProfile().catch(function () {});
     /* máy đang đăng nhập hồ sơ KHÁC (vd máy TJ thử link của Son) -> lượt này là người trong link, không nhận host/tiến trình TJ */
     if (G.fromLink && G.profile && G.linkProfile !== G.profile.id) G.profile = null;
+    if (isTJ() && !readLSraw("tjwl_game_tjvi_v1")) {   /* 1 lần trên mỗi máy của TJ (2026-12-15): ô Language cũ (trước 12-07) đổi luôn cả tiếng mẹ đẻ -> máy còn kẹt English; đưa về tiếng Việt, sau đó TJ tự đổi thì giữ */
+      try { localStorage.setItem("tjwl_game_tjvi_v1", "1"); } catch (e) {}
+      G.myLang = "vi"; G.langSet = true; writeLS(LS_LANG, "vi"); G.uiL = null; writeLS(LS_UI, ""); $("#g-mylang").value = uiLang(); applyUI();
+    }
     if (!G.langSet && isTJ()) { G.myLang = "vi"; $("#g-mylang").value = uiLang(); applyUI(); }   /* máy TJ mặc định tiếng Việt */
     paintMe();
     if (param("usersonly") === "1") { document.body.classList.add("usersonly"); renderUsers(); return; }   /* TJ 2026-10-06: pop-up Quản lý người chơi (menu Admin của WordLoop): CHỈ màn danh sách, KHÔNG vào phòng / không tranh vai host */

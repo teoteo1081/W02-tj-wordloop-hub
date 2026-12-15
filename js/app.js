@@ -231,7 +231,10 @@
           : "Chưa đồng bộ được Ôn riêng: " + (e.message || e), "err");
       }
     }
-    var d = await w.DB.loadNotebook(notebookId);
+    var my = loadNotebook.seq = (loadNotebook.seq || 0) + 1, d;
+    try { d = await w.DB.loadNotebook(notebookId); }
+    catch (e0) { if (my !== loadNotebook.seq) return; await new Promise(function (ok) { setTimeout(ok, 800); }); d = await w.DB.loadNotebook(notebookId); }   /* mạng điện thoại chập chờn: thử lại 1 lần */
+    if (my !== loadNotebook.seq) return;   /* đã bấm Notebook khác trong lúc tải -> bỏ bản về trễ (trước: cột Pages nhảy ngược về notebook cũ) */
     S.sections = d.sections; S.pages = d.pages;
     S.batches = d.batches; S.blocks = d.blocks; S.words = d.words;
 
@@ -4353,7 +4356,8 @@
       if (!el) return;
       leaveDetail();
       S.notebookId = el.dataset.nb;
-      loadNotebook(S.notebookId).then(function () { saveSel(); renderAll(); closeDrawers(); });
+      var nbId = S.notebookId;
+      loadNotebook(nbId).then(function () { if (S.notebookId !== nbId) return; saveSel(); renderAll(); closeDrawers(); }, function (er) { console.warn("loadNotebook", er); w.toast("Mạng yếu, chưa tải được Notebook này — bấm lại giúp nhé", "err"); });
     }
     w.$("#notebook-list").onclick = onNotebookActivate;
     w.$("#notebook-list").addEventListener("keydown", function (e) {

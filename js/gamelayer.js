@@ -424,6 +424,10 @@
   /* bấm bất cứ nút điều hướng nào khác trên thanh trên cùng (hub, Trang chủ, Journey, Ôn riêng…) -> rời game */
   w.$(".topbar").addEventListener("click", function (e) {
     if (!isOpen() || e.target.closest("#btn-game") || e.target.closest("#btn-learning")) return;
+    if (e.target.closest(".hub-tab") && boardOnState) {   /* đang ở Bảng: bấm Hub = đổi cột Notebook, KHÔNG thoát bảng (TJ 2026-12-15); điện thoại thì mở luôn ngăn Notebook để chọn tiếp */
+      if (!e.target.closest("[data-menu]") && w.innerWidth <= 860) setTimeout(function () { var l = w.$("#sidebar-left"), b = w.$("#btn-drawer-left"); if (l && b && !l.classList.contains("open")) b.click(); }, 0);
+      return;
+    }
     if (e.target.closest(".hub-tab, #btn-home, #btn-journey, #btn-wordset, #btn-fixwrong, #brand")) close();
   }, true);
   /* app.js gán onclick cho MỌI nút .mobile-nav (mở drawer theo data-m) -> nút 🎮 chặn ở pha capture (chạy trước onclick) */
@@ -431,7 +435,10 @@
     e.stopImmediatePropagation(); e.preventDefault();
     if (isOpen()) { if (onlyOn()) return; close(); var main = w.$('.mobile-nav button[data-m="main"]'); if (main) main.classList.add("active"); } else open();
   }, true);
-  w.$$(".mobile-nav button").forEach(function (b) { if (b !== mbtn) b.addEventListener("click", function () { if (isOpen() && !onlyOn()) close(); }, true); });   /* Chỉ Game: Notebook / Pages mở ngăn kéo đè lên game, không đóng game */
+  w.$$(".mobile-nav button").forEach(function (b) { if (b !== mbtn) b.addEventListener("click", function () {
+    if (boardOnState && /^(left|right)$/.test(b.dataset.m || "")) return;   /* đang ở Bảng: Notebook / Pages chỉ mở ngăn kéo ĐÈ lên bảng để chọn bài khác (trước: thoát bảng, chọn notebook mới mà bảng vẫn kẹt bài cũ — TJ 2026-12-15) */
+    if (isOpen() && !onlyOn()) close();
+  }, true); });   /* Chỉ Game: Notebook / Pages mở ngăn kéo đè lên game, không đóng game */
 
   if (w.Auth && w.Auth.onChange) w.Auth.onChange(syncBtn);
   /* F5 / mất mạng tự tải lại / trình duyệt tự nạp lại tab khi đang ở Game -> MỞ LẠI GAME NGAY (TJ 2026-10-04: "bị trả về trang

@@ -27,6 +27,7 @@
     zh: { lib_root: "根目录", hand: "用手指移动/缩放（不画）", zout: "缩小文字", zin: "放大文字", zfit: "适合屏幕", big: "白板 大/小", lib_vt: "词汇表", lib_pick: "在文件夹树中选择课文", lib_find: "查找 Block…", lib_dest: "保存到文件夹", lib_cur: "当前文件夹", lib_mk: "➕ 新建文件夹…", lib_mkn: "新文件夹名称", lib_go: "上传", lib_no: "取消", lib_mv: "移动", lib_mvt: "把这个文件移到文件夹", lib_trash: "已移到回收站 (_Trash)", lib_rd: "阅读", lib_vc: "词汇", lib_office: "打开 Word/Excel 文件", lib: "📁 资料", lib_img: "图片", lib_wl: "WordLoop 阅读", lib_wlq: "搜索阅读（Block 名称 / 文中词）…", lib_up: "上传", lib_newf: "新文件夹", lib_empty: "空文件夹 — 点 ⬆️ 上传 添加 PDF/图片", lib_newhint: "已进入新文件夹 — 上传文件即创建", board: "🖤 白板", can: "✍️ 你可以使用白板", view: "👀 仅观看", viewmsg: "👀 你正在观看 — 主持人授权后才能使用画笔", perm: "👥 权限", permt: "授权使用白板", min: "在我的屏幕上最小化", close: "为全房间关闭白板", laser: "激光笔", pen: "画笔", text: "文本框", color: "颜色", size: "粗细", undo: "撤销", redo: "重做", clearAll: "清空整个白板", clearMine: "清除我的笔迹", dock: "🖤 打开白板", open: "🖤 白板", qAll: "清除白板上所有笔迹和文字（全房间）？", qMine: "清除你所有的笔迹和文字？", who: "谁可以使用白板（画笔、激光笔、文本框）：", none: "还没有玩家。", share: "🎥 共享屏幕", unshare: "⏹ 停止共享", sharet: "把你的屏幕共享给全房间（像 Google Meet）— 有权限的人仍可在上面画画/用激光笔", sharing: "🎥 你正在共享屏幕", nview: "👁 {n} 人观看", watching: "🖥 {n} 正在共享屏幕", conn: "🖥 正在连接…", fail: "⚠️ 无法连接 — 网络可能被拦截（需要 TURN）", full: "⚠️ 观看人数已满 10 人 — 等待空位", hostfull: "⚠️ 最多 10 人观看 — 还有 {n} 人看不到", unmute: "🔊 打开声音", mute: "🔇 静音", shErr: "无法共享屏幕：" },
     es: { lib_root: "raíz", hand: "Mover / hacer zoom con los dedos (sin dibujar)", zout: "Texto más pequeño", zin: "Texto más grande", zfit: "Ajustar", big: "Pizarra grande / pequeña", lib_vt: "Tabla de vocabulario", lib_pick: "Elige una lección en el árbol de carpetas", lib_find: "Buscar Block…", lib_dest: "Guardar en la carpeta", lib_cur: "Carpeta actual", lib_mk: "➕ Nueva carpeta…", lib_mkn: "Nombre de la carpeta nueva", lib_go: "Subir", lib_no: "Cancelar", lib_mv: "Mover", lib_mvt: "Mover este archivo a una carpeta", lib_trash: "Movido a la papelera (_Trash)", lib_rd: "Lectura", lib_vc: "Vocab", lib_office: "Abrir archivo Word/Excel", lib: "📁 Materiales", lib_img: "Imágenes", lib_wl: "Lecturas WordLoop", lib_wlq: "Buscar lecturas (nombre del Block / texto)…", lib_up: "Subir", lib_newf: "Nueva carpeta", lib_empty: "Carpeta vacía — pulsa ⬆️ Subir para añadir PDF/imágenes", lib_newhint: "En la carpeta nueva — sube un archivo para crearla", board: "🖤 Pizarra", can: "✍️ puedes usar la pizarra", view: "👀 solo ver", viewmsg: "👀 Estás mirando — el anfitrión debe darte permiso para dibujar", perm: "👥 Permisos", permt: "Dar acceso a la pizarra", min: "Minimizar en mi pantalla", close: "Cerrar la pizarra para todos", laser: "Láser", pen: "Lápiz", text: "Cuadro de texto", color: "Color", size: "Grosor", undo: "Deshacer", redo: "Rehacer", clearAll: "Borrar toda la pizarra", clearMine: "Borrar mis trazos", dock: "🖤 Abrir pizarra", open: "🖤 Pizarra", qAll: "¿Borrar todos los trazos y textos de la pizarra (para todos)?", qMine: "¿Borrar todos tus trazos y textos?", who: "Quién puede usar la pizarra (lápiz, láser, texto):", none: "Aún no hay jugadores.", share: "🎥 Compartir pantalla", unshare: "⏹ Dejar de compartir", sharet: "Comparte tu pantalla con toda la sala (como Google Meet) — quien tenga permiso puede seguir dibujando/usando el láser encima", sharing: "🎥 Estás compartiendo tu pantalla", nview: "👁 {n} mirando", watching: "🖥 {n} está compartiendo su pantalla", conn: "🖥 conectando…", fail: "⚠️ No se pudo conectar — la red puede estar bloqueándolo (hace falta TURN)", full: "⚠️ Ya hay 10 espectadores — esperando un hueco", hostfull: "⚠️ Máximo 10 espectadores — {n} personas no pueden ver", unmute: "🔊 Activar sonido", mute: "🔇 Silenciar", shErr: "No se pudo compartir la pantalla: " }
   };
+  function ml() { return api && api.mlang ? api.mlang() : api && api.lang ? api.lang() : "vi"; }   /* tiếng của NGHĨA (tiếng mẹ đẻ) — khác chữ giao diện api.lang() */
   function t(k) { var l = api && api.lang ? api.lang() : "vi"; return (TX[l] || TX.vi)[k] || TX.vi[k] || k; }
   /* TJ 2026-10-06: hộp thoại xác nhận THÂN THIỆN thay cho confirm() mặc định của trình duyệt (xấu, hiện "teoteo1081.github.io says"). Mặc định focus nút "Giữ lại" (an toàn); Esc = giữ lại. */
   var CF = {
@@ -1011,7 +1012,7 @@
   }
   function vtSection(rows, d) {
     var VR = Math.max(1, rows.length);
-      var vtHead = '<div class="bd-vh"><span></span><span>Vocabulary</span><span>Level</span><span>Word form</span><span>Phonetic</span><span>English definition</span><span>' + (api.lang && api.lang() === "en" ? "Meaning" : api.lang && api.lang() === "zh" ? "中文意思" : api.lang && api.lang() === "es" ? "Significado" : "Vietnamese meaning") + "</span></div>";
+      var vtHead = '<div class="bd-vh"><span></span><span>Vocabulary</span><span>Level</span><span>Word form</span><span>Phonetic</span><span>English definition</span><span>' + (ml() === "en" ? "Meaning" : ml() === "zh" ? "中文意思" : ml() === "es" ? "Significado" : "Vietnamese meaning") + "</span></div>";
       var vtInner = function (pp) { var part = rows.slice((pp - 1) * VR, pp * VR); return '<h3>📘 1. Danh sách từ vựng cần học' + (d.name ? ' <small>· ' + esc(d.name) + "</small>" : "") + "</h3>" + '<div class="bd-vtph"></div>' + vtHead + (part.length ? part.map(function (w, i) {
         var idx = (pp - 1) * VR + i;
         return '<div class="bd-vr" data-i="' + idx + '"><span class="bd-vsay" data-say="' + esc(w.term) + '">🔊</span><span class="bd-vtm"><b class="bd-vterm">' + esc(w.term) + '</b><span class="bd-vstar" data-star="' + esc(w.id || "") + '">☆</span></span><span class="bd-vl">' + esc(w.level || "") + '</span><span class="bd-vf">' + (w.pos ? "<i>" + esc(w.pos) + "</i>" : "") + '</span><span class="bd-vph">' + (w.ipa ? esc(w.ipa) : "—") + '</span><span class="bd-ve">' + esc(w.def_en || "") + '</span><span class="bd-vd">' + esc(vtMeaning(w)) + "</span></div>";
@@ -1293,7 +1294,7 @@
   /* 📋 bảng từ vựng của Block: 6 dòng/trang; nghĩa theo tiếng giao diện của TỪNG người xem */
   
   function vtMeaning(w) {
-    var l = api && api.lang ? api.lang() : "vi";
+    var l = ml();
     return (l === "en" ? (w.def_en || w.meaning_vi) : l === "zh" ? (w.meaning_zh || w.meaning_vi) : l === "es" ? (w.meaning_es || w.meaning_vi) : w.meaning_vi) || "";
   }
   async function vtPage(d, job) {
@@ -1302,7 +1303,7 @@
       var rows = vtCache[d.bid] || (vtCache[d.bid] = await api.words(d.bid)); if (job !== docJob) return;
       var VR = Math.max(1, rows.length);   /* v200: mọi dòng trong 1 trang cuộn */
       if (isOwner(d) && (d.n !== 1 || (d.p || 1) !== 1)) docSet(Object.assign({}, d, { n: 1, p: 1 }));
-      var vtHead = '<div class="bd-vh"><span></span><span>Vocabulary</span><span>Level</span><span>Word form</span><span>Phonetic</span><span>English definition</span><span>' + (api.lang && api.lang() === "en" ? "Meaning" : api.lang && api.lang() === "zh" ? "中文意思" : api.lang && api.lang() === "es" ? "Significado" : "Vietnamese meaning") + "</span></div>";
+      var vtHead = '<div class="bd-vh"><span></span><span>Vocabulary</span><span>Level</span><span>Word form</span><span>Phonetic</span><span>English definition</span><span>' + (ml() === "en" ? "Meaning" : ml() === "zh" ? "中文意思" : ml() === "es" ? "Significado" : "Vietnamese meaning") + "</span></div>";
       var vtInner = function (pp) { var part = rows.slice((pp - 1) * VR, pp * VR); return '<h3>📘 1. Danh sách từ vựng cần học' + (d.name ? ' <small>· ' + esc(d.name) + "</small>" : "") + "</h3>" + '<div class="bd-vtph"></div>' + vtHead + (part.length ? part.map(function (w, i) {
         var idx = (pp - 1) * VR + i;
         return '<div class="bd-vr" data-i="' + idx + '"><span class="bd-vsay" data-say="' + esc(w.term) + '">🔊</span><span class="bd-vtm"><b class="bd-vterm">' + esc(w.term) + '</b><span class="bd-vstar" data-star="' + esc(w.id || "") + '">☆</span></span><span class="bd-vl">' + esc(w.level || "") + '</span><span class="bd-vf">' + (w.pos ? "<i>" + esc(w.pos) + "</i>" : "") + '</span><span class="bd-vph">' + (w.ipa ? esc(w.ipa) : "—") + '</span><span class="bd-ve">' + esc(w.def_en || "") + '</span><span class="bd-vd">' + esc(vtMeaning(w)) + "</span></div>";
@@ -1434,7 +1435,7 @@
   var lkEls = [];
   function selWord(el) { lkEls.forEach(function (x) { x.classList.remove("bd-wsel"); }); if (lkEl) lkEl.classList.remove("bd-wsel"); lkEl = el; lkEls = el ? [el] : []; if (el) el.classList.add("bd-wsel"); }
   function mnOf(v) {
-    var l = api && api.lang ? api.lang() : "vi", own = v && v[l];
+    var l = ml(), own = v && v[l];
     return (v && v.pos ? "<i>" + esc(v.pos) + "</i> " : "") + (own ? "<b>" + esc(own) + "</b>" : "") + (v && v.en ? (own ? "<br><small>" : "") + esc(v.en) + (own ? "</small>" : "") : "");
   }
   /* ====== TRA NGHĨA DÙNG CHUNG (TJ 2026-10-05) ======
@@ -1457,7 +1458,7 @@
     document.querySelectorAll("#bd-feed [data-ftab]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.ftab === lkTab); });
     var rd = $("#bd-fread"); if (rd) rd.hidden = !(lkTab === "saved" && list.length);
     var fq = $("#bd-fq"); if (fq) fq.hidden = false;   /* TJ 2026-10-06: bỏ kính lúp — ô gõ tra từ luôn nằm sẵn ở đầu khung "Từ vừa tra" */
-    var l0 = api && api.lang ? api.lang() : "vi", FL0 = { vi: "🇻🇳", zh: "🇨🇳", es: "🇪🇸" }, d0 = curDoc(), rows0 = d0 && d0.bid ? vtCache[d0.bid] : null;
+    var l0 = ml(), FL0 = { vi: "🇻🇳", zh: "🇨🇳", es: "🇪🇸" }, d0 = curDoc(), rows0 = d0 && d0.bid ? vtCache[d0.bid] : null;
     $("#bd-fl").innerHTML = list.length ? list.map(function (e, i) {
       var v = e.v || {}, own = l0 !== "en" ? v[l0] : "", meaning = own || v.en || "", on = !!e.bm, tj = !!(api.canBookmark && api.canBookmark());   /* TJ 2026-10-09: "nó xấu quá" -> gọn lại: chỉ 🔊 + "từ: nghĩa" + ai đã tra; bỏ IPA/loại từ/★ khỏi khung này (autoSave vẫn tự vào ⭐ Ôn riêng ngầm, chỉ không còn nút bật/tắt ở đây) */
       return '<div class="bd-fe2' + (i === 0 && e.t > Date.now() - 2500 ? " new" : "") + '"><button type="button" class="bd-hb bd-fsay" data-lksay="' + esc(e.w) + '" title="Nghe">🔊</button><div class="bd-fe2m">' +
@@ -1529,10 +1530,10 @@
   }
   async function readSaved() {
     if (!window.speechSynthesis) return;
-    stopReading(); var my = reading, ml = api.lang ? api.lang() : "vi", list = lkFeed.filter(function (e) { return e.saved; }).slice().reverse();
+    stopReading(); var my = reading, ml0 = ml(), list = lkFeed.filter(function (e) { return e.saved; }).slice().reverse();
     for (var i = 0; i < list.length && my === reading; i++) {
       await speakOne(list[i].w, "en-US", 0.85); if (my !== reading) break;
-      var mv = list[i].v && list[i].v[ml]; if (mv && ml !== "en") await speakOne(mv, SPL[ml] || "vi-VN", 0.85);
+      var mv = list[i].v && list[i].v[ml0]; if (mv && ml0 !== "en") await speakOne(mv, SPL[ml0] || "vi-VN", 0.85);
     }
   }
   /* chạm 1 lần (bàn tay): bảng từ = 🔊 nghe / host tô dòng; bài đọc = chạm từ để tra; host chạm MÉP trái/phải = lật trang */
@@ -2142,8 +2143,9 @@
     /* 🖤 từ cây chủ đề của game (⋯ › Mở lên bảng): list = [[blockId, tên], …], parts = "vw" | "w" | "v" */
     /* TJ 2026-10-05: bảng là TỪNG BLOCK — 1 Block thì mở thẳng (bài đọc trước); nhiều Block (Batch/Page/…) thì mở bảng ở màn DANH SÁCH để TJ chọn */
     resetNotify: function () { notifyParent._k = ""; },   /* TJ 2026-11-04: Learning vừa ẩn lớp game (enterBoard) -> lần báo kế KHÔNG được bị coi là "giống lần trước", nếu không bảng đã đổi bài mà lớp game vẫn ẩn */
-    openBlocks: function (list, parts) {
-      if (!api.isHost()) return;
+    relang: function () { var d = curDoc(); if (open && d) { docKey = ""; syncDoc(d); } },   /* đổi tiếng mẹ đẻ -> vẽ lại cột nghĩa */
+    openBlocks: function (list, parts, any) {   /* any: máy thứ 2 của chính host */
+      if (!any && !api.isHost()) return;
       if (list && (list.length === 1 || (list.length > 1 && curDoc()))) openQueue(list, "wv");   /* bảng đang có bài: bấm Page/Section khác = nhảy thẳng sang bài đầu của mục đó (có ←/→ qua các Block), không dừng ở danh sách Block */
       else { if (!open) api.setBoard(true); mini = false; if (curDoc()) docSet(null); else notifyParent(true); }
     }
