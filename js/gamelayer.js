@@ -76,10 +76,23 @@
     layer.style.top = Math.round(r.top) + "px"; layer.style.left = Math.round(r.left) + "px";
     layer.style.width = Math.round(r.width) + "px"; layer.style.right = "auto";
   }
+  /* ⏳ lần mở bảng đầu mất vài giây (nạp game + vào phòng): báo để không tưởng bấm hụt (AGY thử 2026-12-15) */
+  var waitEl = null, waitT = 0;
+  function boardWait(on) {
+    clearTimeout(waitT);
+    if (!on) { if (waitEl) waitEl.hidden = true; return; }
+    if (!waitEl) {
+      waitEl = document.createElement("div"); waitEl.setAttribute("role", "status"); waitEl.textContent = "⏳ Đang mở bảng…";
+      waitEl.style.cssText = "position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:400;padding:12px 18px;border-radius:12px;background:#2b2724;color:#fff;border:1px solid #5a4632;font-weight:600;pointer-events:none";
+      document.body.appendChild(waitEl);
+    }
+    waitEl.hidden = false;
+    waitT = setTimeout(function () { boardWait(false); if (w.toast) w.toast("Bảng chưa mở được — kiểm tra mạng rồi bấm lại nhé", "err"); }, 25000);
+  }
   function setFit(on) {
     on = (!!on || gameOpened) && isOpen();   /* thẻ 🎮 Game đang mở: LUÔN giữ 2 cột Notebooks / Pages như Bảng (TJ 2026-10-06) */
     if (on === fitOn) { if (on) fitRect(); return; }
-    fitOn = on; layer.classList.toggle("board-fit", on);
+    fitOn = on; layer.classList.toggle("board-fit", on); if (on) boardWait(false);
     clearInterval(fitPoll);
     if (on) fitPoll = setInterval(fitRect, 200);   /* TJ 2026-10-06: ẩn Notebooks / Pages mà bảng không bung theo -> ResizeObserver chỉ báo khi BỀ RỘNG đổi; cột trái co + cột phải giãn cùng lúc (rộng giữ nguyên, vị trí đổi) thì lệch -> kiểm tra cả vị trí 5 lần/giây */
     if (!on) { layer.style.top = layer.style.left = layer.style.width = layer.style.right = ""; if (fitRO) { fitRO.disconnect(); fitRO = null; } return; }
@@ -122,6 +135,7 @@
     refreshLb();
   }
   function leaveBoard() {
+    boardWait(false);
     try { sessionStorage.removeItem("tjwl_board_mode"); } catch (e) {}
     setFit(false);
     boardOnState = false; boardMode = false; seenOn = false;
@@ -224,6 +238,7 @@
     pgDecorate();   /* ô tick Page có ngay lúc mở game (không đợi vòng 0,7 giây) */
   }
   function close() {
+    boardWait(false);
     try { sessionStorage.removeItem("tjwl_board_mode"); } catch (e) {}
     if (boardMode && !gameOpened) { leaveBoard(); return; }   /* chỉ đang ở chế độ bảng: thoát bảng, giữ nguyên nút Learning / Game */
     gameOpened = false; document.body.classList.remove("game-focus");
@@ -313,7 +328,7 @@
     } else {
       try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-game-board", scope: sc }, location.origin); } catch (e) {}
     }
-    if (!(boardOnState && fitOn)) enterBoard();   /* Learning luôn hiện; lớp game chỉ lộ ra đúng vùng giữa khi bảng có Block. Bảng đang có bài (fitOn): giữ nguyên lớp game, KHÔNG ẩn rồi chờ tin báo (bấm Page/Mở bảng lúc đang có bài bị kẹt ở danh sách Block) */
+    if (!(boardOnState && fitOn)) { enterBoard(); if (!fitOn) boardWait(true); }   /* Learning luôn hiện; lớp game chỉ lộ ra đúng vùng giữa khi bảng có Block. Bảng đang có bài (fitOn): giữ nguyên lớp game, KHÔNG ẩn rồi chờ tin báo (bấm Page/Mở bảng lúc đang có bài bị kẹt ở danh sách Block) */
   }
 
   /* TJ 2026-10-06: thẻ Game có 2 cột Notebooks (trái) + Pages (phải) y như Bảng, thay cho "Mở cây chủ đề"/📚 trong game.

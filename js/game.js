@@ -2536,7 +2536,7 @@
     $("#l-players").innerHTML = G.online.map(function (p) {
       var t = teamOf[p.id];
       return '<button class="g-player' + (teams && G.isHost && p.play !== false ? " g-click" : "") + (G.me && p.id === G.me.id ? " me" : "") + '" data-pid="' + esc(p.id) + '" title="' + esc(plain(p)) + '"' + (t && TEAM_C[t] ? ' style="border-color:' + TEAM_C[t].c + '"' : "") + ">" +
-        avatar(p.avatar) + '<span class="g-pname">' + label(p) + "</span>" + (p.lang && p.lang !== "room" ? '<span class="g-sub">' + FLAG[p.lang] + (each() ? " → 🎯" + FLAG[p.tg || roomTgt()] : "") + "</span>" : "") + (teams && t ? teamDot(t) : "") +
+        avatar(p.avatar) + '<span class="g-pname">' + label(p) + "</span>" + (p.lang && p.lang !== "room" ? '<span class="g-sub' + (each() ? " g-sub-pair" : "") + '">' + FLAG[p.lang] + (each() ? " → 🎯" + FLAG[p.tg || roomTgt()] : "") + "</span>" : "") + (teams && t ? teamDot(t) : "") +
         (isRoomHost(p) ? '<span class="g-tag">Host' + (p.play === false ? " · MC" : "") + "</span>" : "") + "</button>";
     }).join("");
   }
@@ -2796,7 +2796,7 @@
       if (!G.isHost || !G.st) return false;
       if (!(await hostPrepLobby())) return false;
       toVocabHub(); vocabApplyLS();   /* TJ 2026-10-14: "từ Bảng bấm Chơi game không qua thẻ Từ vựng mà vẫn nhớ TOEIC cũ" -> Block là từ vựng: luôn về Hub Từ vựng như nút Chơi game ở WordLoop */
-      picked = [{ table: "blocks", id: bid, title: name || "Block" }]; hostSetScope();
+      picked = [{ table: "blocks", id: bid, title: name || "Block" }]; hostSetScope(); if (TREE) paintTree(); else paintPicked();   /* 2026-12-15: dòng "Chủ đề ván này" từng còn ghi bài cũ */
       setBoardMeta({ board: false });
       try { window.parent.postMessage({ type: "tjwl-game-show" }, location.origin); } catch (e) {}   /* WordLoop: rời chế độ Bảng, hiện thẻ Game */
       return true;
