@@ -240,6 +240,15 @@ Mỗi Block card trong danh sách Block (chưa mở) có **preview nhanh** (`app
 
 ## Việc còn dang dở
 
+### Chờ TJ chọn (ghi 2026-12-16, sau bản game v490)
+- Thử Bảng trên điện thoại thật (mới thử trên điện thoại giả lập).
+- Giao diện điện thoại: nút "Khoá học" và "🔊 +nghĩa" bị cắt mép phải; "Khoá học" luôn màu cam; trang Block nhiều hàng nút đẩy bảng từ xuống.
+- Game: huy chương 🥇🥈 khi bằng điểm; màn xem lại ghi đáp án hai lần.
+- Phòng riêng KIMQUAT vẫn mở: TJ chưa nói có đóng không.
+- Từ thiếu nghĩa (27.571 dòng `words`): Trung 3.429, Tây Ban Nha 3.374, định nghĩa tiếng Anh 2.688.
+- 10 đề Speaking cấu trúc cũ (s01–s10, `learn/sw/sets.json`): giữ hay đổi.
+- Lỗi vụn chưa sửa: đôi lúc console báo `drawImage` với ảnh rộng/cao 0 (`js/board.js`), không chặn gì.
+
 ### Roadmap hiện tại — đối chiếu code/Git 2026-10-20
 
 Đây là **danh sách hành động hiện tại duy nhất**; các kế hoạch nguồn bên dưới giữ thiết kế và lịch sử, không tự cấp thứ tự triển khai. ID `WL-*` giữ ổn định khi đổi trạng thái. “Có code” chỉ xác nhận mã nguồn, chưa đồng nghĩa đã QA thật, triển khai hay hoàn tất dữ liệu.
