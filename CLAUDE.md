@@ -172,6 +172,6 @@
   - Điện thoại khoá màn / mất mạng làm kênh realtime chết: `reconn`/`wakeSync` (`js/game.js`) tự nối lại. Sửa phần kênh thì thử cả ca này.
   - Thẻ host đang mở nằm ở `st.ltab`; đổi Notebook/Page khi đang ở thẻ TOEIC/EA/Speaking thì game về Từ vựng. Cột Notebook/Pages và chủ đề phòng báo nhau qua `tjwl-topic`.
   - Đang ở Game trên điện thoại thanh dưới bị ẩn (`game-focus`): host mở ngăn bằng nút 📓/📄 cạnh "Chủ đề ván này"; ngăn phải có z-index cao hơn lớp game (900).
-  - 🔒 Ép tiếng nghĩa là ép THẬT cả khi học tiếng khác English và cả trên Bảng (`forcedFor`); chuyển phòng sang học tiếng khác thì ô 🔒 tự bỏ tick, để không lặp lại lỗi 2026-10-03 "học tiếng Trung mà lộn tiếng Anh".
+  - **(CHỜ TJ XÁC NHẬN, khác quyết định 2026-10-03)** 🔒 Ép tiếng nghĩa là ép THẬT cả khi học tiếng khác English và cả trên Bảng (`forcedFor`); chuyển phòng sang học tiếng khác thì ô 🔒 tự bỏ tick, để không lặp lại lỗi 2026-10-03 "học tiếng Trung mà lộn tiếng Anh".
   - Thiếu nghĩa zh/es trên Bảng: `trWords` dịch bằng Gemini, nhớ theo máy, KHÔNG ghi kho.
-  - Giờ TOEIC Speaking: đề cấu trúc cũ (1 tranh, 10 đề sẵn có) tả tranh 45/45; đề cấu trúc mới (2 tranh, `fmt 2`) 45/30 theo ETS. Đồng hồ chuẩn bị chạy sau khi đọc xong câu hỏi (phase `hear`).
+  - Giờ TOEIC Speaking: đề cấu trúc cũ (1 tranh, 10 đề sẵn có) tả tranh 45/45; đề cấu trúc mới (2 tranh, `fmt 2`) 45/30 theo ETS. Đồng hồ chuẩn bị chạy sau khi đọc xong câu hỏi (phase `hear`, chỉ khi LÀM MỘT MÌNH; chế độ lớp thì host tự bấm 🔊 và bấm giờ).
