@@ -88,9 +88,11 @@
     waitEl.textContent = msg; waitEl.style.opacity = "1";
     waitT = setTimeout(then || function () { boardWait(false); }, ms);
   }
+  var boardOpening = false;   /* đang "⏳ Đang mở bảng…" */
   function boardWait(on) {
+    boardOpening = !!on;
     if (!on) { clearTimeout(waitT); if (waitEl) waitEl.style.opacity = "0"; return; }
-    boardPill("⏳ Đang mở bảng…", 25000, function () { boardPill("📶 Bảng mở lâu quá. Kiểm tra mạng rồi bấm lại giúp mình nhé!", 4500); });
+    boardPill("⏳ Đang mở bảng…", 25000, function () { boardOpening = false; boardPill("📶 Bảng mở lâu quá. Kiểm tra mạng rồi bấm lại giúp mình nhé!", 4500); });
   }
   /* game báo không mở được (mục rỗng / đang có ván): trả về đúng màn đang đứng rồi nhắc nhẹ */
   w.addEventListener("message", function (e) {
@@ -139,6 +141,7 @@
     layer.hidden = false; layer.classList.add("board-idle");   /* lớp game có mặt nhưng ẨN (visibility) cho tới khi có Block */
     layer.style.visibility = "hidden"; layer.style.pointerEvents = "none";
     document.body.classList.add("board-skin", "board-mode");
+    w.$$(".mobile-nav button").forEach(function (x) { x.classList.remove("active"); });   /* đang ở Bảng: nút "Học" không được sáng */
     boardLearnWas = learn.hidden; learn.hidden = false;   /* nút "📖 Learning" hiện để quay về Learning, như khi đang ở màn khác */
     boardOnState = true; if (bb) bb.classList.add("active");
     try { sessionStorage.setItem("tjwl_board_mode", "1"); } catch (e) {}   /* F5 -> ở yên trong bảng (TJ 2026-10-05) */
@@ -152,7 +155,7 @@
     layer.style.visibility = ""; layer.style.pointerEvents = ""; layer.classList.remove("board-idle");
     document.body.classList.remove("board-skin", "board-mode"); if (bb) bb.classList.remove("active");
     layer.hidden = true;
-    if (!gameOpened) { learn.hidden = boardLearnWas; document.body.classList.remove("game-focus"); }   /* về WordLoop: trả lại thanh trên + thanh đáy (game đang có ván từng giấu chúng) */
+    if (!gameOpened) { var mm = w.$('.mobile-nav [data-m="main"]'); if (mm) mm.classList.add("active"); learn.hidden = boardLearnWas; document.body.classList.remove("game-focus"); }   /* về WordLoop: trả lại thanh trên + thanh đáy (game đang có ván từng giấu chúng) */
     refreshLb();
   }
   /* TJ 2026-10-06: "Admin bấm Bảng thì ở trên là avatar, bên dưới là những người đang trong phòng game" — màn danh sách Block (Learning trên nền bảng)
@@ -318,7 +321,7 @@
       f.allow = "clipboard-write; autoplay";
       layer.appendChild(f);
     } else {
-      try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-game-scope", scope: [{ table: table, id: id, title: title || id }], mode: mode || "" }, location.origin); } catch (e) {}
+      toGame({ type: "tjwl-game-scope", scope: [{ table: table, id: id, title: title || id }], mode: mode || "" });
     }
     if (!isOpen()) open();
   }
@@ -338,6 +341,9 @@
   })();
 
   /* 🖤 Mở bảng cho 1 mục (Block/Batch/Page/Section/Notebook/Hub): mở thẻ Game (giữ phòng đang mở), game tự mở bảng với MỌI Block trong mục. */
+  /* khung game còn đang tải (điện thoại vài giây) mà đã bấm Notebook / Block khác: trước đây tin bị mất, cột nhảy ngược về bài cũ -> giữ lại lần bấm CUỐI, tải xong thì gửi */
+  layer.addEventListener("load", function (e) { var f = e.target; if (f !== layer.firstChild) return; f._ok = true; if (f._q) { var m = f._q; f._q = null; try { f.contentWindow.postMessage(m, location.origin); } catch (er) {} } }, true);
+  function toGame(msg) { var f = layer.firstChild; if (!f) return; if (!f._ok) { f._q = msg; return; } try { f.contentWindow.postMessage(msg, location.origin); } catch (e) {} }
   function openBoard(table, id, title) {
     var sc = [{ table: table, id: id, title: title || id }];
     if (!layer.firstChild) {
@@ -347,7 +353,7 @@
       f.allow = "clipboard-write; autoplay";
       layer.appendChild(f);
     } else {
-      try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-game-board", scope: sc }, location.origin); } catch (e) {}
+      toGame({ type: "tjwl-game-board", scope: sc });
     }
     if (!(boardOnState && fitOn)) { enterBoard(); if (!fitOn) boardWait(true); }   /* Learning luôn hiện; lớp game chỉ lộ ra đúng vùng giữa khi bảng có Block. Bảng đang có bài (fitOn): giữ nguyên lớp game, KHÔNG ẩn rồi chờ tin báo (bấm Page/Mở bảng lúc đang có bài bị kẹt ở danh sách Block) */
   }
@@ -427,7 +433,7 @@
     new MutationObserver(function () { if (busy) return; busy = true; try { pgDecorate(); applyRR(); applyNE(); } finally { busy = false; } }).observe(sr, { childList: true, subtree: true });
   })();
   function pickScope(e) {   /* TJ 2026-11-04: vào Bảng bằng nút Bảng thì gameOpened=false -> trước đây bấm Page khác lọt xuống điều hướng Learning (bảng không đổi); nay boardOnState + có bài (fitOn) cũng tính */
-    if (!((gameOpened || boardOnState) && fitOn) || document.body.classList.contains("board-skin") || e.target.closest("[data-menu], .dots")) return;   /* màn danh sách Block của Bảng (board-skin): bấm Notebook/Page = DUYỆT sang mục khác bình thường để chọn Block (trước: bị chặn thành "chọn chủ đề ván" nên không đi đâu được) */
+    if (!boardOpening && (!((gameOpened || boardOnState) && fitOn) || document.body.classList.contains("board-skin")) || e.target.closest("[data-menu], .dots")) return;   /* boardOpening: Bảng đang mở dở mà bấm Notebook / Page khác -> lần bấm CUỐI lên bảng (2026-12-19) */   /* màn danh sách Block của Bảng (board-skin): bấm Notebook/Page = DUYỆT sang mục khác bình thường để chọn Block (trước: bị chặn thành "chọn chủ đề ván" nên không đi đâu được) */
     var ck = e.target.closest(".gl-pgck") || (!boardOnState && e.target.closest("#sidebar-right [data-page]") && e.target.closest("#sidebar-right [data-page]").querySelector(".gl-pgck"));   /* TJ 2026-12-07 ("chọn nhiều cái xong chọn cái tiếp nó mất hết"): bấm TÊN Page cũng là tick / bỏ tick cộng dồn (trước: bấm tên = chỉ Page đó, xoá hết tick) */
     if (ck && !boardOnState) {   /* ☑ tick / bỏ tick 1 Page (không chuyển trang) */
       e.stopImmediatePropagation(); if (!e.target.closest(".gl-pgck")) e.preventDefault();   /* bấm chữ: không mở Page; bấm đúng ô: để trình duyệt tự đổi dấu tick */
@@ -453,16 +459,20 @@
   /* ══ CỘT NOTEBOOK / PAGES LUÔN KHỚP BÀI CỦA PHÒNG (TJ 2026-12-19: "Notebook và Pages không đi với nhau") ══
      Mở Game: cột nhảy tới đúng chủ đề phòng đang nhớ + tick đúng Page; phòng chưa có chủ đề -> lấy Page đang mở.
      Trên Bảng: lật sang Block khác thì cột Pages nhảy theo. Đang mở dở 1 Block để học thì không đụng (kẻo mất chỗ đang học). */
+  var needTopic = false;
+  document.addEventListener("tjwl-nb-loaded", function () { if (needTopic) setTimeout(function () { if (gameOpened && !boardOnState) { needTopic = false; askTopic(); } }, 300); });
   function askTopic() { if (layer.firstChild) try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-topic-ask" }, location.origin); } catch (e) {} }
   function studying() { var d = w.$("#screen-detail"); return !!(d && !d.hidden); }
   function pageIn(id) { return ((w.S && w.S.pages) || []).some(function (p) { return p.id === id; }); }
   w.addEventListener("message", function (e) {
     if (e.origin === location.origin && e.data && e.data.type === "tjwl-open-drawer" && gameOpened && w.App.openDrawer) { w.App.openDrawer(e.data.side === "right" ? "right" : "left"); return; }
     if (e.origin !== location.origin || !e.data || e.data.type !== "tjwl-topic" || !e.data.vocab) return;
-    if (!gameOpened || !fitOn || boardOnState || !w.S || !w.App || !w.App.goTo) return;
+    if (gameOpened && !boardOnState && (!w.S || !w.App || !w.App.goTo)) { needTopic = true; return; }   /* WordLoop còn đang khởi động -> hỏi lại khi tải xong */
+    if (!gameOpened || !fitOn || boardOnState || !w.App.goTo) return;
     var sc = e.data.scope || [], at = e.data.at;
     if (!sc.length) {
       var pg = e.data.host && (w.S.pages || []).find(function (p) { return p.id === w.S.pageId; });
+      needTopic = !!e.data.host && !pg;   /* Notebook chưa tải xong (mạng chậm): tải xong thì hỏi lại, đừng để chủ đề trống mãi */
       if (pg) try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-topic-default", page: { id: pg.id, title: pg.name } }, location.origin); } catch (er) {}
       return;
     }

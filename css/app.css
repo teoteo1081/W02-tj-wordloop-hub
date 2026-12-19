@@ -2504,7 +2504,7 @@ body.board-skin .lbd-me{position:sticky;top:0;z-index:6;margin:0 -1.2rem;padding
 body.board-skin #workspace{padding-bottom:0}
 body.board-skin .lbd-people{margin-top:1rem}
 /* TJ 2026-10-17: điện thoại — thanh điều hướng dưới (56px, position:fixed) đè lên đáy #workspace; chế độ Bảng bỏ padding-bottom nên phần dưới của Block cuối (hàng nút Mở bảng / Chơi game) bị che, kéo lên không tới. Chừa đúng chiều cao thanh dưới + dải người dính phía trên nó. */
-@media (max-width:860px){body.board-skin #workspace{padding-bottom:calc(56px + env(safe-area-inset-bottom))}body.board-skin .lbd-people{bottom:calc(56px + env(safe-area-inset-bottom))}}
+@media (max-width:860px){body.board-skin #workspace{padding-bottom:calc(56px + env(safe-area-inset-bottom))}body.board-skin .lbd-people{bottom:0}}
 @media (max-width:700px){body.board-skin .lbd-me{margin:0 -.8rem;padding:8px .8rem 10px}}
 /* TJ 2026-10-17: thêm nút "📁 Mở file" -> điện thoại hết chỗ cho nút ✕ ở mép phải; "Quản lý người chơi" chỉ còn icon 👥 (vẫn có tooltip), tên rút gọn */
 @media (max-width:700px){body.board-skin #lbd-users{font-size:0;padding:5px 10px}body.board-skin #lbd-users::before{content:"👥";font-size:14px}body.board-skin .lbd-me b{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}body.board-skin .lbd-close{margin-left:auto;padding:.35rem .6rem;white-space:nowrap}}
@@ -2593,3 +2593,6 @@ body.hub-rail .topbar-right{margin-left:auto;}
 @media(max-width:860px){ body.game-on .sidebar-lb-mini,body.game-on .sidebar-foot,body.board-mode .sidebar-lb-mini,body.board-mode .sidebar-foot{display:none;} }
 /* ngăn Notebook / Pages phải nổi TRÊN lớp game toàn màn hình (z 900), nếu không mở ra mà không bấm được */
 @media(max-width:860px){ body.game-focus .drawer-backdrop{z-index:950;} body.game-focus .sidebar.open{z-index:960;top:env(safe-area-inset-top);height:calc(100dvh - env(safe-area-inset-top));} }
+/* đang tải Notebook khác: không cho thấy / bấm Pages của notebook cũ */
+body.nb-loading #page-list>*,body.nb-loading #section-list>*,body.nb-loading #gl-secs>*{visibility:hidden;pointer-events:none}
+body.nb-loading #page-list::before{content:"⏳";display:block;text-align:center;padding:1.2rem 0;font-size:1.4rem}

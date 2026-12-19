@@ -219,7 +219,21 @@
     }, 600);
   };
 
-  async function loadNotebook(notebookId) {
+  /* CỘT PAGES LUÔN ĐI VỚI NOTEBOOK (TJ 2026-12-19): trên Bảng 1 cú bấm Notebook gọi tải 2 lần chồng nhau; lượt bị bỏ vẫn vẽ lại màn hình -> Notebook mới đứng cạnh Pages cũ, bấm được Pages cũ.
+     Giờ: lượt bị bỏ thì CHỜ lượt mới nhất; đang tải thì cột Pages hiện ⏳ và khoá (body.nb-loading); tải hỏng thì trả về notebook đang có dữ liệu. */
+  function loadNotebook(notebookId) {
+    var my = loadNotebook.seq = (loadNotebook.seq || 0) + 1;
+    loadNotebook.id = notebookId;
+    if (S.loadedNb && S.loadedNb !== notebookId) { document.body.classList.add("nb-loading"); renderNotebooks(); }
+    var end = function () { if (my === loadNotebook.seq) { loadNotebook.id = null; document.body.classList.remove("nb-loading"); document.dispatchEvent(new CustomEvent("tjwl-nb-loaded")); } };
+    return loadNotebook.cur = runLoadNotebook(notebookId, my).then(function (v) { end(); return v; }, function (e) {
+      if (my !== loadNotebook.seq) return loadNotebook.cur;
+      end();
+      if (S.notebookId === notebookId && S.loadedNb && S.loadedNb !== notebookId && S.notebooks.some(function (n) { return n.id === S.loadedNb; })) { S.notebookId = S.loadedNb; renderNotebooks(); }
+      throw e;
+    });
+  }
+  async function runLoadNotebook(notebookId, my) {
     /* Mở Notebook Ôn riêng của CHÍNH MÌNH -> đồng bộ Block với danh sách ⭐
        trước (gỡ từ đã bỏ ⭐, thêm từ mới), rồi mới nạp như Notebook thường. */
     if (w.DB.isOnRiengNotebook(notebookId) && w.Auth.user && notebookId === w.DB.onrIds(w.Auth.user.id).nb) {
@@ -231,12 +245,13 @@
           : "Chưa đồng bộ được Ôn riêng: " + (e.message || e), "err");
       }
     }
-    var my = loadNotebook.seq = (loadNotebook.seq || 0) + 1, d;
+    var d;
     try { d = await w.DB.loadNotebook(notebookId); }
-    catch (e0) { if (my !== loadNotebook.seq) return; await new Promise(function (ok) { setTimeout(ok, 800); }); d = await w.DB.loadNotebook(notebookId); }   /* mạng điện thoại chập chờn: thử lại 1 lần */
-    if (my !== loadNotebook.seq) return;   /* đã bấm Notebook khác trong lúc tải -> bỏ bản về trễ (trước: cột Pages nhảy ngược về notebook cũ) */
+    catch (e0) { if (my !== loadNotebook.seq) return loadNotebook.cur; await new Promise(function (ok) { setTimeout(ok, 800); }); d = await w.DB.loadNotebook(notebookId); }   /* mạng điện thoại chập chờn: thử lại 1 lần */
+    if (my !== loadNotebook.seq) return loadNotebook.cur;   /* đã bấm Notebook khác trong lúc tải -> bỏ bản về trễ (trước: cột Pages nhảy ngược về notebook cũ) */
     S.sections = d.sections; S.pages = d.pages;
     S.batches = d.batches; S.blocks = d.blocks; S.words = d.words;
+    S.loadedNb = notebookId;
 
     var sel = readSel();
     var hashRaw = (location.hash ? decodeURIComponent(location.hash.slice(1)) : "").trim();
@@ -1287,7 +1302,7 @@
     if (notebookId && S.notebookId !== notebookId) {
       S.notebookId = notebookId;
       await loadNotebook(notebookId);
-    }
+    } else if (notebookId && loadNotebook.id === notebookId) await loadNotebook.cur;   /* đang tải đúng notebook này -> chờ, đừng tải lần 2 */
   };
 
   /* Nhảy thẳng từ bất kỳ đâu (vd cây "🌳 Chi tiết" trong Journey) vào đúng
@@ -4357,7 +4372,7 @@
       leaveDetail();
       S.notebookId = el.dataset.nb;
       var nbId = S.notebookId;
-      loadNotebook(nbId).then(function () { if (S.notebookId !== nbId) return; saveSel(); renderAll(); closeDrawers(); }, function (er) { console.warn("loadNotebook", er); w.toast("Mạng yếu, chưa tải được Notebook này — bấm lại giúp nhé", "err"); });
+      (loadNotebook.id === nbId ? loadNotebook.cur : loadNotebook(nbId)).then(function () { if (S.notebookId !== nbId) return; saveSel(); renderAll(); closeDrawers(); }, function (er) { console.warn("loadNotebook", er); w.toast("Mạng yếu, chưa tải được Notebook này — bấm lại giúp nhé", "err"); });
     }
     w.$("#notebook-list").onclick = onNotebookActivate;
     w.$("#notebook-list").addEventListener("keydown", function (e) {

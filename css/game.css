@@ -3119,3 +3119,10 @@ body.g-tjroom #l-langgrp .g-settings{grid-template-columns:repeat(2,minmax(0,1fr
 /* 📓 Notebook · 📄 Pages cạnh "Chủ đề ván này": chỉ điện thoại (máy tính đã có 2 cột) */
 .g-nbrow{display:none}
 @media (max-width:860px){ body.embed .g-nbrow{display:flex;gap:8px;margin:0 0 8px} body.embed .g-nbrow .g-btn{flex:1 1 0;min-height:44px} }
+/* ô chọn trên iPhone (Safari): nền gốc của máy trắng, chữ của app màu nhạt -> không đọc được; tự vẽ ô + mũi tên */
+@media (max-width:860px){
+  select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b5b1a6' stroke-width='1.6'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 8px center !important;padding-right:22px !important}
+  select:not([multiple]) option{color:#222;background:#fff}
+}
+/* đầu game trên điện thoại host: 2 hàng thay vì 3 (mã phòng đã có to ngay bên dưới) */
+@media (max-width:440px){ body.embed.g-tidyok #g-room-badge{display:none} body.embed .g-top .g-langlbl{flex:0 1 auto;min-width:0} body.embed .g-top .g-langlbl select{min-width:0;max-width:100%;text-overflow:ellipsis} #g-me{min-width:0;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} }

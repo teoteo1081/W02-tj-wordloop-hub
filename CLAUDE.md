@@ -175,3 +175,6 @@
   - **(TJ chốt 2026-12-19, thay quyết định 2026-10-03)** 🔒 Ép tiếng nghĩa là ép THẬT cả khi học tiếng khác English và cả trên Bảng (`forcedFor`); chuyển phòng sang học tiếng khác thì ô 🔒 tự bỏ tick, để không lặp lại lỗi 2026-10-03 "học tiếng Trung mà lộn tiếng Anh".
   - Thiếu nghĩa zh/es trên Bảng: `trWords` dịch bằng Gemini, nhớ theo máy, KHÔNG ghi kho.
   - Giờ TOEIC Speaking: đề cấu trúc cũ (1 tranh, 10 đề sẵn có) tả tranh 45/45; đề cấu trúc mới (2 tranh, `fmt 2`) 45/30 theo ETS (TJ chốt giữ 30). Đồng hồ chuẩn bị chạy sau khi đọc xong câu hỏi (phase `hear`, chỉ khi LÀM MỘT MÌNH; chế độ lớp thì host tự bấm 🔊 và bấm giờ).
+  - **Thử giao diện điện thoại là việc của AI, không giao cho TJ (TJ 2026-12-19)**: chạy cả Chrome lẫn WebKit (lõi Safari iPhone, Playwright), thử cả mạng chậm và bấm liên tiếp; chỉ nhờ TJ những gì máy giả lập không làm được, và nói rõ là gì.
+  - Cột Pages phải luôn đi với Notebook: `loadNotebook` (`js/app.js`) chỉ tính lượt tải mới nhất, đang tải thì khoá cột (`body.nb-loading`). Đừng gọi `renderAll()` khi `S.notebookId !== S.loadedNb`.
+  - Khung game tải lâu hơn WordLoop: gửi tin qua `toGame()` (`js/gamelayer.js`), đừng `postMessage` thẳng lúc khung chưa tải xong.
