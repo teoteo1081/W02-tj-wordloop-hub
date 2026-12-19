@@ -4433,11 +4433,27 @@
 
     /* App.navTo(table, id): đi tới Notebook / Section / Page như bấm ở cột bên — game-layer gọi khi bấm cột trái/phải lúc đang ở thẻ Game, để cột Pages + đường dẫn luôn ĐỒNG BỘ với mục vừa chọn (TJ 2026-10-14) */
     App.navTo = function (table, id) {
-      var el = document.createElement("span"), fn = { notebooks: onNotebookActivate, sections: onSectionTabActivate, pages: onPageItemActivate }[table];
+      var el = document.createElement("span"), fn = { hubs: onHubTabActivate, notebooks: onNotebookActivate, sections: onSectionTabActivate, pages: onPageItemActivate }[table];
       if (!fn || !id) return;
-      el.dataset[table === "notebooks" ? "nb" : table === "sections" ? "sec" : "page"] = id;
+      el.dataset[table === "hubs" ? "hub" : table === "notebooks" ? "nb" : table === "sections" ? "sec" : "page"] = id;
       fn({ target: el });
     };
+
+    /* App.goTo({hub,nb,sec,page,batch}): đưa các cột tới đúng 1 vị trí, kể cả khác Hub — gamelayer.js gọi để cột Notebook / Pages khớp bài đang ở phòng game / trên Bảng (TJ 2026-12-19) */
+    App.goTo = async function (at) {
+      if (!at || !at.nb) return;
+      try { await App.ensureNotebookContext(at.hub, at.nb); } catch (e) { console.warn("goTo", e); return; }
+      if (S.notebookId !== at.nb || (at.page && !S.pages.some(function (p) { return p.id === at.page; }))) return;
+      if (at.sec) S.sectionId = at.sec;
+      var pgs = S.sectionId ? pagesOfSection(S.sectionId) : [];
+      S.pageId = at.page || (pgs.some(function (p) { return p.id === S.pageId; }) ? S.pageId : pgs.length ? pgs[0].id : null);
+      var bts = S.pageId ? batchesOfPage(S.pageId) : [];
+      S.batchId = at.batch || (bts.some(function (b) { return b.id === S.batchId; }) ? S.batchId : bts.length ? bts[0].id : null);
+      var n = S.notebooks.find(function (x) { return x.id === at.nb; }), g = 0;
+      while (n && n.parent_notebook_id && g++ < 20) { collapsedSet.delete(n.parent_notebook_id); n = S.notebooks.find(function (x) { return x.id === n.parent_notebook_id; }); }   /* Notebook con nằm trong nhánh đang thu -> bung ra cho thấy */
+      saveSel(); renderAll();
+    };
+    App.openDrawer = openDrawer;
 
     /* --- mở block --- */
     w.$("#blocks-list").onclick = async function (e) {

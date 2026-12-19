@@ -27,6 +27,8 @@
     zh: { lib_root: "根目录", hand: "用手指移动/缩放（不画）", zout: "缩小文字", zin: "放大文字", zfit: "适合屏幕", big: "白板 大/小", lib_vt: "词汇表", lib_pick: "在文件夹树中选择课文", lib_find: "查找 Block…", lib_dest: "保存到文件夹", lib_cur: "当前文件夹", lib_mk: "➕ 新建文件夹…", lib_mkn: "新文件夹名称", lib_go: "上传", lib_no: "取消", lib_mv: "移动", lib_mvt: "把这个文件移到文件夹", lib_trash: "已移到回收站 (_Trash)", lib_rd: "阅读", lib_vc: "词汇", lib_office: "打开 Word/Excel 文件", lib: "📁 资料", lib_img: "图片", lib_wl: "WordLoop 阅读", lib_wlq: "搜索阅读（Block 名称 / 文中词）…", lib_up: "上传", lib_newf: "新文件夹", lib_empty: "空文件夹 — 点 ⬆️ 上传 添加 PDF/图片", lib_newhint: "已进入新文件夹 — 上传文件即创建", board: "🖤 白板", can: "✍️ 你可以使用白板", view: "👀 仅观看", viewmsg: "👀 你正在观看 — 主持人授权后才能使用画笔", perm: "👥 权限", permt: "授权使用白板", min: "在我的屏幕上最小化", close: "为全房间关闭白板", laser: "激光笔", pen: "画笔", text: "文本框", color: "颜色", size: "粗细", undo: "撤销", redo: "重做", clearAll: "清空整个白板", clearMine: "清除我的笔迹", dock: "🖤 打开白板", open: "🖤 白板", qAll: "清除白板上所有笔迹和文字（全房间）？", qMine: "清除你所有的笔迹和文字？", who: "谁可以使用白板（画笔、激光笔、文本框）：", none: "还没有玩家。", share: "🎥 共享屏幕", unshare: "⏹ 停止共享", sharet: "把你的屏幕共享给全房间（像 Google Meet）— 有权限的人仍可在上面画画/用激光笔", sharing: "🎥 你正在共享屏幕", nview: "👁 {n} 人观看", watching: "🖥 {n} 正在共享屏幕", conn: "🖥 正在连接…", fail: "⚠️ 无法连接 — 网络可能被拦截（需要 TURN）", full: "⚠️ 观看人数已满 10 人 — 等待空位", hostfull: "⚠️ 最多 10 人观看 — 还有 {n} 人看不到", unmute: "🔊 打开声音", mute: "🔇 静音", shErr: "无法共享屏幕：" },
     es: { lib_root: "raíz", hand: "Mover / hacer zoom con los dedos (sin dibujar)", zout: "Texto más pequeño", zin: "Texto más grande", zfit: "Ajustar", big: "Pizarra grande / pequeña", lib_vt: "Tabla de vocabulario", lib_pick: "Elige una lección en el árbol de carpetas", lib_find: "Buscar Block…", lib_dest: "Guardar en la carpeta", lib_cur: "Carpeta actual", lib_mk: "➕ Nueva carpeta…", lib_mkn: "Nombre de la carpeta nueva", lib_go: "Subir", lib_no: "Cancelar", lib_mv: "Mover", lib_mvt: "Mover este archivo a una carpeta", lib_trash: "Movido a la papelera (_Trash)", lib_rd: "Lectura", lib_vc: "Vocab", lib_office: "Abrir archivo Word/Excel", lib: "📁 Materiales", lib_img: "Imágenes", lib_wl: "Lecturas WordLoop", lib_wlq: "Buscar lecturas (nombre del Block / texto)…", lib_up: "Subir", lib_newf: "Nueva carpeta", lib_empty: "Carpeta vacía — pulsa ⬆️ Subir para añadir PDF/imágenes", lib_newhint: "En la carpeta nueva — sube un archivo para crearla", board: "🖤 Pizarra", can: "✍️ puedes usar la pizarra", view: "👀 solo ver", viewmsg: "👀 Estás mirando — el anfitrión debe darte permiso para dibujar", perm: "👥 Permisos", permt: "Dar acceso a la pizarra", min: "Minimizar en mi pantalla", close: "Cerrar la pizarra para todos", laser: "Láser", pen: "Lápiz", text: "Cuadro de texto", color: "Color", size: "Grosor", undo: "Deshacer", redo: "Rehacer", clearAll: "Borrar toda la pizarra", clearMine: "Borrar mis trazos", dock: "🖤 Abrir pizarra", open: "🖤 Pizarra", qAll: "¿Borrar todos los trazos y textos de la pizarra (para todos)?", qMine: "¿Borrar todos tus trazos y textos?", who: "Quién puede usar la pizarra (lápiz, láser, texto):", none: "Aún no hay jugadores.", share: "🎥 Compartir pantalla", unshare: "⏹ Dejar de compartir", sharet: "Comparte tu pantalla con toda la sala (como Google Meet) — quien tenga permiso puede seguir dibujando/usando el láser encima", sharing: "🎥 Estás compartiendo tu pantalla", nview: "👁 {n} mirando", watching: "🖥 {n} está compartiendo su pantalla", conn: "🖥 conectando…", fail: "⚠️ No se pudo conectar — la red puede estar bloqueándolo (hace falta TURN)", full: "⚠️ Ya hay 10 espectadores — esperando un hueco", hostfull: "⚠️ Máximo 10 espectadores — {n} personas no pueden ver", unmute: "🔊 Activar sonido", mute: "🔇 Silenciar", shErr: "No se pudo compartir la pantalla: " }
   };
+  /* câu chữ theo tiếng giao diện của TỪNG máy (người chơi nước ngoài không phải đọc tiếng Việt — TJ 2026-12-19) */
+  function L(vi, en, zh, es) { var l = api && api.lang ? api.lang() : "vi"; return l === "en" ? en : l === "zh" ? zh : l === "es" ? es : vi; }
   function ml() { return api && api.mlang ? api.mlang() : api && api.lang ? api.lang() : "vi"; }   /* tiếng của NGHĨA (tiếng mẹ đẻ) — khác chữ giao diện api.lang() */
   function t(k) { var l = api && api.lang ? api.lang() : "vi"; return (TX[l] || TX.vi)[k] || TX.vi[k] || k; }
   /* TJ 2026-10-06: hộp thoại xác nhận THÂN THIỆN thay cho confirm() mặc định của trình duyệt (xấu, hiện "teoteo1081.github.io says"). Mặc định focus nút "Giữ lại" (an toàn); Esc = giữ lại. */
@@ -104,6 +106,7 @@
           '<div class="bd-vtbar bd-hud" id="bd-vtbar" hidden>' +
             '<button type="button" class="bd-snd" data-snd title="Bật / tắt tiếng trên máy này">🔊 <span>Có tiếng</span></button>' +
             '<input type="range" class="g-vol js-vol bd-vol" min="0" max="100" step="5" value="100" title="Âm lượng (riêng máy này, chung với game)">' +
+            '<select id="bd-ml" title="Nghĩa hiện bằng tiếng mẹ đẻ (riêng máy này)"><option value="vi">VI</option><option value="en">EN</option><option value="zh">中文</option><option value="es">ES</option></select>' +
             '<select id="bd-vtvoice" title="Giọng đọc (chọn riêng cho máy này)"><option value="">🗣 Giọng</option></select><select id="bd-vtrate" title="Tốc độ đọc (host chọn, cả phòng theo)"><option value="0.3">0.3x</option><option value="0.4">0.4x</option><option value="0.5">0.5x</option><option value="0.6">0.6x</option><option value="0.7">0.7x</option><option value="0.85" selected>0.85x</option><option value="1">1x</option><option value="1.15">1.15x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2x</option></select>' +
             '<button type="button" data-vt="stop" title="Dừng đọc">■ <span>Dừng</span></button>' +
             '<button type="button" class="pri" data-vt="readall" title="Đọc tất cả từ">🔊 <span>Đọc tất cả từ</span></button>' +
@@ -154,7 +157,7 @@
       '</div>' +
       '<div class="bd-people" id="bd-people" hidden></div>' +   /* v201: DƯỚI bảng = mọi người trong phòng (vòng tròn avatar + tên, kiểu HelloTalk) */
       '<div class="bd-feed" id="bd-feed" hidden>' +
-        '<div class="bd-fh"><span class="bd-ftit">🔎 Từ vừa tra <i id="bd-fn">0</i><i id="bd-fs" hidden>0</i></span>' +
+        '<div class="bd-fh"><span class="bd-ftit">🔎 <span id="bd-ftt">Từ vừa tra</span> <i id="bd-fn">0</i><i id="bd-fs" hidden>0</i></span>' +
         '<span class="bd-fq" id="bd-fq" hidden><input type="search" id="bd-lkin" placeholder="Gõ từ / cụm từ cần tra…" autocomplete="off" autocapitalize="off"><button type="button" class="bd-hb" id="bd-lkgo">Tra</button></span>' +
         '<button type="button" class="bd-hb" id="bd-fread" title="Đọc các từ đã lưu" hidden>🔊 Đọc</button>' +
         '<button type="button" class="bd-hb bd-fsz" id="bd-fsz" title="Đổi độ cao khung Từ vừa tra (chỉ máy bạn)">⇕</button><button type="button" class="bd-hb bd-fsz" id="bd-focus" title="Bung bảng to hết màn hình (chỉ máy bạn)">⛶</button></div>' +
@@ -174,7 +177,7 @@
       var vb0 = $("#bd-vtbar"); if (vb0) { vb0.classList.remove("bd-hud"); vb0.classList.add("bd-audio"); mb0.appendChild(vb0); }
       if (vb0) { var rd0 = document.createElement("button"); rd0.type = "button"; rd0.className = "pri"; rd0.setAttribute("data-wlread", ""); rd0.title = "Đọc cả bài đọc"; rd0.innerHTML = '🔊 <span>Đọc bài</span>'; vb0.appendChild(rd0); }
       if (vb0) { var ra0 = document.createElement("button"); ra0.type = "button"; ra0.className = "pri"; ra0.setAttribute("data-ra", ""); ra0.title = "Bạn đọc to bài, app nghe: tô sáng chỗ đã đọc, báo từ đúng / sai và chấm điểm (riêng máy bạn)"; ra0.innerHTML = '🎤 <span>Đọc theo</span>'; vb0.appendChild(ra0); }   /* TJ 2026-10-08: ĐỌC THEO + chấm điểm (js/readalong.js); ai cũng dùng được */
-      mb0.addEventListener("change", function (e) { if (e.target.id === "bd-vtrate") send({ t: "rt", r: parseFloat(e.target.value) }); });
+      mb0.addEventListener("change", function (e) { if (e.target.id === "bd-ml") { if (api.setMlang) api.setMlang(e.target.value); return; } if (e.target.id === "bd-vtrate") send({ t: "rt", r: parseFloat(e.target.value) }); });
       mb0.addEventListener("click", function (e) { var t = e.target; if (!t.closest) return; if (t.closest("[data-wlread]")) readPassage(); else if (t.closest("[data-snd]")) { if (api.toggleSound) { api.toggleSound(); rsTok++; paintSndBtn(); } } });
     }
     /* TJ 2026-10-06: "cho chọn giọng đi chứ đừng theo Learning" — ô chọn giọng riêng của Bảng/Game (lưu tjwl_game_voice_v1, chỉ máy này) */
@@ -335,8 +338,8 @@
   function wantBig(d) { return document.body.classList.contains("embed") || phoneScreen() ? true : (bigPref != null ? bigPref : (!!d || !!(api && !api.isHost() && api.inLobby && api.inLobby()))); }   /* TJ 2026-10-06: người chơi ở phòng chờ + bảng mở (chưa có nội dung) = form riêng toàn màn hình, không lòi phòng chờ bên dưới */   /* điện thoại: bảng luôn FULL MÀN HÌNH (TJ 2026-10-05) */   /* embed = trong thẻ của Learning: luôn là bảng to (TJ 2026-10-05: "vào chế độ bảng thì bỏ giao diện chính") */
   function notifyParent(show) {
     if (!(window.parent && window.parent !== window)) return;
-    var has = !!curDoc(), key = (show ? 1 : 0) + ":" + (has ? 1 : 0); if (notifyParent._k === key) return; notifyParent._k = key;
-    try { window.parent.postMessage({ type: "tjwl-board-on", on: !!show, doc: has }, location.origin); } catch (e) {}
+    var has = !!curDoc(), d0 = curDoc(), bid = d0 && d0.bid || "", key = (show ? 1 : 0) + ":" + (has ? 1 : 0) + ":" + bid; if (notifyParent._k === key) return; notifyParent._k = key;
+    try { window.parent.postMessage({ type: "tjwl-board-on", on: !!show, doc: has, bid: bid, at: bid && api.where ? api.where("blocks", bid) : null }, location.origin); } catch (e) {}
   }
   /* TJ 2026-10-06: chuột + cửa sổ rộng = các nút công cụ (A− Aa A+ 📁 📱 ⋯) thành MỘT CỘT DỌC bên phải bảng (dải 56px có sẵn của khung); điện thoại / cảm ứng / bảng nhỏ = hàng ngang dưới bảng như cũ */
   /* TJ 2026-10-08: "màn hình mỗi người tự điều chỉnh riêng" — độ cao khung Từ vừa tra (0 gọn / 1 vừa / 2 to) + nút bung bảng to hết cỡ; nhớ theo máy, KHÔNG gửi cho ai */
@@ -448,7 +451,7 @@
   function drawLite() { sched(); }
   function sched() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; render(); }); }
   function render() {
-    if (!ctx) return;
+    if (!ctx || !cv.width || !cv.height) return;   /* khung game đang ẩn (0x0): drawImage ném lỗi, làm đứt luôn phần nhận trạng thái phòng phía sau (2026-12-19) */
     if (!bg) bg = document.createElement("canvas");
     if (bg.width !== cv.width || bg.height !== cv.height) { bg.width = cv.width; bg.height = cv.height; bgDirty = true; }
     if (bgDirty) {
@@ -669,6 +672,7 @@
     paintOpen();
     if (shStream && !canPresent()) stopShare();   /* host thu quyền trình bày -> máy người chơi tự dừng chia sẻ */
     if (open) paintShare();
+    if (open && onState._ml && onState._ml !== ml()) window.Board.relang(); onState._ml = ml();   /* host vừa bật / tắt 🔒 ép tiếng nghĩa -> cột nghĩa đổi theo ngay */
     if (open) { paintTools(); paintPerm(); var who = $("#bd-who"); if (who) who.textContent = t(canDraw() ? "can" : "view"); }
     if (open) { var lb = $("#bd-lib"); if (lb) lb.hidden = !ctl(); syncDoc(s.bdoc || null); janitor(); }
   }
@@ -879,7 +883,8 @@
     if (h0 !== (vtb && vtb.hidden)) relayout();   /* thanh trên đổi cao -> tính lại khung bảng */
     endRead();
     var job = ++docJob; box.innerHTML = "";
-    if (!d && api) box.innerHTML = '<div class="bd-docmsg bd-wait">📁 Chưa có bài trên bảng — bấm 📁 để chia sẻ bài, hoặc 🎥 để chia sẻ màn hình của bạn.</div>';   /* v201: host đang ở danh sách Block -> người chơi không thấy bảng trống trơn */ wrap.classList.toggle("bd-hasdoc", !!d); wrap.classList.toggle("bd-office", !!(d && d.k === "office"));
+    if (!d && api && !api.isHost() && api.hostHere && api.hostHere()) box.innerHTML = '<div class="bd-docmsg bd-wait">' + esc({ en: "⏳ The host is choosing a lesson…", zh: "⏳ 主持人正在选课…", es: "⏳ El anfitrión está eligiendo la lección…" }[api.lang()] || "⏳ Host đang chọn bài, đợi chút nhé…") + "</div>";
+    else if (!d && api) box.innerHTML = '<div class="bd-docmsg bd-wait">' + esc(L("📁 Chưa có bài trên bảng — bấm 📁 để chia sẻ bài, hoặc 🎥 để chia sẻ màn hình của bạn.", "📁 Nothing on the board yet. Tap 📁 to share a file or 🎥 to share your screen.", "📁 白板上还没有内容 — 点 📁 分享文件，或点 🎥 分享屏幕。", "📁 Aún no hay nada en la pizarra. Toca 📁 para compartir un archivo o 🎥 para compartir tu pantalla.")) + "</div>";   /* v201: host đang ở danh sách Block -> người chơi không thấy bảng trống trơn */ wrap.classList.toggle("bd-hasdoc", !!d); wrap.classList.toggle("bd-office", !!(d && d.k === "office"));
     if (!d) return;
     if (d.k === "img") { box.innerHTML = '<img alt="" src="' + esc(d.url) + '">'; return; }
     if (d.k === "pdf") return pdfPage(d, job);
@@ -1012,8 +1017,8 @@
   }
   function vtSection(rows, d) {
     var VR = Math.max(1, rows.length);
-      var vtHead = '<div class="bd-vh"><span></span><span>Vocabulary</span><span>Level</span><span>Word form</span><span>Phonetic</span><span>English definition</span><span>' + (ml() === "en" ? "Meaning" : ml() === "zh" ? "中文意思" : ml() === "es" ? "Significado" : "Vietnamese meaning") + "</span></div>";
-      var vtInner = function (pp) { var part = rows.slice((pp - 1) * VR, pp * VR); return '<h3>📘 1. Danh sách từ vựng cần học' + (d.name ? ' <small>· ' + esc(d.name) + "</small>" : "") + "</h3>" + '<div class="bd-vtph"></div>' + vtHead + (part.length ? part.map(function (w, i) {
+      var vtHead = '<div class="bd-vh"><span></span><span>Vocabulary</span><span>Level</span><span>Word form</span><span>Phonetic</span><span>English definition</span><span>' + ({ en: "Meaning", zh: "中文意思", es: "Significado" }[ml()] || "Vietnamese meaning") + "</span></div>";
+      var vtInner = function (pp) { var part = rows.slice((pp - 1) * VR, pp * VR); return '<h3>📘 ' + esc(L("1. Danh sách từ vựng cần học", "1. Words to learn", "1. 要学的单词", "1. Palabras para aprender")) + (d.name ? ' <small>· ' + esc(d.name) + "</small>" : "") + "</h3>" + '<div class="bd-vtph"></div>' + vtHead + (part.length ? part.map(function (w, i) {
         var idx = (pp - 1) * VR + i;
         return '<div class="bd-vr" data-i="' + idx + '"><span class="bd-vsay" data-say="' + esc(w.term) + '">🔊</span><span class="bd-vtm"><b class="bd-vterm">' + esc(w.term) + '</b><span class="bd-vstar" data-star="' + esc(w.id || "") + '">☆</span></span><span class="bd-vl">' + esc(w.level || "") + '</span><span class="bd-vf">' + (w.pos ? "<i>" + esc(w.pos) + "</i>" : "") + '</span><span class="bd-vph">' + (w.ipa ? esc(w.ipa) : "—") + '</span><span class="bd-ve">' + esc(w.def_en || "") + '</span><span class="bd-vd">' + esc(vtMeaning(w)) + "</span></div>";
       }).join("") : '<div class="bd-docmsg">—</div>'); };
@@ -1029,8 +1034,8 @@
       var rows = vtCache[d.bid] || (vtCache[d.bid] = await api.words(d.bid)); if (job !== docJob) return;
       if (isOwner(d) && (d.n !== 1 || (d.p || 1) !== 1)) docSet(Object.assign({}, d, { n: 1, p: 1 }));
       var ttl = meta.title || d.name;
-      box.innerHTML = '<div class="bd-both bd-scroll" lang="en">' + vtSection(rows, d) + '<div class="bd-wl">' + (ttl ? "<h3>" + esc(ttl) + "</h3>" : "") + (raw.trim() ? wlScrollHTML(raw) : "<p>(Block này chưa có bài đọc)</p>") + "</div></div>";
-      paintStars(rows); afterTxt(d);
+      box.innerHTML = '<div class="bd-both bd-scroll" lang="en">' + vtSection(rows, d) + '<div class="bd-wl">' + (ttl ? "<h3>" + esc(ttl) + "</h3>" : "") + (raw.trim() ? wlScrollHTML(raw) : "<p>(" + esc(L("Block này chưa có bài đọc", "This Block has no reading yet", "这个 Block 还没有阅读", "Este Block aún no tiene lectura")) + ")</p>") + "</div></div>";
+      paintStars(rows); afterTxt(d); fillMl(rows);
     } catch (e) { if (job === docJob) box.innerHTML = '<div class="bd-docmsg">⚠ ' + esc(e.message || e) + "</div>"; }
   }
   async function wlPage(d, job) {
@@ -1042,7 +1047,7 @@
       var mm = metaOf(pk.pick ? pk.pick.raw : pk.items[0] ? pk.items[0].raw : ""), raw = mm.text, meta = mm.meta;
       if (isOwner(d) && (d.n !== 1 || (d.p || 1) !== 1)) docSet(Object.assign({}, d, { n: 1, p: 1 }));
       var ttl = meta.title || d.name;
-      box.innerHTML = '<div class="bd-wl bd-scroll" lang="en">' + (ttl ? "<h3>" + esc(ttl) + "</h3>" : "") + (raw.trim() ? wlScrollHTML(raw) : "<p>(Block này chưa có bài đọc)</p>") + "</div>";
+      box.innerHTML = '<div class="bd-wl bd-scroll" lang="en">' + (ttl ? "<h3>" + esc(ttl) + "</h3>" : "") + (raw.trim() ? wlScrollHTML(raw) : "<p>(" + esc(L("Block này chưa có bài đọc", "This Block has no reading yet", "这个 Block 还没有阅读", "Este Block aún no tiene lectura")) + ")</p>") + "</div>";
       afterTxt(d);
     } catch (e) { if (job === docJob) box.innerHTML = '<div class="bd-docmsg">⚠ ' + esc(e.message || e) + "</div>"; }
   }
@@ -1200,8 +1205,8 @@
   function remoteSpeak(m) {
     if (!m.k || m.paused) { remoteLastAt = 0; remoteStop(); return; }
     if (m.sp) remoteLastAt = Date.now();   /* host đang đọc: người chơi tra từ thì im lặng (xem sayWord) */
-    if (m.sp && api.soundOn && !api.soundOn() && (!offNoteAt || Date.now() - offNoteAt > 30000)) { offNoteAt = Date.now(); feedNote("🔇 Host đang đọc bài, nhưng máy bạn đang TẮT tiếng — bấm 🔊 trên thanh trên (hoặc nút \"Có tiếng\") để nghe cùng. Hình vẫn chạy theo lời đọc."); }   /* trước đây im lặng -> người chơi không biết vì sao không nghe */
-    if (m.sp && !window.speechSynthesis && (!offNoteAt || Date.now() - offNoteAt > 30000)) { offNoteAt = Date.now(); feedNote("🔇 Trình duyệt này không có giọng đọc, nên không nghe được lời đọc của host. Thử Chrome, Edge hoặc Safari."); }
+    if (m.sp && api.soundOn && !api.soundOn() && (!offNoteAt || Date.now() - offNoteAt > 30000)) { offNoteAt = Date.now(); feedNote(L("🔇 Host đang đọc bài, nhưng máy bạn đang TẮT tiếng — bấm 🔊 trên thanh trên để nghe cùng. Hình vẫn chạy theo lời đọc.", "🔇 The host is reading aloud but your sound is OFF — tap 🔊 at the top to listen.", "🔇 主持人正在朗读，但你的设备已静音 — 点上方 🔊 收听。", "🔇 El anfitrión está leyendo, pero tu sonido está apagado: toca 🔊 arriba.")); }   /* trước đây im lặng -> người chơi không biết vì sao không nghe */
+    if (m.sp && !window.speechSynthesis && (!offNoteAt || Date.now() - offNoteAt > 30000)) { offNoteAt = Date.now(); feedNote(L("🔇 Trình duyệt này không có giọng đọc, nên không nghe được lời đọc của host. Thử Chrome, Edge hoặc Safari.", "🔇 This browser has no reading voice. Try Chrome, Edge or Safari.", "🔇 此浏览器没有朗读语音，请试用 Chrome、Edge 或 Safari。", "🔇 Este navegador no tiene voz de lectura. Prueba Chrome, Edge o Safari.")); }
     if (!m.sp || !api.soundOn || !api.soundOn() || !window.speechSynthesis) return;
     if (Date.now() - lastSayAt < 5000) return;
     if (Date.now() - hostLocalAt < 8000) return;   /* host đang đọc ở cửa sổ khác CÙNG trình duyệt -> không tranh hàng đợi đọc chung (đang nghe 1 từ mình vừa bấm -> không chen câu của host vào */
@@ -1251,7 +1256,7 @@
     await delay(90); if (my !== reading) return;   /* Chrome: speak() ngay sau cancel() hay bị nuốt */
     var b = scBox(), sel = $("#bd-vtrate"), rate = sel ? +sel.value || 0.85 : 0.85, ss = b ? b.querySelectorAll(".bd-s") : [];
     if (!ss.length) return;
-    readOn = true; paintReadBtn(); if (api.soundOn && !api.soundOn()) feedNote("🔇 Máy này đang TẮT tiếng — bấm 🔊 trên thanh trên để nghe (màn hình vẫn chạy theo lời đọc).");
+    readOn = true; paintReadBtn(); if (api.soundOn && !api.soundOn()) feedNote(L("🔇 Máy này đang TẮT tiếng — bấm 🔊 trên thanh trên để nghe (màn hình vẫn chạy theo lời đọc).", "🔇 Sound is OFF on this device — tap 🔊 at the top to listen.", "🔇 本机已静音 — 点上方 🔊 即可收听。", "🔇 El sonido está apagado en este dispositivo: toca 🔊 arriba para escuchar."));
     for (var i = fromS | 0; i < ss.length && my === reading; i++) { readPos = { k: "wl", s: i }; await readSentence(ss[i], i, curRate(), my); }
     if (my === reading) { readOn = false; readPos = null; shareRead({ k: null }); }
   }
@@ -1260,7 +1265,7 @@
     stopReading(); var my = reading; readPos = null;
     await delay(90); if (my !== reading) return;
     var rate = parseFloat(($("#bd-vtrate") || {}).value) || 0.85, ws = vtCache[d.bid] || [];
-    readOn = true; paintReadBtn(); if (api.soundOn && !api.soundOn()) feedNote("🔇 Máy này đang TẮT tiếng — bấm 🔊 trên thanh trên để nghe (màn hình vẫn chạy theo lời đọc).");
+    readOn = true; paintReadBtn(); if (api.soundOn && !api.soundOn()) feedNote(L("🔇 Máy này đang TẮT tiếng — bấm 🔊 trên thanh trên để nghe (màn hình vẫn chạy theo lời đọc).", "🔇 Sound is OFF on this device — tap 🔊 at the top to listen.", "🔇 本机已静音 — 点上方 🔊 即可收听。", "🔇 El sonido está apagado en este dispositivo: toca 🔊 arriba para escuchar."));
     for (var i = from | 0; i < ws.length && my === reading; i++) {
       rate = curRate(); readPos = { k: "vt", i: i, def: withDef ? 1 : 0 }; shareRead({ k: "vt", i: i, sp: 1, def: withDef ? 1 : 0, r: rate });
       await speakOne(ws[i].term, "en-US", rate); if (my !== reading) break;
@@ -1293,9 +1298,17 @@
   }
   /* 📋 bảng từ vựng của Block: 6 dòng/trang; nghĩa theo tiếng giao diện của TỪNG người xem */
   
+  function fillMl(rows) {   /* thiếu nghĩa tiếng Trung / Tây -> dịch rồi điền ngay vào ô, không dựng lại bảng */
+    var l = ml(); if ((l !== "zh" && l !== "es") || !api.trWords || !rows.some(function (w) { return !(l === "zh" ? w.meaning_zh : w.meaning_es); })) return;
+    api.trWords(rows, l).then(function (n) {
+      if (!n || ml() !== l) return; var d = curDoc(); if (!d || vtCache[d.bid] !== rows) return;
+      document.querySelectorAll("#bd-doc .bd-vr").forEach(function (r) { var w = rows[+r.dataset.i], c = r.lastElementChild; if (w && c) c.textContent = vtMeaning(w); }); fitDocText();
+    });
+  }
   function vtMeaning(w) {
     var l = ml();
-    return (l === "en" ? (w.def_en || w.meaning_vi) : l === "zh" ? (w.meaning_zh || w.meaning_vi) : l === "es" ? (w.meaning_es || w.meaning_vi) : w.meaning_vi) || "";
+    if (l === "vi") return w.meaning_vi || "";
+    return (l === "zh" ? w.meaning_zh : l === "es" ? w.meaning_es : "") || w.def_en || "—";   /* từ chưa có nghĩa Trung / Tây: hiện định nghĩa tiếng Anh, KHÔNG rơi về tiếng Việt (người nước ngoài không đọc được) */
   }
   async function vtPage(d, job) {
     var box = $("#bd-doc"); box.innerHTML = '<div class="bd-docmsg">⏳</div>';
@@ -1303,13 +1316,13 @@
       var rows = vtCache[d.bid] || (vtCache[d.bid] = await api.words(d.bid)); if (job !== docJob) return;
       var VR = Math.max(1, rows.length);   /* v200: mọi dòng trong 1 trang cuộn */
       if (isOwner(d) && (d.n !== 1 || (d.p || 1) !== 1)) docSet(Object.assign({}, d, { n: 1, p: 1 }));
-      var vtHead = '<div class="bd-vh"><span></span><span>Vocabulary</span><span>Level</span><span>Word form</span><span>Phonetic</span><span>English definition</span><span>' + (ml() === "en" ? "Meaning" : ml() === "zh" ? "中文意思" : ml() === "es" ? "Significado" : "Vietnamese meaning") + "</span></div>";
-      var vtInner = function (pp) { var part = rows.slice((pp - 1) * VR, pp * VR); return '<h3>📘 1. Danh sách từ vựng cần học' + (d.name ? ' <small>· ' + esc(d.name) + "</small>" : "") + "</h3>" + '<div class="bd-vtph"></div>' + vtHead + (part.length ? part.map(function (w, i) {
+      var vtHead = '<div class="bd-vh"><span></span><span>Vocabulary</span><span>Level</span><span>Word form</span><span>Phonetic</span><span>English definition</span><span>' + ({ en: "Meaning", zh: "中文意思", es: "Significado" }[ml()] || "Vietnamese meaning") + "</span></div>";
+      var vtInner = function (pp) { var part = rows.slice((pp - 1) * VR, pp * VR); return '<h3>📘 ' + esc(L("1. Danh sách từ vựng cần học", "1. Words to learn", "1. 要学的单词", "1. Palabras para aprender")) + (d.name ? ' <small>· ' + esc(d.name) + "</small>" : "") + "</h3>" + '<div class="bd-vtph"></div>' + vtHead + (part.length ? part.map(function (w, i) {
         var idx = (pp - 1) * VR + i;
         return '<div class="bd-vr" data-i="' + idx + '"><span class="bd-vsay" data-say="' + esc(w.term) + '">🔊</span><span class="bd-vtm"><b class="bd-vterm">' + esc(w.term) + '</b><span class="bd-vstar" data-star="' + esc(w.id || "") + '">☆</span></span><span class="bd-vl">' + esc(w.level || "") + '</span><span class="bd-vf">' + (w.pos ? "<i>" + esc(w.pos) + "</i>" : "") + '</span><span class="bd-vph">' + (w.ipa ? esc(w.ipa) : "—") + '</span><span class="bd-ve">' + esc(w.def_en || "") + '</span><span class="bd-vd">' + esc(vtMeaning(w)) + "</span></div>";
       }).join("") : '<div class="bd-docmsg">—</div>'); };
       box.innerHTML = '<div class="bd-vt bd-scroll">' + vtInner(1) + "</div>";
-      paintStars(rows); afterTxt(d);
+      paintStars(rows); afterTxt(d); fillMl(rows);
     } catch (e) { if (job === docJob) box.innerHTML = '<div class="bd-docmsg">⚠ ' + esc(e.message || e) + "</div>"; }
   }
   function paintHL(d) {
@@ -1458,13 +1471,14 @@
     document.querySelectorAll("#bd-feed [data-ftab]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.ftab === lkTab); });
     var rd = $("#bd-fread"); if (rd) rd.hidden = !(lkTab === "saved" && list.length);
     var fq = $("#bd-fq"); if (fq) fq.hidden = false;   /* TJ 2026-10-06: bỏ kính lúp — ô gõ tra từ luôn nằm sẵn ở đầu khung "Từ vừa tra" */
+    paintMl();
     var l0 = ml(), FL0 = { vi: "🇻🇳", zh: "🇨🇳", es: "🇪🇸" }, d0 = curDoc(), rows0 = d0 && d0.bid ? vtCache[d0.bid] : null;
     $("#bd-fl").innerHTML = list.length ? list.map(function (e, i) {
       var v = e.v || {}, own = l0 !== "en" ? v[l0] : "", meaning = own || v.en || "", on = !!e.bm, tj = !!(api.canBookmark && api.canBookmark());   /* TJ 2026-10-09: "nó xấu quá" -> gọn lại: chỉ 🔊 + "từ: nghĩa" + ai đã tra; bỏ IPA/loại từ/★ khỏi khung này (autoSave vẫn tự vào ⭐ Ôn riêng ngầm, chỉ không còn nút bật/tắt ở đây) */
       return '<div class="bd-fe2' + (i === 0 && e.t > Date.now() - 2500 ? " new" : "") + '"><button type="button" class="bd-hb bd-fsay" data-lksay="' + esc(e.w) + '" title="Nghe">🔊</button><div class="bd-fe2m">' +
         '<div class="bd-fe2h"><b>' + esc(e.w) + "</b>" + (meaning ? ': <span class="bd-fe2vi">' + esc(meaning) + "</span>" : "") +
         '<button type="button" class="bd-hb bd-fe2star' + (on ? " on" : "") + (tj ? "" : " ro") + '" data-lkstar="' + esc(e.id) + '" title="' + (on ? "Đã vào ⭐ Ôn riêng của TJ" + (tj ? " — bấm để bỏ" : "") : "Chưa vào Ôn riêng") + '">' + (on ? "★" : "☆") + "</button>" + whoHTML(e) + "</div></div></div>";
-    }).join("") : '<div class="bd-fempty">Chạm vào một từ trong bài đọc để xem nghĩa — từ vừa tra hiện ở đây, kéo lên xuống để xem lại.<br>💾 Từ bạn tra được tự lưu lại (Bookmark) — xem lại ở 📜 Lịch sử › 🔎 Từ đã tra.</div>';
+    }).join("") : '<div class="bd-fempty">' + esc(L("Chạm vào một từ trong bài đọc để xem nghĩa — từ vừa tra hiện ở đây, kéo lên xuống để xem lại.", "Tap a word in the reading to see its meaning. Words you look up appear here.", "点一下文中的单词即可查看意思，查过的词会显示在这里。", "Toca una palabra de la lectura para ver su significado. Aparecerá aquí.")) + "<br>" + esc(L("💾 Từ bạn tra được tự lưu lại (Bookmark) — xem lại ở 📜 Lịch sử › 🔎 Từ đã tra.", "💾 They are saved automatically. Find them in 📜 History.", "💾 查过的词会自动保存，可在 📜 历史 中查看。", "💾 Se guardan solas. Las encuentras en 📜 Historial.")) + "</div>";
     if (was0 !== f.hidden) relayout();   /* chỉ tính lại khung bảng khi khung tra từ ẩn/hiện — nội dung đổi thì cao cố định, bảng không giật */
   }
   function whoMe() { var m = me(); return { n: m ? m.name : "", a: m ? m.avatar || "" : "" }; }
@@ -1479,6 +1493,15 @@
     if (lookMode && penMode) setPen(false);
     if (!lookMode) selWord(null);
     paintFeed(); poke();
+  }
+  /* ô 💬 chọn tiếng mẹ đẻ ngay trên Bảng + nhãn khung tra từ theo tiếng của máy này */
+  function paintMl() {
+    var s = $("#bd-ml"), v = ml(), fo = !!(api.forced && api.forced());
+    if (s) { if (s.value !== v) s.value = v; s.disabled = fo; s.title = fo ? L("🔒 Host đang ép cả phòng xem nghĩa bằng tiếng này", "🔒 The host set this language for the whole room", "🔒 房主为全房间设定了此语言", "🔒 El anfitrión fijó este idioma para toda la sala") : L("Nghĩa hiện bằng tiếng mẹ đẻ (riêng máy này)", "Language of the meanings (this device only)", "释义语言（仅本机）", "Idioma de los significados (solo este dispositivo)"); }
+    var a = $("#bd-ftt"), i = $("#bd-lkin"), g = $("#bd-lkgo");
+    if (a) a.textContent = L("Từ vừa tra", "Looked up", "查过的词", "Consultadas");
+    if (i) i.placeholder = L("Gõ từ / cụm từ cần tra…", "Type a word…", "输入单词…", "Escribe una palabra…");
+    if (g) g.textContent = L("Tra", "Look up", "查", "Buscar");
   }
   function feedNote(txt) { var l = $("#bd-fl"); if (l) { var n = document.createElement("div"); n.className = "bd-fempty"; n.textContent = txt; l.insertBefore(n, l.firstChild); setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 4000); } }
   /* 🔎 Từ đã tra: lưu từ MÌNH tra vào máy này (xem lại ở 📜 Lịch sử › Từ đã tra) */
@@ -1496,13 +1519,13 @@
     var ex = lkFeed.find(function (e) { return e.w.toLowerCase() === ph.toLowerCase(); });
     if (ex && !ex.bm && api.autoSave) { api.autoSave(ex.w, ex.v, null).then(function (wid) { if (wid) { ex.wid = wid; ex.bm = true; paintFeed(); send({ t: "lk", e: { id: ex.id, w: ex.w, v: ex.v, t: ex.t, who: ex.who, wid: wid, bm: true } }); } }); }
     if (ex) { lkKeep(ex.w, ex.v); ex.t = Date.now(); ex.who = ex.who || {}; ex.who[myId()] = whoMe(); lkAdd({ id: ex.id, w: ex.w, v: ex.v, t: ex.t, who: ex.who }); send({ t: "lk", e: { id: ex.id, w: ex.w, v: ex.v, t: ex.t, who: ex.who } }); return; }
-    if (!lkAllow()) { feedNote("Bạn đã tra nhiều lần trong giờ này, thử lại sau ít phút nhé."); return; }
+    if (!lkAllow()) { feedNote(L("Bạn đã tra nhiều lần trong giờ này, thử lại sau ít phút nhé.", "Too many look-ups this hour. Try again in a few minutes.", "这一小时查词次数过多，请几分钟后再试。", "Demasiadas consultas esta hora. Inténtalo en unos minutos.")); return; }
     var d = curDoc(); if (d && d.bid && !vtCache[d.bid]) { try { vtCache[d.bid] = await api.words(d.bid); } catch (e) {} }
     var row = d && d.bid && vtCache[d.bid] ? vtCache[d.bid].find(function (w) { return w.term.toLowerCase() === ph.toLowerCase(); }) : null, v = null;
     if (row) v = { pos: row.pos, en: row.def_en, vi: row.meaning_vi, zh: row.meaning_zh, es: row.meaning_es, ipa: row.ipa };   /* từ của chính Block: có nghĩa sẵn, khỏi gọi AI */
-    else { feedNote("⏳ Đang tra “" + ph + "”…"); try { v = await api.lookup(ph, ctx || ""); } catch (e) {} }
+    else { feedNote(L("⏳ Đang tra", "⏳ Looking up", "⏳ 正在查询", "⏳ Buscando") + " “" + ph + "”…"); try { v = await api.lookup(ph, ctx || ""); } catch (e) {} }
     var okv = v && (v.en || v.vi || v.zh || v.es);
-    if (!okv) { feedNote("Chưa tra được “" + ph + "” — " + ((api.lookupErr && api.lookupErr()) || "mạng/AI bận") + ". Thử lại nhé."); return; }
+    if (!okv) { feedNote(L("Chưa tra được “" + ph + "” — " + ((api.lookupErr && api.lookupErr()) || "mạng/AI bận") + ". Thử lại nhé.", "Could not look up “" + ph + "”. Please try again.", "没有查到“" + ph + "”，请再试一次。", "No se pudo consultar “" + ph + "”. Inténtalo de nuevo.")); return; }
     var e2 = { id: uid(), w: ph, v: v, by: me() ? me().name : "", saved: false, t: Date.now(), who: {}, bm: false };
     e2.who[myId()] = whoMe();
     lkKeep(ph, v); lkAdd(e2); send({ t: "lk", e: e2 });
@@ -2143,7 +2166,7 @@
     /* 🖤 từ cây chủ đề của game (⋯ › Mở lên bảng): list = [[blockId, tên], …], parts = "vw" | "w" | "v" */
     /* TJ 2026-10-05: bảng là TỪNG BLOCK — 1 Block thì mở thẳng (bài đọc trước); nhiều Block (Batch/Page/…) thì mở bảng ở màn DANH SÁCH để TJ chọn */
     resetNotify: function () { notifyParent._k = ""; },   /* TJ 2026-11-04: Learning vừa ẩn lớp game (enterBoard) -> lần báo kế KHÔNG được bị coi là "giống lần trước", nếu không bảng đã đổi bài mà lớp game vẫn ẩn */
-    relang: function () { var d = curDoc(); if (open && d) { docKey = ""; syncDoc(d); } },   /* đổi tiếng mẹ đẻ -> vẽ lại cột nghĩa */
+    relang: function () { if (open) paintFeed(); var d = curDoc(); if (open && d) { docKey = ""; syncDoc(d); } },   /* đổi tiếng mẹ đẻ -> vẽ lại cột nghĩa */
     openBlocks: function (list, parts, any) {   /* any: máy thứ 2 của chính host */
       if (!any && !api.isHost()) return;
       if (list && (list.length === 1 || (list.length > 1 && curDoc()))) openQueue(list, "wv");   /* bảng đang có bài: bấm Page/Section khác = nhảy thẳng sang bài đầu của mục đó (có ←/→ qua các Block), không dừng ở danh sách Block */

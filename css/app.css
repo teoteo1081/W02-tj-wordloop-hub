@@ -2588,3 +2588,8 @@ body.hub-rail .topbar-right{margin-left:auto;}
 .block-acts{margin-left:auto;display:flex;gap:.4rem;flex-wrap:nowrap;justify-content:flex-end}
 .block-acts>button{margin-left:0!important}
 @media (max-width:520px){.block-acts{flex:1 0 100%}.block-acts>button{flex:1 1 0;min-width:0;text-align:center;padding:.45rem .3rem;font-size:.72rem;overflow:hidden;text-overflow:ellipsis}}
+
+/* 2026-12-19: điện thoại, đang ở Game / Bảng: ngăn Notebook chỉ để CHỌN BÀI -> ẩn Ranking + Tony Buzan (chiếm nửa màn, danh sách Notebook chỉ còn vài dòng) */
+@media(max-width:860px){ body.game-on .sidebar-lb-mini,body.game-on .sidebar-foot,body.board-mode .sidebar-lb-mini,body.board-mode .sidebar-foot{display:none;} }
+/* ngăn Notebook / Pages phải nổi TRÊN lớp game toàn màn hình (z 900), nếu không mở ra mà không bấm được */
+@media(max-width:860px){ body.game-focus .drawer-backdrop{z-index:950;} body.game-focus .sidebar.open{z-index:960;top:env(safe-area-inset-top);height:calc(100dvh - env(safe-area-inset-top));} }

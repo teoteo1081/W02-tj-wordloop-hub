@@ -471,10 +471,10 @@
   /* 🔒 "Ép cả phòng" CHỈ áp cho câu dạng NGHĨA (TJ 2026-09-30) — Điền chỗ trống là câu tiếng Anh, Gõ từ vẫn
      theo tiếng riêng từng người; trộn cả 3 thì chỉ câu Nghĩa bị ép. qtype = dạng của CÂU đang hỏi. */
   /* 🔒 ép tiếng nghĩa có áp cho người học ptg không: chỉ khi CẢ PHÒNG học tiếng Anh và người đó cũng học tiếng Anh (Dictation có thể tự chọn tiếng khác) — 1 chỗ duy nhất cho mọi nơi (audit agy #3, #5) */
-  function forcedFor(st, ptg) { return !!(st && st.force && roomTgt() === "en" && (ptg || roomTgt()) === "en"); }
+  /* TJ 2026-12-19 "tiếng chung ép có vẻ sai": tick 🔒 là ép THẬT, kể cả khi học tiếng khác English (trước: ô vẫn tick mà người chơi vẫn thấy tiếng mẹ đẻ).
+     Ngoại lệ duy nhất: tiếng ép trùng tiếng người đó đang học (nghĩa = đáp án) -> theo tiếng mẹ đẻ. Đổi phòng sang học tiếng khác thì ô 🔒 tự bỏ tick (#l-target), muốn ép thì tick lại. */
+  function forcedFor(st, ptg) { var p = ptg || roomTgt(), l = roomLang(st); return !!(st && st.force && (l !== p || p === "en")); }
   function effLang(pref, st, qtype, ptg) {
-    /* học khác English: nghĩa LUÔN theo tiếng mẹ đẻ từng người, 🔒 không có tác dụng (TJ 2026-10-03: "học tiếng Trung mà lộn
-       tiếng Anh vào" — phòng để tiếng chung English + 🔒) */
     var pt = ptg || tgt(), forced = forcedFor(st, pt);   /* TJ 2026-12-07 (mô hình 2 tiếng + 2 ô khoá): host 🔒 ép tiếng nghĩa thì ép MỌI chỗ hiện nghĩa */
     var l = forced ? roomLang(st) : pref && pref !== "room" ? pref : roomLang(st);
     return l === pt && l !== "en" ? "en" : l;   /* học tiếng X thì nghĩa không thể là tiếng X -> dùng từ tiếng Anh */
@@ -548,15 +548,15 @@
     if (other && EN_ONLY[sel.value]) sel.value = "meaning";
     paintTforce(sel.value);
   }
-  /* ô 🔒 ép tiếng nghĩa: luôn hiện cho host; học khác English thì mờ + lý do (TJ chốt 2026-10-03: học tiếng Trung mà nghĩa lộn tiếng Anh) */
+  /* ô 🔒 ép tiếng nghĩa: luôn hiện và luôn bấm được cho host (2026-12-19) */
   function paintForceWrap() {
-    var fw = $("#l-force-wrap"), cb = $("#l-force"), why = $("#l-force-why"); if (!fw || !cb) return;
-    var off = roomTgt() !== "en"; fw.hidden = false; cb.disabled = off; fw.classList.toggle("g-off", off); if (why) why.hidden = !off;
+    var fw = $("#l-force-wrap"), cb = $("#l-force"); if (!fw || !cb) return;
+    fw.hidden = false; cb.disabled = false;
   }
   function paintForce() {
     paintQtypes();
     var el = $("#g-forcenote"); if (!el) return;
-    var st = G.st, t = roomTgt(), block = t !== "en" ? t : null;   /* tiếng CHUNG của phòng (không phải tiếng riêng host tự chọn) */
+    var st = G.st, mine = each() && G.view !== "screen", t = roomTgt(), block = t !== "en" ? t : null;   /* tiếng CHUNG của phòng (không phải tiếng riêng host tự chọn) */
     $$("#l-lang option").forEach(function (o) {   /* ô 🌐 Language chỉ đổi chữ giao diện -> không khoá (audit UI 🔴2) */
       if (o.dataset.orig == null) o.dataset.orig = o.textContent;
       o.disabled = o.value === block;
@@ -572,6 +572,7 @@
     var forced = forcedFor(st, tgt());
     paintForceWrap();
     var fn = $("#l-forcenote"); if (fn) { fn.hidden = !forced || G.view === "screen"; if (forced) fn.textContent = T("force_me", { l: FLAG[roomLang(st)] + " " + LANG_NAME[roomLang(st)] }); }   /* hàng "Nghĩa hiển thị bằng" bị 🔒 đè ở câu Nghĩa -> nói rõ ngay dưới hàng */
+    if (mine) { t = tgt(); block = t !== "en" ? t : null; }   /* 🎧 Dictation tự chọn: nhãn ghi tiếng CHÍNH MÌNH đang học (trước ghi tiếng của phòng) */
     var on = !!st && (block || forced) && G.view !== "screen";
     el.hidden = !on;
     if (!on) return;
@@ -1132,7 +1133,7 @@
     paintDue();
     try { paintBlockPicker(); } catch (e) {}
     /* TJ 2026-12-07 ("chọn Block trang giật"): chọn nhiều mục thì gộp 1 nhãn + "+N" (rê chuột xem đủ) — dòng luôn 1 hàng, không đẩy khung Block lên xuống */
-    $("#h-picked").innerHTML = picked.length ? '<span class="g-chip g-chip-path" title="' + esc(picked.map(pathOf).join("\n")) + '">' + esc(pathOf(picked[0])) + "</span>" + (picked.length > 1 ? '<span class="g-chip g-chip-more" title="' + esc(picked.map(pathOf).join("\n")) + '">+' + (picked.length - 1) + (picked.every(function (p) { return p.table === "blocks"; }) ? " Block" : "") + "</span>" : "") : '<span class="g-sub">Chưa chọn chủ đề — tích chọn ở cột 📚 Chủ đề bên trái.</span>';
+    $("#h-picked").innerHTML = picked.length ? '<span class="g-chip g-chip-path" title="' + esc(picked.map(pathOf).join("\n")) + '">' + esc(pathOf(picked[0])) + "</span>" + (picked.length > 1 ? '<span class="g-chip g-chip-more" title="' + esc(picked.map(pathOf).join("\n")) + '">+' + (picked.length - 1) + (picked.every(function (p) { return p.table === "blocks"; }) ? " Block" : "") + "</span>" : "") : '<span class="g-sub">Chưa chọn chủ đề — bấm Notebook hoặc Pages để chọn bài.</span>';
   }
 
   /* 📦 CHỌN BATCH / BLOCK NGAY TRONG PHÒNG CHỜ (TJ 2026-10-15: "tab từ vựng cho các Block hiện ở dưới nút Bắt đầu, chọn Block được luôn"):
@@ -1318,6 +1319,32 @@
     history.replaceState(null, "", "?room=" + code + (sc ? "&scope=" + encodeURIComponent(sc) + "&title=" + encodeURIComponent(param("title") || "") : "") + keepQ() + embQ());
     return joinRoom(code);
   }
+  /* vị trí của 1 mục trong cây + báo WordLoop chủ đề ván đang chọn, để cột Notebook / Pages luôn đúng với chủ đề (TJ 2026-12-19) */
+  function whereIs(table, id) {
+    if (!TREE) return null;
+    var o = { blocks: ["batches", "batch_id", "block"], batches: ["pages", "page_id", "batch"], pages: ["sections", "section_id", "page"], sections: ["notebooks", "notebook_id", "sec"], notebooks: ["hubs", "hub_id", "nb"], hubs: [null, null, "hub"] }, at = {}, t = table, i = id;
+    while (t && i) { var r = (TREE[t] || []).find(function (x) { return x.id === i; }); if (!r) return null; at[o[t][2]] = i; i = o[t][1] ? r[o[t][1]] : null; t = o[t][0]; }
+    return at.nb ? at : null;
+  }
+  /* 📱 điện thoại: đổi thẻ xong thanh dưới (Notebook · Pages) tự ẩn -> host không còn đường chọn bài (TJ 2026-12-19). 2 nút này mở đúng ngăn đó, ngay cạnh chủ đề */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-drawer]"); if (!b) return;
+    try { window.parent.postMessage({ type: "tjwl-open-drawer", side: b.dataset.drawer }, location.origin); } catch (x) {}
+  });
+  function tellTopic() {
+    if (!G.embed || !G.st || !TREE || !(G.isHost || G.cand)) return;
+    var sc = G.st.scope || [];
+    try { window.parent.postMessage({ type: "tjwl-topic", scope: sc, at: sc.length ? whereIs(sc[0].table, sc[0].id) : null, host: !!G.isHost, vocab: G.hub !== "test" && G.st.phase === "lobby" }, location.origin); } catch (e) {}
+  }
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data) return;
+    if (e.data.type === "tjwl-topic-ask") tellTopic();
+    else if (e.data.type === "tjwl-topic-default") {   /* chưa có chủ đề: lấy Page đang mở ở WordLoop (trước: phòng chờ trống, bấm Bắt đầu bị chặn) */
+      var p = e.data.page; if (!p || !p.id || !G.isHost || !G.st || G.st.phase !== "lobby" || G.hub === "test" || (G.st.scope || []).length || !blocksUnder("pages", p.id).length) return;
+      picked = [{ table: "pages", id: p.id, title: p.title || p.id }];
+      if ($("#h-tree")) paintTree(); hostSetScope();
+    }
+  });
   /* host đổi chủ đề trong phòng chờ -> lưu vào phòng + tải trước kho từ để báo số từ/câu */
   var scopeTimer = null;
   function hostSetScope() {
@@ -1325,7 +1352,7 @@
     G.st.scope = picked.map(function (p) { return { table: p.table, id: p.id, title: p.title }; });
     G.st.title = picked.map(function (p) { return p.title; }).join(" + ");
     sb.from("game_rooms").update({ scope: G.st.scope, title: G.st.title }).eq("id", G.room.id).then(function () {});
-    push(); applyUI();
+    push(); applyUI(); tellTopic();
     clearTimeout(scopeTimer);
     poolLoading(G.st.scope.length);
     scopeTimer = setTimeout(async function () { await ensurePool(G.st.scope); if (G.st.phase === "lobby") paintPoolInfo(); if (wantsGap(G.st.qtype)) aiGaps(); }, 400);
@@ -2155,6 +2182,23 @@
     } catch (e) {}
   }
 
+  /* 📶 Điện thoại khoá màn hình / sang app khác: kênh phòng chết âm thầm, mở lại vẫn thấy MÀN CŨ dù host đã qua màn khác (TJ 2026-12-19).
+     Mở lại trang -> xin trạng thái ngay; 3,5 giây không nhận được gì -> bỏ kênh chết, nối kênh mới (giữ nguyên vai + ván). */
+  function reconn() {
+    if (!G.room || !G.ch || !G.me && G.view !== "screen" || G.asleep || Date.now() - (G.reAt || 0) < 8000) return;
+    G.reAt = Date.now();
+    try { sb.realtime.disconnect(); if (sb.realtime._triggerChanError) sb.realtime._triggerChanError(); } catch (e) {}   /* kênh khác (Sảnh) tự vào lại */
+    connect();
+  }
+  function wakeSync() {
+    if (document.hidden || !G.room || !G.ch || G.asleep || Date.now() - (G.wakeAt || 0) < 1500) return;
+    var at = G.wakeAt = Date.now();
+    try { G.ch.send({ type: "broadcast", event: G.isHost ? "alive" : "hello", payload: G.isHost && G.me ? { tab: G.tab, id: G.me.id } : {} }); } catch (e) {}
+    setTimeout(function () { if (!document.hidden && (G.lastRx || 0) < at) reconn(); }, 3500);
+  }
+  document.addEventListener("visibilitychange", wakeSync);
+  window.addEventListener("online", wakeSync);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { G.reAt = 0; reconn(); } });   /* iPhone trả trang từ bộ nhớ: pagehide đã rời phòng -> vào lại */
   function bootBars() {
     var s0 = G.st || { phase: "lobby" };
     if (window.Chat) Chat.onState(s0); if (window.Voice) Voice.onState(s0); if (window.CC) CC.onState(s0);
@@ -2165,6 +2209,7 @@
     var key = G.view === "screen" ? "screen-" + Math.random().toString(36).slice(2) : G.me.id;
     G.ch = sb.channel("game:" + G.room.code, { config: { broadcast: { self: true }, presence: { key: key } } });
     G.ch.on("presence", { event: "sync" }, onPresence);
+    G.ch.on("broadcast", { event: "*" }, function () { G.lastRx = Date.now(); });   /* còn nhận được tin (kể cả tiếng vọng của chính mình) = kênh còn sống */
     G.ch.on("broadcast", { event: "closed" }, function () { var r = roomRules(); if (r && r.parent && !G.isHost) location.href = location.pathname + "?hall=1"; });   /* 🏠 chủ phòng đóng phòng -> về Sảnh */
     G.ch.on("broadcast", { event: "state" }, function (m) {
       var d = m.payload;
@@ -2211,6 +2256,7 @@
     G.aliveTimer = setInterval(function () {
       if (G.ch && G.me && G.view !== "screen") G.ch.send({ type: "broadcast", event: "alive", payload: { tab: G.tab, id: G.me.id } });
       onPresence();
+      if (!document.hidden && G.view !== "screen" && G.me && Date.now() - Math.max(G.lastRx || 0, G.reAt || 0, G.joinAt || 0) > 25000) reconn();   /* nhịp 10 giây của chính mình cũng không vọng về = kênh chết */
     }, 10000);
     var ch = G.ch;
     ch.subscribe(async function (s) {
@@ -2361,7 +2407,7 @@
   function scopeInfo(st) {
     var sc = (st && st.scope) || [], L = { hubs: "Hub", notebooks: "Notebook", sections: "Section", pages: "Page", batches: "Batch", blocks: "Block" };
     if (!sc.length) return st && st.title ? T("vocab") + ": " + st.title : "";
-    return sc.map(function (p) { return (L[p.table] || T("vocab")) + ": " + (p.title || p.id); }).join(" + ");
+    return sc.map(function (p) { var nm = String(p.title || p.id), lb = L[p.table] || T("vocab"); return nm.toLowerCase().indexOf(lb.toLowerCase() + " ") === 0 ? nm : lb + ": " + nm; }).join(" + ");
   }
   /* TJ 2026-10-06: đưa phòng về PHÒNG CHỜ để chuẩn bị ván mới (đổi chủ đề từ Block / nút Game → trên Bảng): đang chơi dở -> tự kết thúc ván; đang xem kết quả -> ván mới. Trả false nếu không về được phòng chờ (vd ván thi chưa nộp xong). */
   async function hostPrepLobby() {
@@ -2381,8 +2427,9 @@
     if (e.origin !== location.origin || !e.data || e.data.type !== "tjwl-game-scope") return;
     var sc = (e.data.scope || []).filter(function (p) { return p && p.table && p.id; });
     if (!sc.length) return;
-    if (!G.isHost || !G.st) { G.pendingScope = sc; G.pendingMode = e.data.mode || ""; return; }   /* chưa vào phòng xong -> initHostLobby áp sau */
+    if (!G.isHost || !G.st) { G.pendingScope = sc; G.pendingMode = e.data.mode || ""; if (G.cand && G.st && G.st.phase !== "play") takeHost(); return; }   /* máy thứ 2 của host chọn bài: nhận quyền host về máy này rồi áp (trước: bấm mà không có gì xảy ra) */   /* chưa vào phòng xong -> initHostLobby áp sau */
     if (!(await hostPrepLobby())) return;
+    if (G.st.board) setBoardMeta({ board: false });   /* bấm Chơi game: cả phòng rời Bảng */
     toVocabHub(); vocabApplyLS();
     picked = sc.map(function (p) { return { table: p.table, id: p.id, title: p.title || p.id }; });
     if (TREE) paintTree(); else paintPicked();
@@ -2459,6 +2506,7 @@
   window.addEventListener("message", function (e) {
     if (e.origin !== location.origin || !e.data || (e.data.type !== "tjwl-game-boardopen" && e.data.type !== "tjwl-game-boardclose")) return;
     var on = e.data.type === "tjwl-game-boardopen";
+    if (e.data.leave && (!G.isHost || !G.st || !G.st.board)) return;   /* host rời Bảng sang trang khác -> đóng Bảng cho cả phòng; máy phụ của host thì không */
     if (!(G.isHost || G.cand) || !G.st) { G.pendingIdle = on; if (on) boardWhenReady(); return; }
     if (on && boardBusy()) return;
     setBoardMeta(on && window.Board && G.st.bdoc ? { bdoc: null, board: on } : { board: on });
@@ -2488,8 +2536,9 @@
       await ensurePool(G.st.scope);
       if (wantsGap(G.st.qtype)) aiGaps();
     }
+    if (sc && !wantBoard && G.st.board) setBoardMeta({ board: false });   /* bấm Chơi game: cả phòng rời Bảng */
     renderLobby();
-    await loadTree();
+    await loadTree(); tellTopic();
     if (wantBoard && picked.length) openBoardScope(picked.map(function (p) { return { table: p.table, id: p.id, title: p.title }; }));
     else if (wantIdle && !boardBusy()) { setBoardMeta({ board: true, bdoc: null }); }
   }
@@ -2538,8 +2587,9 @@
   function paintLobbyPlayers() {
     paintMyTgt(); if (each() && G.myTgt === "zh") loadPinyin();
     var st = G.st || {}, teams = +st.teams || 0, teamOf = st.teamOf || {};
-    $("#l-info").textContent = scopeInfo(st);
-    if (!G.isHost) $("#l-wait2").textContent = hostOnline() || Date.now() - (G.lastState || 0) < HOST_LOST_MS ? T("wait_host") : T("host_away");   /* vừa nhận trạng thái từ host = host đang ở đây */
+    $("#l-info").textContent = !(G.isHost ? learnTab() : st.ltab) || (G.isHost ? learnTab() : st.ltab) === "dict" ? scopeInfo(st) : "";   /* host ở TOEIC / Speaking…: không hiện chủ đề từ vựng cũ */
+    var here = hostOnline() || Date.now() - (G.lastState || 0) < HOST_LOST_MS, tabl = here && !G.isHost ? tabLine(st) : "";
+    if (!G.isHost) $("#l-wait2").textContent = here ? (tabl ? tabl + " · " : "") + T("wait_host") : T("host_away");   /* vừa nhận trạng thái từ host = host đang ở đây */
     paintTake();
     $("#l-count").textContent = players().length;
     $("#l-teamhint").textContent = teams ? T("click_team") : "";
@@ -2587,7 +2637,7 @@
   });
   $("#l-target").addEventListener("change", async function () {
     if (!G.isHost || !G.st) return;
-    G.st.target = this.value; paintForce(); if (this.value === "zh") loadPinyin();
+    G.st.target = this.value; if (this.value !== "en" && G.st.force) { G.st.force = false; $("#l-force").checked = false; } paintForce(); if (this.value === "zh") loadPinyin();
     if (this.value !== "en" && EN_ONLY[G.st.qtype]) { var fq = isDictQ(G.st.qtype) ? "dictm" : "meaning"; G.st.qtype = fq; $("#l-qtype").value = fq; sb.from("game_rooms").update({ qtype: fq }).eq("id", G.room.id).then(function () {}); }   /* Dictation chỉ-tiếng-Anh -> vẫn ở Dictation (kiểu mọi tiếng) */
     vocabSave(); push(); applyUI(); paintMyTgt();
     G.poolKey = null; poolLoading(true);
@@ -2653,7 +2703,15 @@
     var S = G.st || G.bst; if (!G.ch || !S || Date.now() - (G._bmAt || 0) < 5000) return; G._bmAt = Date.now();
     G.ch.send({ type: "broadcast", event: "bmeta", payload: { bts: S.bts, board: S.board, bdoc: S.bdoc } });
   }
-  function push() { if (window.Plaza && G.room && roomOwnerPid()) Plaza.roomTick(); if (G.isHost && G.st && G.hub && G.st.phase === "lobby") G.st.hub = G.hub; G.lastPush = Date.now(); tellDict(); if (G.ch) G.ch.send({ type: "broadcast", event: "state", payload: pub() }); saveHost(); if (window.Board) Board.onState(G.st); }
+  /* thẻ host đang mở (Từ vựng / TOEIC / Speaking / EA…): gửi kèm trạng thái để phòng chờ người chơi đổi theo ngay (TJ 2026-12-19 "chọn thẻ nào, chỗ liên quan phải nhảy theo") */
+  function learnTab() { var o = document.querySelector("#g-learn [data-learn].on"); return o ? o.dataset.learn : ""; }
+  function tabLine(st) {
+    if (!st || st.ltab == null) return "";
+    var b = document.querySelector('#g-learn [data-learn="' + String(st.ltab).replace(/[^a-z]/g, "") + '"]'); if (!b) return "";
+    return ({ vi: "Host đang chọn: ", en: "Host is on: ", zh: "房主正在选择：", es: "El anfitrión está en: " }[uiLang()] || "Host is on: ") + b.textContent.trim();
+  }
+  document.addEventListener("tjwl-learn-shown", function () { setTimeout(function () { if (G.isHost && G.st && G.st.phase === "lobby" && G.st.ltab !== learnTab()) push(); }, 60); });
+  function push() { if (window.Plaza && G.room && roomOwnerPid()) Plaza.roomTick(); if (G.isHost && G.st && G.hub && G.st.phase === "lobby") G.st.hub = G.hub; G.lastPush = Date.now(); tellDict(); if (G.isHost && G.st) G.st.ltab = learnTab(); if (G.ch) G.ch.send({ type: "broadcast", event: "state", payload: pub() }); saveHost(); if (window.Board) Board.onState(G.st); }
   /* 🖤 bảng vẽ chung (js/board.js) — host mở/đóng cho cả phòng + cấp quyền từng người (st.board / st.bperm) */
   if (window.CC) CC.attach({ ch: function () { return G.ch; }, me: function () { return G.me; } });
   if (window.SWClass) SWClass.attach({ ch: function () { return G.ch; }, me: function () { return G.me; }, isHost: function () { return !!G.isHost; }, room: function () { return G.room ? G.room.code : ""; }, players: function () { return (G.online || []).filter(function (p) { return p.play !== false; }).map(function (p) { return { id: p.id, name: p.name, avatar: p.avatar }; }); } });   /* chế độ lớp Speaking/Writing (js/swclass.js) */
@@ -2700,9 +2758,16 @@
     room: function () { return G.room && G.room.code; },   /* thư mục file tạm _tmp/<mã phòng> + dọn kho */
     ch: function () { return G.ch; }, me: function () { return G.me; }, st: function () { return G.st || G.bst || null; },
     lang: function () { return uiLang(); },
-    mlang: function () { return G.myLang && G.myLang !== "room" ? G.myLang : roomLang(G.st); },   /* tiếng của NGHĨA trên bảng = tiếng mẹ đẻ, không theo chữ giao diện (TJ 2026-12-15: giao diện English -> cột nghĩa thành tiếng Anh) */
+    setMlang: function (v) {   /* ô 💬 trên Bảng: đổi tiếng mẹ đẻ của máy này */
+      if (!/^(vi|en|zh|es)$/.test(v)) return;
+      if (!G.isHost && !isTJ() && G.uiL) { G.uiL = v; writeLS(LS_UI, v); var s = $("#g-mylang"); if (s) s.value = v; }   /* người chơi: chữ trên màn hình cũng theo */
+      setMyLang(v);
+    },
+    forced: function () { return forcedFor(G.st, "en"); },   /* host 🔒 ép tiếng nghĩa: Bảng cũng theo */
+    trWords: trWords,
+    mlang: function () { return forcedFor(G.st, "en") ? roomLang(G.st) : G.myLang && G.myLang !== "room" ? G.myLang : roomLang(G.st); },   /* tiếng của NGHĨA trên bảng = tiếng mẹ đẻ, không theo chữ giao diện (TJ 2026-12-15: giao diện English -> cột nghĩa thành tiếng Anh) */
     isHost: function () { return !!G.isHost; }, players: function () { return players(); },
-    online: function () { return G.online || []; },
+    online: function () { return G.online || []; }, where: whereIs,
     hostHere: function () { return !!G.isHost || hostOnline(); },   /* host (kể cả máy host khác) đang có mặt trong phòng */   /* v201: dải avatar mọi người trong phòng dưới bảng (kể cả host làm MC) */
     isHostId: function (id) { return !!(G.me && G.isHost && id === G.me.id) || !!(G.st && G.st.hid === id); },
     setBoard: function (v) { setBoardMeta({ board: !!v }); },
@@ -3382,7 +3447,7 @@
     /* host bắt đầu ván hoặc bật Bảng -> người chơi PHẢI theo: đóng lớp phủ Speaking/Writing/EA... của họ (đang xem lại kết quả thì cứ yên — phần ván mới đã có code kéo về) */
     var bNow = !!(s && s.board);
     /* KHÔNG kéo khi vừa tải lại trang (chưa có trạng thái trước: was trống) và không kéo máy TJ (host tải lại giữa ván bị đá về trang chủ — TJ 2026-11-22) */
-    if (!G.isHost && !G.cand && s && ((bNow && G.prevBoard === false) || (s.phase === "play" && was && was !== "play"))) { try { document.dispatchEvent(new CustomEvent("tjwl-learn-home")); } catch (e) {} }
+    if (!G.isHost && (!G.cand || hostOnline()) && s && ((bNow && G.prevBoard === false) || (s.phase === "play" && was && was !== "play"))) { try { document.dispatchEvent(new CustomEvent("tjwl-learn-home")); } catch (e) {} }
     G.prevBoard = bNow;
     if (window.Chat) Chat.onState(G.isHost ? G.st : s);
     if (window.Voice) Voice.onState(G.isHost ? G.st : s);
@@ -3539,7 +3604,7 @@
   /* 🔇 audio đề nghe đang chạy mà CHÍNH máy này đã tắt tiếng -> hiện nút bật lại (trước: chạy câm, không báo gì — TJ 2026-12-14 "lúc có tiếng lúc không") */
   function tMuteHint(on) {
     var b = $("#t-muted"); on = !!on && TAUD && TAUD.muted;
-    if (!b) { if (!on) return; b = document.createElement("button"); b.id = "t-muted"; b.type = "button"; b.className = "g-needtap"; document.body.appendChild(b);
+    if (!b) { if (!on) return; b = document.createElement("button"); b.id = "t-muted"; b.type = "button"; b.className = "g-mutehint"; var pp = $("#p-hint"); if (pp) pp.parentNode.insertBefore(b, pp); else document.body.appendChild(b);   /* nằm TRONG thẻ câu hỏi, không đè đồng hồ / điểm */
       b.onclick = function () { try { localStorage.setItem(LS_SOUND, "1"); } catch (e) {} paintSoundBtn(); }; }
     b.textContent = "🔇 " + bpT("Máy này đang tắt tiếng — chạm để bật", "This device is muted — tap to turn on"); b.hidden = !on;
   }
@@ -3893,7 +3958,7 @@
       var after = sub1 && ops ? tLayoutTop(ops) + ops.offsetHeight - tLayoutTop(box) - box.offsetHeight + 28 + (function () { var t = 0, n = ops.nextElementSibling; while (n) { t += n.offsetHeight; n = n.nextElementSibling; } return t; })() + 60 : sub1 ? sub1.offsetHeight + 28 : ops ? tLayoutTop(ops) + ops.offsetHeight - tLayoutTop(box) - box.offsetHeight + 28 : 0;   /* tới hết 4 nút + 1 dòng thông báo (Xem lại: không tính lời giải dài bên dưới) */
       if (rv && !rv.hidden) after += rv.offsetHeight + 8;   /* host 🎧 theo audio: nút "Câu tiếp ▶" */
       var docTop = tLayoutTop(media), boxTop = tLayoutTop(box);   /* ignore question fade-in transforms */
-      var need = below + after + 24, vh = window.innerHeight;
+      var cb = $("#cb-bar"), need = below + after + 24, vh = window.innerHeight - (cb && !cb.hidden ? cb.offsetHeight : 0);   /* trừ thanh chat dưới đáy: trước đây nó che mất đáp án A–D */
       var h = vh - docTop - need;                       /* vừa ngay không cần cuộn */
       if (h < 180) h = vh - (docTop - boxTop) - need;   /* không đủ -> vừa sau khi cuộn tới đề */
       if (frame) {
@@ -4172,6 +4237,29 @@
      openai-proxy — TJ 2026-10-09: trước đây tự gọi thẳng gemini-proxy, không có dự phòng, nên Gemini free-tier quá tải (nhiều người trong phòng tra cùng lúc)
      là tra "hết ra nghĩa" luôn, không có đường lui. Giờ dùng CHUNG Context._callProvider (js/context.js, đã có fallback này cho tính năng tạo bài đọc) thay vì
      code tay riêng. quotaCtx=null: tra từ KHÔNG tính vào hạn mức 3 Block AI/ngày (hạn mức đó chỉ áp dụng tạo bài đọc mới, giữ nguyên như code cũ). */
+  /* 🌐 từ chưa có nghĩa Trung / Tây trong kho (khoảng 12%): dịch 1 lần cho cả Block bằng Gemini (miễn phí, không rơi qua OpenAI trả tiền), nhớ theo máy, KHÔNG ghi vào kho */
+  var LS_TRW = "tjwl_trw_v1", trwBusy = {};
+  async function trWords(rows, l) {
+    var col = l === "zh" ? "meaning_zh" : l === "es" ? "meaning_es" : "", c = readLS(LS_TRW) || {}; if (!col || !rows) return 0;
+    var key = function (w) { return l + "|" + w.term + "|" + String(w.def_en || "").slice(0, 40); }, n = 0;
+    rows.forEach(function (w) { if (!w[col] && c[key(w)]) { w[col] = c[key(w)]; n++; } });
+    var miss = rows.filter(function (w) { return !w[col] && w.term; }).slice(0, 40), bk = l + "|" + miss.map(function (w) { return w.term; }).join();
+    if (!miss.length || trwBusy[bk] || !cfg.SUPABASE_URL) return n;
+    trwBusy[bk] = 1;
+    try {
+      var res = await fetch(cfg.SUPABASE_URL.replace(/\/$/, "") + "/functions/v1/gemini-proxy", {
+        method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.SUPABASE_ANON_KEY, "apikey": cfg.SUPABASE_ANON_KEY },
+        body: JSON.stringify({ model: cfg.GEMINI_MODEL || "gemini-3.5-flash-lite", user_id: null, block_id: null, sys: "You are a concise bilingual dictionary for English learners. Reply JSON only.",
+          user: "Give the short meaning in " + (l === "zh" ? "Simplified Chinese" : "Spanish") + " of each English term, matching its definition. Return JSON {\"m\":[\"…\"]} with exactly " + miss.length + " strings in the same order.\n" + JSON.stringify(miss.map(function (w) { return { term: w.term, def: String(w.def_en || w.meaning_vi || "").slice(0, 160) }; })) }) });
+      var d = await res.json(), raw = d.candidates && d.candidates[0] && d.candidates[0].content.parts[0].text;
+      var m = JSON.parse(String(raw || "").replace(/^```(json)?|```$/g, "").trim()).m;
+      if (!Array.isArray(m) || m.length !== miss.length) throw new Error("count");   /* lệch số dòng = có thể lệch nghĩa -> bỏ, không hiện nghĩa sai */
+      miss.forEach(function (w, i) { var v = String(m[i] || "").trim().slice(0, 120); if (v) { w[col] = v; c[key(w)] = v; n++; } });
+      var ks = Object.keys(c); if (ks.length > 1500) ks.slice(0, ks.length - 1500).forEach(function (k) { delete c[k]; });
+      writeLS(LS_TRW, c);
+    } catch (e) { setTimeout(function () { delete trwBusy[bk]; }, 60000); }   /* lỗi mạng / quá tải: 1 phút sau mới thử lại */
+    return n;
+  }
   var blCache = {};
   async function boardLookup(t, ctx) {
     var k = t.toLowerCase() + "|" + String(ctx || "").slice(0, 60); if (blCache[k]) return blCache[k];
@@ -4876,7 +4964,7 @@
     }
     if (st.exam) {   /* 📝 Thi thật: Listening ~45 phút/100 câu (theo audio) + Reading 75 phút/100 câu, liền mạch */
       var nl = G.tItems.filter(function (it) { return it.part <= 4; }).length, nr = G.tItems.length - nl;
-      st.minutes = Math.ceil(nl * 0.47 + nr * 0.75) + 2; $("#l-min").value = st.minutes;
+      st.minutes = Math.ceil(nl * 0.47 + nr * 0.75) + (nl ? 2 : 0);   /* chỉ Reading: đúng 75 phút như đề thật (trước dư 2 phút) */ $("#l-min").value = st.minutes;
     }
     G.tStarting = true; $("#l-start").click();
   });
@@ -4948,6 +5036,7 @@
     h = h === "test" ? "test" : "vocab";
     if (h === "test" && G.hub !== "test") vocabSnap();
     G.hub = h; window.TJ_HUB = h; try { document.dispatchEvent(new CustomEvent("tjwl-hubchanged", { detail: h })); } catch (e) {}   /* thanh thẻ trên (learn.js) tô sáng đúng thẻ */
+    if (h === "vocab") setTimeout(tellTopic, 0);   /* về Từ vựng: cột Notebook / Pages khớp lại với chủ đề phòng */
     if (G.isHost && G.st && G.st.hub !== h) { G.st.hub = h; push(); }   /* người chơi thấy giới thiệu + chiến thuật TOEIC trong phòng chờ */
     var box = $("#l-host"); if (!box) return;
     box.classList.toggle("g-hubtest", h === "test");
@@ -6780,7 +6869,10 @@
 
   /* ---------- khởi động ---------- */
   $("#g-mylang").addEventListener("change", function () {   /* 🌐 Language trên cùng = chữ giao diện */
-    G.uiL = /^(en|zh|es|vi)$/.test(this.value) ? this.value : null; writeLS(LS_UI, G.uiL || ""); applyUI();
+    G.uiL = /^(en|zh|es|vi)$/.test(this.value) ? this.value : null; writeLS(LS_UI, G.uiL || "");
+    /* người chơi: điện thoại chỉ thấy đúng ô này, chọn tiếng ở đây là chọn luôn tiếng mẹ đẻ -> nghĩa đổi theo (TJ 2026-12-19). Host giữ như cũ: chỉ đổi chữ giao diện (TJ 2026-12-15) */
+    if (G.uiL && !G.isHost && !isTJ()) { setMyLang(G.uiL); return; }
+    applyUI(); if (window.Board && Board.relang) Board.relang();
   });
   function setMyLang(v) {   /* hàng "Nghĩa hiển thị bằng (tiếng mẹ đẻ)" */
     G.myLang = v; G.langSet = true; writeLS(LS_LANG, G.myLang);

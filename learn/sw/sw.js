@@ -9,7 +9,7 @@
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var KEY = "sw-quest-v1", EXTRA = "sw-extra-sets-v1";
   var TIME = {
-    speaking: { 1: [45, 45], 2: [45, 45], 3: [45, 30], 4: [3, 15], 5: [3, 15], 6: [3, 30], 7: [3, 15], 8: [3, 15], 9: [3, 30], 10: [30, 60], 11: [45, 60] },   /* [chuẩn bị, trả lời] giây */
+    speaking: { 1: [45, 45], 2: [45, 45], 3: [45, 45], 4: [3, 15], 5: [3, 15], 6: [3, 30], 7: [3, 15], 8: [3, 15], 9: [3, 30], 10: [45, 60], 11: [45, 60] },   /* [chuẩn bị, trả lời] giây. Đề CẤU TRÚC CŨ (1 tranh + Q10 đề xuất giải pháp, trước 8/2021): nói tranh 45s, Q10 chuẩn bị 45s (ETS/IIBC; TJ 2026-12-19). Đề mới (TIME2, 2 tranh): ETS ghi nói tranh 30s */
     writing: { 1: [0, 96], 2: [0, 96], 3: [0, 96], 4: [0, 96], 5: [0, 96], 6: [0, 600], 7: [0, 600], 8: [0, 1800] }
   };
   /* FORMAT 2 (đề prepedu / cấu trúc chuẩn ETS theo ZIM): Q1–2 đọc to · Q3–4 tả ảnh · Q5–7 trả lời · Q8–10 dựa vào thông tin · Q11 nêu ý kiến. Đề có "fmt":2 dùng bảng này, đề cũ (AI sinh) giữ nguyên */
@@ -583,7 +583,7 @@
   }
   function dots() { return '<span class="dots">' + S.tasks.map(function (t, i) { return "<i class=\"" + (i < S.i || (S.results[t.q] && i !== S.i) ? "d" : i === S.i ? "c" : "") + '"></i>'; }).join("") + "</span>"; }
   function task() {
-    setOne(S.phase === "read" || S.phase === "prep" || S.phase === "resp");   /* như lớp: đang đếm giờ/nói/viết -> vừa 1 màn hình */
+    setOne(S.phase === "read" || S.phase === "hear" || S.phase === "prep" || S.phase === "resp");   /* như lớp: đang đếm giờ/nói/viết -> vừa 1 màn hình */
     var t = curTask(), set = curSet(), tm = TMT(S.kind)[t.q] || [0, 60], lab = { read_aloud: "Đọc to", describe: "Tả ảnh", respond: "Trả lời câu hỏi", info: "Dựa vào thông tin", solution: "Đề xuất giải pháp", opinion: "Nêu ý kiến", sentence: "Viết câu theo ảnh", email: "Trả lời email", essay: "Bài luận ý kiến", cue: "Part 2 · Thẻ nói", task1: "Task 1 · Mô tả biểu đồ", task2: "Task 2 · Bài luận" }[t.type] || "";
     var h = '<div class="top"><button class="soft" data-act="quit" title="Thoát">✕</button><div class="t"><b>Câu ' + t.q + "</b> · " + esc(lab) + '</div>' + dots() + "</div>";
     if (S.phase === "grading") { h += '<div class="card" style="text-align:center"><p><span class="spin"></span> AI đang chấm…</p><p class="sub">Thường mất 5–15 giây.</p></div>'; app.innerHTML = h; return; }
@@ -592,8 +592,8 @@
     if (S.phase === "intro") {
       h += '<div class="card"><p class="sub">' + intro(t, tm) + '</p><button class="pri big" data-act="go" style="width:100%;margin-top:6px">' + (S.kind === "speaking" ? "▶ Bắt đầu" : "▶ Bắt đầu viết") + '</button><div class="row" style="justify-content:space-between;margin-top:8px">' + (S.i > 0 ? '<button class="soft" data-act="skipq" data-v="-1">‹ Câu trước</button>' : "<span></span>") + '<button class="soft" data-act="skipq" data-v="1">' + (S.i >= S.tasks.length - 1 ? "Kết thúc ›" : "Bỏ qua câu này ›") + "</button></div></div>";
     } else {
-      var ph = S.phase, badge = ph === "read" ? "Đọc thông tin" : ph === "prep" ? "Chuẩn bị" : "Đang " + (S.kind === "speaking" ? "nói" : "viết");
-      h += '<div class="card"><div class="row"><span class="badge ' + (ph === "resp" ? "resp" : "prep") + '">' + badge + '</span></div><div class="timer ' + (ph === "resp" ? "resp" : "prep") + '" id="tm">0:00</div><div class="bar ' + (ph === "resp" ? "resp" : "") + '"><i id="pg"></i></div>';
+      var ph = S.phase, badge = ph === "read" ? "Đọc thông tin" : ph === "hear" ? "🔊 Nghe câu hỏi" : ph === "prep" ? "Chuẩn bị" : "Đang " + (S.kind === "speaking" ? "nói" : "viết");
+      h += '<div class="card"><div class="row"><span class="badge ' + (ph === "resp" ? "resp" : "prep") + '">' + badge + '</span></div>' + (ph === "hear" ? '<p class="sub">Đọc xong câu hỏi, đồng hồ chuẩn bị mới chạy.</p>' : '<div class="timer ' + (ph === "resp" ? "resp" : "prep") + '" id="tm">0:00</div><div class="bar ' + (ph === "resp" ? "resp" : "") + '"><i id="pg"></i></div>');
       if (ph === "resp" && S.kind === "speaking") h += '<div class="live" id="live"><i>🎤 Hãy nói… lời bạn nói sẽ hiện ở đây</i></div>' + (SR || MOCK ? "" : '<textarea id="manual" placeholder="Trình duyệt không nhận giọng: gõ lại điều bạn đã nói…"></textarea>');
       if (ph === "resp" && S.kind === "writing") h += '<textarea id="ans" placeholder="Gõ bài viết của bạn ở đây…" autofocus>' + esc(S.text || "") + '</textarea><p class="sub" id="wc">0 từ</p>';
       h += "</div>";
@@ -625,13 +625,15 @@
   function intro(t, tm) {
     if (S.kind === "writing") return (fmtN() === 3 ? "Viết ít nhất <b>" + ((curTask() || {}).min || 150) + " từ</b>. " : "") + "Thời gian: <b>" + mmss(tm[1]) + "</b>. Hết giờ bài sẽ tự nộp.";
     var s = "Chuẩn bị <b>" + tm[0] + " giây</b>, rồi trả lời <b>" + tm[1] + " giây</b>. Bấm Bắt đầu để tính giờ.";
+    if (t.type === "describe") s += fmtN() === 2 ? " <br>Đề cấu trúc mới (2 tranh): nói 30 giây mỗi tranh." : " <br>Đề cấu trúc cũ (1 tranh): nói 45 giây. Đề thi hiện nay có 2 tranh, nói 30 giây mỗi tranh.";
+    if (heard(t)) s += " Đồng hồ chỉ chạy sau khi đọc xong câu hỏi.";
     if (t.type === "info" && t.info) s = "Đọc bảng thông tin <b>45 giây</b> trước, rồi lần lượt trả lời 3 câu (15s, 15s, 30s). " + s;
     return s;
   }
 
   /* ---------- đồng hồ ---------- */
   function startTimer(sec, onEnd) { clearTimer(); S.tTotal = sec * SCALE; S.tEnd = Date.now() + S.tTotal * 1000; S.onEnd = onEnd; timerId = setInterval(function () { updTimer(); if (Date.now() >= S.tEnd) { var f = S.onEnd; clearTimer(); if (f) f(); } }, 200); updTimer(); }
-  function clearTimer() { if (timerId) clearInterval(timerId); timerId = 0; }
+  function clearTimer() { hearTok++; if (S.phase === "hear") { try { speechSynthesis.cancel(); } catch (e) {} } if (timerId) clearInterval(timerId); timerId = 0; }
   function updTimer() { var el = $("#tm"); if (!el || !S.tEnd) return; var left = Math.max(0, (S.tEnd - Date.now()) / 1000); el.textContent = mmss(MOCK ? left / SCALE : left); var pg = $("#pg"); if (pg) pg.style.width = Math.min(100, 100 * (1 - left / Math.max(.001, S.tTotal))) + "%"; }
   function beep(f) { try { var c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = f || 880; o.connect(g); g.connect(c.destination); g.gain.value = .15; o.start(); setTimeout(function () { o.stop(); c.close(); }, 220); } catch (e) {} }
   function say(text, rate) { try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) {} }
@@ -784,7 +786,24 @@
     if (infoRead(t)) { S.phase = "read"; render(); return startTimer(45, startPrep); }
     startPrep();
   }
-  function startPrep() { var t = curTask(), tm = TMT(S.kind)[t.q]; S.phase = "prep"; render(); if (!MOCK) { if (t.type === "respond" || t.type === "info" || t.type === "opinion") say(t.question); else if (t.type === "solution") say(t.message); } startTimer(tm[0], startResp); }
+  /* Đề thật: đọc XONG câu hỏi mới tính giờ chuẩn bị (trước 2026-12-19 đồng hồ 3 giây chạy cùng lúc đọc câu hỏi -> câu hỏi bị cắt ngang). Câu cuối nhóm "dựa vào thông tin" được đọc 2 lần */
+  var hearTok = 0;
+  function heard(t) { return t.type === "solution" ? t.message : t.type === "respond" || t.type === "info" || t.type === "opinion" ? t.question : ""; }
+  function sayThen(text, times, done) {
+    var tok = ++hearTok, left = times, wait = 0, live = function () { return tok === hearTok; };
+    function one() {
+      var over = false, next = function () { if (over || !live()) return; over = true; clearTimeout(wait); if (--left > 0) setTimeout(function () { if (live()) one(); }, 600); else done(); };
+      wait = setTimeout(next, 4000 + String(text).split(/\s+/).length * 600);   /* máy không có giọng đọc / không báo đọc xong: vẫn đi tiếp */
+      try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = .95; u.onend = u.onerror = next; S.utt = u; speechSynthesis.speak(u); } catch (e) { next(); }
+    }
+    one();
+  }
+  function startPrep() {
+    var t = curTask(), tm = TMT(S.kind)[t.q], q = MOCK ? "" : heard(t), inf = S.tasks.filter(function (x) { return x.type === "info"; });
+    function prep() { S.phase = "prep"; render(); startTimer(tm[0], startResp); }
+    if (!q) return prep();
+    S.phase = "hear"; render(); sayThen(q, t.type === "info" && t.q === (fmtN() === 2 ? 10 : 9) && inf.length ? 2 : 1, prep);
+  }
   function startResp() {
     var t = curTask(), tm = TMT(S.kind)[t.q]; try { speechSynthesis.cancel(); } catch (e) {}
     if (S.kind === "speaking") beep(880); S.phase = "resp"; render();

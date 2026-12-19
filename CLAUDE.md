@@ -168,3 +168,10 @@
   - Mục không có bài thì báo ngay, không treo dòng "Đang mở bảng…", không dùng hộp thoại phải bấm OK.
   - Cột nghĩa trên Bảng theo tiếng mẹ đẻ (`mlang()`/`G.myLang`), KHÔNG theo tiếng giao diện (`uiLang()`). Máy TJ là tiếng Việt.
 - **Chỉ để phòng TJ mở, đóng các sảnh khác (TJ 2026-12-15)**: đóng bằng `game_rooms.rules.hidden=true` (dữ liệu Supabase, không nằm trong git); phòng con của sảnh đã đóng cũng chặn khách. Không tự mở lại khi TJ chưa yêu cầu.
+- **Đồng bộ host ↔ người chơi, điện thoại (2026-12-19, game v491)**:
+  - Điện thoại khoá màn / mất mạng làm kênh realtime chết: `reconn`/`wakeSync` (`js/game.js`) tự nối lại. Sửa phần kênh thì thử cả ca này.
+  - Thẻ host đang mở nằm ở `st.ltab`; đổi Notebook/Page khi đang ở thẻ TOEIC/EA/Speaking thì game về Từ vựng. Cột Notebook/Pages và chủ đề phòng báo nhau qua `tjwl-topic`.
+  - Đang ở Game trên điện thoại thanh dưới bị ẩn (`game-focus`): host mở ngăn bằng nút 📓/📄 cạnh "Chủ đề ván này"; ngăn phải có z-index cao hơn lớp game (900).
+  - 🔒 Ép tiếng nghĩa là ép THẬT cả khi học tiếng khác English và cả trên Bảng (`forcedFor`); chuyển phòng sang học tiếng khác thì ô 🔒 tự bỏ tick, để không lặp lại lỗi 2026-10-03 "học tiếng Trung mà lộn tiếng Anh".
+  - Thiếu nghĩa zh/es trên Bảng: `trWords` dịch bằng Gemini, nhớ theo máy, KHÔNG ghi kho.
+  - Giờ TOEIC Speaking: đề cấu trúc cũ (1 tranh, 10 đề sẵn có) tả tranh 45/45; đề cấu trúc mới (2 tranh, `fmt 2`) 45/30 theo ETS. Đồng hồ chuẩn bị chạy sau khi đọc xong câu hỏi (phase `hear`).

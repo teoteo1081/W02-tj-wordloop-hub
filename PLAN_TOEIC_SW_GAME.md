@@ -11,7 +11,7 @@
 | Part (câu) | Trò | Cơ chế |
 |---|---|---|
 | 1. Read a Text Aloud (Q1–2) | 🎤 Shadowing chấm sao | Nghe mẫu → đọc theo → ghi âm. Tận dụng `js/readalong.js` (sao, vòng %, từ sai tô đỏ). |
-| 2. Describe a Picture (Q3) | 🖼 Ba câu vàng | Ảnh trên Bảng, 30 giây chuẩn bị; 3 ô *ai/ở đâu → đang làm gì → chi tiết* kéo thả cụm có sẵn rồi nói. |
+| 2. Describe a Picture (Q3) | 🖼 Ba câu vàng | Ảnh trên Bảng, 45 giây chuẩn bị; 3 ô *ai/ở đâu → đang làm gì → chi tiết* kéo thả cụm có sẵn rồi nói. |
 | 3. Respond to Questions (Q4–6) | ⏱ Phản xạ 15 giây | Nghe câu hỏi, đếm ngược, nói; chấm độ trôi chảy (không dừng > 2 giây). |
 | 4. Information Provided (Q7–9) | 🔎 Thám tử lịch trình | Tìm đúng giờ/ngày/số tiền trong bảng, rồi nói thành câu. |
 | 5. Propose a Solution (Q10) | 🛠 Giải quyết khách hàng | Khung xin lỗi → nêu vấn đề → đề xuất → kết; đủ bước mới mở ô tiếp. |

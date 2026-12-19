@@ -225,6 +225,7 @@
     if (on) seenOn = true;
     if (!on && boardMode) { if (seenOn) close(); return; }   /* khung game báo bảng đã đóng -> thoát chế độ bảng (trước khi bảng từng mở thì bỏ qua) */
     setBoardState(on, doc);
+    if (on && doc && e.data.bid) followBoard(e.data.bid, e.data.at);
   });
 
   function open() {
@@ -246,9 +247,11 @@
     gameOpened = true;
     setFit(true);
     pgDecorate();   /* ô tick Page có ngay lúc mở game (không đợi vòng 0,7 giây) */
+    askTopic();
   }
   function close() {
     boardWait(false);
+    leaveRoomBoard();
     try { sessionStorage.removeItem("tjwl_board_mode"); } catch (e) {}
     if (boardMode && !gameOpened) { leaveBoard(); return; }   /* chỉ đang ở chế độ bảng: thoát bảng, giữ nguyên nút Learning / Game */
     gameOpened = false; document.body.classList.remove("game-focus");
@@ -263,10 +266,16 @@
   }
   /* TJ 2026-10-06: "Bấm game là ra trang game, bấm bảng là ra trang bảng, đừng kẹt bảng trong game" —
      🎮 khi đang ở chế độ bảng: tắt bảng (cả phòng về game) rồi mở trang game; bảng phòng còn bật thì cũng tắt để trang game không bị bảng đè. */
+  /* 🎮 khi đang ở Bảng (vào từ nút Bảng hay từ trong game, máy tính lẫn điện thoại): cả phòng rời Bảng, mở trang game.
+     Trước: điện thoại bấm 🎮 thì game đóng luôn, người chơi kẹt lại ở Bảng (TJ 2026-12-19). */
+  function boardToGame() {
+    if (!boardMode && !boardOnState) return false;
+    closeBoardMode(); leaveBoardAny(); if (!isOpen()) open(); else askTopic();
+    return true;
+  }
   btn.addEventListener("click", function () {
-    if (boardMode) { closeBoardMode(); leaveBoard(); open(); return; }
+    if (boardToGame()) return;
     if (isOpen()) { if (onlyOn()) return; close(); return; }   /* Chỉ Game: không có Learning để quay về */
-    if (boardOnState) closeBoardMode();
     open();
   });
 
@@ -294,6 +303,8 @@
     } else { try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-game-boardopen" }, location.origin); } catch (e) {} }
     enterBoard();   /* không gọi open(): lớp game không được phủ Learning */
   }
+  /* host rời Bảng sang Học / Journey…: đóng Bảng cho cả phòng, không để người chơi kẹt ở màn cũ (game.js chỉ nghe khi máy này đang là host) */
+  function leaveRoomBoard() { if (boardOnState && layer.firstChild) try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-game-boardclose", leave: 1 }, location.origin); } catch (e) {} }
   function closeBoardMode() { try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-game-boardclose" }, location.origin); } catch (e) {} }
 
   /* Mở game với chủ đề chọn sẵn (nút 🎮 trên Block card / chuột phải "🎮 Mở phòng game"). Game chưa mở -> tạo iframe
@@ -439,17 +450,82 @@
   }
   ["#sidebar-left", "#sidebar-right"].forEach(function (s) { var a = w.$(s); if (a) a.addEventListener("click", pickScope, true); });
 
+  /* ══ CỘT NOTEBOOK / PAGES LUÔN KHỚP BÀI CỦA PHÒNG (TJ 2026-12-19: "Notebook và Pages không đi với nhau") ══
+     Mở Game: cột nhảy tới đúng chủ đề phòng đang nhớ + tick đúng Page; phòng chưa có chủ đề -> lấy Page đang mở.
+     Trên Bảng: lật sang Block khác thì cột Pages nhảy theo. Đang mở dở 1 Block để học thì không đụng (kẻo mất chỗ đang học). */
+  function askTopic() { if (layer.firstChild) try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-topic-ask" }, location.origin); } catch (e) {} }
+  function studying() { var d = w.$("#screen-detail"); return !!(d && !d.hidden); }
+  function pageIn(id) { return ((w.S && w.S.pages) || []).some(function (p) { return p.id === id; }); }
+  w.addEventListener("message", function (e) {
+    if (e.origin === location.origin && e.data && e.data.type === "tjwl-open-drawer" && gameOpened && w.App.openDrawer) { w.App.openDrawer(e.data.side === "right" ? "right" : "left"); return; }
+    if (e.origin !== location.origin || !e.data || e.data.type !== "tjwl-topic" || !e.data.vocab) return;
+    if (!gameOpened || !fitOn || boardOnState || !w.S || !w.App || !w.App.goTo) return;
+    var sc = e.data.scope || [], at = e.data.at;
+    if (!sc.length) {
+      var pg = e.data.host && (w.S.pages || []).find(function (p) { return p.id === w.S.pageId; });
+      if (pg) try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-topic-default", page: { id: pg.id, title: pg.name } }, location.origin); } catch (er) {}
+      return;
+    }
+    if (!at || studying()) return;
+    var tick = sc.every(function (p) { return p.table === "pages"; }) ? sc.map(function (p) { return { table: "pages", id: p.id, title: p.title }; }) : [];
+    var mark = function () { pgNb = w.S.notebookId; pgSet = tick; pgDecorate(); };
+    var here = w.S.notebookId === at.nb && (tick.length ? tick.some(function (p) { return p.id === w.S.pageId; }) || tick.length > 1 && pageIn(at.page) : (!at.page || w.S.pageId === at.page) && (!at.sec || w.S.sectionId === at.sec));
+    if (here) mark(); else w.App.goTo(at).then(function () { if (w.S.notebookId === at.nb) mark(); });
+  });
+  function followBoard(bid, at) {
+    if (!w.S || !w.App || !w.App.goTo || studying()) return;
+    if (!at) { var b = (w.S.blocks || []).find(function (x) { return x.id === bid; }), bt = b && (w.S.batches || []).find(function (x) { return x.id === b.batch_id; }), p = bt && (w.S.pages || []).find(function (x) { return x.id === bt.page_id; }); if (!p) return; at = { hub: w.S.hubId, nb: w.S.notebookId, sec: p.section_id, page: p.id, batch: bt.id }; }
+    if (w.S.notebookId === at.nb && w.S.pageId === at.page && w.S.batchId === at.batch) return;
+    w.App.goTo(at);
+  }
+  /* 📱 Điện thoại: lớp game / Bảng che mất hàng Hub và Section -> đưa 2 hàng này vào đầu ngăn Notebook và ngăn Pages */
+  (function () {
+    var st = document.createElement("style"); st.textContent =
+      ".gl-chips{display:none}@media(max-width:860px){body.game-on .gl-chips:not(:empty),body.board-mode:not(.board-skin) .gl-chips:not(:empty){display:flex;gap:.4rem;overflow-x:auto;padding:.55rem .5rem .5rem;border-bottom:1px solid var(--border);scrollbar-width:none;flex:none}}" +
+      ".gl-chips::-webkit-scrollbar{display:none}.gl-chip{flex:0 0 auto;min-height:38px;padding:.35rem .85rem;border-radius:99px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}" +
+      ".gl-chip.on{border-color:#d97757;color:#fff;background:#b85c3e}" +
+      "body.game-on:not(.board-skin) #page-list .nav-item.active:not(:has(.gl-pgck:checked)){background:none;border-left-color:transparent}";   /* thẻ Game: Page sáng = Page có tick, không tô Page không nằm trong chủ đề */
+    document.head.appendChild(st);
+    function bar(side, id, label) { var a = w.$(side); if (!a) return null; var d = document.createElement("div"); d.id = id; d.className = "gl-chips"; d.setAttribute("role", "group"); d.setAttribute("aria-label", label); a.insertBefore(d, a.firstChild); return d; }
+    var hb = bar("#sidebar-left", "gl-hubs", "Hub"), sb0 = bar("#sidebar-right", "gl-secs", "Section"), kh = "", ks = "";
+    function hid(sel) { var x = document.querySelector(sel); return !x || x.classList.contains("gl-deny") || x.classList.contains("gl-empty"); }
+    function paint() {
+      if (!w.S || w.innerWidth > 860) return;
+      var mk = function (el, list, cur, at, orig) {
+        var L = (list || []).filter(function (x) { return !hid(orig + '[' + at + '="' + x.id + '"]'); });
+        var h = L.length > 1 ? L.map(function (x) { return '<button type="button" class="gl-chip' + (x.id === cur ? " on" : "") + '" data-glid="' + w.esc(x.id) + '">' + w.esc(x.name || "") + "</button>"; }).join("") : "";
+        return h;
+      };
+      var h1 = mk(hb, w.S.hubs, w.S.hubId, "data-hub", "#hub-tabs "), h2 = mk(sb0, w.S.sections, w.S.sectionId, "data-sec", "#section-list ");
+      if (hb && h1 !== kh) { kh = h1; hb.innerHTML = h1; } if (sb0 && h2 !== ks) { ks = h2; sb0.innerHTML = h2; }
+    }
+    function tap(table, side) { return function (e) {
+      var c = e.target.closest("[data-glid]"); if (!c) return; e.stopPropagation();
+      if (table === "sections") { var t = { table: "sections", id: c.dataset.glid, title: c.textContent }; if (boardOnState) openBoard(t.table, t.id, t.title); else openScope(t.table, t.id, t.title); }
+      w.App.navTo(table, c.dataset.glid); if (w.App.openDrawer) w.App.openDrawer(side); paint();   /* giữ ngăn mở để chọn tiếp Notebook / Page */
+    }; }
+    if (hb) hb.addEventListener("click", tap("hubs", "left")); if (sb0) sb0.addEventListener("click", tap("sections", "right"));
+    /* ngăn kéo đóng lại -> nút đang sáng ở thanh đáy trở về 🎮 Game (trước: vẫn sáng "Notebook") */
+    var L = w.$("#sidebar-left"), R = w.$("#sidebar-right");
+    if (w.MutationObserver) [L, R].forEach(function (a) { if (a) new MutationObserver(function () {
+      paint();
+      if (!gameOpened || !mbtn || L.classList.contains("open") || R.classList.contains("open")) return;
+      w.$$(".mobile-nav button").forEach(function (x) { x.classList.toggle("active", x === mbtn); });
+    }).observe(a, { attributes: true, attributeFilter: ["class"] }); });
+    setInterval(paint, 700);
+  })();
+
   /* "📖 Learning": đang mở game thì chỉ đóng game (màn bên dưới vẫn y như lúc rời đi) */
   learn.addEventListener("click", function (e) {
     if (!isOpen()) return;
-    if (boardMode && !gameOpened) { leaveBoard(); return; }   /* chế độ bảng: thoát bảng rồi để app tự xử lý nút Learning (không ẩn nút) */
+    if (boardMode && !gameOpened) { leaveRoomBoard(); leaveBoard(); return; }   /* chế độ bảng: thoát bảng rồi để app tự xử lý nút Learning (không ẩn nút) */
     e.stopImmediatePropagation(); e.preventDefault();
     close();
   }, true);
   /* bấm bất cứ nút điều hướng nào khác trên thanh trên cùng (hub, Trang chủ, Journey, Ôn riêng…) -> rời game */
   w.$(".topbar").addEventListener("click", function (e) {
     if (!isOpen() || e.target.closest("#btn-game") || e.target.closest("#btn-learning")) return;
-    if (e.target.closest(".hub-tab") && boardOnState) {   /* đang ở Bảng: bấm Hub = đổi cột Notebook, KHÔNG thoát bảng (TJ 2026-12-15); điện thoại thì mở luôn ngăn Notebook để chọn tiếp */
+    if (e.target.closest(".hub-tab") && (boardOnState || gameOpened)) {   /* 2026-12-19: ở thẻ Game cũng vậy */   /* đang ở Bảng: bấm Hub = đổi cột Notebook, KHÔNG thoát bảng (TJ 2026-12-15); điện thoại thì mở luôn ngăn Notebook để chọn tiếp */
       if (!e.target.closest("[data-menu]") && w.innerWidth <= 860) setTimeout(function () { var l = w.$("#sidebar-left"), b = w.$("#btn-drawer-left"); if (l && b && !l.classList.contains("open")) b.click(); }, 0);
       return;
     }
@@ -458,10 +534,11 @@
   /* app.js gán onclick cho MỌI nút .mobile-nav (mở drawer theo data-m) -> nút 🎮 chặn ở pha capture (chạy trước onclick) */
   if (mbtn) mbtn.addEventListener("click", function (e) {
     e.stopImmediatePropagation(); e.preventDefault();
+    if (boardToGame()) return;
     if (isOpen()) { if (onlyOn()) return; close(); var main = w.$('.mobile-nav button[data-m="main"]'); if (main) main.classList.add("active"); } else open();
   }, true);
   w.$$(".mobile-nav button").forEach(function (b) { if (b !== mbtn) b.addEventListener("click", function () {
-    if (boardOnState && /^(left|right)$/.test(b.dataset.m || "")) return;   /* đang ở Bảng: Notebook / Pages chỉ mở ngăn kéo ĐÈ lên bảng để chọn bài khác (trước: thoát bảng, chọn notebook mới mà bảng vẫn kẹt bài cũ — TJ 2026-12-15) */
+    if ((boardOnState || gameOpened) && /^(left|right|user)$/.test(b.dataset.m || "")) return;   /* 2026-12-19: thẻ Game cũng vậy — trước chạm Notebook / Pages là game đóng, bài chọn không vào phòng, người chơi đứng ở màn cũ */   /* đang ở Bảng: Notebook / Pages chỉ mở ngăn kéo ĐÈ lên bảng để chọn bài khác (trước: thoát bảng, chọn notebook mới mà bảng vẫn kẹt bài cũ — TJ 2026-12-15) */
     if (isOpen() && !onlyOn()) close();
   }, true); });   /* Chỉ Game: Notebook / Pages mở ngăn kéo đè lên game, không đóng game */
 
