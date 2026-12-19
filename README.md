@@ -241,7 +241,8 @@ Mỗi Block card trong danh sách Block (chưa mở) có **preview nhanh** (`app
 ## Việc còn dang dở
 
 ### Chờ TJ chọn (ghi 2026-12-16, sau bản game v490)
-- Thử Bảng trên điện thoại thật (mới thử trên điện thoại giả lập).
+- (2026-12-19, sau bản game v492) Đã tự thử Game/Bảng bằng Chrome và lõi Safari, bài thử ở `tools/qa/mobile/`. Còn chưa thử được: giọng đọc và micro của iPhone thật. Chưa thử: màn 360px, host mở hai máy, chip Hub/Section.
+- Mở web lần đầu chậm: 3–20 giây trong bộ thử (bản v491 cũng vậy), chưa tìm nguyên nhân; đo bằng `tools/qa/mobile/thoi_gian_mo.js`.
 - Giao diện điện thoại: nút "Khoá học" và "🔊 +nghĩa" bị cắt mép phải; "Khoá học" luôn màu cam; trang Block nhiều hàng nút đẩy bảng từ xuống.
 - Game: huy chương 🥇🥈 khi bằng điểm; màn xem lại ghi đáp án hai lần.
 - Phòng riêng KIMQUAT vẫn mở: TJ chưa nói có đóng không.
