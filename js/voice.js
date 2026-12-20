@@ -10,6 +10,7 @@
 (function () {
   "use strict";
   if (/[?&]usersonly=1/.test(location.search)) return;
+  var MIC_ENABLED = false;   /* TJ 2026-12-20: "bỏ nút đó đi, không cho speak trên web" -> ẩn nút 🎤, không mở mic. Mở lại: đổi thành true + tăng ?v= của voice.js và GAME_VER */
   var locked = false, helloSent = false, api = null, cid = Math.random().toString(36).slice(2, 10), stream = null, annT = 0, built = false;
   /* 🐞 nhật ký lỗi voice (TJ 2026-12-07: "ghi nhận các lỗi để cải thiện") — chỉ giữ trong bộ nhớ 40 dòng gần nhất, gửi kèm khi người dùng bấm 🐞 Báo lỗi */
   var VLOG = [];
@@ -150,7 +151,7 @@
   function rawMode() { try { return localStorage.getItem("tjwl_voice_raw_v1") === "1"; } catch (e) { return false; } }
   function setRaw(v) { try { localStorage.setItem("tjwl_voice_raw_v1", v ? "1" : "0"); } catch (e) {} }
   async function micOn() {
-    if (stream) return;
+    if (stream || !MIC_ENABLED) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.RTCPeerConnection) { alert("Trình duyệt này không hỗ trợ nói chuyện bằng mic. Thử Chrome, Edge hoặc Safari mới."); return; }
     try { if (navigator.audioSession) navigator.audioSession.type = "play-and-record"; } catch (e) {}   /* game đặt "playback" (iPhone gạt im lặng vẫn có tiếng) -> bật mic phải đổi lại */
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: rawMode() ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } : { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false }); }
@@ -273,12 +274,12 @@
     attach: function (a) { api = a; build(); send({ t: "hello" }); },
     /* TJ 2026-10-08: cả nhóm nói chuyện bên HelloTalk -> TRONG VÁN (phase "play") mic bị khoá + tự tắt mic đang mở; hết giờ (về phòng chờ / kết quả) ai cũng TỰ bật mic của mình. App không bao giờ tự mở mic. */
     onState: function (s) {
-      if (!api || !s) return; build(); var b = $("#vc-btn"); if (b) b.hidden = false; bar().hidden = false; document.body.classList.add("has-cbar");
+      if (!api || !s) return; build(); var b = $("#vc-btn"); if (b) b.hidden = !MIC_ENABLED; bar().hidden = false; document.body.classList.add("has-cbar");
       var lk = s.phase === "play";
       if (lk !== locked) { locked = lk; if (lk && stream) micOff(); paint(); }
       if (!helloSent) { helloSent = true; send({ t: "hello" }); }   /* vào sau: báo để người đang nói nối tiếng tới mình */
     },
-    show: function () { build(); var b = $("#vc-btn"); if (b) b.hidden = false; place(); },
+    show: function () { build(); var b = $("#vc-btn"); if (b) b.hidden = !MIC_ENABLED; place(); },
     onMsg: function (m) {
       if (!m || !api || m.cid === cid || (m.to && m.to !== cid)) return;
       var t = m.t;
@@ -296,6 +297,7 @@
       else if (t === "muteall") { if (stream) { micOff(); } }
     },
     muteAll: function () { if (api && api.isHost && api.isHost()) { send({ t: "muteall" }); if (stream) micOff(); } },   /* chỉ host */
+    enabled: MIC_ENABLED,   /* cc.js / chat.js đọc để ẩn nút CC và "Tắt mic cả phòng" khi mic bị bỏ */
     on: micOn, off: micOff, isOn: function () { return !!stream; }, isLocked: function () { return !!locked; },
     reset: function () { helloSent = false; locked = false; micOff(); Object.keys(inc).forEach(closeIn); talkers = {}; var b = $("#vc-btn"); if (b) b.hidden = true; paint(); }
   };

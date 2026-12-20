@@ -77,6 +77,7 @@
     $("#ch-close").addEventListener("click", function () { toggle(false); });
     $("#ch-menu").addEventListener("click", function () { var m = $("#ch-hostmenu"); m.hidden = !m.hidden; });
     $("#ch-off").addEventListener("click", function () { if (api.setChat) api.setChat({ off: !off() }); setTimeout(paint, 300); });
+    if (!(window.Voice && Voice.enabled)) $("#ch-muteall").style.display = "none";   /* mic đã bỏ -> không còn gì để tắt */
     $("#ch-muteall").addEventListener("click", function () { if (window.Voice) Voice.muteAll(); $("#ch-hostmenu").hidden = true; });
     $("#ch-clear").addEventListener("click", function () { if (!host()) return; send({ t: "clear" }); $("#ch-hostmenu").hidden = true; });
     $("#ch-quick").addEventListener("click", function (e) { var q = e.target.closest && e.target.closest("[data-q]"); if (q) submit(q.dataset.q); });

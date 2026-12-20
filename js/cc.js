@@ -181,7 +181,7 @@
 
   window.CC = {
     attach: function (a) { api = a; build(); },
-    onState: function (s) { if (!api || !s) return; build(); var b = $("#cc-btn"); if (b) b.hidden = false; bar().hidden = false; document.body.classList.add("has-cbar"); },
+    onState: function (s) { if (!api || !s) return; build(); var b = $("#cc-btn"); if (b) b.hidden = !(window.Voice && Voice.enabled);   /* mic bị bỏ (voice.js MIC_ENABLED) -> không ai tạo được phụ đề -> ẩn CC */ bar().hidden = false; document.body.classList.add("has-cbar"); },
     onMsg: function (p) {
       if (!p || typeof p.x !== "string" || !p.id) return;
       var x = p.x.slice(0, 400), n = String(p.n || "").slice(0, 40);
