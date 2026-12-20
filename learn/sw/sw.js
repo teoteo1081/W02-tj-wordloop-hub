@@ -6,7 +6,9 @@
   var CFG = window.APP_CONFIG || {}, QS = new URLSearchParams(location.search), MOCK = QS.get("mock") === "1", SCALE = MOCK ? 0.04 : 1;
   var $ = function (s) { return document.querySelector(s); }, app = $("#app");
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var MIC_ON = false;   /* TJ 2026-12-20: "thi speaking loại nút mic, mình xài ở HelloTalk rồi" -> Speaking không xin quyền mic, không ghi âm, không AI chấm; chỉ đề + đồng hồ + bài mẫu. Writing vẫn AI chấm. Mở lại: true + tăng ?v= */
+  var SR = MIC_ON ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
+  function aiCan() { return MIC_ON || S.kind !== "speaking"; }
   var KEY = "sw-quest-v1", EXTRA = "sw-extra-sets-v1";
   var TIME = {
     speaking: { 1: [45, 45], 2: [45, 45], 3: [45, 45], 4: [3, 15], 5: [3, 15], 6: [3, 30], 7: [3, 15], 8: [3, 15], 9: [3, 30], 10: [45, 60], 11: [45, 60] },   /* [chuẩn bị, trả lời] giây. Đề CẤU TRÚC CŨ (1 tranh + Q10 đề xuất giải pháp, trước 8/2021): nói tranh 45s, Q10 chuẩn bị 45s (ETS/IIBC; TJ 2026-12-19). Đề mới (TIME2, 2 tranh): ETS ghi nói tranh 30s */
@@ -94,6 +96,7 @@
   function hlOn() { try { return localStorage.getItem(HL_KEY) === "1"; } catch (e) { return false; } }
   function hlPaint(b) { var on = hlOn(); b.className = "hlt" + (on ? " on" : ""); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = (on ? "☑" : "☐") + " 🎨"; }
   function addHlToggle() {
+    if (!MIC_ON) return;   /* không nghe giọng -> không có gì để tô */
     /* TJ 2026-10-15: trước nằm ở thanh trên cùng -> hộp "Đã cho phép truy cập Micrô" của iPhone phủ lên vài giây, không bấm được. Nay ở GÓC DƯỚI PHẢI thẻ đề (dính đáy thẻ khi đề cuộn). */
     var p = document.querySelector("#app .prompt.read"), t = curTask(); if (!p || S.kind !== "speaking" || !t || t.type !== "read_aloud") return;
     var card = p.closest(".card"); if (!card || card.querySelector(".hlt")) return;
@@ -158,7 +161,7 @@
       return '<div class="gd-row"><span>' + esc(g.t) + "</span><span>" + (cs ? cs.tasks.filter(function (t) { return g.qs.indexOf(t.q) >= 0; }).length : g.qs.length) + " câu</span><span>" + mmss(sec) + "</span></div>";
     }).join("");
     return '<div class="guide"><p class="sub">Hub này để <b>làm đề thi</b> (' + (EX0 ? "IELTS" : "TOEIC") + ' ' + (S.kind === "speaking" ? "Speaking" : "Writing") + "): làm cả bộ, hoặc chọn từng Part / khoảng câu. Thời gian mặc định theo đề thi thật:</p>" +
-      '<h3>' + (S.kind === "speaking" ? "🎤 Speaking" : "✍️ Writing") + ' <span class="sub">' + nTask + " câu · " + Math.round(tot / 60) + " phút · " + (S.kind === "speaking" ? "nói vào micro, AI chấm điểm ước tính" : "gõ bài, AI chấm điểm ước tính") + "</span></h3>" + rows + "</div>";
+      '<h3>' + (S.kind === "speaking" ? "🗣 Speaking" : "✍️ Writing") + ' <span class="sub">' + nTask + " câu · " + Math.round(tot / 60) + " phút · " + (S.kind === "speaking" ? (MIC_ON ? "nói vào micro, AI chấm điểm ước tính" : "nói trên HelloTalk, web hiện đề + đếm giờ") : "gõ bài, AI chấm điểm ước tính") + "</span></h3>" + rows + "</div>";
   }
   function tipsHtml() {
     return '<div class="card tips"><b>🧠 Chiến thuật đạt điểm cao</b>' + (S.kind === "writing" && fmtN() === 3 ? TIPS3W : S.kind === "speaking" && fmtN() === 3 ? TIPS3 : S.kind === "speaking" && fmt2() ? TIPS2 : TIPS[S.kind]).map(function (x) { return "<p><b>" + esc(x[0]) + ":</b> " + esc(x[1]) + "</p>"; }).join("") + "</div>";
@@ -192,7 +195,7 @@
       fld("Đến câu", '<input type="number" id="q-to" min="' + qmin + '" max="' + qmax + '" value="' + (S.qTo || qmax) + '">') +
       (inRoom ? '<label class="chk"><input type="checkbox" id="hostplays"' + (S.hostPlays !== false ? " checked" : "") + "> Host cũng chơi</label>" : "<span></span>") + "</div>" +
       (inRoom ? aiToggleHtml() : "") +
-      (S.kind === "speaking" && !SR && !MOCK && !inRoom ? '<div class="warn">Trình duyệt này không nhận giọng nói (Web Speech). Dùng Chrome/Edge trên máy tính hoặc Android để nói; ở đây bạn vẫn gõ lại lời mình nói được.</div>' : "") +
+      (MIC_ON && S.kind === "speaking" && !SR && !MOCK && !inRoom ? '<div class="warn">Trình duyệt này không nhận giọng nói (Web Speech). Dùng Chrome/Edge trên máy tính hoặc Android để nói; ở đây bạn vẫn gõ lại lời mình nói được.</div>' : "") +
       '<div class="hp-btns">' + (!sets.length ? '<span class="sub">Chưa có đề.</span>' : (EMBED && !inRoom) ? '<button class="pri gb" disabled>⏳ Đang vào phòng game…</button>' : '<button class="pri gb" data-act="start" data-v="' + esc(S.group) + '">▶ Bắt đầu làm bài</button>') +
       (((ST.rev || []).filter(function (r) { return r.kind === S.kind; }).length) ? '<button class="soft gb" data-act="rev">📒 Bài đã làm (' + (ST.rev || []).filter(function (r) { return r.kind === S.kind; }).length + ")</button>" : "") +
       '<button class="soft gb" data-act="tips">🧠 Chiến thuật đạt điểm cao</button></div></div>';
@@ -218,9 +221,9 @@
   function classOn() { return !!(CTX.inRoom && CTX.isHost && S.classMode !== false); }
   setInterval(function () { if (S.screen !== "task") toParent({ type: "sw-hello", kind: S.kind }); }, 2500);   /* luôn hỏi lại (kể cả khi lúc mới nạp CHƯA vào phòng: F5 xong khung nạp trước khi game vào phòng -> trước đây kẹt ở "không trong phòng" nên Admin bắt đầu thành luyện riêng, người chơi không thấy gì) */   /* cập nhật danh sách người trong phòng (người vào sau) */
   function plist() { return (CTX.players || []).filter(function (p) { return !(CTX.isHost && S.hostPlays === false && CTX.me && p.id === CTX.me.id); }); }
-  function aiOn() { return S.aiGrade === undefined ? true : !!S.aiGrade; }   /* TJ 2026-10-15: AI chấm luôn BẬT sẵn cho cả Speaking và Writing (host tắt được) */
+  function aiOn() { if (!aiCan()) return false; return S.aiGrade === undefined ? true : !!S.aiGrade; }   /* TJ 2026-10-15: AI chấm luôn BẬT sẵn cho cả Speaking và Writing (host tắt được) */
   function aiToggleHtml() {
-    if (!(CTX.inRoom && CTX.isHost)) return "";
+    if (!(CTX.inRoom && CTX.isHost) || !aiCan()) return "";
     return '<label class="card clsrow"><input type="checkbox" id="aimode"' + (aiOn() ? " checked" : "") + '><span>🤖 <b>AI chấm điểm</b> ' + (S.kind === "writing" ? "(người chơi gõ bài ngay trên web, hết giờ AI chấm)" : "(người chơi dùng mic trên web)") + '<br><span class="sub">' + (S.kind === "writing" ? "Tắt: chỉ hiện đề + đồng hồ, viết ở chỗ khác" : "Tắt: nói bên HelloTalk, web chỉ hiện đề + đồng hồ (Bật sẵn: người được chọn nói bằng mic trên web)") + "</span></span></label>";
   }
   function classBanner() {
@@ -231,7 +234,7 @@
   function toParent(m) { try { if (window.parent !== window) window.parent.postMessage(m, location.origin); } catch (e) {} }
   function avatarHtml(a) { a = String(a || ""); return /^https?:/.test(a) ? '<img src="' + esc(a) + '" alt="" style="width:20px;height:20px;border-radius:50%;vertical-align:-5px">' : esc(a.slice(0, 2) || "👤"); }
   function boardHtml() {
-    if (!S.class) return "";
+    if (!S.class || !aiCan()) return "";
     var rows = Object.keys(S.class.board).map(function (k) { return S.class.board[k]; }).sort(function (a, b) { return b.total - a.total; });
     if (!rows.length) return '<div class="card" id="cls-board"><b>🏆 Bảng điểm lớp</b><p class="sub">Đang chờ kết quả…</p></div>';
     return '<div class="card" id="cls-board"><b>🏆 Bảng điểm lớp</b><table class="sum">' + rows.map(function (r, i) { return "<tr><td>" + (i + 1) + "</td><td>" + avatarHtml(r.avatar) + " " + esc(r.name) + '</td><td class="n"><b>' + r.total + "</b> điểm · " + r.n + " câu</td></tr>"; }).join("") + "</table></div>";
@@ -309,7 +312,7 @@
     LIVE.sig = sig;
     var wasR = LIVE.mineOn, nowR = meActive(st) && st.phase === "resp", oldI = S.i;
     if (wasR && !nowR) finishMine();
-    LIVE.fins = {}; LIVE.rdys = {}; LIVE.rdyMe = false; LIVE.pd = !!st.pd; LIVE.nx = st.nx || ""; LIVE.ai = !!st.ai; LIVE.phase = st.phase; LIVE.sp = st.sp || null; LIVE.done = st.done || {}; S.i = st.i || 0; LIVE.adv = 0;
+    LIVE.fins = {}; LIVE.rdys = {}; LIVE.rdyMe = false; LIVE.pd = !!st.pd; LIVE.nx = st.nx || ""; LIVE.ai = !!st.ai && aiCan(); LIVE.phase = st.phase; LIVE.sp = st.sp || null; LIVE.done = st.done || {}; S.i = st.i || 0; LIVE.adv = 0;
     LIVE.tot = (st.sec || 0) * SCALE; LIVE.tEnd = st.sec ? Date.now() + LIVE.tot * 1000 : 0;
     if ((st.i || 0) !== oldI) LIVE.my = null;
     liveRender();
@@ -335,7 +338,7 @@
     return !st.sp || !!(CTX.me && st.sp.id === CTX.me.id);
   }
   /* mic + AI chấm trên web CHỈ khi host bật "AI chấm" (TJ 2026-10-14: đang nói bằng mic trên HelloTalk nên web không xài mic; tắt = web chỉ hiện đề + đồng hồ) */
-  function meActive(st) { return !!(st && st.ai) && myTurn(st); }
+  function meActive(st) { return !!(st && st.ai) && aiCan() && myTurn(st); }
   function startMine() {
     var L = LIVE, t = curTask(); L.mineOn = true; L.my = null; S.tr = ""; S.interim = ""; S.text = ""; liveRender();
     if (S.kind === "speaking") { recAudioStart(); startSpeech(t); }
@@ -411,7 +414,7 @@
       h += '<div class="sub">Sắp bắt đầu</div><div class="rd"><svg class="rd-spin" viewBox="0 0 130 130"><circle cx="65" cy="65" r="62" /></svg><svg class="rd-ring" viewBox="0 0 130 130"><circle class="trk" cx="65" cy="65" r="54" /><circle class="arc" id="rdarc" cx="65" cy="65" r="54" /></svg><div class="num" id="rdnum">3</div></div><div class="row" style="justify-content:center"><b>' + rw + "</b></div>";
     } else if (run) {
       var who = L.sp ? avatarHtml(L.sp.avatar) + " <b>" + esc(L.sp.name) + "</b>" : "Cả lớp", mine = L.sp && me.id && L.sp.id === me.id;
-      h += '<div class="row" style="justify-content:center"><span class="badge ' + (L.phase === "resp" ? "resp" : "prep") + '">' + (L.phase === "prep" ? "Chuẩn bị" : spk ? "Đang nói" : "Đang viết") + "</span> " + who + "</div>" + (mine ? "<p><b>🎤 Đến lượt bạn!</b></p>" : "") + '<div class="timer ' + (L.phase === "resp" ? "resp" : "prep") + '" id="tm">0:00</div><div class="bar ' + (L.phase === "resp" ? "resp" : "") + '"><i id="pg"></i></div>' + mybox + (L.ai ? "" : '<p class="sub">🎧 Nói trên HelloTalk · web chỉ đếm giờ (không ghi âm, không chấm)</p>');
+      h += '<div class="row" style="justify-content:center"><span class="badge ' + (L.phase === "resp" ? "resp" : "prep") + '">' + (L.phase === "prep" ? "Chuẩn bị" : spk ? "Đang nói" : "Đang viết") + "</span> " + who + "</div>" + (mine ? "<p><b>🗣 Đến lượt bạn!</b></p>" : "") + '<div class="timer ' + (L.phase === "resp" ? "resp" : "prep") + '" id="tm">0:00</div><div class="bar ' + (L.phase === "resp" ? "resp" : "") + '"><i id="pg"></i></div>' + mybox + (L.ai ? "" : '<p class="sub">🎧 Nói trên HelloTalk · web chỉ đếm giờ (không ghi âm, không chấm)</p>');
     } else {
       var nd = Object.keys(L.done).length;
       h += (spk ? rosterHtml(host) : "") + (spk ? '<p class="sub">' + (nd ? "Đã nói: <b>" + nd + "</b> người. " : "") + (tm[0] <= 5 ? "Chạm tên = người đó nói luôn · mỗi người <b>" + tm[1] + "s</b>" : L.pd ? "✓ Chuẩn bị xong — chọn người nói, mỗi người <b>" + tm[1] + "s</b>" : "Chuẩn bị chung cả phòng <b>" + tm[0] + "s</b>, rồi từng người nói <b>" + tm[1] + "s</b>") + "</p>" : '<p class="sub">Thời gian viết: <b>' + mmss(tm[1]) + "</b></p>");
@@ -425,8 +428,8 @@
           nxb = prvB + (last ? "" : '<button class="big" data-act="lnext">Câu tiếp ›</button>'),
           endB = '<button class="big endb" data-act="lend">⏹ Kết thúc lớp</button>',
           mgB = '<button class="big" data-act="hdo" data-v="users">👥 Quản lý người chơi</button><button class="big" data-act="hdo" data-v="copy">🔗 Copy link mời</button>',
-          aiB = '<label class="aisw" title="AI chấm điểm cho cả phòng (áp dụng từ lượt kế tiếp)"><span>🤖 AI chấm điểm</span><input type="checkbox" id="aimode"' + (aiOn() ? " checked" : "") + "></label>",
-          allB = '<button class="big" data-act="lall" title="Cả phòng nói cùng lúc, mỗi máy tự chấm">👥 Cả lớp nói cùng lúc</button>',
+          aiB = !aiCan() ? "" : '<label class="aisw" title="AI chấm điểm cho cả phòng (áp dụng từ lượt kế tiếp)"><span>🤖 AI chấm điểm</span><input type="checkbox" id="aimode"' + (aiOn() ? " checked" : "") + "></label>",
+          allB = '<button class="big" data-act="lall" title="Cả phòng nói cùng lúc">👥 Cả lớp nói cùng lúc</button>',
           pk = pickOf(ps), nm = pk ? " · " + esc(pk.name || "") : "";
       if (L.phase === "ready") { prim = '<button class="big" data-act="lstop">⏭ Bỏ qua đếm ngược</button>'; more = prvB + aiB + endB; }
       else if (L.phase === "prep") { prim = '<button class="pri big" data-act="lskip">⏭ Kết thúc chuẩn bị</button>'; more = prvB + aiB + endB; }
@@ -594,10 +597,11 @@
     } else {
       var ph = S.phase, badge = ph === "read" ? "Đọc thông tin" : ph === "hear" ? "🔊 Nghe câu hỏi" : ph === "prep" ? "Chuẩn bị" : "Đang " + (S.kind === "speaking" ? "nói" : "viết");
       h += '<div class="card"><div class="row"><span class="badge ' + (ph === "resp" ? "resp" : "prep") + '">' + badge + '</span></div>' + (ph === "hear" ? '<p class="sub">Đọc xong câu hỏi, đồng hồ chuẩn bị mới chạy.</p>' : '<div class="timer ' + (ph === "resp" ? "resp" : "prep") + '" id="tm">0:00</div><div class="bar ' + (ph === "resp" ? "resp" : "") + '"><i id="pg"></i></div>');
-      if (ph === "resp" && S.kind === "speaking") h += '<div class="live" id="live"><i>🎤 Hãy nói… lời bạn nói sẽ hiện ở đây</i></div>' + (SR || MOCK ? "" : '<textarea id="manual" placeholder="Trình duyệt không nhận giọng: gõ lại điều bạn đã nói…"></textarea>');
+      if (ph === "resp" && S.kind === "speaking" && !MIC_ON) h += '<p class="sub">🎧 Nói trên HelloTalk · web chỉ đếm giờ (không ghi âm, không chấm)</p>';
+      else if (ph === "resp" && S.kind === "speaking") h += '<div class="live" id="live"><i>🎤 Hãy nói… lời bạn nói sẽ hiện ở đây</i></div>' + (SR || MOCK ? "" : '<textarea id="manual" placeholder="Trình duyệt không nhận giọng: gõ lại điều bạn đã nói…"></textarea>');
       if (ph === "resp" && S.kind === "writing") h += '<textarea id="ans" placeholder="Gõ bài viết của bạn ở đây…" autofocus>' + esc(S.text || "") + '</textarea><p class="sub" id="wc">0 từ</p>';
       h += "</div>";
-      h += '<div class="bottom"><div class="in">' + (ph === "resp" ? '<button class="' + (S.kind === "speaking" ? "rec" : "pri") + ' big" data-act="stop">' + (S.kind === "speaking" ? "⏹ Xong, nộp bài" : "✔ Nộp bài") + "</button>" : '<button class="big" data-act="skipprep">Bắt đầu nói ngay ▶</button>') + "</div></div>";
+      h += '<div class="bottom"><div class="in">' + (ph === "resp" ? '<button class="' + (S.kind === "speaking" ? "rec" : "pri") + ' big" data-act="stop">' + (S.kind === "speaking" ? (MIC_ON ? "⏹ Xong, nộp bài" : "⏹ Xong") : "✔ Nộp bài") + "</button>" : '<button class="big" data-act="skipprep">Bắt đầu nói ngay ▶</button>') + "</div></div>";
     }
     app.innerHTML = h; dockLive(); fitPrompt(); updTimer();
     if (S.phase === "resp" && S.kind === "writing") { var a = $("#ans"); a.oninput = function () { S.text = a.value; $("#wc").textContent = nWords(a.value) + " từ" + (fmtN() === 3 ? " (mục tiêu ≥ " + (S.tasks[S.i].min || 150) + ")" : S.tasks[S.i].q === 8 ? " (mục tiêu ≥ 300)" : ""); }; a.dispatchEvent(new Event("input")); try { a.focus(); } catch (e) {} }
@@ -810,7 +814,9 @@
     if (S.kind === "speaking") startSpeech(t);
     startTimer(tm[1], function () { finish(true); });
   }
-  function finish() { clearTimer(); stopSpeech(); if (S.kind === "writing") { var a = $("#ans"); if (a) S.text = a.value; } else { var m = $("#manual"); if (m && m.value) S.tr = m.value; } if (S.kind === "speaking") beep(520); S.phase = "grading"; render(); grade(); }
+  function finish() { clearTimer(); stopSpeech(); if (S.kind === "writing") { var a = $("#ans"); if (a) S.text = a.value; } else { var m = $("#manual"); if (m && m.value) S.tr = m.value; } if (S.kind === "speaking") beep(520);
+    if (!aiCan()) { var q = curTask().q; S.results[q] = { q: q, max: MXS(S.kind)[q], score: null, nomic: 1 }; S.phase = "result"; return render(); }   /* không mic -> không có gì để chấm: sang thẳng bài mẫu */
+    S.phase = "grading"; render(); grade(); }
 
   /* ---------- nhận giọng ---------- */
   /* 📜 PHỤ ĐỀ CHẠY (TJ 2026-10-15): chữ MỚI NÓI luôn hiện ở CUỐI khung, chữ cũ đẩy lên (kéo lên xem lại được, đang kéo thì không giật về cuối).
@@ -842,6 +848,7 @@
   }
   function startSpeech(t) {
     S.tr = ""; S.interim = "";
+    if (!MIC_ON) return;
     if (MOCK) { setTimeout(function () { S.tr = mockSpeech(t); liveUpd(); }, 400); return; }
     if (!SR) return;
     recOn = true; rec = new SR(); rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
@@ -857,7 +864,7 @@
      trên iPhone micro đang mở làm hệ thống chuyển sang chế độ thu âm và TẮT TIẾNG giọng đọc ở các thẻ khác (lỗi game không đọc đáp án). Tới lượt nói mới mở lại (không hỏi lại). */
   var MIC = { busy: null, sr: false, asked: false, ok: false };
   function primeMic() {
-    if (MOCK || MIC.ok || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(null);
+    if (!MIC_ON || MOCK || MIC.ok || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(null);
     if (!MIC.busy) MIC.busy = navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) { MIC.ok = true; MIC.busy = null; try { st.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return true; }).catch(function () { MIC.busy = null; return null; });
     if (SR && !MIC.sr) { MIC.sr = true; try { var pr = new SR(); pr.lang = "en-US"; pr.onerror = pr.onend = function () {}; pr.start(); setTimeout(function () { try { pr.abort(); } catch (e) {} }, 700); } catch (e) {} }
     return MIC.busy;
@@ -866,7 +873,7 @@
   var RECD = null;
   function recAudioStart() {
     RECD = null;
-    if (MOCK || !window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    if (!MIC_ON || MOCK || !window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
     var r = RECD = { stopped: false, chunks: [], blob: null, done: false, cbs: [], mr: null };
     function done(blob) { r.blob = blob; r.done = true; var cbs = r.cbs; r.cbs = []; cbs.forEach(function (cb) { cb(blob); }); }
     r.fin = done;
@@ -1005,7 +1012,10 @@
   function result(h, t, embed) {
     var r = S.results[t.q], set = curSet(), last = S.i >= S.tasks.length - 1;
     if (embed && r.err) return h + '<div class="card"><p class="bad"><b>Chưa chấm được</b> (' + esc(r.err) + ')</p><p class="sub">Có thể AI đang bận.</p><button class="big" data-act="lregrade">Chấm lại</button></div>';
-    if (r.err) h += '<div class="card"><p class="bad"><b>Chưa chấm được</b> (' + esc(r.err) + ')</p><p class="sub">Có thể AI đang bận. Bấm "Chấm lại".</p></div><div class="bottom"><div class="in"><button class="big" data-act="regrade">Chấm lại</button><button class="big" data-act="next">' + (last ? "Xong" : "Câu tiếp ▶") + "</button></div></div>";
+    if (r.nomic) {
+      var m0 = (set.models || {})[t.q];
+      h += '<div class="card"><b>✓ Xong câu này</b>' + (m0 ? '<details open><summary>📘 Bài mẫu của đề</summary><div class="model">' + esc(m0) + "</div></details>" : "") + '</div><div class="bottom"><div class="in"><button class="big" data-act="retry">↻ Làm lại câu</button><button class="pri big" data-act="next">' + (last ? "Hoàn tất" : "Câu tiếp ▶") + "</button></div></div>";
+    } else if (r.err) h += '<div class="card"><p class="bad"><b>Chưa chấm được</b> (' + esc(r.err) + ')</p><p class="sub">Có thể AI đang bận. Bấm "Chấm lại".</p></div><div class="bottom"><div class="in"><button class="big" data-act="regrade">Chấm lại</button><button class="big" data-act="next">' + (last ? "Xong" : "Câu tiếp ▶") + "</button></div></div>";
     else {
       var cls = r.score === r.max ? "top" : "s" + r.score, fb = r.fb || {};
       h += '<div class="card"><div class="score"><div class="ring ' + cls + '">' + r.score + "<small>/" + r.max + '</small></div><div><b>' + (r.score >= r.max - 0 ? "Rất tốt!" : r.score >= Math.ceil(r.max / 2) ? "Khá ổn" : "Cần cải thiện") + '</b><div class="sub">Điểm ước tính cho câu này</div></div></div>';
@@ -1039,8 +1049,9 @@
     var est = Math.round(raw / max * 200 / 5) * 5, lo = Math.max(0, est - 15), hi = Math.min(200, est + 15), band = Math.round(raw / (max || 1) * 9 * 2) / 2;
     var h = '<h1>Kết quả</h1><div class="card"><div class="sub">' + esc(S.gt) + ' · ' + (S.kind === "speaking" ? "Speaking" : "Writing") + '</div><div class="est">' + (fmtN() === 3 ? "Band " + band.toFixed(1) : S.group === "all" ? lo + "–" + hi : raw + "/" + max) + '</div><div class="sub">' + (fmtN() === 3 ? "Band ước tính theo các câu đã làm (AI, chỉ để tham khảo)" : S.group === "all" ? "Điểm ước tính thang 0–200 (AI, chỉ để tham khảo)" : "Điểm thô của phần đã làm") + '</div><table class="sum">' + rows + '</table><p class="sub">' + (fmtN() === 3 ? "Band do AI ước tính từ chữ nhận được, không chấm phát âm; điểm thật do giám khảo IELTS chấm có thể khác." : "Thang 0–200 quy đổi gần đúng từ điểm thô; điểm thật do ETS chấm có thể khác.") + '</p></div>' +
       '<div class="bottom"><div class="in"><button class="big" data-act="home">Chọn đề khác</button><button class="pri big" data-act="again">↻ Làm lại</button>' + (nextSetOf() ? '<button class="big" data-act="nextset">▶ ' + (S.group === "all" ? "Đề kế tiếp" : "Part này ở đề kế tiếp") + " (" + esc(String(nextSetOf().title || "").slice(0, 34)) + ")</button>" : "") + "</div></div>";
+    if (!aiCan()) h = h.replace(/<div class="card">[\s\S]*?<\/table>[\s\S]*?<\/div>(?=<div class="bottom">)/, function () { return '<div class="card" style="text-align:center"><div class="sub">' + esc(S.gt) + ' · Speaking</div><h2>🎉 Đã xong ' + S.tasks.filter(function (t) { return S.results[t.q]; }).length + "/" + S.tasks.length + ' câu</h2></div>'; });   /* Speaking không chấm -> không hiện điểm 0 */
     h = h.replace('<div class="bottom">', boardHtml() + '<div class="bottom">'); app.innerHTML = h;
-    if (!S.saved) { S.saved = 1; ST.hist.push({ kind: S.kind, set: S.setId, group: S.group, gt: S.gt, ts: Date.now(), raw: raw, max: max, est: est }); if (ST.hist.length > 80) ST.hist.shift(); save(); }
+    if (!S.saved && aiCan()) { S.saved = 1; ST.hist.push({ kind: S.kind, set: S.setId, group: S.group, gt: S.gt, ts: Date.now(), raw: raw, max: max, est: est }); if (ST.hist.length > 80) ST.hist.shift(); save(); }
   }
 
   /* ---------- sự kiện ---------- */

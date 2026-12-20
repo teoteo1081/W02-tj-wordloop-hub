@@ -327,7 +327,7 @@
     var a = SWA, ph = { ready: "3-2-1", prep: "Chuẩn bị chung", resp: a.kind === "writing" ? "Đang viết" : "Đang nói", idle: a.pd || a.kind === "writing" ? "Chờ chọn người" : "Chưa bắt đầu", show: "Chưa bắt đầu" }[a.phase] || a.phase, n = 0;
     el.innerHTML = '<h3>Ván · ' + (a.kind === "writing" ? "Writing" : "Speaking") + '</h3><div class="g-sub">Câu ' + (a.i + 1) + "/" + a.n + " · " + esc(ph) + "</div>" +
       '<div class="ga-row"><button type="button" class="g-btn g-btn-sm" data-sw="end">■ Kết thúc</button><button type="button" class="g-btn g-btn-soft g-btn-sm" data-sw="next">⏭ Sang câu kế</button><button type="button" class="g-btn g-btn-soft g-btn-sm" data-sw="stop">⏹ Dừng lượt</button></div>' +
-      '<label class="g-check"><input type="checkbox" data-sw="ai"' + (a.ai ? " checked" : "") + '> 🤖 AI chấm điểm</label>' +
+      (a.kind === "speaking" ? "" : '<label class="g-check"><input type="checkbox" data-sw="ai"' + (a.ai ? " checked" : "") + '> 🤖 AI chấm điểm</label>') +   /* Speaking không dùng mic trên web (learn/sw/sw.js MIC_ON) -> không có AI chấm */
       (a.kind === "speaking" ? '<label class="g-check"><input type="checkbox" data-sw="hp"' + (a.hp ? " checked" : "") + '> Host cũng chơi</label>' : "") +
       '<h3>Người chơi</h3><ol class="g-board ga-players">' + a.players.filter(function (p) { return a.hp || !p.me; }).map(function (p) {
         n++; var cur = p.id === a.sp;
