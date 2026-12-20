@@ -701,7 +701,8 @@ function resultHtml(g, said, pass) {
 }
 
 /* micro dùng chung cho nói 1 mình và nhập vai */
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const MIC_ON = false;   /* TJ 2026-12-20: "chỗ nào còn mic thì tắt hết, mọi người bị rối" -> chỉ gõ. Mở lại: true + tăng ?v= */
+const SR = MIC_ON ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
 let rec = null, recBtn = null;
 function stopMic() { if (rec) { try { rec.abort(); } catch (e) {} rec = null; } for (const b of ["#dlg-mic", "#rp-mic"]) { $(b).classList.remove("on"); if (SR) $(b).textContent = "🎤 Bấm để nói"; } }
 function startMic(btn, lang, target, resEl, onFinal) {
@@ -721,7 +722,8 @@ function startMic(btn, lang, target, resEl, onFinal) {
   rec.onend = () => { if (rec) stopMic(); };
   try { rec.start(); } catch (e) { stopMic(); }
 }
-if (!SR) for (const b of ["#dlg-mic", "#rp-mic"]) { $(b).textContent = "🎤 Máy này chưa nghe được giọng — gõ bên dưới nhé"; $(b).disabled = true; }
+if (!MIC_ON) for (const b of ["#dlg-mic", "#rp-mic"]) $(b).hidden = true;
+else if (!SR) for (const b of ["#dlg-mic", "#rp-mic"]) { $(b).textContent = "🎤 Máy này chưa nghe được giọng — gõ bên dưới nhé"; $(b).disabled = true; }
 
 /* ───────────────────────── Nói chuyện một mình với người dân ───────────────────────── */
 let dlgNpc = null, near = null, busy = false;
@@ -914,7 +916,7 @@ function paintRp() {
   $("#rp-end").hidden = true;
   const mine = rp.lines[rp.i].r === rp.myRole;
   $("#rp-task").hidden = !mine;
-  $("#rp-turn").textContent = mine ? `🎤 Tới lượt bạn (${n.roles[rp.myRole]}): nói câu đang sáng` : `⏳ Đang chờ ${rp.partnerName} (${n.roles[1 - rp.myRole]}) nói…`;
+  $("#rp-turn").textContent = mine ? `${MIC_ON ? "🎤" : "⌨️"} Tới lượt bạn (${n.roles[rp.myRole]}): ${MIC_ON ? "nói" : "gõ"} câu đang sáng` : `⏳ Đang chờ ${rp.partnerName} (${n.roles[1 - rp.myRole]}) nói…`;
 }
 function rpCheck(said) {
   if (!rp || busy) return;

@@ -331,7 +331,7 @@
       (a.kind === "speaking" ? '<label class="g-check"><input type="checkbox" data-sw="hp"' + (a.hp ? " checked" : "") + '> Host cũng chơi</label>' : "") +
       '<h3>Người chơi</h3><ol class="g-board ga-players">' + a.players.filter(function (p) { return a.hp || !p.me; }).map(function (p) {
         n++; var cur = p.id === a.sp;
-        return '<li class="ga-swli' + (cur ? " cur" : "") + '" data-swp="' + esc(p.id) + '" title="Chạm: chọn người nói tiếp (đã chuẩn bị xong thì vào nói luôn)"><span class="g-rank">' + n + "</span>" + avatar(p.avatar) + '<span class="g-pname">' + esc(p.name) + '</span><span class="ga-st">' + (cur ? "🎤 đang nói" : p.done ? "✓ đã nói" : "") + "</span></li>";
+        return '<li class="ga-swli' + (cur ? " cur" : "") + '" data-swp="' + esc(p.id) + '" title="Chạm: chọn người nói tiếp (đã chuẩn bị xong thì vào nói luôn)"><span class="g-rank">' + n + "</span>" + avatar(p.avatar) + '<span class="g-pname">' + esc(p.name) + '</span><span class="ga-st">' + (cur ? "🗣 đang nói" : p.done ? "✓ đã nói" : "") + "</span></li>";
       }).join("") + "</ol>";
     box.hidden = false;
   }

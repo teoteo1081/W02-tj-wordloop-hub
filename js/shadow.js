@@ -5,6 +5,7 @@
    board.js tạo nút data-sh; file này tự lắng nghe cú bấm. Chrome / Edge / Safari (iOS 14.5+) có MediaRecorder; Firefox cũng có. */
 (function () {
   "use strict";
+  var MIC_ON = false;   /* TJ 2026-12-20: "chỗ nào còn mic thì tắt hết, mọi người bị rối". Mở lại: true + tăng ?v= */
   var MAXMS = 120000;
   var $ = function (s) { return document.querySelector(s); };
   var bar = null, stream = null, rec = null, chunks = [], blob = null, url = "", audio = null, t0 = 0, tick = 0, stopT = 0, meter = null, state = "idle";   /* idle | rec | done */
@@ -26,7 +27,7 @@
     bar.innerHTML = h;
   }
   function open() {
-    if (bar) return;
+    if (bar || !MIC_ON) return;
     if (window.ReadAlong && ReadAlong.isRunning && ReadAlong.isRunning()) { alert("Đang 🎤 Đọc theo — bấm Xong rồi mới dùng Shadowing nhé."); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { alert("Trình duyệt này chưa hỗ trợ ghi âm. Dùng Chrome, Edge hoặc Safari mới nhé."); return; }
     bar = document.createElement("div"); bar.className = "sh-bar"; stage().appendChild(bar);

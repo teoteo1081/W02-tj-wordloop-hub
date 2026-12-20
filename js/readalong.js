@@ -7,7 +7,8 @@
    board.js gọi: ReadAlong.toggle() khi bấm nút 🎤 Đọc theo (data-ra). */
 (function () {
   "use strict";
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var MIC_ON = false;   /* TJ 2026-12-20: "chỗ nào còn mic thì tắt hết, mọi người bị rối" -> board.js không tạo nút Đọc theo, không mở nhận giọng. Mở lại: true + tăng ?v= */
+  var SR = MIC_ON ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
   var T = [], p = 0, rec = null, running = false, hud = null, card = null, spokenDone = 0, startedAt = 0, stopTimer = 0;
   var $ = function (s) { return document.querySelector(s); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -154,6 +155,7 @@
     setTimeout(kill, 25000);
   }
   function start() {
+    if (!MIC_ON) return;
     if (!SR) { alert("Trình duyệt này chưa hỗ trợ nhận giọng đọc. Dùng Chrome hoặc Edge (iPhone Safari có thể không chạy)."); return; }
     closeCard(); clearAll(); T = collect();
     if (!T.length) { alert("Hãy mở một BÀI ĐỌC lên bảng trước, rồi bấm 🎤 Đọc theo."); return; }
@@ -162,6 +164,6 @@
     if (window.CC && CC.hold) CC.hold(true);   /* phụ đề CC cũng dùng nhận giọng: tạm dừng để khỏi tranh nhau */
     running = true; startedAt = Date.now(); btnPaint(); showHud(); cursor(); startRec();
   }
-  window.ReadAlong = { onResult: onPeerResult, toggle: function () { if (running) stop(); else start(); }, isRunning: function () { return running; }, _align: function (words, texts) { T = texts.map(function (w) { return { w: w, n: norm(w), el: document.createElement("span"), st: "" }; }); p = 0; align(words); return { p: p, st: T.map(function (t) { return t.st; }) }; } };
+  window.ReadAlong = { enabled: MIC_ON, onResult: onPeerResult, toggle: function () { if (running) stop(); else start(); }, isRunning: function () { return running; }, _align: function (words, texts) { T = texts.map(function (w) { return { w: w, n: norm(w), el: document.createElement("span"), st: "" }; }); p = 0; align(words); return { p: p, st: T.map(function (t) { return t.st; }) }; } };
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-ra]"); if (b) window.ReadAlong.toggle(); });
 })();
