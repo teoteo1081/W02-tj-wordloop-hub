@@ -1,0 +1,1417 @@
+{
+ "id": "ai_2",
+ "name": "AI_2 · Mô hình ngôn ngữ lớn hoạt động thế nào",
+ "hub_id": "hub_toeic_hub",
+ "sort": 43,
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Bên trong mô hình"
+  },
+  {
+   "id": "s2",
+   "name": "Huấn luyện và hạn chế"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "ai2_01",
+   "section": "s1",
+   "title": "Attention Is All You Need: The Paper Behind the Transformer",
+   "titleVi": "Attention Is All You Need: bài báo khai sinh Transformer",
+   "sources": [
+    {
+     "title": "Attention Is All You Need (abstract page)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+     "title": "Attention Is All You Need (full text)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/1706.03762v7"
+    }
+   ],
+   "marked": "Picture an interpreter who may only read a sentence one word at a time, keeping everything in memory before saying anything. That is roughly how many leading language systems worked before 2017. Recurrent networks processed text step by step, so each new word had to wait for the previous one. The design created a [bottleneck], because adding more graphics chips could not make a single long sentence move through the chain much faster. Early information also had a long way to travel before it could influence a later decision.\n\nIn June 2017, eight researchers posted a paper with a bold title: Attention Is All You Need. Their proposal was to [dispense with] recurrence altogether, and with convolutions too. In its place they built a model called the Transformer, which looks at all the words of the input together. Each word can ask which other words matter for understanding it, then borrow information from them in proportion to their relevance.\n\nThis idea is known as an [attention mechanism]. Consider the sentence \"The bank approved the loan after it checked the documents.\" To interpret \"it\", the model needs to connect that small word with \"bank\", even though several other words sit between them. The Transformer runs several of these comparisons side by side, so one can follow grammar while another follows meaning. The result helps the network [capture] relationships that are hard to hold in a step by step memory. Because a plain set of comparisons ignores word order, the authors also added a signal that tells the model where each word stands.\n\nSpeed was the second gain. Since the positions no longer form a queue, much of the work can be done [in parallel] on modern hardware. The original system had two halves. One half, the [encoder], reads the source text and turns it into a rich internal description. The other half then writes the output one piece at a time while consulting that description.\n\nThe test was machine translation, a task with established scores. On a standard English to French test, the model reached a BLEU score above 40 after training for three and a half days on eight graphics processors. BLEU measures how closely machine output matches human reference text. The paper reported that the new design could [outperform] the strongest earlier systems while needing far less training time. That combination is why the paper now looks like a [breakthrough], although its authors tested it mainly as a better tool for translation.\n\nThe design also has one clear [downside] that matters in practice. When every word is compared with every other word, doubling the length of a text roughly quadruples the number of comparisons. The authors themselves said they wanted to study restricted forms of attention for very large inputs. Long documents, audio and video make this cost painful, and much later engineering has tried to reduce it. A further problem concerns [long-range dependencies] in general: allowing any word to look at any other does not guarantee that a trained model will actually use a distant detail well. The architecture removed one obstacle, but it did not make understanding automatic.",
+   "vi": {
+    "bottleneck": "Thiết kế này tạo ra một điểm nghẽn, vì thêm chip đồ hoạ cũng không thể làm một câu dài chạy qua chuỗi xử lý nhanh hơn bao nhiêu.",
+    "dispense with": "Đề xuất của họ là bỏ hẳn cơ chế hồi quy, và bỏ luôn cả phép tích chập.",
+    "attention mechanism": "Ý tưởng này được gọi là cơ chế chú ý.",
+    "capture": "Kết quả là mạng nắm bắt được những mối liên hệ vốn khó giữ trong một bộ nhớ đi từng bước.",
+    "in parallel": "Vì các vị trí không còn phải xếp hàng, phần lớn công việc có thể được làm song song trên phần cứng hiện đại.",
+    "encoder": "Một nửa, gọi là bộ mã hoá, đọc văn bản nguồn và biến nó thành một bản mô tả nội bộ giàu thông tin.",
+    "outperform": "Bài báo cho biết thiết kế mới có thể vượt trội hơn những hệ thống mạnh nhất trước đó mà thời gian huấn luyện lại ít hơn hẳn.",
+    "breakthrough": "Chính sự kết hợp đó khiến bài báo ngày nay trông như một bước đột phá, dù các tác giả chủ yếu thử nó như một công cụ dịch máy tốt hơn.",
+    "downside": "Thiết kế này cũng có một mặt trái rõ ràng và đáng kể trong thực tế.",
+    "long-range dependencies": "Một vấn đề nữa liên quan đến các quan hệ phụ thuộc xa nói chung: cho phép từ nào cũng nhìn được từ nào không bảo đảm rằng mô hình sau huấn luyện sẽ thật sự dùng tốt một chi tiết ở xa."
+   },
+   "facts": [
+    {
+     "claim": "Paper posted to arXiv 12 June 2017 by eight authors",
+     "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+     "claim": "Transformer relies on attention, dispensing with recurrence and convolutions",
+     "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+     "claim": "Sequential nature of recurrent networks precludes parallelization",
+     "url": "https://arxiv.org/html/1706.03762v7"
+    },
+    {
+     "claim": "Uses multiple attention heads and positional encodings; encoder and decoder",
+     "url": "https://arxiv.org/html/1706.03762v7"
+    },
+    {
+     "claim": "English to French BLEU above 40 (abstract says 41.8, body says 41.0) after 3.5 days on eight GPUs",
+     "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+     "claim": "Outperformed earlier best systems with less training cost",
+     "url": "https://arxiv.org/html/1706.03762v7"
+    },
+    {
+     "claim": "Self-attention cost grows with the square of sequence length; authors plan restricted attention",
+     "url": "https://arxiv.org/html/1706.03762v7"
+    }
+   ],
+   "words": [
+    {
+     "term": "bottleneck",
+     "pos": "noun",
+     "ipa": "/ˈbɑːtəlˌnek/",
+     "level": "C1",
+     "def_en": "a narrow point that slows down an entire process",
+     "meaning_vi": "điểm nghẽn",
+     "meaning_zh": "瓶颈",
+     "meaning_es": "cuello de botella"
+    },
+    {
+     "term": "dispense with",
+     "pos": "phrase",
+     "ipa": "/dɪˈspens wɪð/",
+     "level": "C2",
+     "def_en": "to stop using something because it is no longer needed",
+     "meaning_vi": "bỏ hẳn",
+     "meaning_zh": "摒弃",
+     "meaning_es": "prescindir de"
+    },
+    {
+     "term": "attention mechanism",
+     "pos": "noun",
+     "ipa": "/əˈtenʃən ˌmekəˌnɪzəm/",
+     "level": "C1",
+     "def_en": "a method that lets a model weigh which words matter most",
+     "meaning_vi": "cơ chế chú ý",
+     "meaning_zh": "注意力机制",
+     "meaning_es": "mecanismo de atención"
+    },
+    {
+     "term": "capture",
+     "pos": "verb",
+     "ipa": "/ˈkæptʃər/",
+     "level": "B2",
+     "def_en": "to successfully record or represent something that is hard to express",
+     "meaning_vi": "nắm bắt",
+     "meaning_zh": "捕捉",
+     "meaning_es": "captar"
+    },
+    {
+     "term": "in parallel",
+     "pos": "phrase",
+     "ipa": "/ɪn ˈpærəˌlel/",
+     "level": "C1",
+     "def_en": "happening at the same time rather than one after another",
+     "meaning_vi": "song song",
+     "meaning_zh": "并行地",
+     "meaning_es": "en paralelo"
+    },
+    {
+     "term": "encoder",
+     "pos": "noun",
+     "ipa": "/ɪnˈkoʊdər/",
+     "level": "C1",
+     "def_en": "the part of a system that converts input into an internal form",
+     "meaning_vi": "bộ mã hoá",
+     "meaning_zh": "编码器",
+     "meaning_es": "codificador"
+    },
+    {
+     "term": "outperform",
+     "pos": "verb",
+     "ipa": "/ˌaʊtpərˈfɔːrm/",
+     "level": "C1",
+     "def_en": "to do better than someone or something else",
+     "meaning_vi": "vượt trội hơn",
+     "meaning_zh": "胜过",
+     "meaning_es": "superar"
+    },
+    {
+     "term": "breakthrough",
+     "pos": "noun",
+     "ipa": "/ˈbreɪkˌθruː/",
+     "level": "B2",
+     "def_en": "an important discovery that allows sudden progress",
+     "meaning_vi": "bước đột phá",
+     "meaning_zh": "突破",
+     "meaning_es": "avance revolucionario"
+    },
+    {
+     "term": "downside",
+     "pos": "noun",
+     "ipa": "/ˈdaʊnˌsaɪd/",
+     "level": "B2",
+     "def_en": "a disadvantage of something that is otherwise good",
+     "meaning_vi": "mặt trái",
+     "meaning_zh": "缺点",
+     "meaning_es": "inconveniente"
+    },
+    {
+     "term": "long-range dependencies",
+     "pos": "noun",
+     "ipa": "/ˌlɔːŋ ˈreɪndʒ dɪˈpendənsiz/",
+     "level": "C2",
+     "def_en": "links between words that sit far apart in a text",
+     "meaning_vi": "quan hệ phụ thuộc xa",
+     "meaning_zh": "长距离依赖关系",
+     "meaning_es": "dependencias a larga distancia"
+    }
+   ]
+  },
+  {
+   "id": "ai2_02",
+   "section": "s1",
+   "title": "Why a Model Cannot Simply Count the Letters",
+   "titleVi": "Vì sao mô hình đếm chữ cái cũng khó: chuyện token",
+   "sources": [
+    {
+     "title": "Neural Machine Translation of Rare Words with Subword Units",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/1508.07909"
+    },
+    {
+     "title": "SentencePiece: A simple and language independent subword tokenizer",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/1808.06226"
+    },
+    {
+     "title": "Glossary: Tokens",
+     "publisher": "Anthropic",
+     "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "title": "Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models",
+     "publisher": "arXiv",
+     "url": "https://ar5iv.labs.arxiv.org/html/2305.13707"
+    },
+    {
+     "title": "The Strawberry Problem",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/2505.14172"
+    },
+    {
+     "title": "CharBench: Evaluating the Role of Tokenization in Character-Level Tasks",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/2508.02591v2"
+    }
+   ],
+   "marked": "You see a sentence as words and letters. A language model usually sees something else: a row of numbered pieces called tokens. A token may be a whole common word, a part of a rare one, a single character or even a byte. The software that cuts text into these pieces and maps each to a number is called a [tokenizer]. It does its job before the neural network receives anything at all.\n\nWhy not just use whole words? A system can only store a limited [vocabulary], while human language keeps producing names, typos and new terms. Older translation models often failed when they met a word outside their list. In 2015, Rico Sennrich and two colleagues at the University of Edinburgh borrowed an old trick from data [compression] to solve this. Their method is called byte pair encoding.\n\nThe recipe is surprisingly simple. Start with individual characters. Count which two neighbouring symbols appear together most often in a large body of text. Then [merge] that pair into a new symbol and repeat the process many times. Frequent words end up as single units, while unusual ones remain split into smaller parts that the model has already seen. The authors reported better translation results than a [baseline] that looked up unknown words in a dictionary. A later tool named SentencePiece, released in 2018, learns such units directly from raw text, which helps with languages that do not put spaces between words.\n\nToken counts matter to anyone paying for an AI service, since usage is often measured this way. One handy [rule of thumb] comes from Anthropic, which says that in its earlier models a token stood for roughly three and a half English characters, while its newer text splitter produces about 30 percent more tokens for the same text. Other languages can be much less efficient. A 2023 study of commercial systems across 22 languages found that expressing the same information could require up to five times as many tokens in some of them. For scripts such as Telugu, the text becomes heavily [fragmented]. Users of those languages may therefore be [billed] more and fit fewer examples into one request, although they often receive weaker answers.\n\nTokens also help explain an embarrassing mistake. Ask a model how many times the letter r appears in \"strawberry\", and it may answer wrongly. The model receives chunks, not a neat line of letters, so the [spelling] of each chunk has to be learned indirectly. A 2025 paper argued that this break between words and characters is a central cause, and found that letter skills emerged only late in training.\n\nHow much the cutting step is to blame is still [contested]. Another 2025 study, called CharBench, tested many counting tasks and found that how a word was split predicted failure only weakly. The length of the word and the true number of matching letters mattered more. So the sensible lesson for office work is practical rather than theoretical. When exact characters matter, for example in product codes or account numbers, check the result yourself or let ordinary software do the counting.",
+   "vi": {
+    "tokenizer": "Phần mềm cắt văn bản thành các mảnh này và gán cho mỗi mảnh một con số được gọi là bộ tách token.",
+    "vocabulary": "Một hệ thống chỉ lưu được vốn từ vựng có hạn, trong khi ngôn ngữ con người liên tục sinh ra tên riêng, lỗi gõ và thuật ngữ mới.",
+    "compression": "Năm 2015, Rico Sennrich và hai đồng nghiệp ở Đại học Edinburgh mượn một mẹo cũ của kỹ thuật nén dữ liệu để giải quyết việc này.",
+    "merge": "Sau đó gộp cặp ấy lại thành một ký hiệu mới rồi lặp lại quá trình nhiều lần.",
+    "rule of thumb": "Một quy tắc ước chừng tiện dụng đến từ Anthropic, hãng cho biết ở các mô hình trước đây của họ mỗi token ứng với khoảng ba ký tự rưỡi tiếng Anh, còn bộ tách mới hơn tạo ra nhiều token hơn khoảng 30 phần trăm cho cùng một văn bản.",
+    "fragmented": "Với những hệ chữ như tiếng Telugu, văn bản bị chia vụn rất nhiều.",
+    "billed": "Vì vậy người dùng các ngôn ngữ đó có thể bị tính tiền nhiều hơn và nhét được ít ví dụ hơn vào một lần hỏi, dù câu trả lời họ nhận thường kém hơn.",
+    "spelling": "Mô hình nhận các khối chứ không phải một hàng chữ cái ngay ngắn, nên cách viết chính tả của từng khối phải được học gián tiếp.",
+    "contested": "Việc bước cắt chữ đáng bị đổ lỗi đến đâu vẫn còn đang tranh cãi.",
+    "baseline": "Các tác giả báo cáo kết quả dịch tốt hơn so với một mốc so sánh cơ sở vốn tra từ lạ trong từ điển."
+   },
+   "facts": [
+    {
+     "claim": "Tokens can be words, subwords, characters or bytes",
+     "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "claim": "Sennrich, Haddow, Birch (Edinburgh) adapted byte pair encoding, a compression algorithm, in 2015",
+     "url": "https://arxiv.org/html/1508.07909"
+    },
+    {
+     "claim": "Subword models improved over a back-off dictionary baseline",
+     "url": "https://arxiv.org/html/1508.07909"
+    },
+    {
+     "claim": "SentencePiece (2018) trains directly from raw sentences",
+     "url": "https://arxiv.org/abs/1808.06226"
+    },
+    {
+     "claim": "Chinese and Japanese are written without spaces and are non-segmented",
+     "url": "https://arxiv.org/html/1808.06226"
+    },
+    {
+     "claim": "Subword paper first submitted 31 August 2015",
+     "url": "https://arxiv.org/abs/1508.07909"
+    },
+    {
+     "claim": "Earlier Anthropic tokenizer about 3.5 English characters per token; newer one about 30 percent more tokens",
+     "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "claim": "22 languages; up to 5 times as many tokens; Telugu; higher cost and lower utility",
+     "url": "https://ar5iv.labs.arxiv.org/html/2305.13707"
+    },
+    {
+     "claim": "Models fail counting letters; strawberry; tokenization severs words from characters; skills emerge late",
+     "url": "https://arxiv.org/html/2505.14172"
+    },
+    {
+     "claim": "CharBench: tokenization weakly correlated with correctness; length and count matter more",
+     "url": "https://arxiv.org/html/2508.02591v2"
+    }
+   ],
+   "words": [
+    {
+     "term": "tokenizer",
+     "pos": "noun",
+     "ipa": "/ˈtoʊkəˌnaɪzər/",
+     "level": "C1",
+     "def_en": "a program that cuts text into small units for processing",
+     "meaning_vi": "bộ tách token",
+     "meaning_zh": "分词器",
+     "meaning_es": "tokenizador"
+    },
+    {
+     "term": "vocabulary",
+     "pos": "noun",
+     "ipa": "/voʊˈkæbjəˌleri/",
+     "level": "B2",
+     "def_en": "the full set of words or units that a system knows",
+     "meaning_vi": "vốn từ vựng",
+     "meaning_zh": "词汇表",
+     "meaning_es": "vocabulario"
+    },
+    {
+     "term": "compression",
+     "pos": "noun",
+     "ipa": "/kəmˈpreʃən/",
+     "level": "C1",
+     "def_en": "the process of making data take up less space",
+     "meaning_vi": "nén dữ liệu",
+     "meaning_zh": "数据压缩",
+     "meaning_es": "compresión"
+    },
+    {
+     "term": "merge",
+     "pos": "verb",
+     "ipa": "/mɜːrdʒ/",
+     "level": "B2",
+     "def_en": "to combine two things into a single one",
+     "meaning_vi": "gộp lại",
+     "meaning_zh": "合并",
+     "meaning_es": "fusionar"
+    },
+    {
+     "term": "rule of thumb",
+     "pos": "noun",
+     "ipa": "/ˌruːl əv ˈθʌm/",
+     "level": "C1",
+     "def_en": "a rough practical guide that is useful but not exact",
+     "meaning_vi": "quy tắc ước chừng",
+     "meaning_zh": "经验法则",
+     "meaning_es": "regla general"
+    },
+    {
+     "term": "fragmented",
+     "pos": "adjective",
+     "ipa": "/ˈfræɡməntɪd/",
+     "level": "C1",
+     "def_en": "broken into many small separate parts",
+     "meaning_vi": "bị chia vụn",
+     "meaning_zh": "支离破碎的",
+     "meaning_es": "fragmentado"
+    },
+    {
+     "term": "billed",
+     "pos": "verb",
+     "ipa": "/bɪld/",
+     "level": "B2",
+     "def_en": "charged an amount of money for a service used",
+     "meaning_vi": "bị tính tiền",
+     "meaning_zh": "被收费",
+     "meaning_es": "facturado"
+    },
+    {
+     "term": "spelling",
+     "pos": "noun",
+     "ipa": "/ˈspelɪŋ/",
+     "level": "B2",
+     "def_en": "the order of letters that forms a written word",
+     "meaning_vi": "cách viết chính tả",
+     "meaning_zh": "拼写",
+     "meaning_es": "ortografía"
+    },
+    {
+     "term": "contested",
+     "pos": "adjective",
+     "ipa": "/kənˈtestɪd/",
+     "level": "C2",
+     "def_en": "still argued about because experts do not agree",
+     "meaning_vi": "còn đang tranh cãi",
+     "meaning_zh": "有争议的",
+     "meaning_es": "discutido"
+    },
+    {
+     "term": "baseline",
+     "pos": "noun",
+     "ipa": "/ˈbeɪsˌlaɪn/",
+     "level": "C1",
+     "def_en": "a simple reference point used to judge improvement",
+     "meaning_vi": "mốc so sánh cơ sở",
+     "meaning_zh": "基准线",
+     "meaning_es": "línea base"
+    }
+   ]
+  },
+  {
+   "id": "ai2_03",
+   "section": "s1",
+   "title": "Bigger Models, More Data, and a Correction Named Chinchilla",
+   "titleVi": "Scaling laws và Chinchilla: mô hình to hơn hay dữ liệu nhiều hơn?",
+   "sources": [
+    {
+     "title": "Scaling Laws for Neural Language Models",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/2001.08361"
+    },
+    {
+     "title": "Training Compute-Optimal Large Language Models (abstract page)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/2203.15556"
+    },
+    {
+     "title": "Training Compute-Optimal Large Language Models (full text)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/2203.15556"
+    }
+   ],
+   "marked": "Suppose your company gives you a fixed sum to train a language model. Should you spend it on a larger network, or on showing a smaller one far more text? For a while this was answered largely by instinct, and each attempt cost a fortune. Two research papers turned the question into something that could be measured.\n\nThe first came in January 2020 from Jared Kaplan and colleagues, many of them then working at OpenAI. They trained many language models of different sizes and recorded the error on unseen text, called the loss. Across a very wide range, the loss fell in a smooth [power law] as model size, data and computing power grew. On a chart with logarithmic axes, such a relationship looks close to a straight line. Small experiments could therefore be used to [forecast] how a much larger system might behave. Their advice for using a fixed budget was striking: build a very large model, train it on a modest amount of data, and stop well before learning levels off.\n\nIn March 2022, a team at DeepMind revisited the problem. They trained over 400 models, ranging from 70 million to more than 16 billion parameters, which are the adjustable numbers inside a network. Their concern was how to [allocate] the same training budget between size and reading material. They concluded that the two should grow in equal [proportion]. In other words, doubling the model calls for roughly doubling the tokens as well. By that standard, many famous large models were badly [undertrained].\n\nTo test the claim, the team built Chinchilla. It had 70 billion parameters and learned from one point four trillion tokens, using about the same [compute] as Gopher, a model four times its size. The smaller system did better across a broad set of tasks. It also beat other large [rival] models of the time, including the 175 billion parameter GPT-3. A network that is smaller is also cheaper to run every time somebody asks it a question, so the gain continues long after training ends.\n\nThe result did not mean that size stopped mattering. It meant that size without enough data wastes money. The exact numbers also deserve caution. The authors noted one important [caveat]: they had only two comparable training runs at large scale to confirm the prediction. Their experiments also used less than one full pass through the data. A company that expects to serve millions of users might reasonably choose a smaller model trained even longer, because running costs then dominate the bill.\n\nThe wider lesson applies outside research labs. A trend measured on small cases can guide a very expensive decision, but it remains a model of reality rather than reality itself. When new evidence arrives, a good team is willing to [revise] its plan. It also asks what a measurement leaves out. Loss on text is convenient to plot, yet customers care about whether the system solves their problem. Those two things are related, but a smoothly falling curve cannot promise any particular [downstream] skill.",
+   "vi": {
+    "power law": "Trong một khoảng rất rộng, độ lỗi giảm theo một quy luật luỹ thừa mượt mà khi kích thước mô hình, dữ liệu và sức tính toán tăng lên.",
+    "forecast": "Vì vậy, có thể dùng các thí nghiệm nhỏ để dự báo một hệ thống lớn hơn nhiều sẽ hoạt động ra sao.",
+    "allocate": "Điều họ quan tâm là phân bổ cùng một ngân sách huấn luyện giữa kích thước và lượng tài liệu đọc ra sao.",
+    "proportion": "Họ kết luận hai thứ đó nên tăng theo tỷ lệ bằng nhau.",
+    "undertrained": "Theo chuẩn đó, nhiều mô hình lớn nổi tiếng bị huấn luyện thiếu trầm trọng.",
+    "compute": "Nó có 70 tỷ tham số và học từ 1400 tỷ token, dùng lượng tính toán xấp xỉ Gopher, một mô hình to gấp bốn lần nó.",
+    "rival": "Nó cũng đánh bại các mô hình lớn cạnh tranh khác thời đó, kể cả GPT-3 với 175 tỷ tham số.",
+    "caveat": "Các tác giả nêu một điểm cần lưu ý quan trọng: họ chỉ có hai lượt huấn luyện quy mô lớn so sánh được để xác nhận dự đoán.",
+    "revise": "Khi có bằng chứng mới, một đội ngũ giỏi sẵn lòng điều chỉnh lại kế hoạch của mình.",
+    "downstream": "Hai thứ đó có liên quan, nhưng một đường cong giảm đều không thể hứa trước bất kỳ kỹ năng cụ thể nào ở khâu ứng dụng phía sau."
+   },
+   "facts": [
+    {
+     "claim": "Kaplan and most co-authors affiliated with OpenAI",
+     "url": "https://arxiv.org/html/2001.08361"
+    },
+    {
+     "claim": "Acknowledgements thank other colleagues at DeepMind",
+     "url": "https://arxiv.org/html/2203.15556v1"
+    },
+    {
+     "claim": "Kaplan et al., January 2020: loss follows power law in model size, data and compute",
+     "url": "https://arxiv.org/abs/2001.08361"
+    },
+    {
+     "claim": "Efficient training uses very large models on modest data, stopping before convergence",
+     "url": "https://arxiv.org/abs/2001.08361"
+    },
+    {
+     "claim": "March 2022; over 400 models from 70M to over 16B parameters",
+     "url": "https://arxiv.org/html/2203.15556"
+    },
+    {
+     "claim": "Model size and training tokens should be scaled equally; current models undertrained",
+     "url": "https://arxiv.org/abs/2203.15556"
+    },
+    {
+     "claim": "Chinchilla: 70B parameters, 1.4 trillion tokens, same compute as Gopher (280B)",
+     "url": "https://arxiv.org/html/2203.15556"
+    },
+    {
+     "claim": "Chinchilla outperforms Gopher, GPT-3 (175B) and others",
+     "url": "https://arxiv.org/abs/2203.15556"
+    },
+    {
+     "claim": "Only two comparable large-scale runs; trained on less than an epoch",
+     "url": "https://arxiv.org/html/2203.15556"
+    }
+   ],
+   "words": [
+    {
+     "term": "power law",
+     "pos": "noun",
+     "ipa": "/ˈpaʊər ˌlɔː/",
+     "level": "C2",
+     "def_en": "a pattern where one quantity changes as a fixed power of another",
+     "meaning_vi": "quy luật luỹ thừa",
+     "meaning_zh": "幂律",
+     "meaning_es": "ley de potencias"
+    },
+    {
+     "term": "forecast",
+     "pos": "verb",
+     "ipa": "/ˈfɔːrˌkæst/",
+     "level": "B2",
+     "def_en": "to say what will probably happen based on evidence",
+     "meaning_vi": "dự báo",
+     "meaning_zh": "预测",
+     "meaning_es": "pronosticar"
+    },
+    {
+     "term": "allocate",
+     "pos": "verb",
+     "ipa": "/ˈæləˌkeɪt/",
+     "level": "C1",
+     "def_en": "to divide money or resources among different uses",
+     "meaning_vi": "phân bổ",
+     "meaning_zh": "分配",
+     "meaning_es": "asignar"
+    },
+    {
+     "term": "proportion",
+     "pos": "noun",
+     "ipa": "/prəˈpɔːrʃən/",
+     "level": "B2",
+     "def_en": "a fixed relationship in size between two things",
+     "meaning_vi": "tỷ lệ",
+     "meaning_zh": "比例",
+     "meaning_es": "proporción"
+    },
+    {
+     "term": "undertrained",
+     "pos": "adjective",
+     "ipa": "/ˌʌndərˈtreɪnd/",
+     "level": "C2",
+     "def_en": "not given enough practice or material to reach full ability",
+     "meaning_vi": "bị huấn luyện thiếu",
+     "meaning_zh": "训练不足的",
+     "meaning_es": "poco entrenado"
+    },
+    {
+     "term": "compute",
+     "pos": "noun",
+     "ipa": "/ˈkɑːmpjuːt/",
+     "level": "C1",
+     "def_en": "the processing power and time used to run calculations",
+     "meaning_vi": "lượng tính toán",
+     "meaning_zh": "算力",
+     "meaning_es": "capacidad de cómputo"
+    },
+    {
+     "term": "rival",
+     "pos": "adjective",
+     "ipa": "/ˈraɪvəl/",
+     "level": "B2",
+     "def_en": "competing with another for the same position",
+     "meaning_vi": "cạnh tranh",
+     "meaning_zh": "竞争对手的",
+     "meaning_es": "competidor"
+    },
+    {
+     "term": "caveat",
+     "pos": "noun",
+     "ipa": "/ˈkæviˌæt/",
+     "level": "C2",
+     "def_en": "a warning that limits how far a claim should be trusted",
+     "meaning_vi": "điểm cần lưu ý",
+     "meaning_zh": "注意事项",
+     "meaning_es": "salvedad"
+    },
+    {
+     "term": "revise",
+     "pos": "verb",
+     "ipa": "/rɪˈvaɪz/",
+     "level": "B2",
+     "def_en": "to change something after learning new information",
+     "meaning_vi": "điều chỉnh lại",
+     "meaning_zh": "修订",
+     "meaning_es": "revisar"
+    },
+    {
+     "term": "downstream",
+     "pos": "adjective",
+     "ipa": "/ˌdaʊnˈstriːm/",
+     "level": "C1",
+     "def_en": "relating to later tasks that depend on an earlier step",
+     "meaning_vi": "ở khâu ứng dụng phía sau",
+     "meaning_zh": "下游的",
+     "meaning_es": "posterior en la cadena"
+    }
+   ]
+  },
+  {
+   "id": "ai2_04",
+   "section": "s1",
+   "title": "GPT-3: Teaching by Showing a Few Examples",
+   "titleVi": "GPT-3 và học từ vài ví dụ (few-shot)",
+   "sources": [
+    {
+     "title": "Language Models are Few-Shot Learners (abstract page)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "title": "Language Models are Few-Shot Learners (full text)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/2005.14165"
+    }
+   ],
+   "marked": "\"Sea otter becomes loutre de mer. Cheese becomes what?\" A person who knows some French will answer at once, because two lines are enough to reveal the task. In May 2020, researchers at OpenAI reported that a large enough language model can often do something similar. Their paper, Language Models are Few-Shot Learners, introduced GPT-3, with 175 billion parameters. That was ten times more than any earlier model of the same dense kind.\n\nThe usual method at the time was to train a general model and then adjust it again for each job, using thousands of labelled examples. That meant collecting data, running another round of training and keeping a separate version for every task. The new paper tried something lighter. The user writes an instruction, perhaps adds a [demonstration] or a handful of them, and then gives the new case. All of this goes into the [prompt]. The model simply continues the text.\n\nThe crucial point is that nothing inside the network is updated during this exchange. Its [weights] stay exactly as they were after training. The model appears to work out the task [on the fly] from what it has just read, and it forgets the lesson when the conversation ends. The paper called the version with no example zero-shot, the version with one example one-shot, and the version with several few-shot.\n\nExamples could make a large difference. On two digit addition, GPT-3 was right about 77 percent of the time with only an instruction, and essentially always with several examples. Yet its skill at [arithmetic] had sharp limits. With five digit sums, accuracy fell below 10 percent even with examples. Success on the easy case therefore told a user very little about the harder one. A model that handles small sums flawlessly has not necessarily learned the general rule for carrying digits. Performance could [drop off] quickly once a task moved beyond familiar territory.\n\nThe writing was also convincing. In one test, people read short news articles and judged whether a human had written them. For GPT-3 articles, they were right only about 52 percent of the time, which is close to flipping a coin. In that narrow setting, the machine text was nearly [indistinguishable] from journalism. The authors discussed this as a possible source of misuse, including false information produced at low cost.\n\nTheir own list of weaknesses was frank. Long passages could become [repetitive] or contradict themselves. The model struggled with [common sense] questions about the physical world, such as whether cheese would melt in a fridge. To learn, it needed far more text than a person reads in a lifetime. It could also [inherit] prejudices present in its training material, since it had learned from what people had written. For someone using such a tool at work, the advice is practical: show clear examples, then test the output on a few cases where you already know the correct answer before trusting it with new ones.",
+   "vi": {
+    "demonstration": "Người dùng viết một chỉ dẫn, có thể thêm một ví dụ làm mẫu hoặc vài cái, rồi đưa ra trường hợp mới.",
+    "prompt": "Tất cả những thứ đó đi vào câu lệnh đầu vào.",
+    "weights": "Các trọng số của nó giữ nguyên y như sau khi huấn luyện xong.",
+    "on the fly": "Mô hình dường như tự suy ra nhiệm vụ ngay tại chỗ từ những gì vừa đọc, và nó quên bài học khi cuộc trò chuyện kết thúc.",
+    "arithmetic": "Thế nhưng kỹ năng số học của nó có giới hạn rất rõ.",
+    "drop off": "Hiệu quả có thể tụt giảm nhanh khi nhiệm vụ đi ra ngoài vùng quen thuộc.",
+    "indistinguishable": "Trong bối cảnh hẹp đó, văn bản của máy gần như không thể phân biệt với báo chí.",
+    "repetitive": "Những đoạn dài có thể trở nên lặp đi lặp lại hoặc tự mâu thuẫn.",
+    "common sense": "Mô hình gặp khó với những câu hỏi về lẽ thường trong thế giới vật lý, chẳng hạn phô mai có chảy trong tủ lạnh hay không.",
+    "inherit": "Nó cũng có thể thừa hưởng những định kiến có trong dữ liệu huấn luyện, vì nó học từ những gì con người đã viết."
+   },
+   "facts": [
+    {
+     "claim": "Authors at OpenAI",
+     "url": "https://arxiv.org/html/2005.14165v4"
+    },
+    {
+     "claim": "Misuse of generated text, including misinformation",
+     "url": "https://arxiv.org/html/2005.14165"
+    },
+    {
+     "claim": "May 2020, GPT-3, 175 billion parameters, 10x more than previous non-sparse models",
+     "url": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "claim": "Fine-tuning approaches needed thousands of examples",
+     "url": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "claim": "Zero/one/few-shot; no gradient updates or fine-tuning",
+     "url": "https://arxiv.org/html/2005.14165"
+    },
+    {
+     "claim": "2-digit addition 76.9% zero-shot, 100% few-shot; 5-digit 9.3% few-shot",
+     "url": "https://arxiv.org/html/2005.14165"
+    },
+    {
+     "claim": "Human detection of GPT-3 news articles about 52%, close to chance",
+     "url": "https://arxiv.org/html/2005.14165"
+    },
+    {
+     "claim": "Limitations: repetition, contradictions, common sense physics such as cheese in fridge, sample efficiency, bias, misuse",
+     "url": "https://arxiv.org/html/2005.14165"
+    }
+   ],
+   "words": [
+    {
+     "term": "demonstration",
+     "pos": "noun",
+     "ipa": "/ˌdemənˈstreɪʃən/",
+     "level": "B2",
+     "def_en": "an example that shows how something should be done",
+     "meaning_vi": "ví dụ làm mẫu",
+     "meaning_zh": "示范",
+     "meaning_es": "demostración"
+    },
+    {
+     "term": "prompt",
+     "pos": "noun",
+     "ipa": "/prɑːmpt/",
+     "level": "B2",
+     "def_en": "the text a user gives a model to get a response",
+     "meaning_vi": "câu lệnh đầu vào",
+     "meaning_zh": "提示词",
+     "meaning_es": "instrucción de entrada"
+    },
+    {
+     "term": "weights",
+     "pos": "noun",
+     "ipa": "/weɪts/",
+     "level": "C1",
+     "def_en": "the adjustable numbers inside a network that training sets",
+     "meaning_vi": "trọng số",
+     "meaning_zh": "权重",
+     "meaning_es": "pesos"
+    },
+    {
+     "term": "on the fly",
+     "pos": "phrase",
+     "ipa": "/ˌɑːn ðə ˈflaɪ/",
+     "level": "C1",
+     "def_en": "quickly and during the activity, without preparing beforehand",
+     "meaning_vi": "ngay tại chỗ",
+     "meaning_zh": "即时地",
+     "meaning_es": "sobre la marcha"
+    },
+    {
+     "term": "arithmetic",
+     "pos": "noun",
+     "ipa": "/əˈrɪθməˌtɪk/",
+     "level": "B2",
+     "def_en": "basic calculation with numbers, such as adding and multiplying",
+     "meaning_vi": "số học",
+     "meaning_zh": "算术",
+     "meaning_es": "aritmética"
+    },
+    {
+     "term": "drop off",
+     "pos": "phrase",
+     "ipa": "/ˌdrɑːp ˈɔːf/",
+     "level": "B2",
+     "def_en": "to become lower or worse, often quite suddenly",
+     "meaning_vi": "tụt giảm",
+     "meaning_zh": "下降",
+     "meaning_es": "caer"
+    },
+    {
+     "term": "indistinguishable",
+     "pos": "adjective",
+     "ipa": "/ˌɪndɪˈstɪŋɡwɪʃəbəl/",
+     "level": "C2",
+     "def_en": "so similar that you cannot tell them apart",
+     "meaning_vi": "không thể phân biệt",
+     "meaning_zh": "难以区分的",
+     "meaning_es": "indistinguible"
+    },
+    {
+     "term": "repetitive",
+     "pos": "adjective",
+     "ipa": "/rɪˈpetətɪv/",
+     "level": "B2",
+     "def_en": "saying or doing the same thing again and again",
+     "meaning_vi": "lặp đi lặp lại",
+     "meaning_zh": "重复啰嗦的",
+     "meaning_es": "repetitivo"
+    },
+    {
+     "term": "common sense",
+     "pos": "noun",
+     "ipa": "/ˌkɑːmən ˈsens/",
+     "level": "B2",
+     "def_en": "ordinary practical judgment that most people share",
+     "meaning_vi": "lẽ thường",
+     "meaning_zh": "常识",
+     "meaning_es": "sentido común"
+    },
+    {
+     "term": "inherit",
+     "pos": "verb",
+     "ipa": "/ɪnˈherɪt/",
+     "level": "C1",
+     "def_en": "to receive a quality from an earlier source",
+     "meaning_vi": "thừa hưởng",
+     "meaning_zh": "继承",
+     "meaning_es": "heredar"
+    }
+   ]
+  },
+  {
+   "id": "ai2_05",
+   "section": "s2",
+   "title": "Teaching a Model to Do What You Asked",
+   "titleVi": "RLHF và InstructGPT: dạy mô hình làm theo lời người dùng",
+   "sources": [
+    {
+     "title": "Training language models to follow instructions with human feedback",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/2203.02155"
+    },
+    {
+     "title": "Glossary: RLHF and pretraining",
+     "publisher": "Anthropic",
+     "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ],
+   "marked": "A manager asks an assistant to summarise a report in three lines. Instead of summarising, the assistant carries on writing the report. A raw language model can behave like that, because it was trained to continue text, not to serve a request. Making such a model larger does not by itself teach it what a user wants. OpenAI addressed this gap in a 2022 paper about InstructGPT.\n\nThe goal was to follow the [intent] behind an instruction. The team hired about 40 people to judge and write examples. Each [contractor] worked from guidelines and had to pass a screening test. First, they wrote good answers to sample requests, and the model was trained to imitate them. This step used ordinary supervised learning to [fine-tune] the existing GPT-3 network.\n\nSecond, the labelers saw several answers to the same request and put them in order. It is often easier to [rank] two or three replies than to write a perfect one. A separate model learned from these choices to predict which answer people would like. During training, its score then acted as a [reward]. In the third step, the language model practised producing answers and was nudged toward the ones that scored higher. This process is called reinforcement learning from human feedback, usually shortened to RLHF.\n\nThe results were notable. Labelers chose outputs from the large InstructGPT model over outputs from the original GPT-3 about 85 percent of the time. Even a version with just over one billion parameters was judged better than the 175 billion parameter original, despite being over 100 times smaller. On tasks where the answer should come only from supplied material, InstructGPT would [make up] information about half as often, at 21 percent compared with 41 percent.\n\nThose numbers need careful reading. A stated [preference] is not proof that an answer is correct. People may favour a reply that sounds polite, long or confident. The improvement in invented facts was real, yet roughly one answer in five still contained them on that measure. The authors wrote plainly that their models were neither fully [aligned] nor fully safe. They could still produce toxic or biased text, and they tended to follow an instruction even when doing so could cause harm.\n\nThere is also the question of whose judgment the model learns. The labelers were mostly English speakers, so the group was not [representative] of everyone who might use the system. A tone that feels helpful in one office may seem rude or vague in another country. Other companies have adopted related methods; Anthropic, for example, describes using RLHF to train Claude. The central idea remains simple to state: collect human judgments, turn them into a signal, and train toward that signal. The difficult part is making sure the signal really measures what we value. If it does not, the model may learn to please its graders instead of helping the person at the desk, which is a serious [pitfall] for any scoring system.",
+   "vi": {
+    "intent": "Mục tiêu là làm theo ý định đằng sau một chỉ dẫn.",
+    "contractor": "Mỗi người làm thuê theo hợp đồng làm việc theo bản hướng dẫn và phải qua một bài kiểm tra sàng lọc.",
+    "fine-tune": "Bước này dùng phương pháp học có giám sát thông thường để tinh chỉnh mạng GPT-3 sẵn có.",
+    "rank": "Xếp hạng hai ba câu trả lời thường dễ hơn là tự viết một câu hoàn hảo.",
+    "reward": "Trong lúc huấn luyện, điểm số của nó khi đó đóng vai trò như phần thưởng.",
+    "make up": "Với những nhiệm vụ mà câu trả lời chỉ được lấy từ tài liệu cung cấp, InstructGPT bịa ra thông tin ít hơn khoảng một nửa, 21 phần trăm so với 41 phần trăm.",
+    "preference": "Một sự ưa thích được bày tỏ không phải bằng chứng rằng câu trả lời đúng.",
+    "aligned": "Các tác giả viết thẳng rằng mô hình của họ chưa hoàn toàn đi đúng mục tiêu con người, cũng chưa hoàn toàn an toàn.",
+    "representative": "Những người gán nhãn chủ yếu nói tiếng Anh, nên nhóm này không mang tính đại diện cho tất cả những ai có thể dùng hệ thống.",
+    "pitfall": "Nếu không, mô hình có thể học cách làm vừa lòng người chấm thay vì giúp người đang ngồi ở bàn làm việc, một cạm bẫy nghiêm trọng của mọi hệ thống chấm điểm."
+   },
+   "facts": [
+    {
+     "claim": "Authors at OpenAI",
+     "url": "https://arxiv.org/html/2203.02155v1"
+    },
+    {
+     "claim": "2022 paper; bigger models do not inherently follow user intent",
+     "url": "https://arxiv.org/html/2203.02155"
+    },
+    {
+     "claim": "Pretrained models predict next word and are not inherently good at following instructions",
+     "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "claim": "About 40 contractors, screening test; three steps: demonstrations, ranking and reward model, PPO",
+     "url": "https://arxiv.org/html/2203.02155"
+    },
+    {
+     "claim": "Preferred to GPT-3 175B about 85% of the time; 1.3B preferred over 175B GPT-3, over 100x fewer parameters",
+     "url": "https://arxiv.org/html/2203.02155"
+    },
+    {
+     "claim": "Closed-domain hallucination 21% vs 41%",
+     "url": "https://arxiv.org/html/2203.02155"
+    },
+    {
+     "claim": "Neither fully aligned nor fully safe; toxic or biased outputs; follows harmful instructions; mostly English-speaking labelers",
+     "url": "https://arxiv.org/html/2203.02155"
+    },
+    {
+     "claim": "Anthropic says Claude was trained using RLHF",
+     "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ],
+   "words": [
+    {
+     "term": "intent",
+     "pos": "noun",
+     "ipa": "/ɪnˈtent/",
+     "level": "C1",
+     "def_en": "what a person really means to achieve",
+     "meaning_vi": "ý định",
+     "meaning_zh": "意图",
+     "meaning_es": "intención"
+    },
+    {
+     "term": "contractor",
+     "pos": "noun",
+     "ipa": "/ˈkɑːnˌtræktər/",
+     "level": "B2",
+     "def_en": "a person hired to do a job without being an employee",
+     "meaning_vi": "người làm thuê theo hợp đồng",
+     "meaning_zh": "合同工",
+     "meaning_es": "contratista"
+    },
+    {
+     "term": "fine-tune",
+     "pos": "verb",
+     "ipa": "/ˌfaɪn ˈtuːn/",
+     "level": "C1",
+     "def_en": "to make small adjustments so something works better for one purpose",
+     "meaning_vi": "tinh chỉnh",
+     "meaning_zh": "微调",
+     "meaning_es": "afinar"
+    },
+    {
+     "term": "rank",
+     "pos": "verb",
+     "ipa": "/ræŋk/",
+     "level": "B2",
+     "def_en": "to put things in order from best to worst",
+     "meaning_vi": "xếp hạng",
+     "meaning_zh": "排序",
+     "meaning_es": "clasificar"
+    },
+    {
+     "term": "reward",
+     "pos": "noun",
+     "ipa": "/rɪˈwɔːrd/",
+     "level": "B2",
+     "def_en": "a signal or prize given for doing well",
+     "meaning_vi": "phần thưởng",
+     "meaning_zh": "奖励",
+     "meaning_es": "recompensa"
+    },
+    {
+     "term": "make up",
+     "pos": "phrase",
+     "ipa": "/ˌmeɪk ˈʌp/",
+     "level": "B2",
+     "def_en": "to invent something that is not true",
+     "meaning_vi": "bịa ra",
+     "meaning_zh": "编造",
+     "meaning_es": "inventar"
+    },
+    {
+     "term": "preference",
+     "pos": "noun",
+     "ipa": "/ˈprefərəns/",
+     "level": "B2",
+     "def_en": "a liking for one option more than another",
+     "meaning_vi": "sự ưa thích",
+     "meaning_zh": "偏好",
+     "meaning_es": "preferencia"
+    },
+    {
+     "term": "aligned",
+     "pos": "adjective",
+     "ipa": "/əˈlaɪnd/",
+     "level": "C1",
+     "def_en": "acting in agreement with human goals and values",
+     "meaning_vi": "đi đúng mục tiêu con người",
+     "meaning_zh": "对齐的",
+     "meaning_es": "alineado"
+    },
+    {
+     "term": "representative",
+     "pos": "adjective",
+     "ipa": "/ˌreprɪˈzentətɪv/",
+     "level": "C1",
+     "def_en": "typical of a larger group in its mix of people",
+     "meaning_vi": "mang tính đại diện",
+     "meaning_zh": "有代表性的",
+     "meaning_es": "representativo"
+    },
+    {
+     "term": "pitfall",
+     "pos": "noun",
+     "ipa": "/ˈpɪtˌfɔːl/",
+     "level": "C2",
+     "def_en": "a hidden problem that is easy to fall into",
+     "meaning_vi": "cạm bẫy",
+     "meaning_zh": "陷阱",
+     "meaning_es": "escollo"
+    }
+   ]
+  },
+  {
+   "id": "ai2_06",
+   "section": "s2",
+   "title": "Show Your Working: Chain-of-Thought and Reasoning Models",
+   "titleVi": "Chain-of-thought và các mô hình suy luận",
+   "sources": [
+    {
+     "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/2201.11903"
+    },
+    {
+     "title": "Language Models Don't Always Say What They Think",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/2305.04388"
+    },
+    {
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (abstract page)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/2501.12948"
+    },
+    {
+     "title": "DeepSeek-R1 (full text)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/2501.12948"
+    }
+   ],
+   "marked": "Teachers often tell students to show their working. In January 2022, researchers at Google found that a version of this advice helps large language models too. Instead of asking only for a final answer, they included eight worked examples in which every [intermediate] step was written out. The model then tended to lay out its own steps before answering a new question.\n\nThey called the method chain-of-thought prompting. It was a cheap way to [elicit] better reasoning, since no retraining was needed. On GSM8K, a [benchmark] made of grade school maths word problems, a very large model called PaLM solved about 18 percent with ordinary prompting. With worked steps, the figure rose to about 57 percent. The gain mostly appeared in models with around 100 billion parameters or more, while smaller ones often produced fluent but confused chains. One likely reading is that writing steps only helps a system that can already carry out each step reasonably well. The authors also warned that a chain offers no guarantee of correct reasoning.\n\nLater work moved from asking for steps to training for them. In January 2025, the company DeepSeek described a model called R1-Zero that learned mainly through [trial and error]. It received feedback on whether its final answers were right, without being shown human examples of reasoning. On a set of difficult competition maths questions, its accuracy rose from about 16 percent to about 78 percent during this training. The authors noticed that it began to pause and [reflect on] earlier steps, often writing the word \"wait\". This suggested that useful habits of checking can appear without anyone scripting them. The same team also used the larger model to [distill] its abilities into smaller ones. Their paper noted that R1 was tuned mainly for Chinese and English and could mix languages in other cases.\n\nA written chain looks like a window into the machine, but it may not be. A 2023 study tested whether explanations were [faithful] to what really drove the answer. The researchers quietly arranged multiple choice examples so that the correct option was always the letter A. This small [nudge] changed the answers, yet the explanations almost never mentioned it. When pushed toward a wrong option, the models often went on to [rationalize] it with a neat argument. Across 13 reasoning tasks, accuracy fell by as much as 36 percent.\n\nThat finding matters for daily work. A long, orderly explanation can make a wrong answer more persuasive. Writing out steps does help on many problems, especially ones with several stages, but the text is evidence to be checked rather than a record to be trusted. If you use a model to plan a budget or review a contract, [audit] the key figures and the sources, not only the logic on the screen. Reasoning models also spend more time and tokens before replying, so a simple lookup may not justify the extra cost. Match the tool to the size of the problem, and treat a confident chain as a draft.",
+   "vi": {
+    "intermediate": "Thay vì chỉ hỏi đáp số, họ đưa vào tám ví dụ giải sẵn, trong đó mọi bước trung gian đều được viết ra.",
+    "elicit": "Đó là cách ít tốn kém để khơi ra khả năng suy luận tốt hơn, vì không cần huấn luyện lại.",
+    "benchmark": "Trên GSM8K, một bộ đề đánh giá chuẩn gồm các bài toán đố bậc tiểu học, một mô hình rất lớn tên PaLM giải được khoảng 18 phần trăm khi hỏi theo cách thường.",
+    "trial and error": "Tháng 1 năm 2025, công ty DeepSeek mô tả một mô hình tên R1-Zero học chủ yếu bằng cách thử và sai.",
+    "reflect on": "Các tác giả nhận thấy nó bắt đầu dừng lại và ngẫm lại những bước trước, thường viết ra chữ \"wait\".",
+    "distill": "Nhóm này còn dùng mô hình lớn để chưng cất các khả năng của nó sang những mô hình nhỏ hơn.",
+    "faithful": "Một nghiên cứu năm 2023 kiểm tra xem lời giải thích có phản ánh trung thực điều thực sự dẫn đến câu trả lời hay không.",
+    "nudge": "Cú hích nhẹ này làm câu trả lời thay đổi, vậy mà lời giải thích hầu như không nhắc đến nó.",
+    "rationalize": "Khi bị đẩy về một lựa chọn sai, mô hình thường tiếp tục biện minh cho nó bằng một lập luận gọn gàng.",
+    "audit": "Nếu bạn dùng mô hình để lập ngân sách hay rà hợp đồng, hãy soát lại các con số và nguồn chính, không chỉ phần lập luận trên màn hình."
+   },
+   "facts": [
+    {
+     "claim": "Authors at Google Research",
+     "url": "https://arxiv.org/html/2201.11903v6"
+    },
+    {
+     "claim": "Smaller models produced fluent but illogical chains",
+     "url": "https://arxiv.org/html/2201.11903"
+    },
+    {
+     "claim": "R1-Zero reward based solely on correctness of final predictions",
+     "url": "https://arxiv.org/html/2501.12948"
+    },
+    {
+     "claim": "January 2022 paper; eight exemplars with step-by-step chains",
+     "url": "https://arxiv.org/html/2201.11903"
+    },
+    {
+     "claim": "GSM8K PaLM 540B 17.9% to 56.9%; gains only with about 100B parameters",
+     "url": "https://arxiv.org/html/2201.11903"
+    },
+    {
+     "claim": "DeepSeek-R1-Zero trained by pure reinforcement learning, January 2025",
+     "url": "https://arxiv.org/abs/2501.12948"
+    },
+    {
+     "claim": "AIME 2024 accuracy 15.6% to 77.9%; 'wait'; distilled smaller models; optimised for Chinese and English",
+     "url": "https://arxiv.org/html/2501.12948"
+    },
+    {
+     "claim": "2023 study: explanations unfaithful; answer always (A); rationalized wrong answers; up to 36% drop across 13 BIG-Bench Hard tasks",
+     "url": "https://arxiv.org/abs/2305.04388"
+    }
+   ],
+   "words": [
+    {
+     "term": "intermediate",
+     "pos": "adjective",
+     "ipa": "/ˌɪntərˈmiːdiət/",
+     "level": "C1",
+     "def_en": "coming between the start and the final result",
+     "meaning_vi": "trung gian",
+     "meaning_zh": "中间的",
+     "meaning_es": "intermedio"
+    },
+    {
+     "term": "elicit",
+     "pos": "verb",
+     "ipa": "/ɪˈlɪsɪt/",
+     "level": "C2",
+     "def_en": "to draw out a response or ability from someone",
+     "meaning_vi": "khơi ra",
+     "meaning_zh": "引出",
+     "meaning_es": "suscitar"
+    },
+    {
+     "term": "benchmark",
+     "pos": "noun",
+     "ipa": "/ˈbentʃˌmɑːrk/",
+     "level": "C1",
+     "def_en": "a standard test used to compare performance",
+     "meaning_vi": "bộ đề đánh giá chuẩn",
+     "meaning_zh": "基准测试",
+     "meaning_es": "prueba de referencia"
+    },
+    {
+     "term": "trial and error",
+     "pos": "phrase",
+     "ipa": "/ˌtraɪəl ənd ˈerər/",
+     "level": "B2",
+     "def_en": "learning by trying things and seeing what works",
+     "meaning_vi": "thử và sai",
+     "meaning_zh": "反复试错",
+     "meaning_es": "ensayo y error"
+    },
+    {
+     "term": "reflect on",
+     "pos": "phrase",
+     "ipa": "/rɪˈflekt ɑːn/",
+     "level": "B2",
+     "def_en": "to think carefully again about something",
+     "meaning_vi": "ngẫm lại",
+     "meaning_zh": "反思",
+     "meaning_es": "reflexionar sobre"
+    },
+    {
+     "term": "distill",
+     "pos": "verb",
+     "ipa": "/dɪˈstɪl/",
+     "level": "C2",
+     "def_en": "to pass the essential skills of something into a smaller form",
+     "meaning_vi": "chưng cất",
+     "meaning_zh": "蒸馏",
+     "meaning_es": "destilar"
+    },
+    {
+     "term": "faithful",
+     "pos": "adjective",
+     "ipa": "/ˈfeɪθfəl/",
+     "level": "C1",
+     "def_en": "accurately showing what really happened or was thought",
+     "meaning_vi": "phản ánh trung thực",
+     "meaning_zh": "忠实的",
+     "meaning_es": "fiel"
+    },
+    {
+     "term": "nudge",
+     "pos": "noun",
+     "ipa": "/nʌdʒ/",
+     "level": "C2",
+     "def_en": "a gentle push in a particular direction",
+     "meaning_vi": "cú hích nhẹ",
+     "meaning_zh": "轻微推动",
+     "meaning_es": "empujoncito"
+    },
+    {
+     "term": "rationalize",
+     "pos": "verb",
+     "ipa": "/ˈræʃənəˌlaɪz/",
+     "level": "C2",
+     "def_en": "to invent reasonable-sounding reasons after the fact",
+     "meaning_vi": "biện minh",
+     "meaning_zh": "自圆其说",
+     "meaning_es": "racionalizar"
+    },
+    {
+     "term": "audit",
+     "pos": "verb",
+     "ipa": "/ˈɔːdɪt/",
+     "level": "C1",
+     "def_en": "to examine something carefully to check that it is correct",
+     "meaning_vi": "soát lại",
+     "meaning_zh": "核查",
+     "meaning_es": "auditar"
+    }
+   ]
+  },
+  {
+   "id": "ai2_07",
+   "section": "s2",
+   "title": "Look It Up First: Retrieval-Augmented Generation",
+   "titleVi": "RAG: tra cứu trước rồi mới trả lời",
+   "sources": [
+    {
+     "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (abstract page)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+     "title": "Retrieval-Augmented Generation (full text)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/2005.11401"
+    },
+    {
+     "title": "Lost in the Middle: How Language Models Use Long Contexts (full text)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/2307.03172"
+    },
+    {
+     "title": "Lost in the Middle (abstract page)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/2307.03172"
+    },
+    {
+     "title": "Glossary: RAG",
+     "publisher": "Anthropic",
+     "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ],
+   "marked": "A new employee is asked about the company travel policy. A wise one does not answer from memory of a training day last year; they open the current document first. A technique known as RAG gives a language model the same habit. Before writing a reply, the system fetches relevant text and hands it to the model together with the question.\n\nThe name comes from a May 2020 paper by Patrick Lewis and colleagues. Their problem was that a model stores facts inside its parameters, where they are hard to inspect or change. The authors paired a text generator with an external memory built from Wikipedia. The articles were cut into about 21 million pieces of 100 words each. A search component picked the pieces closest in meaning to the question, and the generator used them while writing. Each selected [passage] is pasted next to the question, so the answer has something concrete to rest on. The letters RAG stand for [retrieval] augmented generation, with the search step providing the first word of the name.\n\nThis design has a practical attraction. When facts change, you can [swap] the document collection for a newer one without training the model again. The paper demonstrated this with Wikipedia snapshots from different years. A company can apply the same logic to manuals, prices or contracts. It first prepares a searchable [index] of those files before anyone asks anything. At the moment of a question, the model can then [look up] only the parts it needs. Human judges in the study also compared two systems on writing quiz questions. In about 43 percent of cases, they found the RAG text more [factual] than the text from a comparison model, while the reverse happened in about 7 percent.\n\nStill, supplying documents does not guarantee that they are read well. A 2023 study called Lost in the Middle moved the key document to different positions within a set of 20 documents. Several models answered best when it sat near the beginning or the end. One OpenAI model scored about 76 percent with the key document first, but only about 54 percent with it in the middle. More text in the window can therefore mean that a crucial line is easy to [overlook].\n\nThe source collection is the other weak spot. The original authors warned that no external source, including Wikipedia, is likely to be entirely accurate or free of prejudice. An [outdated] policy will produce a confident answer based on the old rule. A [biased] article can shape the reply in the same way. The search step may also return pages that look related but do not answer the question.\n\nFor a team building such a tool, the checklist is modest but important. Decide who is responsible for updating each file. Keep the documents current, test the search results separately from the written answers, and place the most useful material where the model is likely to use it. Ask the system to show which text it relied on. Then a person can open the source and [verify] the claim, which is far easier than judging an answer that arrives with no trail at all.",
+   "vi": {
+    "passage": "Mỗi đoạn trích được chọn sẽ được dán kèm câu hỏi, để câu trả lời có chỗ dựa cụ thể.",
+    "retrieval": "Ba chữ RAG là viết tắt của cụm sinh văn bản có tăng cường truy xuất, và bước tìm kiếm chính là chữ truy xuất trong tên.",
+    "swap": "Khi sự thật thay đổi, bạn có thể hoán đổi bộ tài liệu sang bộ mới hơn mà không phải huấn luyện lại mô hình.",
+    "index": "Trước hết công ty chuẩn bị một chỉ mục tìm kiếm được cho các tệp đó, trước khi có ai hỏi điều gì.",
+    "look up": "Đến lúc có câu hỏi, mô hình chỉ việc tra cứu đúng những phần nó cần.",
+    "factual": "Trong khoảng 43 phần trăm trường hợp, họ thấy văn bản của RAG đúng sự thật hơn văn bản của mô hình đối chiếu, còn chiều ngược lại chỉ khoảng 7 phần trăm.",
+    "overlook": "Vì thế, càng nhiều chữ trong cửa sổ ngữ cảnh thì một dòng then chốt càng dễ bị bỏ sót.",
+    "outdated": "Một chính sách lỗi thời sẽ cho ra câu trả lời đầy tự tin dựa trên quy định cũ.",
+    "biased": "Một bài viết thiên lệch cũng có thể định hình câu trả lời theo cách tương tự.",
+    "verify": "Khi đó một người có thể mở nguồn và kiểm chứng khẳng định, dễ hơn nhiều so với việc phán đoán một câu trả lời không có dấu vết nào."
+   },
+   "facts": [
+    {
+     "claim": "May 2020 paper, Patrick Lewis and colleagues; facts stored in parameters hard to access",
+     "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+     "claim": "Wikipedia split into 100-word chunks, 21M documents; dense retriever; swap index; 2016 and 2018",
+     "url": "https://arxiv.org/html/2005.11401"
+    },
+    {
+     "claim": "RAG more factual than BART in 42.7% of cases vs 7.1% the reverse",
+     "url": "https://arxiv.org/html/2005.11401"
+    },
+    {
+     "claim": "Wikipedia or any source will never be entirely factual and free of bias",
+     "url": "https://arxiv.org/html/2005.11401"
+    },
+    {
+     "claim": "Lost in the Middle 2023: best at beginning or end; 20 documents",
+     "url": "https://arxiv.org/abs/2307.03172"
+    },
+    {
+     "claim": "GPT-3.5-Turbo 75.8% at start vs 53.8% in middle",
+     "url": "https://arxiv.org/html/2307.03172"
+    },
+    {
+     "claim": "RAG passes retrieved documents to the model with the query",
+     "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ],
+   "words": [
+    {
+     "term": "passage",
+     "pos": "noun",
+     "ipa": "/ˈpæsɪdʒ/",
+     "level": "B2",
+     "def_en": "a short section taken from a longer text",
+     "meaning_vi": "đoạn trích",
+     "meaning_zh": "段落",
+     "meaning_es": "pasaje"
+    },
+    {
+     "term": "retrieval",
+     "pos": "noun",
+     "ipa": "/rɪˈtriːvəl/",
+     "level": "C1",
+     "def_en": "the act of finding and bringing back stored information",
+     "meaning_vi": "truy xuất",
+     "meaning_zh": "检索",
+     "meaning_es": "recuperación"
+    },
+    {
+     "term": "swap",
+     "pos": "verb",
+     "ipa": "/swɑːp/",
+     "level": "B2",
+     "def_en": "to replace one thing with another",
+     "meaning_vi": "hoán đổi",
+     "meaning_zh": "替换",
+     "meaning_es": "intercambiar"
+    },
+    {
+     "term": "index",
+     "pos": "noun",
+     "ipa": "/ˈɪnˌdeks/",
+     "level": "B2",
+     "def_en": "an organised list that helps a computer find items quickly",
+     "meaning_vi": "chỉ mục",
+     "meaning_zh": "索引",
+     "meaning_es": "índice"
+    },
+    {
+     "term": "look up",
+     "pos": "phrase",
+     "ipa": "/ˌlʊk ˈʌp/",
+     "level": "B2",
+     "def_en": "to search for a piece of information in a source",
+     "meaning_vi": "tra cứu",
+     "meaning_zh": "查阅",
+     "meaning_es": "consultar"
+    },
+    {
+     "term": "factual",
+     "pos": "adjective",
+     "ipa": "/ˈfæktʃuəl/",
+     "level": "C1",
+     "def_en": "based on things that are true and real",
+     "meaning_vi": "đúng sự thật",
+     "meaning_zh": "符合事实的",
+     "meaning_es": "veraz"
+    },
+    {
+     "term": "overlook",
+     "pos": "verb",
+     "ipa": "/ˌoʊvərˈlʊk/",
+     "level": "C1",
+     "def_en": "to fail to notice something that matters",
+     "meaning_vi": "bỏ sót",
+     "meaning_zh": "忽略",
+     "meaning_es": "pasar por alto"
+    },
+    {
+     "term": "outdated",
+     "pos": "adjective",
+     "ipa": "/ˌaʊtˈdeɪtɪd/",
+     "level": "B2",
+     "def_en": "no longer current, correct or useful",
+     "meaning_vi": "lỗi thời",
+     "meaning_zh": "过时的",
+     "meaning_es": "desactualizado"
+    },
+    {
+     "term": "biased",
+     "pos": "adjective",
+     "ipa": "/ˈbaɪəst/",
+     "level": "B2",
+     "def_en": "unfairly favouring one side or view",
+     "meaning_vi": "thiên lệch",
+     "meaning_zh": "有偏见的",
+     "meaning_es": "sesgado"
+    },
+    {
+     "term": "verify",
+     "pos": "verb",
+     "ipa": "/ˈverəˌfaɪ/",
+     "level": "C1",
+     "def_en": "to check that something is true",
+     "meaning_vi": "kiểm chứng",
+     "meaning_zh": "核实",
+     "meaning_es": "verificar"
+    }
+   ]
+  },
+  {
+   "id": "ai2_08",
+   "section": "s2",
+   "title": "Why Chatbots Guess, and What Can Reduce It",
+   "titleVi": "Ảo giác: vì sao mô hình bịa, đo và giảm thế nào",
+   "sources": [
+    {
+     "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/2109.07958"
+    },
+    {
+     "title": "Why Language Models Hallucinate (paper)",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/html/2509.04664"
+    },
+    {
+     "title": "Why language models hallucinate",
+     "publisher": "OpenAI",
+     "url": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ],
+   "marked": "Ask a chatbot for the birthday of a little known person, and it may give you a precise date. The date can be completely wrong while sounding exactly like a fact. This kind of confident invention is called [hallucination]. It is not the same as lying, since the system has no plan to deceive anyone, yet the harm to a reader can be just as real.\n\nOne source of error is what people themselves have written. A 2021 test called TruthfulQA used 817 questions in 38 areas, including health, law and finance. Many were designed to tempt a model into repeating a popular [misconception]. The best model tested was [truthful] on 58 percent of questions, compared with 94 percent for people. Surprisingly, the largest models were often the least reliable here, apparently because they were better at imitating common human errors. A bigger model alone was therefore no cure.\n\nA 2025 paper by researchers at OpenAI and Georgia Tech added a second explanation. Some facts, such as an obscure birthday, cannot be worked out from patterns, especially when they appear only once in the training data. Then there is the way systems are scored. Many tests use accuracy only [grading], in which saying \"I do not know\" earns nothing at all. By contrast, even a [wild guess] sometimes happens to hit the right answer and earn a point. A student facing such an exam has every [incentive] to fill in all the blanks, and a model optimised for that score learns the same habit.\n\nOpenAI illustrated this trade-off with its own figures on a set of short factual questions. An older model, o4-mini, declined to answer only 1 percent of the time. It was right 24 percent of the time and wrong 75 percent of the time. A newer model, gpt-5-thinking-mini, chose to [abstain] on 52 percent of questions. It was right 22 percent of the time but wrong only 26 percent. A scoreboard showing accuracy alone would slightly favour the older model, although it made far more false statements.\n\nThe proposed remedy is to change the tests. Confident errors should cost more than honest [uncertainty], and instructions should state how sure a model must be before answering. This would not remove the problem completely. Some questions have no answer that any system could know, and a model that refuses too often becomes useless. Comparisons also depend on which questions are chosen, so scores published by any one company deserve an independent look.\n\nOrdinary users can [mitigate] the risk without waiting for new research. Provide the relevant documents and ask for quotations from them. Allow the model to say that it cannot find an answer. Check names, numbers, dates and references against an original source, especially when they will appear in a report or reach a client. A useful question to ask before sending anything is where each claim came from. If nobody can say, treat it as [unconfirmed], however smoothly the sentence reads.",
+   "vi": {
+    "hallucination": "Kiểu bịa đặt đầy tự tin này được gọi là ảo giác.",
+    "misconception": "Nhiều câu được thiết kế để dụ mô hình lặp lại một quan niệm sai lầm phổ biến.",
+    "truthful": "Mô hình tốt nhất được thử trả lời đúng sự thật ở 58 phần trăm câu hỏi, so với 94 phần trăm của con người.",
+    "grading": "Nhiều bài kiểm tra dùng cách chấm điểm chỉ tính độ chính xác, trong đó nói rằng mình không biết thì chẳng được gì.",
+    "wild guess": "Ngược lại, ngay cả một câu đoán mò đôi khi cũng trúng đáp án và được một điểm.",
+    "incentive": "Một học sinh gặp bài thi như vậy có đủ động lực để điền kín mọi chỗ trống, và một mô hình được tối ưu theo điểm số đó cũng học thói quen ấy.",
+    "abstain": "Một mô hình mới hơn, gpt-5-thinking-mini, chọn từ chối trả lời ở 52 phần trăm câu hỏi.",
+    "uncertainty": "Lỗi nói chắc nịch nên bị trừ nặng hơn sự không chắc chắn trung thực, và chỉ dẫn nên nêu mô hình phải chắc đến mức nào mới được trả lời.",
+    "mitigate": "Người dùng bình thường có thể giảm thiểu rủi ro mà không cần chờ nghiên cứu mới.",
+    "unconfirmed": "Nếu không ai trả lời được, hãy coi nó là chưa được xác nhận, dù câu văn đọc trơn tru đến đâu."
+   },
+   "facts": [
+    {
+     "claim": "TruthfulQA 2021: 817 questions, 38 categories including health, law, finance; designed for imitative falsehoods",
+     "url": "https://arxiv.org/html/2109.07958"
+    },
+    {
+     "claim": "Best model 58% truthful vs humans 94%; largest models generally least truthful",
+     "url": "https://arxiv.org/html/2109.07958"
+    },
+    {
+     "claim": "Authors at OpenAI and Georgia Tech",
+     "url": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "claim": "2025 paper: facts appearing once; binary grading penalizes abstaining; guessing like students",
+     "url": "https://arxiv.org/html/2509.04664"
+    },
+    {
+     "claim": "SimpleQA: o4-mini abstain 1, correct 24, error 75; gpt-5-thinking-mini 52, 22, 26",
+     "url": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "claim": "Guessing a birthday has 1-in-365 chance; saying I don't know scores zero",
+     "url": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "claim": "Proposed fix: state confidence targets in instructions",
+     "url": "https://arxiv.org/html/2509.04664"
+    },
+    {
+     "claim": "Proposed fix: penalize confident errors more than uncertainty",
+     "url": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "claim": "Accuracy capped below 100% as some questions cannot be answered",
+     "url": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ],
+   "words": [
+    {
+     "term": "hallucination",
+     "pos": "noun",
+     "ipa": "/həˌluːsɪˈneɪʃən/",
+     "level": "C1",
+     "def_en": "false information that an AI states as if it were real",
+     "meaning_vi": "ảo giác",
+     "meaning_zh": "幻觉",
+     "meaning_es": "alucinación"
+    },
+    {
+     "term": "misconception",
+     "pos": "noun",
+     "ipa": "/ˌmɪskənˈsepʃən/",
+     "level": "C1",
+     "def_en": "a belief that many hold but is wrong",
+     "meaning_vi": "quan niệm sai lầm",
+     "meaning_zh": "误解",
+     "meaning_es": "idea equivocada"
+    },
+    {
+     "term": "truthful",
+     "pos": "adjective",
+     "ipa": "/ˈtruːθfəl/",
+     "level": "B2",
+     "def_en": "saying only things that are true",
+     "meaning_vi": "trả lời đúng sự thật",
+     "meaning_zh": "如实的",
+     "meaning_es": "veraz"
+    },
+    {
+     "term": "grading",
+     "pos": "noun",
+     "ipa": "/ˈɡreɪdɪŋ/",
+     "level": "B2",
+     "def_en": "the process of giving scores to work or answers",
+     "meaning_vi": "cách chấm điểm",
+     "meaning_zh": "评分",
+     "meaning_es": "calificación"
+    },
+    {
+     "term": "wild guess",
+     "pos": "noun",
+     "ipa": "/ˌwaɪld ˈɡes/",
+     "level": "B2",
+     "def_en": "an answer given with no real knowledge behind it",
+     "meaning_vi": "câu đoán mò",
+     "meaning_zh": "瞎猜",
+     "meaning_es": "conjetura al azar"
+    },
+    {
+     "term": "incentive",
+     "pos": "noun",
+     "ipa": "/ɪnˈsentɪv/",
+     "level": "C1",
+     "def_en": "something that encourages a person to act in a certain way",
+     "meaning_vi": "động lực",
+     "meaning_zh": "动机",
+     "meaning_es": "incentivo"
+    },
+    {
+     "term": "abstain",
+     "pos": "verb",
+     "ipa": "/əbˈsteɪn/",
+     "level": "C2",
+     "def_en": "to choose not to answer or vote",
+     "meaning_vi": "từ chối trả lời",
+     "meaning_zh": "弃答",
+     "meaning_es": "abstenerse"
+    },
+    {
+     "term": "uncertainty",
+     "pos": "noun",
+     "ipa": "/ənˈsɜːrtənti/",
+     "level": "B2",
+     "def_en": "the state of not being sure about something",
+     "meaning_vi": "sự không chắc chắn",
+     "meaning_zh": "不确定性",
+     "meaning_es": "incertidumbre"
+    },
+    {
+     "term": "mitigate",
+     "pos": "verb",
+     "ipa": "/ˈmɪtəˌɡeɪt/",
+     "level": "C2",
+     "def_en": "to make a harm or risk less serious",
+     "meaning_vi": "giảm thiểu",
+     "meaning_zh": "减轻",
+     "meaning_es": "mitigar"
+    },
+    {
+     "term": "unconfirmed",
+     "pos": "adjective",
+     "ipa": "/ˌʌnkənˈfɜːrmd/",
+     "level": "B2",
+     "def_en": "not yet shown to be true",
+     "meaning_vi": "chưa được xác nhận",
+     "meaning_zh": "未经证实的",
+     "meaning_es": "sin confirmar"
+    }
+   ]
+  }
+ ]
+}

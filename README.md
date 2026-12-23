@@ -240,6 +240,12 @@ Mỗi Block card trong danh sách Block (chưa mở) có **preview nhanh** (`app
 
 ## Việc còn dang dở
 
+### Notebook AI_1–3 và EA 2027 Part I–III (2026-12-23)
+
+- 6 Notebook, mỗi cái 8 bài tự soạn + 80 từ (vi/en/zh/es), đã nạp Supabase ở chế độ `restricted` (chỉ Admin thấy). AI ở Hub TJ (`hub_toeic_hub`), EA ở Hub EA2025.
+- Nguồn sửa: `data/notebooks/*.json` (có `facts` = từng con số kèm link). Kiểm: `node tools/notebooks/check.js <file>`; nạp: `node tools/notebooks/push.js push <file>` (chỉ thêm, dòng đã có mà khác thì dừng, không ghi đè). Quy cách soạn: `tools/notebooks/QUY_CACH.md`.
+- EA dùng số thuế năm 2026. Đợt thi 1/7/2026–28/2/2027 hỏi luật tới 31/12/2025; IRS chưa công bố đợt sau → rà lại khi có thông báo. Phiên âm và nghĩa zh/es chưa có người bản ngữ rà.
+
 ### Chờ TJ chọn (ghi 2026-12-16, sau bản game v490)
 - Thử Bảng trên điện thoại thật (mới thử trên điện thoại giả lập).
 - Giao diện điện thoại: nút "Khoá học" và "🔊 +nghĩa" bị cắt mép phải; "Khoá học" luôn màu cam; trang Block nhiều hàng nút đẩy bảng từ xuống.

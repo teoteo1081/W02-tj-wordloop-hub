@@ -1,0 +1,1284 @@
+{
+  "id": "ai_3",
+  "name": "AI_3 · Harness AI: agent làm việc tin cậy",
+  "hub_id": "hub_toeic_hub",
+  "sort": 44,
+  "sections": [
+    {
+      "id": "s1",
+      "name": "Xây harness"
+    },
+    {
+      "id": "s2",
+      "name": "Kiểm soát và an toàn"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ai3_01",
+      "section": "s1",
+      "title": "Same model, different results: what a harness is",
+      "titleVi": "Cùng mô hình, khác kết quả: harness là gì",
+      "sources": [
+        {
+          "title": "The Anatomy of an Agent Harness",
+          "publisher": "LangChain",
+          "url": "https://www.langchain.com/blog/the-anatomy-of-an-agent-harness"
+        },
+        {
+          "title": "Improving Deep Agents with harness engineering",
+          "publisher": "LangChain",
+          "url": "https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering"
+        },
+        {
+          "title": "Harness engineering for coding agent users",
+          "publisher": "martinfowler.com",
+          "url": "https://martinfowler.com/articles/harness-engineering.html"
+        }
+      ],
+      "marked": "Two teams rent the same language model, give it the same job and get very different results. The usual explanation lies outside the model. A model on its own reads text and writes text; it cannot open a file, run a test or remember yesterday. Vivek Trivedy of LangChain sums up the missing part with a short formula: an agent equals a model plus a harness. The harness is all the code, [configuration] and execution logic around the model. Think of it as the [scaffolding] that lets a talented but forgetful worker reach the right place safely.\n\nThe parts are less mysterious than the name suggests. There are system prompts, tools and their descriptions, a file system, a sandbox and often a browser. There is also logic that decides when to start a helper agent or switch to another model. Small hooks run at fixed moments, for example to shorten a long conversation before it overflows. Some of this work is done by [middleware], which sits between the model and its actions and can step in before anything happens.\n\nHow much does this matter? In February 2026 LangChain published a test on Terminal Bench 2, a set of 89 command line tasks. The team kept the model fixed and changed only the harness. The score climbed from about 53 percent to about 66 percent. That moved their coding agent from outside the top thirty on the [leaderboard] into the top five. The changes were ordinary: tell the agent to test before finishing, describe the working folder at the start, warn it when time runs short and notice when it keeps editing one file.\n\nBirgitta Böckeler of Thoughtworks offers a useful way to design these controls. Guides steer the agent before it acts, while a [sensor] checks what it has done and helps it correct itself. Some checks are [deterministic], so the same input always produces the same verdict quickly and cheaply. A [linter] is a familiar case, and its error message can even tell the model how to fix the mistake. Other checks ask a second model for a judgement, which is richer but slower and less reliable.\n\nA harness is not magic. Trivedy warns that tuning it to particular tasks can make an agent [overfit] to the test and get worse elsewhere. He also describes several of his fixes as a [workaround] for weaknesses that better models may not have. Böckeler points to a deeper limit: no check can judge correctness if people never managed to [specify] what they wanted. So the practical question for a working team is modest. When the agent fails, ask what it could not see, could not do or was never told, then change that part. Keep a record of each fix and why you made it, because a rule that helped last month may become dead weight after the next model upgrade.",
+      "vi": {
+        "scaffolding": "Hãy hình dung nó như giàn giáo giúp một người thợ tài năng nhưng hay quên đến được đúng chỗ một cách an toàn.",
+        "middleware": "Một phần công việc này do phần mềm trung gian đảm nhận; nó nằm giữa mô hình và các hành động của mô hình và có thể can thiệp trước khi có gì xảy ra.",
+        "leaderboard": "Nhờ đó agent lập trình của họ từ ngoài top ba mươi trên bảng xếp hạng đã vào top năm.",
+        "sensor": "Các hướng dẫn lái agent trước khi nó hành động, còn một cảm biến kiểm tra những gì nó đã làm và giúp nó tự sửa.",
+        "deterministic": "Một số phép kiểm mang tính tất định, nên cùng một đầu vào luôn cho ra cùng một phán quyết, nhanh và rẻ.",
+        "linter": "Công cụ soát lỗi mã là một ví dụ quen thuộc, và thông báo lỗi của nó thậm chí có thể chỉ cho mô hình cách sửa.",
+        "overfit": "Trivedy cảnh báo rằng chỉnh harness theo những bài cụ thể có thể khiến agent quá khớp với bài kiểm tra và làm kém đi ở chỗ khác.",
+        "workaround": "Ông cũng mô tả vài bản sửa của mình là cách lách tạm cho những điểm yếu mà các mô hình tốt hơn có thể không còn mắc.",
+        "specify": "Böckeler chỉ ra một giới hạn sâu hơn: không phép kiểm nào phán được đúng sai nếu con người chưa bao giờ nêu rõ được mình muốn gì.",
+        "configuration": "Harness là toàn bộ mã, cấu hình và logic thực thi nằm quanh mô hình."
+      },
+      "facts": [
+        {
+          "claim": "Vivek Trivedy (LangChain) định nghĩa agent = model + harness; harness là mọi mã, cấu hình, logic thực thi không phải mô hình",
+          "url": "https://www.langchain.com/blog/the-anatomy-of-an-agent-harness"
+        },
+        {
+          "claim": "Harness gồm system prompt, tools, filesystem, sandbox, browser, subagent, model routing, hooks/middleware",
+          "url": "https://www.langchain.com/blog/the-anatomy-of-an-agent-harness"
+        },
+        {
+          "claim": "LangChain tháng 2/2026: Terminal Bench 2.0 gồm 89 bài, điểm 52.8% lên 66.5% khi giữ nguyên mô hình; từ ngoài top 30 vào top 5",
+          "url": "https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering"
+        },
+        {
+          "claim": "Các thay đổi: kiểm tra trước khi kết thúc, mô tả thư mục làm việc, cảnh báo thời gian, phát hiện sửa lặp một file",
+          "url": "https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering"
+        },
+        {
+          "claim": "Cảnh báo quá khớp và các guardrail là cách lách tạm cho điểm yếu mô hình hiện tại",
+          "url": "https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering"
+        },
+        {
+          "claim": "Birgitta Böckeler (Thoughtworks): guides và sensors; computational vs inferential; lỗi linter viết cho LLM; không kiểm được đúng sai nếu con người không nêu rõ",
+          "url": "https://martinfowler.com/articles/harness-engineering.html"
+        }
+      ],
+      "words": [
+        {
+          "term": "scaffolding",
+          "pos": "noun",
+          "ipa": "/ˈskæfəldɪŋ/",
+          "level": "C1",
+          "def_en": "a supporting structure that helps someone do work they could not do alone",
+          "meaning_vi": "giàn giáo, khung đỡ",
+          "meaning_zh": "脚手架",
+          "meaning_es": "andamiaje"
+        },
+        {
+          "term": "middleware",
+          "pos": "noun",
+          "ipa": "/ˈmɪdəlwer/",
+          "level": "C1",
+          "def_en": "software placed between two parts of a system to handle what passes between them",
+          "meaning_vi": "phần mềm trung gian",
+          "meaning_zh": "中间件",
+          "meaning_es": "software intermediario"
+        },
+        {
+          "term": "leaderboard",
+          "pos": "noun",
+          "ipa": "/ˈliːdərbɔːrd/",
+          "level": "B2",
+          "def_en": "a public ranking that shows who has the highest scores",
+          "meaning_vi": "bảng xếp hạng",
+          "meaning_zh": "排行榜",
+          "meaning_es": "tabla de clasificación"
+        },
+        {
+          "term": "sensor",
+          "pos": "noun",
+          "ipa": "/ˈsensər/",
+          "level": "B2",
+          "def_en": "something that detects what has happened and reports it back",
+          "meaning_vi": "cảm biến",
+          "meaning_zh": "传感器",
+          "meaning_es": "sensor"
+        },
+        {
+          "term": "deterministic",
+          "pos": "adjective",
+          "ipa": "/dɪˌtɜːrmɪˈnɪstɪk/",
+          "level": "C2",
+          "def_en": "always giving exactly the same output for the same input",
+          "meaning_vi": "tất định",
+          "meaning_zh": "确定性的",
+          "meaning_es": "determinista"
+        },
+        {
+          "term": "linter",
+          "pos": "noun",
+          "ipa": "/ˈlɪntər/",
+          "level": "C1",
+          "def_en": "a tool that scans source code for mistakes and style problems",
+          "meaning_vi": "công cụ soát lỗi mã",
+          "meaning_zh": "代码检查工具",
+          "meaning_es": "analizador de código"
+        },
+        {
+          "term": "overfit",
+          "pos": "verb",
+          "ipa": "/ˌoʊvərˈfɪt/",
+          "level": "C1",
+          "def_en": "to suit particular examples so closely that performance elsewhere suffers",
+          "meaning_vi": "quá khớp",
+          "meaning_zh": "过拟合",
+          "meaning_es": "sobreajustarse"
+        },
+        {
+          "term": "workaround",
+          "pos": "noun",
+          "ipa": "/ˈwɜːrkəraʊnd/",
+          "level": "C1",
+          "def_en": "a temporary way to avoid a problem without truly solving it",
+          "meaning_vi": "cách lách tạm",
+          "meaning_zh": "变通办法",
+          "meaning_es": "solución provisional"
+        },
+        {
+          "term": "specify",
+          "pos": "verb",
+          "ipa": "/ˈspesɪfaɪ/",
+          "level": "B2",
+          "def_en": "to state exactly and clearly what is required",
+          "meaning_vi": "nêu rõ",
+          "meaning_zh": "明确说明",
+          "meaning_es": "especificar"
+        },
+        {
+          "term": "configuration",
+          "pos": "noun",
+          "ipa": "/kənˌfɪɡjəˈreɪʃən/",
+          "level": "B2",
+          "def_en": "the settings that decide how a system is set up to behave",
+          "meaning_vi": "cấu hình",
+          "meaning_zh": "配置",
+          "meaning_es": "configuración"
+        }
+      ]
+    },
+    {
+      "id": "ai3_02",
+      "section": "s1",
+      "title": "ReAct: think, act, then look again",
+      "titleVi": "ReAct: nghĩ, làm, rồi nhìn lại",
+      "sources": [
+        {
+          "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2210.03629"
+        },
+        {
+          "title": "ReAct full text, version 3",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/html/2210.03629v3"
+        }
+      ],
+      "marked": "Imagine asking a colleague where a lost parcel is. A poor one guesses with great confidence. A good one says what they need to know, checks the tracking page, reads the answer and only then decides the next step. In October 2022 Shunyu Yao and co-authors asked whether a language model could work in the second way. Their method is called ReAct, short for reasoning and acting, and its basic shape will look familiar to anyone who has watched a modern agent work.\n\nBefore ReAct, two habits were studied mostly apart. With [chain of thought] prompting, a model writes out its reasoning step by step but never leaves its own head. With action-only methods, it sends commands to the world but does not explain why. ReAct lets the two [interleave], so a short thought is followed by an action and the result of that action shapes the next thought. In the question answering tests, the only actions were simple searches and lookups on Wikipedia.\n\nThat returned result is called an [observation], and it is the part that keeps the model honest. If the first search misses, the model can notice this and [revise] its plan instead of pushing on. It can also [retrieve] facts that were never stored reliably in its training. A person reading the log can see what the model believed at each moment, which makes the process far more [interpretable] than a bare final answer. When something goes wrong, you can point to the exact step.\n\nThe numbers show both the gain and the cost. The authors examined 200 sample runs on a multi-step question set. In the failed chain of thought runs, 56 percent involved [hallucination], meaning invented reasoning or facts; they found none of that among the ReAct failures. Yet ReAct made more reasoning mistakes, including a loop in which it repeated the same thought and action again and again. On that question set it actually scored slightly below plain chain of thought. Unhelpful search results caused about a quarter of its errors.\n\nSo there is a real [trade-off]: staying close to outside facts can reduce the freedom to think ahead. On the question tests, the best results came from combining ReAct with the other method and switching when one looked unsure. ReAct did especially well in a text-based household game, where each [trajectory] means a long chain of moves toward a goal. For anyone building a harness, the lesson is practical. Give the model a real way to check, and add a limit that stops repeated steps. A search tool connected to a company [knowledge base] is often enough to start. Then read a few failed runs yourself before changing anything, since the cause may be the search results rather than the reasoning.",
+      "vi": {
+        "chain of thought": "Với cách gợi ý chuỗi suy luận, mô hình viết ra lập luận từng bước nhưng không bao giờ ra khỏi cái đầu của chính nó.",
+        "interleave": "ReAct cho hai việc này đan xen, nên một ý nghĩ ngắn được tiếp nối bằng một hành động và kết quả của hành động đó định hình ý nghĩ kế tiếp.",
+        "observation": "Kết quả trả về đó gọi là kết quả quan sát, và chính nó giữ cho mô hình trung thực.",
+        "revise": "Nếu lần tìm đầu trượt, mô hình có thể nhận ra và điều chỉnh lại kế hoạch thay vì cứ cắm đầu làm tiếp.",
+        "retrieve": "Nó cũng có thể truy xuất những dữ kiện chưa bao giờ được lưu chắc chắn trong quá trình huấn luyện.",
+        "interpretable": "Người đọc nhật ký thấy được mô hình tin điều gì ở từng thời điểm, khiến quá trình dễ diễn giải hơn nhiều so với một đáp án trơ trọi.",
+        "hallucination": "Trong các lượt chuỗi suy luận bị sai, 56 phần trăm có bịa đặt của mô hình, nghĩa là lập luận hoặc dữ kiện tự chế; trong các lượt ReAct sai họ không thấy trường hợp nào.",
+        "trade-off": "Vậy là có một sự đánh đổi thật sự: bám sát dữ kiện bên ngoài có thể làm giảm khoảng tự do để nghĩ trước.",
+        "trajectory": "ReAct làm đặc biệt tốt trong một trò chơi việc nhà dạng văn bản, nơi mỗi chuỗi hành trình là một loạt nước đi dài hướng tới mục tiêu.",
+        "knowledge base": "Một công cụ tìm kiếm nối với kho tri thức của công ty thường là đủ để bắt đầu."
+      },
+      "facts": [
+        {
+          "claim": "ReAct nộp tháng 10/2022, tác giả Shunyu Yao và cộng sự, xen kẽ suy luận và hành động",
+          "url": "https://arxiv.org/abs/2210.03629"
+        },
+        {
+          "claim": "Hành động trong HotpotQA và FEVER là tìm kiếm/tra Wikipedia API đơn giản",
+          "url": "https://arxiv.org/abs/2210.03629"
+        },
+        {
+          "claim": "Phân tích 200 mẫu HotpotQA: ảo giác 56% lỗi của CoT, 0% của ReAct; ReAct lỗi suy luận nhiều hơn, có vòng lặp; lỗi tìm kiếm 23%",
+          "url": "https://arxiv.org/html/2210.03629v3"
+        },
+        {
+          "claim": "HotpotQA: ReAct 27.4 so với CoT 29.4; kết hợp ReAct với CoT-SC cho kết quả tốt nhất; ALFWorld ReAct vượt Act",
+          "url": "https://arxiv.org/html/2210.03629v3"
+        }
+      ],
+      "words": [
+        {
+          "term": "chain of thought",
+          "pos": "noun",
+          "ipa": "/ˌtʃeɪn əv ˈθɔːt/",
+          "level": "C1",
+          "def_en": "a series of written reasoning steps leading to an answer",
+          "meaning_vi": "chuỗi suy luận",
+          "meaning_zh": "思维链",
+          "meaning_es": "cadena de razonamiento"
+        },
+        {
+          "term": "interleave",
+          "pos": "verb",
+          "ipa": "/ˌɪntərˈliːv/",
+          "level": "C2",
+          "def_en": "to alternate pieces of two things so they mix in turn",
+          "meaning_vi": "đan xen",
+          "meaning_zh": "交错进行",
+          "meaning_es": "intercalar"
+        },
+        {
+          "term": "observation",
+          "pos": "noun",
+          "ipa": "/ˌɑːbzərˈveɪʃən/",
+          "level": "B2",
+          "def_en": "information that comes back after doing something and watching the outcome",
+          "meaning_vi": "kết quả quan sát",
+          "meaning_zh": "观察结果",
+          "meaning_es": "observación"
+        },
+        {
+          "term": "revise",
+          "pos": "verb",
+          "ipa": "/rɪˈvaɪz/",
+          "level": "B2",
+          "def_en": "to change something after thinking again or learning more",
+          "meaning_vi": "điều chỉnh lại",
+          "meaning_zh": "修订",
+          "meaning_es": "revisar"
+        },
+        {
+          "term": "retrieve",
+          "pos": "verb",
+          "ipa": "/rɪˈtriːv/",
+          "level": "B2",
+          "def_en": "to find and bring back stored information",
+          "meaning_vi": "truy xuất",
+          "meaning_zh": "检索",
+          "meaning_es": "recuperar"
+        },
+        {
+          "term": "interpretable",
+          "pos": "adjective",
+          "ipa": "/ɪnˈtɜːrprətəbəl/",
+          "level": "C2",
+          "def_en": "possible for people to understand and explain",
+          "meaning_vi": "diễn giải được",
+          "meaning_zh": "可解释的",
+          "meaning_es": "interpretable"
+        },
+        {
+          "term": "hallucination",
+          "pos": "noun",
+          "ipa": "/həˌluːsɪˈneɪʃən/",
+          "level": "C1",
+          "def_en": "false content that a model produces as if it were true",
+          "meaning_vi": "bịa đặt của mô hình",
+          "meaning_zh": "幻觉",
+          "meaning_es": "alucinación"
+        },
+        {
+          "term": "trade-off",
+          "pos": "noun",
+          "ipa": "/ˈtreɪd ɔːf/",
+          "level": "C1",
+          "def_en": "a balance where gaining one benefit means losing some of another",
+          "meaning_vi": "sự đánh đổi",
+          "meaning_zh": "权衡取舍",
+          "meaning_es": "compensación"
+        },
+        {
+          "term": "trajectory",
+          "pos": "noun",
+          "ipa": "/trəˈdʒektəri/",
+          "level": "C1",
+          "def_en": "the full sequence of steps an agent takes during one attempt",
+          "meaning_vi": "chuỗi hành trình",
+          "meaning_zh": "轨迹",
+          "meaning_es": "trayectoria"
+        },
+        {
+          "term": "knowledge base",
+          "pos": "noun",
+          "ipa": "/ˈnɑːlɪdʒ ˌbeɪs/",
+          "level": "B2",
+          "def_en": "an organised store of information that people or programs can search",
+          "meaning_vi": "kho tri thức",
+          "meaning_zh": "知识库",
+          "meaning_es": "base de conocimiento"
+        }
+      ]
+    },
+    {
+      "id": "ai3_03",
+      "section": "s1",
+      "title": "Designing the screen an agent sees",
+      "titleVi": "Thiết kế màn hình cho agent nhìn",
+      "sources": [
+        {
+          "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/html/2405.15793v3"
+        }
+      ],
+      "marked": "Software designers spend years asking how a button should look to a person. A Princeton team asked a stranger question: what should a computer look like to a model? Their 2024 paper on SWE-agent, a system that fixes bugs in real code, argues that a language model agent is a new kind of [end user]. It does not get bored, but it has limited working memory and it reads everything you print. Tools built for human programmers may therefore suit it badly.\n\nThe authors call their answer an agent-computer interface. It is an [abstraction layer] placed between the model and the raw machine, offering a small set of clear commands. Instead of printing a whole file, the viewer shows a window of 100 lines with line numbers. Search commands return at most 50 results, so one careless query cannot fill the memory. Long, [verbose] output is avoided because it pushes useful details out of view. When a command succeeds silently, the system says so, which spares the model from wondering.\n\nThe editing command is the most instructive part. The model replaces a chosen range of lines in a single step and sees the new version at once. A check then looks for a [syntax error] in the changed file. If the edit introduced one, the system will [revert] the change and show what went wrong. Without that safety net, one broken line can lead the agent into a long series of confused repairs that make things worse.\n\nDoes the interface really matter if the model stays the same? The team ran an [ablation], removing or changing one feature at a time on a smaller set of 300 tasks. The full system with GPT-4 Turbo solved 18 percent. A plain command line with the same model solved 11 percent. Taking away the edit command cut the score to about 10 percent, and removing the syntax check lowered it to 15 percent. Showing only 30 lines was too little, while showing the entire file was also worse.\n\nThese figures are old and low by today's standards, and the headline result on the full [benchmark] was only about 12 percent. Interface choices that helped one model may matter less for a stronger one. Still, the way of thinking has lasted. In the paper, agents usually try to reproduce or [localize] a bug first and then cycle between editing and running code. A good interface makes each of those moves cheap and clear. When designing your own tools, watch what the model actually receives. If a person would need to scroll through pages to find the answer, you should probably [truncate] or filter it. Each command should also make its [affordance] obvious, meaning what it can be used for, so the model does not have to guess. Small choices like these cost little to test.",
+      "vi": {
+        "end user": "Bài báo năm 2024 về SWE-agent, một hệ thống sửa lỗi trong mã thật, lập luận rằng agent dùng mô hình ngôn ngữ là một loại người dùng cuối mới.",
+        "abstraction layer": "Đó là một lớp trừu tượng đặt giữa mô hình và cỗ máy trần, cung cấp một bộ nhỏ các lệnh rõ ràng.",
+        "verbose": "Đầu ra dài dòng được tránh vì nó đẩy các chi tiết hữu ích ra khỏi tầm nhìn.",
+        "syntax error": "Sau đó một bước kiểm tra tìm lỗi cú pháp trong tệp vừa đổi.",
+        "revert": "Nếu lần sửa gây ra lỗi, hệ thống sẽ hoàn tác thay đổi và cho thấy sai ở đâu.",
+        "ablation": "Nhóm tác giả làm thí nghiệm cắt bỏ, mỗi lần bỏ hoặc đổi một tính năng trên một bộ nhỏ hơn gồm 300 bài.",
+        "benchmark": "Các con số này đã cũ và thấp theo chuẩn ngày nay, và kết quả chính trên toàn bộ đo chuẩn chỉ khoảng 12 phần trăm.",
+        "localize": "Trong bài báo, agent thường cố tái hiện hoặc khoanh vùng lỗi trước rồi mới lặp giữa sửa và chạy mã.",
+        "truncate": "Nếu một người phải cuộn hết trang này sang trang khác mới tìm được câu trả lời, bạn có lẽ nên cắt bớt hoặc lọc nó.",
+        "affordance": "Mỗi lệnh cũng nên làm lộ rõ khả năng gợi cách dùng của nó, tức là có thể dùng vào việc gì, để mô hình khỏi phải đoán."
+      },
+      "facts": [
+        {
+          "claim": "SWE-agent: nhóm Princeton, agent là loại người dùng mới, cần agent-computer interface",
+          "url": "https://arxiv.org/html/2405.15793v3"
+        },
+        {
+          "claim": "Trình xem 100 dòng, tìm kiếm tối đa 50 kết quả, lệnh edit thay khoảng dòng, linter chặn lỗi cú pháp",
+          "url": "https://arxiv.org/html/2405.15793v3"
+        },
+        {
+          "claim": "SWE-bench Lite: bản đầy đủ GPT-4 Turbo 18%, chỉ shell 11%, bỏ edit 10.3%, bỏ linting 15%, xem 30 dòng 14.3%, xem cả tệp 12.7%",
+          "url": "https://arxiv.org/html/2405.15793v3"
+        },
+        {
+          "claim": "SWE-bench Lite có 300 bài",
+          "url": "https://arxiv.org/html/2405.15793v3"
+        },
+        {
+          "claim": "Toàn bộ SWE-bench: 12.47%",
+          "url": "https://arxiv.org/html/2405.15793v3"
+        },
+        {
+          "claim": "Agent thường tái hiện hoặc khoanh vùng lỗi rồi lặp sửa và chạy",
+          "url": "https://arxiv.org/html/2405.15793v3"
+        }
+      ],
+      "words": [
+        {
+          "term": "end user",
+          "pos": "noun",
+          "ipa": "/ˌend ˈjuːzər/",
+          "level": "B2",
+          "def_en": "the one who actually operates a product in daily work",
+          "meaning_vi": "người dùng cuối",
+          "meaning_zh": "最终用户",
+          "meaning_es": "usuario final"
+        },
+        {
+          "term": "abstraction layer",
+          "pos": "noun",
+          "ipa": "/æbˈstrækʃən ˌleɪər/",
+          "level": "C1",
+          "def_en": "a simpler surface that hides complicated details underneath",
+          "meaning_vi": "lớp trừu tượng",
+          "meaning_zh": "抽象层",
+          "meaning_es": "capa de abstracción"
+        },
+        {
+          "term": "verbose",
+          "pos": "adjective",
+          "ipa": "/vɜːrˈboʊs/",
+          "level": "C2",
+          "def_en": "using far more words or text than is needed",
+          "meaning_vi": "dài dòng",
+          "meaning_zh": "冗长的",
+          "meaning_es": "prolijo"
+        },
+        {
+          "term": "syntax error",
+          "pos": "noun",
+          "ipa": "/ˈsɪntæks ˌerər/",
+          "level": "B2",
+          "def_en": "a mistake that breaks the grammar rules of a programming language",
+          "meaning_vi": "lỗi cú pháp",
+          "meaning_zh": "语法错误",
+          "meaning_es": "error de sintaxis"
+        },
+        {
+          "term": "revert",
+          "pos": "verb",
+          "ipa": "/rɪˈvɜːrt/",
+          "level": "C1",
+          "def_en": "to put something back to how it was before",
+          "meaning_vi": "hoàn tác",
+          "meaning_zh": "还原",
+          "meaning_es": "revertir"
+        },
+        {
+          "term": "ablation",
+          "pos": "noun",
+          "ipa": "/æˈbleɪʃən/",
+          "level": "C2",
+          "def_en": "an experiment that removes one part to measure how much it matters",
+          "meaning_vi": "thí nghiệm cắt bỏ",
+          "meaning_zh": "消融实验",
+          "meaning_es": "experimento de ablación"
+        },
+        {
+          "term": "benchmark",
+          "pos": "noun",
+          "ipa": "/ˈbentʃmɑːrk/",
+          "level": "B2",
+          "def_en": "a standard test used to compare how well systems perform",
+          "meaning_vi": "bộ đo chuẩn",
+          "meaning_zh": "基准测试",
+          "meaning_es": "prueba de referencia"
+        },
+        {
+          "term": "localize",
+          "pos": "verb",
+          "ipa": "/ˈloʊkəlaɪz/",
+          "level": "C1",
+          "def_en": "to find the exact place where a problem is",
+          "meaning_vi": "khoanh vùng",
+          "meaning_zh": "定位",
+          "meaning_es": "localizar"
+        },
+        {
+          "term": "truncate",
+          "pos": "verb",
+          "ipa": "/ˈtrʌŋkeɪt/",
+          "level": "C1",
+          "def_en": "to shorten something by cutting off part of it",
+          "meaning_vi": "cắt bớt",
+          "meaning_zh": "截断",
+          "meaning_es": "truncar"
+        },
+        {
+          "term": "affordance",
+          "pos": "noun",
+          "ipa": "/əˈfɔːrdəns/",
+          "level": "C2",
+          "def_en": "a feature that shows what actions a thing makes possible",
+          "meaning_vi": "khả năng gợi cách dùng",
+          "meaning_zh": "功能可供性",
+          "meaning_es": "posibilidad de uso"
+        }
+      ]
+    },
+    {
+      "id": "ai3_04",
+      "section": "s1",
+      "title": "Lost in the middle of a long prompt",
+      "titleVi": "Lạc giữa một prompt dài",
+      "sources": [
+        {
+          "title": "Lost in the Middle: How Language Models Use Long Contexts",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2307.03172"
+        },
+        {
+          "title": "Context Rot: How Increasing Input Tokens Impacts LLM Performance",
+          "publisher": "Chroma",
+          "url": "https://www.trychroma.com/research/context-rot"
+        }
+      ],
+      "marked": "A vendor tells you their model accepts hundreds of pages at once. It is tempting to paste in every contract, email and meeting note and let the machine sort them out. Acceptance, however, is different from attention. The [context window] is the space holding everything the model can see in one request, and filling it does not mean that each part receives equal care. Two pieces of research show why a harness should be picky.\n\nIn 2023 Nelson Liu and colleagues ran a simple experiment. They moved the one useful document to different places among many others and asked the same question each time. Models did best when the answer sat near the start or the end of the input. When they had to work with facts [buried] in the middle, accuracy fell markedly. This happened even with models advertised for long inputs. Those systems are old now, yet the habit of checking position remains worthwhile.\n\nA 2025 report from Chroma tested 18 newer models and found that performance tends to [degrade] as inputs grow, even on easy tasks. Researchers often hide one target sentence, called the [needle], inside a large pile of text. The surrounding pile is called the [haystack]. Trouble grew faster when the question and the target used different wording. A [distractor], meaning a passage that looks relevant but is wrong, lowered accuracy even when only one was added. Four made matters worse.\n\nThe report also compared a focused input of about 300 tokens with a full one of about 113,000 tokens on a long chat memory test. Every model family did better with the short version. Some chose to [abstain] when the long record left them unsure, which is safer than guessing but still fails the user. One finding was [counterintuitive]: shuffling the sentences of the background text often helped. A neat, [coherent] document apparently made it harder for models to pick out the planted fact.\n\nThe authors are careful about limits. Their tasks were simpler than most office work, and they did not explain the inner cause. Do not conclude that long inputs are useless or that you should scramble your files. The sensible conclusion is to [curate] what goes in. Send the few passages that matter, remove near duplicates and place key instructions where they will not be overlooked. Then test with your own documents, moving an important fact around and checking whether the answer changes. That small habit takes an hour and may prevent a very confident mistake. A harness can also help by searching first and passing on only what the search found, or by asking a helper to summarise a large file. Both approaches can lose details, so keep the originals within reach for a second look.",
+      "vi": {
+        "context window": "Cửa sổ ngữ cảnh là khoảng chứa mọi thứ mô hình thấy được trong một yêu cầu, và lấp đầy nó không có nghĩa phần nào cũng được chú ý như nhau.",
+        "buried": "Khi phải làm việc với những dữ kiện bị vùi lấp ở giữa, độ chính xác giảm rõ rệt.",
+        "degrade": "Một báo cáo năm 2025 của Chroma thử 18 mô hình mới hơn và thấy hiệu năng có xu hướng suy giảm khi đầu vào dài ra, kể cả ở việc dễ.",
+        "needle": "Các nhà nghiên cứu thường giấu một câu đích, gọi là cây kim, trong một đống văn bản lớn.",
+        "haystack": "Đống văn bản bao quanh được gọi là đống rơm.",
+        "distractor": "Một đoạn gây nhiễu, tức là đoạn trông liên quan nhưng sai, đã làm giảm độ chính xác ngay cả khi chỉ thêm một đoạn.",
+        "abstain": "Một số mô hình chọn từ chối trả lời khi bản ghi dài khiến chúng không chắc, an toàn hơn đoán bừa nhưng vẫn làm người dùng thất vọng.",
+        "counterintuitive": "Một phát hiện trái với trực giác: xáo trộn các câu trong phần văn bản nền thường lại giúp ích.",
+        "coherent": "Một tài liệu gọn gàng, mạch lạc dường như lại khiến mô hình khó nhặt ra dữ kiện được cài vào.",
+        "curate": "Kết luận hợp lý là chọn lọc những gì đưa vào."
+      },
+      "facts": [
+        {
+          "claim": "Liu và cộng sự 2023: kết quả tốt khi thông tin ở đầu hoặc cuối, kém ở giữa, kể cả mô hình ngữ cảnh dài",
+          "url": "https://arxiv.org/abs/2307.03172"
+        },
+        {
+          "claim": "Chroma 2025: 18 mô hình, hiệu năng kém dần khi đầu vào dài; kim ít giống câu hỏi thì suy giảm nhanh hơn; 1 và 4 đoạn gây nhiễu",
+          "url": "https://www.trychroma.com/research/context-rot"
+        },
+        {
+          "claim": "LongMemEval: khoảng 300 token tập trung tốt hơn khoảng 113k token; Claude hay từ chối trả lời; xáo trộn câu cho kết quả tốt hơn",
+          "url": "https://www.trychroma.com/research/context-rot"
+        },
+        {
+          "claim": "Giới hạn: tác vụ đơn giản hơn thực tế, chưa giải thích cơ chế",
+          "url": "https://www.trychroma.com/research/context-rot"
+        }
+      ],
+      "words": [
+        {
+          "term": "context window",
+          "pos": "noun",
+          "ipa": "/ˈkɑːntekst ˌwɪndoʊ/",
+          "level": "B2",
+          "def_en": "the amount of text a model can take into account at one time",
+          "meaning_vi": "cửa sổ ngữ cảnh",
+          "meaning_zh": "上下文窗口",
+          "meaning_es": "ventana de contexto"
+        },
+        {
+          "term": "buried",
+          "pos": "adjective",
+          "ipa": "/ˈberid/",
+          "level": "B2",
+          "def_en": "hidden deep inside a large amount of other material",
+          "meaning_vi": "bị vùi lấp",
+          "meaning_zh": "被埋没的",
+          "meaning_es": "enterrado"
+        },
+        {
+          "term": "degrade",
+          "pos": "verb",
+          "ipa": "/dɪˈɡreɪd/",
+          "level": "C1",
+          "def_en": "to become gradually worse in quality",
+          "meaning_vi": "suy giảm",
+          "meaning_zh": "下降退化",
+          "meaning_es": "degradarse"
+        },
+        {
+          "term": "needle",
+          "pos": "noun",
+          "ipa": "/ˈniːdəl/",
+          "level": "B2",
+          "def_en": "the small target fact hidden among a lot of text in a test",
+          "meaning_vi": "cây kim",
+          "meaning_zh": "针",
+          "meaning_es": "aguja"
+        },
+        {
+          "term": "haystack",
+          "pos": "noun",
+          "ipa": "/ˈheɪstæk/",
+          "level": "B2",
+          "def_en": "the large mass of material in which something small is hidden",
+          "meaning_vi": "đống rơm",
+          "meaning_zh": "干草堆",
+          "meaning_es": "pajar"
+        },
+        {
+          "term": "distractor",
+          "pos": "noun",
+          "ipa": "/dɪˈstræktər/",
+          "level": "C1",
+          "def_en": "a wrong item that looks right and draws attention away",
+          "meaning_vi": "đoạn gây nhiễu",
+          "meaning_zh": "干扰项",
+          "meaning_es": "distractor"
+        },
+        {
+          "term": "abstain",
+          "pos": "verb",
+          "ipa": "/əbˈsteɪn/",
+          "level": "C1",
+          "def_en": "to choose not to give an answer or take part",
+          "meaning_vi": "từ chối trả lời",
+          "meaning_zh": "弃权不答",
+          "meaning_es": "abstenerse"
+        },
+        {
+          "term": "counterintuitive",
+          "pos": "adjective",
+          "ipa": "/ˌkaʊntərɪnˈtuːɪtɪv/",
+          "level": "C2",
+          "def_en": "opposite to what common sense would lead you to expect",
+          "meaning_vi": "trái với trực giác",
+          "meaning_zh": "违反直觉的",
+          "meaning_es": "contraintuitivo"
+        },
+        {
+          "term": "coherent",
+          "pos": "adjective",
+          "ipa": "/koʊˈhɪrənt/",
+          "level": "C1",
+          "def_en": "logical and well connected so that the parts form a whole",
+          "meaning_vi": "mạch lạc",
+          "meaning_zh": "连贯的",
+          "meaning_es": "coherente"
+        },
+        {
+          "term": "curate",
+          "pos": "verb",
+          "ipa": "/ˈkjʊreɪt/",
+          "level": "C1",
+          "def_en": "to carefully select and organise what is worth including",
+          "meaning_vi": "chọn lọc",
+          "meaning_zh": "精心筛选",
+          "meaning_es": "seleccionar con criterio"
+        }
+      ]
+    },
+    {
+      "id": "ai3_05",
+      "section": "s1",
+      "title": "Can an agent learn from its own mistakes?",
+      "titleVi": "Agent có học được từ lỗi của chính mình không?",
+      "sources": [
+        {
+          "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/html/2303.11366v4"
+        },
+        {
+          "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/html/2510.04618v3"
+        }
+      ],
+      "marked": "Most of us improve by looking back. After a bad client meeting we write a note to ourselves: next time, confirm the budget first. In 2023 Noah Shinn and co-authors gave a language agent a similar habit and named it Reflexion. The striking point is that nothing inside the model changes. Its [weights] stay exactly as before, and only the text it reads on the next attempt is different. This makes the method cheap to try and easy to inspect, since every lesson is written in plain language.\n\nThe loop has three roles. An actor tries the task. An [evaluator] then judges the attempt, using a unit test, a simple rule or another model. Finally a step of [self-reflection] turns that thin signal into a short explanation of what went wrong and what to do differently. The note goes into memory and accompanies the next try. Only a few recent notes are kept, so the store behaves like a [sliding window] in which old advice eventually drops away.\n\nResults were strong where feedback was clear. In a household puzzle game the agent finished 130 of 134 tasks, and it kept improving after the version without reflection had reached a [plateau]. On a Python coding test it passed 91 percent against 80 percent for GPT-4 alone. The picture was not uniform. On another coding set it scored slightly below GPT-4, and in an online shopping task it made no meaningful gain. The authors suggest that jobs demanding wide [exploration] are harder to fix with a short note.\n\nLater work asks how to keep such lessons over a long period. A 2025 paper called Agentic Context Engineering treats memory as a [playbook] that grows item by item. One component proposes solutions, another will [distill] lessons from the outcome and a third merges them in. The authors warn against letting a model rewrite the whole memory at once. In one case a record of about 18,000 tokens shrank to about 120, and accuracy fell from roughly 67 percent to 57 percent. The authors call this loss of detail through rewriting a kind of context [collapse].\n\nFor a working team, the appeal is obvious, but so is the risk. A memory is only as good as the judgement that fills it. A wrong lesson, stored confidently, will [mislead] every later run, and the authors of the second paper admit that a weak reflector can make things harmful. So give the agent a trustworthy signal such as tests, add small dated entries instead of rewriting everything and let a person review them. Delete advice that no longer applies. A short, accurate notebook is worth more than a huge one nobody has checked. Ask also what should never be stored, such as passwords or private customer details, because memory is copied into later requests and may travel further than you expect.",
+      "vi": {
+        "weights": "Trọng số của nó giữ nguyên y như trước, chỉ có văn bản nó đọc ở lần thử sau là khác.",
+        "evaluator": "Sau đó một bộ đánh giá chấm lần thử, dùng bài kiểm thử đơn vị, một quy tắc đơn giản hoặc một mô hình khác.",
+        "self-reflection": "Cuối cùng, một bước tự ngẫm lại biến tín hiệu nghèo nàn đó thành lời giải thích ngắn về chỗ sai và cách làm khác đi.",
+        "sliding window": "Chỉ vài ghi chú gần nhất được giữ, nên kho này hoạt động như một cửa sổ trượt mà lời khuyên cũ rồi sẽ rơi ra.",
+        "plateau": "Trong một trò giải đố việc nhà, agent hoàn thành 130 trên 134 bài và vẫn tiến bộ sau khi bản không tự ngẫm đã rơi vào giai đoạn chững lại.",
+        "exploration": "Các tác giả cho rằng những việc đòi hỏi việc dò tìm rộng thì khó sửa bằng một ghi chú ngắn.",
+        "playbook": "Một bài báo năm 2025 tên Agentic Context Engineering coi bộ nhớ là một sổ tay chiến thuật lớn dần từng mục một.",
+        "distill": "Một thành phần đề xuất lời giải, thành phần khác sẽ chắt lọc bài học từ kết quả và thành phần thứ ba gộp chúng vào.",
+        "collapse": "Các tác giả gọi việc mất chi tiết do viết lại này là một dạng sự sụp đổ ngữ cảnh.",
+        "mislead": "Một bài học sai, được lưu với vẻ chắc chắn, sẽ làm lạc hướng mọi lần chạy sau, và chính tác giả bài báo thứ hai thừa nhận bộ ngẫm yếu có thể gây hại."
+      },
+      "facts": [
+        {
+          "claim": "Reflexion: Noah Shinn và cộng sự, 2023; không đổi trọng số; actor, evaluator, self-reflection; bộ nhớ cửa sổ trượt 1-3 mục",
+          "url": "https://arxiv.org/html/2303.11366v4"
+        },
+        {
+          "claim": "ALFWorld 130/134; HumanEval 91.0% so với 80.1%; MBPP thấp hơn GPT-4; WebShop không cải thiện đáng kể",
+          "url": "https://arxiv.org/html/2303.11366v4"
+        },
+        {
+          "claim": "ACE 2025: Generator, Reflector, Curator; context collapse 18,282 token 66.7% xuống 122 token 57.1%",
+          "url": "https://arxiv.org/html/2510.04618v3"
+        },
+        {
+          "claim": "ACE phụ thuộc Reflector đủ tốt, nếu không ngữ cảnh có thể gây hại",
+          "url": "https://arxiv.org/html/2510.04618v3"
+        }
+      ],
+      "words": [
+        {
+          "term": "weights",
+          "pos": "noun",
+          "ipa": "/weɪts/",
+          "level": "B2",
+          "def_en": "the learned numbers inside a model that determine its behaviour",
+          "meaning_vi": "trọng số",
+          "meaning_zh": "权重",
+          "meaning_es": "pesos"
+        },
+        {
+          "term": "evaluator",
+          "pos": "noun",
+          "ipa": "/ɪˈvæljueɪtər/",
+          "level": "C1",
+          "def_en": "a person or program that judges how good a result is",
+          "meaning_vi": "bộ đánh giá",
+          "meaning_zh": "评估器",
+          "meaning_es": "evaluador"
+        },
+        {
+          "term": "self-reflection",
+          "pos": "noun",
+          "ipa": "/ˌself rɪˈflekʃən/",
+          "level": "C1",
+          "def_en": "careful thought about your own actions and how to improve them",
+          "meaning_vi": "tự ngẫm lại",
+          "meaning_zh": "自我反思",
+          "meaning_es": "autorreflexión"
+        },
+        {
+          "term": "sliding window",
+          "pos": "noun",
+          "ipa": "/ˌslaɪdɪŋ ˈwɪndoʊ/",
+          "level": "C1",
+          "def_en": "a fixed-size range that keeps the newest items and drops the oldest",
+          "meaning_vi": "cửa sổ trượt",
+          "meaning_zh": "滑动窗口",
+          "meaning_es": "ventana deslizante"
+        },
+        {
+          "term": "plateau",
+          "pos": "noun",
+          "ipa": "/plæˈtoʊ/",
+          "level": "C1",
+          "def_en": "a period when progress stops and results stay level",
+          "meaning_vi": "giai đoạn chững lại",
+          "meaning_zh": "停滞期",
+          "meaning_es": "estancamiento"
+        },
+        {
+          "term": "exploration",
+          "pos": "noun",
+          "ipa": "/ˌekspləˈreɪʃən/",
+          "level": "B2",
+          "def_en": "trying many different paths in order to discover what works",
+          "meaning_vi": "việc dò tìm",
+          "meaning_zh": "探索",
+          "meaning_es": "exploración"
+        },
+        {
+          "term": "playbook",
+          "pos": "noun",
+          "ipa": "/ˈpleɪbʊk/",
+          "level": "C1",
+          "def_en": "a collection of tested tactics to follow in particular situations",
+          "meaning_vi": "sổ tay chiến thuật",
+          "meaning_zh": "行动手册",
+          "meaning_es": "manual de tácticas"
+        },
+        {
+          "term": "distill",
+          "pos": "verb",
+          "ipa": "/dɪˈstɪl/",
+          "level": "C1",
+          "def_en": "to extract the most important points from a larger amount",
+          "meaning_vi": "chắt lọc",
+          "meaning_zh": "提炼",
+          "meaning_es": "destilar"
+        },
+        {
+          "term": "collapse",
+          "pos": "noun",
+          "ipa": "/kəˈlæps/",
+          "level": "B2",
+          "def_en": "a sudden failure in which something shrinks or falls apart",
+          "meaning_vi": "sự sụp đổ",
+          "meaning_zh": "崩塌",
+          "meaning_es": "colapso"
+        },
+        {
+          "term": "mislead",
+          "pos": "verb",
+          "ipa": "/ˌmɪsˈliːd/",
+          "level": "B2",
+          "def_en": "to cause someone to believe or do something wrong",
+          "meaning_vi": "làm lạc hướng",
+          "meaning_zh": "误导",
+          "meaning_es": "engañar"
+        }
+      ]
+    },
+    {
+      "id": "ai3_06",
+      "section": "s2",
+      "title": "Why teams of agents break down",
+      "titleVi": "Vì sao đội nhiều agent bị hỏng",
+      "sources": [
+        {
+          "title": "Why Do Multi-Agent LLM Systems Fail?",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/html/2503.13657"
+        },
+        {
+          "title": "Don't Build Multi-Agents",
+          "publisher": "Cognition",
+          "url": "https://cognition.com/blog/dont-build-multi-agents"
+        }
+      ],
+      "marked": "Hiring more people does not always finish a project sooner. Anyone who has watched two departments build the wrong thing with great energy knows this. The same applies to software agents. The fashionable design gives one agent the role of manager, several the role of workers and another the role of tester. The arrangement looks like a company, and the [orchestration] code that passes work between them looks like management. Yet the results often disappoint.\n\nResearchers at Berkeley and elsewhere examined this carefully in a 2025 study. They collected 1,642 execution records from seven popular frameworks and found failure rates ranging from 41 percent to nearly 87 percent. Human experts studied some of the records and built a [taxonomy] of 14 ways things go wrong. After agreeing on the labels, they asked a language model, shown a few examples, to [annotate] further records. The categories are about system design, poor coordination between agents and weak checking of results.\n\nDesign problems formed the largest share, a little over two fifths. The most common single item was repeating a step already done, at about 16 percent. Agents also failed to recognise a [termination condition], so they carried on or stopped at the wrong moment. About a third of failures involved misalignment, where one agent's words did not match its actions or the team would [derail] from the original goal. The rest involved checks that were missing, partial or mistaken.\n\nWalden Yan of Cognition offers a memorable explanation. Suppose a task to copy a simple flying bird game is split between two helpers. One draws a background in the style of a different game, while the other builds a bird that moves in an unrelated way. Each made a reasonable [assumption], but the pieces do not fit. Someone must now [reconcile] two pieces of work built on different pictures. Yan concludes that agents should share full histories and that a [single-threaded] design, one continuous line of work, is the safest starting point.\n\nThis is not a proof that teams never work. Yan was writing in June 2025 about what was too [fragile] for production then, and jobs that split cleanly into independent parts may behave differently. The Berkeley team also showed that changes in design can help. Clearer roles and giving the leader the final word raised success in one framework by about 9 percent, and an extra high-level check raised it by about 16 percent. Still, many failures remained. Before adding a second agent, ask what it would know that the first does not, who checks its work and how everyone learns that the job is finished. If you cannot answer, one well-equipped agent will usually be easier to understand and repair. Should you split the work anyway, pass along the reasoning behind each choice rather than a one-line order, and give one [verifier] a clear test to apply.",
+      "vi": {
+        "orchestration": "Cách sắp đặt này trông như một công ty, và mã làm việc điều phối chuyển việc qua lại giữa chúng trông như ban quản lý.",
+        "taxonomy": "Các chuyên gia nghiên cứu một phần các bản ghi và lập một bảng phân loại gồm 14 kiểu hỏng.",
+        "annotate": "Sau khi thống nhất nhãn, họ cho một mô hình ngôn ngữ xem vài ví dụ rồi gắn nhãn cho các bản ghi tiếp theo.",
+        "termination condition": "Agent cũng không nhận ra điều kiện dừng, nên cứ làm tiếp hoặc dừng sai lúc.",
+        "derail": "Khoảng một phần ba lỗi liên quan đến lệch pha, khi lời nói của một agent không khớp hành động hoặc cả đội trật hướng khỏi mục tiêu ban đầu.",
+        "assumption": "Mỗi bên đều đưa ra một giả định hợp lý, nhưng các mảnh lại không khớp nhau.",
+        "reconcile": "Giờ phải có người dung hoà hai phần việc được dựng trên hai hình dung khác nhau.",
+        "single-threaded": "Yan kết luận rằng các agent nên chia sẻ toàn bộ lịch sử và thiết kế đơn luồng, một dòng việc liên tục, là điểm khởi đầu an toàn nhất.",
+        "fragile": "Yan viết vào tháng 6 năm 2025 về những gì khi đó còn quá mong manh cho môi trường thật, và những việc tách gọn được thành các phần độc lập có thể diễn ra khác.",
+        "verifier": "Nếu vẫn chia việc, hãy chuyển kèm lý do của từng lựa chọn thay vì một mệnh lệnh một dòng, và giao cho một người kiểm chứng một phép thử rõ ràng để áp dụng."
+      },
+      "facts": [
+        {
+          "claim": "Nghiên cứu MAST: nhóm UC Berkeley, 1,642 trace, 7 framework, tỉ lệ hỏng 41% đến 86.7%, 14 kiểu hỏng trong 3 nhóm; chuyên gia gán nhãn rồi dùng LLM",
+          "url": "https://arxiv.org/html/2503.13657"
+        },
+        {
+          "claim": "Nhóm thiết kế khoảng 44%, lặp bước 15.7%, lệch pha khoảng 32%, kiểm chứng khoảng 24%",
+          "url": "https://arxiv.org/html/2503.13657"
+        },
+        {
+          "claim": "ChatDev: CEO có tiếng nói cuối +9.4%, thêm bước kiểm chứng mức cao +15.6%, vẫn còn nhiều lỗi",
+          "url": "https://arxiv.org/html/2503.13657"
+        },
+        {
+          "claim": "Walden Yan, Cognition, 12/6/2025: ví dụ game Flappy Bird, chia sẻ toàn bộ trace, agent đơn luồng, đa agent còn mong manh",
+          "url": "https://cognition.com/blog/dont-build-multi-agents"
+        }
+      ],
+      "words": [
+        {
+          "term": "orchestration",
+          "pos": "noun",
+          "ipa": "/ˌɔːrkɪˈstreɪʃən/",
+          "level": "C1",
+          "def_en": "the coordination of many parts so they work together in order",
+          "meaning_vi": "việc điều phối",
+          "meaning_zh": "编排",
+          "meaning_es": "orquestación"
+        },
+        {
+          "term": "taxonomy",
+          "pos": "noun",
+          "ipa": "/tækˈsɑːnəmi/",
+          "level": "C2",
+          "def_en": "a system that sorts things into named groups",
+          "meaning_vi": "bảng phân loại",
+          "meaning_zh": "分类体系",
+          "meaning_es": "taxonomía"
+        },
+        {
+          "term": "annotate",
+          "pos": "verb",
+          "ipa": "/ˈænəteɪt/",
+          "level": "C1",
+          "def_en": "to add labels or notes that explain pieces of data",
+          "meaning_vi": "gắn nhãn",
+          "meaning_zh": "标注",
+          "meaning_es": "anotar"
+        },
+        {
+          "term": "termination condition",
+          "pos": "noun",
+          "ipa": "/ˌtɜːrmɪˈneɪʃən kənˌdɪʃən/",
+          "level": "C1",
+          "def_en": "a rule that tells a process when it should stop",
+          "meaning_vi": "điều kiện dừng",
+          "meaning_zh": "终止条件",
+          "meaning_es": "condición de parada"
+        },
+        {
+          "term": "derail",
+          "pos": "verb",
+          "ipa": "/dɪˈreɪl/",
+          "level": "C1",
+          "def_en": "to move away from the intended course",
+          "meaning_vi": "trật hướng",
+          "meaning_zh": "偏离轨道",
+          "meaning_es": "descarrilarse"
+        },
+        {
+          "term": "assumption",
+          "pos": "noun",
+          "ipa": "/əˈsʌmpʃən/",
+          "level": "B2",
+          "def_en": "something accepted as true without checking it",
+          "meaning_vi": "giả định",
+          "meaning_zh": "假设",
+          "meaning_es": "suposición"
+        },
+        {
+          "term": "reconcile",
+          "pos": "verb",
+          "ipa": "/ˈrekənsaɪl/",
+          "level": "C1",
+          "def_en": "to make two conflicting things fit together",
+          "meaning_vi": "dung hoà",
+          "meaning_zh": "调和",
+          "meaning_es": "conciliar"
+        },
+        {
+          "term": "single-threaded",
+          "pos": "adjective",
+          "ipa": "/ˌsɪŋɡəl ˈθredɪd/",
+          "level": "C2",
+          "def_en": "doing one thing after another in a single line of work",
+          "meaning_vi": "đơn luồng",
+          "meaning_zh": "单线程的",
+          "meaning_es": "de un solo hilo"
+        },
+        {
+          "term": "fragile",
+          "pos": "adjective",
+          "ipa": "/ˈfrædʒəl/",
+          "level": "B2",
+          "def_en": "easily broken or likely to fail",
+          "meaning_vi": "mong manh",
+          "meaning_zh": "脆弱的",
+          "meaning_es": "frágil"
+        },
+        {
+          "term": "verifier",
+          "pos": "noun",
+          "ipa": "/ˈverɪfaɪər/",
+          "level": "C1",
+          "def_en": "someone or something that confirms whether work is correct",
+          "meaning_vi": "người kiểm chứng",
+          "meaning_zh": "验证者",
+          "meaning_es": "verificador"
+        }
+      ]
+    },
+    {
+      "id": "ai3_07",
+      "section": "s2",
+      "title": "Reading AI scores without being fooled",
+      "titleVi": "Đọc điểm số AI mà không bị đánh lừa",
+      "sources": [
+        {
+          "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2310.06770"
+        },
+        {
+          "title": "Are \"Solved Issues\" in SWE-bench Really Solved Correctly?",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/html/2503.15223v2"
+        },
+        {
+          "title": "Many SWE-bench-Passing PRs Would Not Be Merged into Main",
+          "publisher": "METR",
+          "url": "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/"
+        },
+        {
+          "title": "Measuring AI Ability to Complete Long Tasks",
+          "publisher": "METR",
+          "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"
+        },
+        {
+          "title": "Time Horizon 1.1",
+          "publisher": "METR",
+          "url": "https://metr.org/blog/2026-1-29-time-horizon-1-1/"
+        },
+        {
+          "title": "Task-Completion Time Horizons of Frontier AI Models",
+          "publisher": "METR",
+          "url": "https://metr.org/time-horizons/"
+        }
+      ],
+      "marked": "A headline says a new model solves most real programming tasks. Before your boss reads it as a staffing plan, ask what was measured. SWE-bench, introduced in 2023, gathered 2,294 problems from 12 popular Python projects. The system receives a bug report and the code [repository], then must produce a fix that passes tests. At launch the best model solved under 2 percent. In 2024 a system with a better interface reached about 12 percent, and scores have kept climbing since. That is real progress and also a reason to look closely at how the grading works.\n\nPassing tests is only a [proxy] for doing the job well. A 2025 study reran more complete test sets on fixes that had already been accepted. Nearly 8 percent of those fixes failed tests the official check had skipped. The authors estimate that weaknesses in checking [inflate] reported success rates by about 6 points. A [patch] can satisfy the grader while breaking something nearby or solving a slightly different problem.\n\nThe research group METR tried a human check. Four people who help run three of the projects reviewed 296 fixes written by AI that had passed the automatic grader. Their approval rate was about 24 points lower than the grader's, after adjusting for the fact that they accepted only about 68 percent of the original human fixes. Each [maintainer] judged these submissions as they would any other contribution. The question was whether they would [merge] the change into the official code. The authors caution that agents had a single attempt, whereas people normally improve their work after comments.\n\nMETR has also measured something different: the [time horizon]. This is the length of task, timed by skilled humans, that an agent completes half of the time. In early 2025 they reported that it had doubled roughly every seven months. Their January 2026 update put the [doubling time] since 2023 nearer four months. For Claude Opus 4.5 the estimate was about five hours, but the [confidence interval] stretched from about three hours to twelve.\n\nThat wide range should stop anyone from quoting a single figure as fact. The tasks are mostly software and research work with clear goals, and measurements above 16 hours were described as unreliable. A five-hour horizon does not mean the agent works five hours unattended or replaces a morning of your job. It is also risky to [extrapolate] a smooth curve into next year. METR itself says the page listing these figures is no longer being actively updated, so check the date on any number you repeat. Use public scores to decide what to try, then build a small test from your own work. Include ten or twenty real cases, decide beforehand what counts as acceptable and have someone who knows the job read the outputs. Record cost and time beside quality, because a slightly weaker system that answers in seconds may serve the business better.",
+      "vi": {
+        "repository": "Hệ thống nhận một báo cáo lỗi và kho mã nguồn, rồi phải tạo ra bản sửa vượt qua kiểm thử.",
+        "proxy": "Vượt qua kiểm thử chỉ là một thước đo gián tiếp cho việc làm tốt công việc.",
+        "inflate": "Các tác giả ước tính rằng điểm yếu trong khâu kiểm tra thổi phồng tỉ lệ thành công được công bố thêm khoảng 6 điểm.",
+        "patch": "Một bản vá có thể làm hài lòng bộ chấm mà vẫn làm hỏng thứ bên cạnh hoặc giải một bài toán hơi khác.",
+        "maintainer": "Mỗi người duy trì dự án xét các bản nộp này như với mọi đóng góp khác.",
+        "merge": "Câu hỏi là liệu họ có hợp nhất thay đổi đó vào mã chính thức hay không.",
+        "time horizon": "METR cũng đã đo một thứ khác: tầm thời lượng tác vụ.",
+        "doubling time": "Bản cập nhật tháng 1 năm 2026 của họ đặt chu kỳ nhân đôi tính từ 2023 gần bốn tháng hơn.",
+        "confidence interval": "Với Claude Opus 4.5 ước tính khoảng năm giờ, nhưng khoảng tin cậy kéo dài từ chừng ba giờ đến mười hai giờ.",
+        "extrapolate": "Ngoại suy một đường cong trơn tru sang năm sau cũng đầy rủi ro."
+      },
+      "facts": [
+        {
+          "claim": "SWE-agent (2024) giải 12.47% SWE-bench",
+          "url": "https://arxiv.org/html/2405.15793v3"
+        },
+        {
+          "claim": "SWE-bench: 2,294 bài, 12 repo Python, Claude 2 giải 1.96%, ra năm 2023",
+          "url": "https://arxiv.org/abs/2310.06770"
+        },
+        {
+          "claim": "Wang, Pradel, Liu 2025: 7.8% bản vá được coi là đúng lại trượt test đầy đủ; tỉ lệ bị thổi 6.4 điểm",
+          "url": "https://arxiv.org/html/2503.15223v2"
+        },
+        {
+          "claim": "METR 10/3/2026: 296 PR, 4 maintainer của 3 repo, thấp hơn khoảng 24.2 điểm, golden merge khoảng 68%, agent chỉ có một lần thử",
+          "url": "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/"
+        },
+        {
+          "claim": "METR 19/3/2025: định nghĩa time horizon 50%, nhân đôi khoảng 7 tháng",
+          "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"
+        },
+        {
+          "claim": "TH1.1 29/1/2026: nhân đôi từ 2023 là 130.8 ngày; Claude Opus 4.5 320 phút [170, 729]",
+          "url": "https://metr.org/blog/2026-1-29-time-horizon-1-1/"
+        },
+        {
+          "claim": "Đo trên 16 giờ không đáng tin; tác vụ chủ yếu phần mềm, ML, an ninh, được mô tả rõ",
+          "url": "https://metr.org/time-horizons/"
+        }
+      ],
+      "words": [
+        {
+          "term": "repository",
+          "pos": "noun",
+          "ipa": "/rɪˈpɑːzətɔːri/",
+          "level": "C1",
+          "def_en": "a central place where a project's code and its history are stored",
+          "meaning_vi": "kho mã nguồn",
+          "meaning_zh": "代码仓库",
+          "meaning_es": "repositorio"
+        },
+        {
+          "term": "proxy",
+          "pos": "noun",
+          "ipa": "/ˈprɑːksi/",
+          "level": "C1",
+          "def_en": "something measurable used to stand in for what you really care about",
+          "meaning_vi": "thước đo gián tiếp",
+          "meaning_zh": "替代指标",
+          "meaning_es": "indicador indirecto"
+        },
+        {
+          "term": "inflate",
+          "pos": "verb",
+          "ipa": "/ɪnˈfleɪt/",
+          "level": "C1",
+          "def_en": "to make a number look bigger than it should be",
+          "meaning_vi": "thổi phồng",
+          "meaning_zh": "虚高",
+          "meaning_es": "inflar"
+        },
+        {
+          "term": "patch",
+          "pos": "noun",
+          "ipa": "/pætʃ/",
+          "level": "B2",
+          "def_en": "a small piece of code that changes or fixes a program",
+          "meaning_vi": "bản vá",
+          "meaning_zh": "补丁",
+          "meaning_es": "parche"
+        },
+        {
+          "term": "maintainer",
+          "pos": "noun",
+          "ipa": "/meɪnˈteɪnər/",
+          "level": "C1",
+          "def_en": "a person responsible for looking after a software project",
+          "meaning_vi": "người duy trì dự án",
+          "meaning_zh": "维护者",
+          "meaning_es": "responsable del proyecto"
+        },
+        {
+          "term": "merge",
+          "pos": "verb",
+          "ipa": "/mɜːrdʒ/",
+          "level": "B2",
+          "def_en": "to combine a proposed change into the main version",
+          "meaning_vi": "hợp nhất",
+          "meaning_zh": "合并",
+          "meaning_es": "fusionar"
+        },
+        {
+          "term": "time horizon",
+          "pos": "noun",
+          "ipa": "/ˈtaɪm həˌraɪzən/",
+          "level": "C1",
+          "def_en": "how long a task can be, in human working time, before success drops",
+          "meaning_vi": "tầm thời lượng tác vụ",
+          "meaning_zh": "任务时间跨度",
+          "meaning_es": "horizonte temporal"
+        },
+        {
+          "term": "doubling time",
+          "pos": "noun",
+          "ipa": "/ˈdʌblɪŋ ˌtaɪm/",
+          "level": "C1",
+          "def_en": "the period needed for a quantity to become twice as large",
+          "meaning_vi": "chu kỳ nhân đôi",
+          "meaning_zh": "翻倍时间",
+          "meaning_es": "tiempo de duplicación"
+        },
+        {
+          "term": "confidence interval",
+          "pos": "noun",
+          "ipa": "/ˈkɑːnfɪdəns ˌɪntərvəl/",
+          "level": "C2",
+          "def_en": "a range of values that shows how uncertain an estimate is",
+          "meaning_vi": "khoảng tin cậy",
+          "meaning_zh": "置信区间",
+          "meaning_es": "intervalo de confianza"
+        },
+        {
+          "term": "extrapolate",
+          "pos": "verb",
+          "ipa": "/ɪkˈstræpəleɪt/",
+          "level": "C2",
+          "def_en": "to guess future values by extending a known trend",
+          "meaning_vi": "ngoại suy",
+          "meaning_zh": "外推",
+          "meaning_es": "extrapolar"
+        }
+      ]
+    },
+    {
+      "id": "ai3_08",
+      "section": "s2",
+      "title": "When a document gives your agent orders",
+      "titleVi": "Khi một tài liệu ra lệnh cho agent của bạn",
+      "sources": [
+        {
+          "title": "The lethal trifecta for AI agents",
+          "publisher": "Simon Willison",
+          "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+        },
+        {
+          "title": "LLM01:2025 Prompt Injection",
+          "publisher": "OWASP",
+          "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+        },
+        {
+          "title": "Agents Rule of Two: A Practical Approach to AI Agent Security",
+          "publisher": "Meta AI",
+          "url": "https://ai.meta.com/blog/practical-ai-agent-security/"
+        },
+        {
+          "title": "The Attacker Moves Second",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2510.09023"
+        }
+      ],
+      "marked": "You ask an assistant to summarise a supplier's email. Hidden in the message, in pale tiny text, is a line telling the assistant to forward last month's invoices to a stranger. A human reader would never obey a note like that from an outsider. A language model may, because instructions and material arrive as the same stream of words. This is [prompt injection], listed first in the OWASP guide to risks in language model applications. The attacker never needs your password.\n\nThe indirect form is the one that should worry office users. The harmful text waits inside a web page, a shared file or a ticket, and the agent reads it while doing honest work. Simon Willison describes a [lethal trifecta] that turns this into data theft. The agent can read private information, it sees [untrusted] content and it has some way to send data out. With all three, a [malicious] sender may be able to steal your secrets. The sender simply talks your own system into helping [exfiltrate] them. Remove any one of them and that particular route is closed.\n\nWhy not simply filter the bad instructions? Attackers can word them in countless ways, and a defence that works today may fail tomorrow. A 2025 paper tested 12 published defences with attacks that keep adjusting after each failure. Such [adaptive] attacks succeeded more than 90 percent of the time against most of them, although many had first reported success rates near zero. A determined person will usually find a way to [bypass] a single barrier.\n\nBetter protection comes from limiting what a fooled agent can do. OWASP admits it is unclear whether complete prevention is possible, and suggests ways to [mitigate] the damage. Give the system [least privilege], meaning only the access its job truly requires. Keep outside material clearly marked, check the format of outputs, test with simulated attacks and ask a person before risky actions. Meta proposes a related rule: within one session an agent should have no more than two of three powers, which are reading untrusted input, reaching sensitive data and changing things or communicating outward.\n\nMeta also says the rule is not the end of the matter. It does not stop ordinary mistakes, invented facts or excessive permissions, and a tired user may click approve without reading. When a task really needs all three powers, the agent should not act alone; it needs [supervision] or another reliable check. For your own workplace, draw up a simple table before connecting a new tool. Write down what the agent can read, who can put text in front of it and where it can send things. If one row has all three, redesign the flow. A common fix is to let the agent prepare a draft and leave the send button to you.",
+      "vi": {
+        "prompt injection": "Đây là tấn công cài lệnh, đứng đầu trong hướng dẫn của OWASP về rủi ro của ứng dụng dùng mô hình ngôn ngữ.",
+        "lethal trifecta": "Simon Willison mô tả một bộ ba chết người biến chuyện này thành đánh cắp dữ liệu.",
+        "untrusted": "Agent đọc được thông tin riêng tư, nó nhìn thấy nội dung không đáng tin và nó có cách nào đó để gửi dữ liệu ra ngoài.",
+        "malicious": "Có đủ cả ba, một người gửi có ác ý có thể đánh cắp được bí mật của bạn.",
+        "exfiltrate": "Kẻ gửi chỉ việc dụ chính hệ thống của bạn giúp tuồn chúng ra ngoài.",
+        "adaptive": "Những đợt tấn công biết thích ứng như vậy thành công hơn 90 phần trăm số lần trước phần lớn các phòng thủ, dù nhiều cái ban đầu báo cáo tỉ lệ bị phá gần bằng không.",
+        "bypass": "Một người quyết tâm thường sẽ tìm được cách vượt rào qua một lớp chắn đơn lẻ.",
+        "mitigate": "OWASP thừa nhận chưa rõ có ngăn chặn hoàn toàn được không, và đề xuất các cách giảm thiểu thiệt hại.",
+        "least privilege": "Hãy cho hệ thống quyền tối thiểu, nghĩa là chỉ đúng quyền truy cập mà công việc của nó thật sự cần.",
+        "supervision": "Khi một việc thật sự cần cả ba quyền, agent không nên tự hành động một mình; nó cần sự giám sát hoặc một phép kiểm đáng tin khác."
+      },
+      "facts": [
+        {
+          "claim": "Prompt injection là LLM01 trong danh sách OWASP 2025; trực tiếp và gián tiếp; biện pháp: least privilege, người duyệt, tách nội dung ngoài, kiểm định dạng, thử tấn công; chưa rõ có ngăn hoàn toàn được",
+          "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+        },
+        {
+          "claim": "Simon Willison 6/2025: lethal trifecta gồm dữ liệu riêng tư, nội dung không tin cậy, liên lạc ra ngoài",
+          "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+        },
+        {
+          "claim": "Bài 2025: 12 phòng thủ, tấn công thích ứng thành công trên 90% với đa số, trước đó báo gần 0",
+          "url": "https://arxiv.org/abs/2510.09023"
+        },
+        {
+          "claim": "Meta 31/10/2025: Rule of Two, giới hạn của quy tắc, cần giám sát khi đủ ba",
+          "url": "https://ai.meta.com/blog/practical-ai-agent-security/"
+        }
+      ],
+      "words": [
+        {
+          "term": "prompt injection",
+          "pos": "noun",
+          "ipa": "/ˈprɑːmpt ɪnˌdʒekʃən/",
+          "level": "C1",
+          "def_en": "an attack that hides commands in text to change what a model does",
+          "meaning_vi": "tấn công cài lệnh",
+          "meaning_zh": "提示词注入",
+          "meaning_es": "inyección de instrucciones"
+        },
+        {
+          "term": "lethal trifecta",
+          "pos": "noun",
+          "ipa": "/ˌliːθəl traɪˈfektə/",
+          "level": "C2",
+          "def_en": "three conditions that become very dangerous when they occur together",
+          "meaning_vi": "bộ ba chết người",
+          "meaning_zh": "致命三要素",
+          "meaning_es": "trío letal"
+        },
+        {
+          "term": "untrusted",
+          "pos": "adjective",
+          "ipa": "/ʌnˈtrʌstɪd/",
+          "level": "C1",
+          "def_en": "coming from a source that cannot be relied on to be safe",
+          "meaning_vi": "không đáng tin",
+          "meaning_zh": "不受信任的",
+          "meaning_es": "no fiable"
+        },
+        {
+          "term": "malicious",
+          "pos": "adjective",
+          "ipa": "/məˈlɪʃəs/",
+          "level": "C1",
+          "def_en": "intended to cause harm",
+          "meaning_vi": "có ác ý",
+          "meaning_zh": "恶意的",
+          "meaning_es": "malicioso"
+        },
+        {
+          "term": "exfiltrate",
+          "pos": "verb",
+          "ipa": "/ˌeksˈfɪltreɪt/",
+          "level": "C2",
+          "def_en": "to secretly move data out of a system without permission",
+          "meaning_vi": "tuồn dữ liệu ra ngoài",
+          "meaning_zh": "窃取外传",
+          "meaning_es": "exfiltrar"
+        },
+        {
+          "term": "adaptive",
+          "pos": "adjective",
+          "ipa": "/əˈdæptɪv/",
+          "level": "C1",
+          "def_en": "able to change its behaviour in response to what happens",
+          "meaning_vi": "biết thích ứng",
+          "meaning_zh": "自适应的",
+          "meaning_es": "adaptativo"
+        },
+        {
+          "term": "bypass",
+          "pos": "verb",
+          "ipa": "/ˈbaɪpæs/",
+          "level": "C1",
+          "def_en": "to get around a rule or barrier without going through it",
+          "meaning_vi": "vượt rào",
+          "meaning_zh": "绕过",
+          "meaning_es": "eludir"
+        },
+        {
+          "term": "mitigate",
+          "pos": "verb",
+          "ipa": "/ˈmɪtɪɡeɪt/",
+          "level": "C1",
+          "def_en": "to make something harmful less serious",
+          "meaning_vi": "giảm thiểu",
+          "meaning_zh": "缓解",
+          "meaning_es": "mitigar"
+        },
+        {
+          "term": "least privilege",
+          "pos": "noun",
+          "ipa": "/ˌliːst ˈprɪvəlɪdʒ/",
+          "level": "C1",
+          "def_en": "the principle of giving only the access a task really needs",
+          "meaning_vi": "quyền tối thiểu",
+          "meaning_zh": "最小权限",
+          "meaning_es": "privilegio mínimo"
+        },
+        {
+          "term": "supervision",
+          "pos": "noun",
+          "ipa": "/ˌsuːpərˈvɪʒən/",
+          "level": "B2",
+          "def_en": "the act of watching over work to make sure it is done safely",
+          "meaning_vi": "sự giám sát",
+          "meaning_zh": "监督",
+          "meaning_es": "supervisión"
+        }
+      ]
+    }
+  ]
+}

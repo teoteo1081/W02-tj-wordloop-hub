@@ -48,12 +48,12 @@
   }
 
   function openReading(testNum) {
-    const testId = testNum === 2 ? "ie-ac-rd-02" : "ie-ac-rd-01";
+    const testId = "ie-ac-rd-0" + (testNum || 1);
     window.location.href = `../../learn/ielts/index.html?test=${encodeURIComponent(testId)}`;
   }
 
   function openListening(testNum) {
-    const testId = testNum === 2 ? "ie-ac-ls-02" : "ie-ac-ls-01";
+    const testId = "ie-ac-ls-0" + (testNum || 1);
     window.location.href = `../../learn/ielts/index.html?test=${encodeURIComponent(testId)}`;
   }
 

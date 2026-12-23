@@ -1328,6 +1328,9 @@
     return at.nb ? at : null;
   }
   /* 📱 điện thoại: đổi thẻ xong thanh dưới (Notebook · Pages) tự ẩn -> host không còn đường chọn bài (TJ 2026-12-19). 2 nút này mở đúng ngăn đó, ngay cạnh chủ đề */
+  /* WordLoop rộng hơn 860px (điện thoại lớn xoay ngang) đã hiện sẵn 2 cột: ẩn nút Notebook / Pages, bấm vào chỉ làm tối màn hình */
+  function nbCols() { var c = false; try { c = window.parent !== window && window.parent.innerWidth > 860; } catch (x) {} document.body.classList.toggle("g-cols", c); }
+  nbCols(); window.addEventListener("resize", nbCols);
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-drawer]"); if (!b) return;
     try { window.parent.postMessage({ type: "tjwl-open-drawer", side: b.dataset.drawer }, location.origin); } catch (x) {}

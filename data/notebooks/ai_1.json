@@ -1,0 +1,1557 @@
+{
+ "id": "ai_1",
+ "name": "AI_1 · Lịch sử và những phát minh nền tảng",
+ "hub_id": "hub_toeic_hub",
+ "sort": 42,
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Khởi đầu"
+  },
+  {
+   "id": "s2",
+   "name": "Học sâu bùng nổ"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "ai1_01",
+   "section": "s1",
+   "title": "The Question Turing Refused to Answer",
+   "titleVi": "Câu hỏi mà Turing không chịu trả lời",
+   "sources": [
+    {
+     "title": "Computing Machinery and Intelligence",
+     "publisher": "Mind",
+     "url": "https://academic.oup.com/mind/article/LIX/236/433/986238"
+    },
+    {
+     "title": "Computing Machinery and Intelligence (overview)",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence"
+    }
+   ],
+   "marked": "In October 1950, the British mathematician Alan Turing opened a paper in the journal Mind with a very simple question about whether machines can think. Then he did something unexpected: he refused to answer it. The words \"machine\" and \"think\" were so [ambiguous], he argued, that people could debate them forever without learning anything. He even called the original question too meaningless to deserve discussion, and put a game in its place.\n\nThe game has three players who communicate through typed messages. In the first version, a man and a woman sit out of sight while a third person, the [interrogator], tries to work out which is which. Turing then imagined a computer taking over the man's part. If the machine could fool the judge as often as the man did, what reason would we have to deny that it was intelligent? The design is clever because it lets us [sidestep] arguments about what happens inside the machine and look only at its behavior.\n\nHe also made a bold [forecast] about the future. In about fifty years, computers with enough memory would play so well that an average judge would have no more than a 70 percent chance of identifying them correctly after five minutes of questions. Note how careful the wording is: he promised neither perfect imitation nor a machine that could fool everyone.\n\nMuch of the paper is devoted to opponents. Turing listed nine arguments against thinking machines and answered each one, sometimes with humor. The most famous [objection] is linked to Ada Lovelace, who wrote that the Analytical Engine could not create anything new. In other words, a computer only does what we tell it and can never [originate] an idea. Turing replied that machines surprised him very often, because nobody can see every consequence of the instructions they write. Another critic claimed that no machine could be said to think until it had [consciousness] and felt the meaning of its own words. Turing answered that if we demand such proof from machines, we cannot even be sure that other people think. Readers who [dismiss] the paper as a mere party game usually miss these pages.\n\nIts final section may be the most forward-looking. Instead of programming an adult mind directly, Turing suggested building a child machine and giving it an [upbringing] with rewards and punishments. Today's systems that learn from data are distant relatives of that idea, although they are trained very differently.\n\nThe game still has clear limits. A program can pass for human by dodging questions or copying familiar phrases, and the test says little about reasoning, safety or usefulness. In 1980 the philosopher John Searle went further, arguing that producing the right symbols is not the same as understanding them. That argument continues to [provoke] disagreement, especially now that chatbots write so fluently. Turing did not settle the matter, but he turned a vague puzzle into something people could actually test.",
+   "vi": {
+    "ambiguous": "Ông lập luận rằng hai chữ \"máy\" và \"nghĩ\" mơ hồ đến mức người ta có thể tranh cãi mãi mà chẳng học được gì.",
+    "interrogator": "Ở phiên bản đầu tiên, một người đàn ông và một người phụ nữ ngồi khuất mặt, còn người thứ ba, tức người thẩm vấn, cố đoán xem ai là ai.",
+    "sidestep": "Thiết kế này khéo ở chỗ nó cho phép ta né những tranh cãi về điều diễn ra bên trong cỗ máy và chỉ nhìn vào hành vi của nó.",
+    "forecast": "Ông còn đưa ra một dự báo táo bạo về tương lai.",
+    "objection": "Phản bác nổi tiếng nhất gắn với Ada Lovelace, người từng viết rằng Máy Phân tích không thể tạo ra điều gì mới.",
+    "originate": "Nói cách khác, máy tính chỉ làm điều ta bảo và không bao giờ tự khởi xướng được một ý tưởng.",
+    "consciousness": "Một nhà phê bình khác cho rằng không thể nói một cỗ máy biết nghĩ chừng nào nó chưa có ý thức và chưa cảm nhận được ý nghĩa lời mình nói.",
+    "dismiss": "Những ai gạt bỏ bài báo như một trò chơi tiệc tùng thường bỏ lỡ chính những trang này.",
+    "upbringing": "Thay vì lập trình thẳng một trí óc người lớn, Turing gợi ý chế tạo một cỗ máy trẻ con rồi nuôi dạy nó bằng thưởng và phạt.",
+    "provoke": "Lập luận đó vẫn tiếp tục làm dấy lên bất đồng, nhất là khi chatbot ngày nay viết rất trôi chảy."
+   },
+   "facts": [
+    {
+     "claim": "Bài báo của Alan Turing đăng trên tạp chí Mind tháng 10 năm 1950",
+     "url": "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence"
+    },
+    {
+     "claim": "Searle đưa lập luận liên quan năm 1980: máy tính không thể hiểu thật",
+     "url": "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence"
+    },
+    {
+     "claim": "Turing gọi câu hỏi gốc là quá vô nghĩa để đáng bàn và thay bằng trò chơi bắt chước",
+     "url": "https://academic.oup.com/mind/article/LIX/236/433/986238"
+    },
+    {
+     "claim": "Người thẩm vấn hỏi một người đàn ông và một người phụ nữ qua tin nhắn đánh máy; máy đóng vai người đàn ông",
+     "url": "https://academic.oup.com/mind/article/LIX/236/433/986238"
+    },
+    {
+     "claim": "Dự đoán: khoảng 50 năm, người hỏi trung bình không quá 70 phần trăm nhận đúng sau 5 phút",
+     "url": "https://academic.oup.com/mind/article/LIX/236/433/986238"
+    },
+    {
+     "claim": "Chín phản bác được nêu và trả lời, trong đó có phản bác của Lady Lovelace và luận cứ ý thức",
+     "url": "https://academic.oup.com/mind/article/LIX/236/433/986238"
+    },
+    {
+     "claim": "Turing trả lời Lovelace rằng máy thường làm ông bất ngờ",
+     "url": "https://academic.oup.com/mind/article/LIX/236/433/986238"
+    },
+    {
+     "claim": "Đề xuất máy trẻ con được dạy bằng thưởng và phạt",
+     "url": "https://academic.oup.com/mind/article/LIX/236/433/986238"
+    }
+   ],
+   "words": [
+    {
+     "term": "ambiguous",
+     "pos": "adjective",
+     "ipa": "/æmˈbɪɡjuəs/",
+     "level": "B2",
+     "def_en": "having more than one possible meaning, so people are easily confused",
+     "meaning_vi": "mơ hồ",
+     "meaning_zh": "模棱两可的",
+     "meaning_es": "ambiguo"
+    },
+    {
+     "term": "interrogator",
+     "pos": "noun",
+     "ipa": "/ɪnˈterəɡeɪtər/",
+     "level": "C1",
+     "def_en": "a person who asks someone many questions to discover the truth",
+     "meaning_vi": "người thẩm vấn",
+     "meaning_zh": "审问者",
+     "meaning_es": "interrogador"
+    },
+    {
+     "term": "sidestep",
+     "pos": "verb",
+     "ipa": "/ˈsaɪdstep/",
+     "level": "C1",
+     "def_en": "to avoid dealing directly with a difficult problem or question",
+     "meaning_vi": "né tránh",
+     "meaning_zh": "回避",
+     "meaning_es": "esquivar"
+    },
+    {
+     "term": "forecast",
+     "pos": "noun",
+     "ipa": "/ˈfɔːrkæst/",
+     "level": "B2",
+     "def_en": "a statement about what you think will happen in the future",
+     "meaning_vi": "dự báo",
+     "meaning_zh": "预测",
+     "meaning_es": "pronóstico"
+    },
+    {
+     "term": "objection",
+     "pos": "noun",
+     "ipa": "/əbˈdʒekʃən/",
+     "level": "B2",
+     "def_en": "a reason for disagreeing with an idea or plan",
+     "meaning_vi": "phản bác",
+     "meaning_zh": "反对意见",
+     "meaning_es": "objeción"
+    },
+    {
+     "term": "originate",
+     "pos": "verb",
+     "ipa": "/əˈrɪdʒɪneɪt/",
+     "level": "C1",
+     "def_en": "to create something new or be where it first starts",
+     "meaning_vi": "khởi xướng",
+     "meaning_zh": "创始",
+     "meaning_es": "originar"
+    },
+    {
+     "term": "consciousness",
+     "pos": "noun",
+     "ipa": "/ˈkɑːnʃəsnəs/",
+     "level": "C1",
+     "def_en": "the state of being aware of yourself and your own experiences",
+     "meaning_vi": "ý thức",
+     "meaning_zh": "意识",
+     "meaning_es": "conciencia"
+    },
+    {
+     "term": "dismiss",
+     "pos": "verb",
+     "ipa": "/dɪsˈmɪs/",
+     "level": "B2",
+     "def_en": "to decide that something is not worth serious thought",
+     "meaning_vi": "gạt bỏ",
+     "meaning_zh": "不予理会",
+     "meaning_es": "desestimar"
+    },
+    {
+     "term": "upbringing",
+     "pos": "noun",
+     "ipa": "/ˈʌpbrɪŋɪŋ/",
+     "level": "C1",
+     "def_en": "the way a child is cared for and taught while growing up",
+     "meaning_vi": "sự nuôi dạy",
+     "meaning_zh": "养育",
+     "meaning_es": "crianza"
+    },
+    {
+     "term": "provoke",
+     "pos": "verb",
+     "ipa": "/prəˈvoʊk/",
+     "level": "C1",
+     "def_en": "to cause a strong reaction or argument in other people",
+     "meaning_vi": "làm dấy lên",
+     "meaning_zh": "引发",
+     "meaning_es": "suscitar"
+    }
+   ]
+  },
+  {
+   "id": "ai1_02",
+   "section": "s1",
+   "title": "A Summer at Dartmouth and the Winters That Followed",
+   "titleVi": "Mùa hè ở Dartmouth và những mùa đông sau đó",
+   "sources": [
+    {
+     "title": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence",
+     "publisher": "Stanford (John McCarthy archive)",
+     "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+    },
+    {
+     "title": "Dartmouth workshop",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dartmouth_workshop"
+    },
+    {
+     "title": "AI winter",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/AI_winter"
+    },
+    {
+     "title": "History of artificial intelligence",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History_of_artificial_intelligence"
+    }
+   ],
+   "marked": "Picture a funding request dated 31 August 1955. Four researchers, John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon, asked for a summer project in which ten people would study a new subject for two months. McCarthy had chosen a name for it: artificial intelligence. At the heart of the document was a daring [conjecture]: every feature of intelligence can in principle be described so precisely that a machine can imitate it.\n\nThe plan was to [convene] the group at Dartmouth College in 1956 and attack problems such as language, neuron networks, abstraction and creativity. The authors believed that a significant advance was possible if a carefully selected group worked on these questions for one summer. Reality was messier than the proposal. People came and went over roughly eight weeks, and there was no single shared research program. It worked more as a loose series of discussions than as a coordinated project built on [consensus]. Still, the meeting gave the field a name and a community. Allen Newell and Herbert Simon showed the Logic Theorist, a program that could prove theorems in mathematical logic. It was an early sign that computers could handle symbols as well as numbers.\n\nConfidence grew quickly. In 1965 Simon predicted that within twenty years machines would be able to do any work a man could do. It is easy to see how leaders can [overpromise] when early demonstrations look impressive. The programs worked on small, tidy problems, but the number of possibilities exploded when problems became realistic, and computers lacked memory and speed. A method that solves a puzzle with ten choices may be useless when there are millions.\n\nGovernments began to check the results. In 1966 a US report on machine translation concluded that it was slower, less accurate and more expensive than human translators. In Britain, the 1973 Lighthill report delivered a harsh [verdict] on the failure of AI to reach its grand goals. It helped to [dismantle] much of the research in the UK, while American military funders cut support for open exploratory work. This period is often called the first AI winter.\n\nA revival came with expert systems, which stored the rules of human specialists. Companies spent heavily, and some bought special computers designed to run the Lisp programming language. Then, in 1987, the market for those machines collapsed. The [setback] was followed by disappointment with expert systems, which proved useful mainly in narrow situations. Many of them were also costly to keep up, because new rules demanded constant [maintenance] by skilled people. A system that looked clever on its first day could slowly drift away from the way the business really worked.\n\nHistorians do not all draw the same boundaries, and research never completely stopped. Some ideas survived quietly in a small [niche] until better hardware arrived. For anyone planning a technology project at work, the story is a [cautionary] one: separate what a demonstration shows from what people hope it will become. Ask who will maintain the system, how success will be measured and what happens if progress is slower than the slides suggest.",
+   "vi": {
+    "conjecture": "Cốt lõi của tài liệu là một phỏng đoán táo bạo: về nguyên tắc, mọi đặc điểm của trí thông minh đều có thể được mô tả chính xác đến mức máy bắt chước được.",
+    "convene": "Kế hoạch là triệu tập nhóm tại Đại học Dartmouth năm 1956 để công phá các vấn đề như ngôn ngữ, mạng nơ-ron, trừu tượng hoá và sáng tạo.",
+    "consensus": "Nó giống một chuỗi thảo luận rời rạc hơn là một dự án được điều phối, xây trên sự đồng thuận.",
+    "overpromise": "Thật dễ hiểu vì sao người đứng đầu có thể hứa quá mức khi các màn trình diễn ban đầu trông ấn tượng.",
+    "verdict": "Ở Anh, báo cáo Lighthill năm 1973 đưa ra một phán quyết gay gắt về việc AI không đạt được những mục tiêu lớn lao.",
+    "dismantle": "Nó góp phần làm giải thể phần lớn hoạt động nghiên cứu ở Anh, trong khi các nhà tài trợ quân sự Mỹ cắt hỗ trợ cho những nghiên cứu khám phá tự do.",
+    "setback": "Tiếp sau bước thụt lùi đó là nỗi thất vọng với hệ chuyên gia, vốn chỉ tỏ ra hữu ích chủ yếu trong các tình huống hẹp.",
+    "maintenance": "Nhiều hệ thống còn tốn kém để duy trì, vì các quy tắc mới đòi hỏi người có tay nghề phải bảo trì liên tục.",
+    "niche": "Một số ý tưởng lặng lẽ sống sót trong một ngách nhỏ cho tới khi phần cứng tốt hơn xuất hiện.",
+    "cautionary": "Với bất cứ ai đang lên kế hoạch cho một dự án công nghệ ở chỗ làm, đây là câu chuyện mang tính cảnh báo: hãy tách điều một bản demo cho thấy khỏi điều người ta mong nó sẽ trở thành."
+   },
+   "facts": [
+    {
+     "claim": "Nhóm chọn kỹ làm một mùa hè có thể đạt tiến bộ đáng kể",
+     "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+    },
+    {
+     "claim": "Đề xuất ghi ngày 31/8/1955, tác giả McCarthy, Minsky, Rochester, Shannon",
+     "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+    },
+    {
+     "claim": "Xin nghiên cứu 2 tháng, 10 người",
+     "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+    },
+    {
+     "claim": "Phỏng đoán mọi đặc điểm trí thông minh có thể mô tả đủ chính xác để máy mô phỏng",
+     "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+    },
+    {
+     "claim": "Chủ đề gồm ngôn ngữ, mạng nơ-ron, trừu tượng, sáng tạo",
+     "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+    },
+    {
+     "claim": "Đề xuất tin rằng một nhóm chọn kỹ làm trong một mùa hè có thể đạt tiến bộ đáng kể",
+     "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+    },
+    {
+     "claim": "Đề xuất được xem là nơi giới thiệu thuật ngữ artificial intelligence",
+     "url": "https://en.wikipedia.org/wiki/Dartmouth_workshop"
+    },
+    {
+     "claim": "Hội thảo mùa hè 1956 kéo dài khoảng tám tuần, người đến người đi, không phải dự án nghiên cứu có điều phối",
+     "url": "https://en.wikipedia.org/wiki/Dartmouth_workshop"
+    },
+    {
+     "claim": "Newell và Simon trình Logic Theorist tại hội thảo",
+     "url": "https://en.wikipedia.org/wiki/History_of_artificial_intelligence"
+    },
+    {
+     "claim": "Năm 1965 Simon dự đoán trong hai mươi năm máy làm được mọi việc con người làm",
+     "url": "https://en.wikipedia.org/wiki/History_of_artificial_intelligence"
+    },
+    {
+     "claim": "Bùng nổ tổ hợp và thiếu bộ nhớ, tốc độ",
+     "url": "https://en.wikipedia.org/wiki/History_of_artificial_intelligence"
+    },
+    {
+     "claim": "Báo cáo ALPAC 1966 về dịch máy",
+     "url": "https://en.wikipedia.org/wiki/AI_winter"
+    },
+    {
+     "claim": "Báo cáo Lighthill 1973 và việc tháo dỡ nghiên cứu AI ở Anh",
+     "url": "https://en.wikipedia.org/wiki/AI_winter"
+    },
+    {
+     "claim": "DARPA cắt tài trợ nghiên cứu tự do",
+     "url": "https://en.wikipedia.org/wiki/AI_winter"
+    },
+    {
+     "claim": "Thị trường máy Lisp sụp năm 1987",
+     "url": "https://en.wikipedia.org/wiki/AI_winter"
+    },
+    {
+     "claim": "Hệ chuyên gia chỉ hữu ích trong vài bối cảnh và tốn công bảo trì",
+     "url": "https://en.wikipedia.org/wiki/AI_winter"
+    },
+    {
+     "claim": "Hai mùa đông AI thường được tính khoảng 1974-1980 và 1987-2000",
+     "url": "https://en.wikipedia.org/wiki/AI_winter"
+    }
+   ],
+   "words": [
+    {
+     "term": "conjecture",
+     "pos": "noun",
+     "ipa": "/kənˈdʒektʃər/",
+     "level": "C2",
+     "def_en": "an idea that seems likely but has not yet been proved",
+     "meaning_vi": "phỏng đoán",
+     "meaning_zh": "猜想",
+     "meaning_es": "conjetura"
+    },
+    {
+     "term": "convene",
+     "pos": "verb",
+     "ipa": "/kənˈviːn/",
+     "level": "C1",
+     "def_en": "to bring people together for a formal meeting",
+     "meaning_vi": "triệu tập",
+     "meaning_zh": "召集",
+     "meaning_es": "convocar"
+    },
+    {
+     "term": "consensus",
+     "pos": "noun",
+     "ipa": "/kənˈsensəs/",
+     "level": "C1",
+     "def_en": "general agreement among the members of a group",
+     "meaning_vi": "sự đồng thuận",
+     "meaning_zh": "共识",
+     "meaning_es": "consenso"
+    },
+    {
+     "term": "overpromise",
+     "pos": "verb",
+     "ipa": "/ˌoʊvərˈprɑːmɪs/",
+     "level": "C1",
+     "def_en": "to say you will deliver more than you realistically can",
+     "meaning_vi": "hứa quá mức",
+     "meaning_zh": "过度承诺",
+     "meaning_es": "prometer de más"
+    },
+    {
+     "term": "verdict",
+     "pos": "noun",
+     "ipa": "/ˈvɜːrdɪkt/",
+     "level": "C1",
+     "def_en": "an official judgment given after examining the evidence",
+     "meaning_vi": "phán quyết",
+     "meaning_zh": "裁决",
+     "meaning_es": "veredicto"
+    },
+    {
+     "term": "dismantle",
+     "pos": "verb",
+     "ipa": "/dɪsˈmæntəl/",
+     "level": "C1",
+     "def_en": "to take apart an organization or system until it no longer works",
+     "meaning_vi": "giải thể",
+     "meaning_zh": "解散",
+     "meaning_es": "desmantelar"
+    },
+    {
+     "term": "setback",
+     "pos": "noun",
+     "ipa": "/ˈsetbæk/",
+     "level": "B2",
+     "def_en": "a problem that delays progress or makes things worse",
+     "meaning_vi": "bước thụt lùi",
+     "meaning_zh": "挫折",
+     "meaning_es": "revés"
+    },
+    {
+     "term": "maintenance",
+     "pos": "noun",
+     "ipa": "/ˈmeɪntənəns/",
+     "level": "B2",
+     "def_en": "the work needed to keep something working in good condition",
+     "meaning_vi": "việc bảo trì",
+     "meaning_zh": "维护",
+     "meaning_es": "mantenimiento"
+    },
+    {
+     "term": "niche",
+     "pos": "noun",
+     "ipa": "/niːʃ/",
+     "level": "C1",
+     "def_en": "a small specialised area that attracts limited attention",
+     "meaning_vi": "ngách nhỏ",
+     "meaning_zh": "小众领域",
+     "meaning_es": "nicho"
+    },
+    {
+     "term": "cautionary",
+     "pos": "adjective",
+     "ipa": "/ˈkɔːʃəneri/",
+     "level": "C2",
+     "def_en": "giving a warning based on something that went wrong",
+     "meaning_vi": "mang tính cảnh báo",
+     "meaning_zh": "警示性的",
+     "meaning_es": "aleccionador"
+    }
+   ]
+  },
+  {
+   "id": "ai1_03",
+   "section": "s1",
+   "title": "The Perceptron: Big Headlines, Hard Limits",
+   "titleVi": "Perceptron: tít báo lớn, giới hạn cứng",
+   "sources": [
+    {
+     "title": "Professor’s perceptron paved the way for AI, 60 years too soon",
+     "publisher": "Cornell Chronicle",
+     "url": "https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon"
+    },
+    {
+     "title": "Perceptron",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Perceptron"
+    },
+    {
+     "title": "Perceptrons (book)",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Perceptrons_(book)"
+    }
+   ],
+   "marked": "\"New Navy device learns by doing,\" announced a headline in The New York Times in July 1958. The Office of Naval Research had just shown a system developed by Frank Rosenblatt, a psychologist at Cornell. An IBM 704 computer, about the size of a room, was fed punch cards marked on the left or on the right. After fifty attempts, it had taught itself to tell the two kinds apart. Rosenblatt called the perceptron the first machine capable of having an original idea, and the [hype] spread fast. The idea that a machine could improve from its own mistakes, rather than follow fixed instructions, captured the imagination.\n\nThe principle is surprisingly plain. Each input is multiplied by a number called a weight, the results are added together, and the machine answers yes if the total is high enough. When the answer is wrong, the rule says to [adjust] the weights slightly in the direction that would have helped. There is even a mathematical [guarantee]: if a straight boundary can separate the two groups, this procedure will find one after a finite number of mistakes. Rosenblatt also built hardware, the Mark I, which looked at images through a grid of 400 light sensors. It turned an abstract rule into a physical object that could be tested. Unlike an ordinary program, nobody had to write down what each shape should look like.\n\nThat condition about a straight boundary is the catch. Imagine a rule that says yes when exactly one of two switches is on, a puzzle known as exclusive or. No single straight line can place the two yes cases on one side and the two no cases on the other. A single layer of adjustable weights therefore fails, however long it trains. Practical problems are full of such combinations, where the meaning of one clue depends on another.\n\nIn 1969 Marvin Minsky and Seymour Papert published a book called Perceptrons. They offered a [rigorous] mathematical study of what certain restricted versions could and could not compute. For example, they examined [parity], which means deciding whether the number of active inputs is odd or even, and connectedness, which asks whether a shape is all in one piece. Their results showed a real [shortcoming] of simple designs, especially when each unit could see only part of the picture. The argument was careful mathematics, not simply an opinion about what machines would never do.\n\nFunding and interest in neural networks then declined, and research appeared to [stall] for years. How much the book itself caused this is still disputed, because money, personal [rivalry] and the attraction of other approaches also played a part. A common [misconception] is that Minsky and Papert proved that all neural networks were useless. They did not: both knew that networks with more layers could solve the switch puzzle. The hard question was how to train those hidden layers, since nobody had a widely accepted method. Finding one would help to [revive] the whole field in the 1980s, and the humble weighted sum is still at the core of modern systems.",
+   "vi": {
+    "hype": "Rosenblatt gọi perceptron là cỗ máy đầu tiên có khả năng nảy ra một ý tưởng nguyên gốc, và sự thổi phồng lan đi rất nhanh.",
+    "adjust": "Khi trả lời sai, quy tắc yêu cầu điều chỉnh các trọng số một chút theo hướng đáng lẽ sẽ giúp ích.",
+    "guarantee": "Thậm chí còn có một bảo đảm toán học: nếu một đường ranh thẳng tách được hai nhóm, thủ tục này sẽ tìm ra một đường sau một số hữu hạn lần sai.",
+    "rigorous": "Họ đưa ra một nghiên cứu toán học chặt chẽ về những gì một số phiên bản bị giới hạn tính được và không tính được.",
+    "parity": "Chẳng hạn, họ xét tính chẵn lẻ, tức là quyết định số đầu vào đang bật là lẻ hay chẵn, và tính liên thông, tức là hỏi một hình có liền một khối hay không.",
+    "shortcoming": "Kết quả của họ chỉ ra một điểm yếu có thật của các thiết kế đơn giản, nhất là khi mỗi đơn vị chỉ nhìn được một phần bức tranh.",
+    "stall": "Sau đó tài trợ và sự quan tâm dành cho mạng nơ-ron giảm sút, và nghiên cứu dường như chững lại nhiều năm.",
+    "rivalry": "Cuốn sách gây ra điều này đến mức nào vẫn còn tranh cãi, vì tiền bạc, sự kình địch cá nhân và sức hút của các hướng đi khác cũng góp phần.",
+    "misconception": "Một quan niệm sai phổ biến là Minsky và Papert đã chứng minh mọi mạng nơ-ron đều vô dụng.",
+    "revive": "Việc tìm ra một phương pháp như vậy đã góp phần hồi sinh cả lĩnh vực trong thập niên 1980, và phép tổng có trọng số giản dị vẫn nằm ở lõi các hệ thống hiện đại."
+   },
+   "facts": [
+    {
+     "claim": "Tháng 7/1958 Văn phòng Nghiên cứu Hải quân Mỹ công bố thiết bị",
+     "url": "https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon"
+    },
+    {
+     "claim": "IBM 704 cỡ căn phòng đọc thẻ đục lỗ, sau 50 lần học phân biệt trái phải",
+     "url": "https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon"
+    },
+    {
+     "claim": "Tít báo New York Times về thiết bị của Hải quân học bằng cách làm",
+     "url": "https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon"
+    },
+    {
+     "claim": "Rosenblatt gọi đó là cỗ máy đầu tiên có ý tưởng nguyên gốc",
+     "url": "https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon"
+    },
+    {
+     "claim": "Perceptron tính tổng có trọng số, chỉ cập nhật khi sai",
+     "url": "https://en.wikipedia.org/wiki/Perceptron"
+    },
+    {
+     "claim": "Định lý hội tụ cho dữ liệu tách tuyến tính được",
+     "url": "https://en.wikipedia.org/wiki/Perceptron"
+    },
+    {
+     "claim": "Mark I có lưới 20x20 gồm 400 tế bào quang điện",
+     "url": "https://en.wikipedia.org/wiki/Perceptron"
+    },
+    {
+     "claim": "Một lớp không giải được XOR",
+     "url": "https://en.wikipedia.org/wiki/Perceptron"
+    },
+    {
+     "claim": "Sách 1969 góp phần làm giảm quan tâm và tài trợ",
+     "url": "https://en.wikipedia.org/wiki/Perceptron"
+    },
+    {
+     "claim": "Minsky và Papert đã biết mạng nhiều lớp giải được XOR",
+     "url": "https://en.wikipedia.org/wiki/Perceptron"
+    },
+    {
+     "claim": "Sách xét parity và connectedness, giới hạn với perceptron bị hạn chế",
+     "url": "https://en.wikipedia.org/wiki/Perceptrons_(book)"
+    },
+    {
+     "claim": "Ảnh hưởng của sách lên tài trợ và cạnh tranh giữa các nhóm còn được bàn",
+     "url": "https://en.wikipedia.org/wiki/Perceptrons_(book)"
+    }
+   ],
+   "words": [
+    {
+     "term": "hype",
+     "pos": "noun",
+     "ipa": "/haɪp/",
+     "level": "B2",
+     "def_en": "excited publicity that makes something seem better than it is",
+     "meaning_vi": "sự thổi phồng",
+     "meaning_zh": "炒作",
+     "meaning_es": "bombo publicitario"
+    },
+    {
+     "term": "adjust",
+     "pos": "verb",
+     "ipa": "/əˈdʒʌst/",
+     "level": "B2",
+     "def_en": "to change something slightly so that it works better",
+     "meaning_vi": "điều chỉnh",
+     "meaning_zh": "调整",
+     "meaning_es": "ajustar"
+    },
+    {
+     "term": "guarantee",
+     "pos": "noun",
+     "ipa": "/ˌɡærənˈtiː/",
+     "level": "B2",
+     "def_en": "a firm promise or proof that a particular result will happen",
+     "meaning_vi": "sự bảo đảm",
+     "meaning_zh": "保证",
+     "meaning_es": "garantía"
+    },
+    {
+     "term": "rigorous",
+     "pos": "adjective",
+     "ipa": "/ˈrɪɡərəs/",
+     "level": "C1",
+     "def_en": "very careful and exact, following strict standards of proof",
+     "meaning_vi": "chặt chẽ",
+     "meaning_zh": "严谨的",
+     "meaning_es": "riguroso"
+    },
+    {
+     "term": "parity",
+     "pos": "noun",
+     "ipa": "/ˈpærəti/",
+     "level": "C2",
+     "def_en": "the property of a number being either odd or even",
+     "meaning_vi": "tính chẵn lẻ",
+     "meaning_zh": "奇偶性",
+     "meaning_es": "paridad"
+    },
+    {
+     "term": "shortcoming",
+     "pos": "noun",
+     "ipa": "/ˈʃɔːrtkʌmɪŋ/",
+     "level": "C1",
+     "def_en": "a weakness that makes something less good than it should be",
+     "meaning_vi": "điểm yếu",
+     "meaning_zh": "缺陷",
+     "meaning_es": "deficiencia"
+    },
+    {
+     "term": "stall",
+     "pos": "verb",
+     "ipa": "/stɔːl/",
+     "level": "C1",
+     "def_en": "to stop making progress for a period of time",
+     "meaning_vi": "chững lại",
+     "meaning_zh": "停滞",
+     "meaning_es": "estancarse"
+    },
+    {
+     "term": "rivalry",
+     "pos": "noun",
+     "ipa": "/ˈraɪvəlri/",
+     "level": "B2",
+     "def_en": "strong competition between people or groups over a long time",
+     "meaning_vi": "sự kình địch",
+     "meaning_zh": "竞争关系",
+     "meaning_es": "rivalidad"
+    },
+    {
+     "term": "misconception",
+     "pos": "noun",
+     "ipa": "/ˌmɪskənˈsepʃən/",
+     "level": "C1",
+     "def_en": "a wrong belief based on a failure to understand something",
+     "meaning_vi": "quan niệm sai",
+     "meaning_zh": "误解",
+     "meaning_es": "idea errónea"
+    },
+    {
+     "term": "revive",
+     "pos": "verb",
+     "ipa": "/rɪˈvaɪv/",
+     "level": "C1",
+     "def_en": "to bring something back to life or make it popular again",
+     "meaning_vi": "hồi sinh",
+     "meaning_zh": "复兴",
+     "meaning_es": "reactivar"
+    }
+   ]
+  },
+  {
+   "id": "ai1_04",
+   "section": "s2",
+   "title": "Teaching the Hidden Layers: Backpropagation",
+   "titleVi": "Dạy các lớp ẩn: lan truyền ngược",
+   "sources": [
+    {
+     "title": "Learning representations by back-propagating errors",
+     "publisher": "Nature 323 (bản quét)",
+     "url": "https://www.gwern.net/doc/ai/nn/1986-rumelhart-2.pdf"
+    },
+    {
+     "title": "Backpropagation",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Backpropagation"
+    }
+   ],
+   "marked": "Here is a puzzle from a 1986 paper. Two family trees have exactly the same shape, one with English names and one with Italian names. A network is told facts such as who is whose aunt. Can it discover ideas like generation or family branch when nobody has defined them? David Rumelhart, Geoffrey Hinton and Ronald Williams showed that it could, and their short article in Nature changed how people thought about neural networks.\n\nThe difficulty lay in the units between input and output, which are called hidden units. The task tells us what the final answer should be, but not what these [intermediate] units should be doing. Backpropagation solves this by working in two passes. First, information flows forward and the network produces a guess. The guess is compared with the desired answer, and the [discrepancy] is measured. Then the error signal travels backwards, layer by layer. Before training begins, the weights are set to small random values, so the first guesses are usually poor. Improvement comes only from the repeated comparison between what the network said and what it should have said.\n\nThink of a company investigating a late shipment. The manager needs a fair way to [apportion] responsibility among the sales team, the warehouse and the driver. The network does this with calculus: it estimates how much each connection contributed to the mistake and nudges that weight in the direction that reduces it. Repeated thousands of times, small corrections add up.\n\nWhat stands out is what began to [emerge] inside the network. Its hidden units came to represent useful features, including nationality, generation and branch of the family. It was trained on 100 of the 104 possible facts and then answered the remaining four correctly, a sign that it could [generalize] beyond its examples. In another experiment, it learned to detect mirror [symmetry] in a row of binary inputs using only two hidden units.\n\nThe authors did not invent every part of the method. Seppo Linnainmaa had published the underlying way of calculating these derivatives in the 1970s, and Paul Werbos applied it to networks before this paper. The 1986 work did much to [popularize] it by showing clearly what the hidden layers could learn.\n\nThe authors were also [candid] about weaknesses. One [drawback] is that the search may become stuck in a local minimum, a spot that looks like the bottom of a valley while a deeper one exists elsewhere. In their experience this rarely happened badly, and adding a few connections usually helped. They also stated that the procedure was not a [plausible] model of how brains learn, and suggested looking for more biological alternatives. Deep networks still struggled for years afterwards. Real success later required far more data and computing power, plus many practical improvements. Yet the basic loop of guessing, measuring and correcting still drives the training of today's largest models. A compact idea can travel a long way once the surrounding tools catch up with it.",
+   "vi": {
+    "intermediate": "Nhiệm vụ cho ta biết đáp án cuối cùng phải là gì, nhưng không cho biết các đơn vị trung gian này nên làm gì.",
+    "discrepancy": "Lời đoán được so với đáp án mong muốn, và độ chênh lệch được đo lại.",
+    "apportion": "Người quản lý cần một cách công bằng để phân chia trách nhiệm cho đội bán hàng, kho và tài xế.",
+    "emerge": "Điều nổi bật là những gì bắt đầu dần hiện ra bên trong mạng.",
+    "generalize": "Mạng được huấn luyện trên 100 trong số 104 sự kiện có thể có, rồi trả lời đúng bốn sự kiện còn lại, dấu hiệu cho thấy nó biết khái quát hoá vượt ra ngoài các ví dụ.",
+    "symmetry": "Trong một thí nghiệm khác, nó học cách phát hiện tính đối xứng gương trong một dãy đầu vào nhị phân chỉ với hai đơn vị ẩn.",
+    "popularize": "Công trình năm 1986 góp công lớn phổ biến rộng phương pháp này bằng cách cho thấy rõ các lớp ẩn có thể học được gì.",
+    "candid": "Các tác giả cũng thẳng thắn về những điểm yếu.",
+    "drawback": "Một mặt hạn chế là quá trình tìm kiếm có thể mắc kẹt ở một cực tiểu địa phương, tức là chỗ trông như đáy thung lũng trong khi nơi khác còn có đáy sâu hơn.",
+    "plausible": "Họ cũng nói rõ rằng thủ tục này không phải là một mô hình hợp lý về cách bộ não học, và gợi ý tìm những phương án gần với sinh học hơn."
+   },
+   "facts": [
+    {
+     "claim": "Bài báo Rumelhart, Hinton, Williams đăng Nature tập 323, tháng 10/1986",
+     "url": "https://www.gwern.net/doc/ai/nn/1986-rumelhart-2.pdf"
+    },
+    {
+     "claim": "Thủ tục điều chỉnh trọng số để giảm chênh lệch; đơn vị ẩn tự biểu diễn đặc trưng",
+     "url": "https://www.gwern.net/doc/ai/nn/1986-rumelhart-2.pdf"
+    },
+    {
+     "claim": "Hai cây gia đình Anh và Ý đồng dạng; đặc trưng quốc tịch, thế hệ, nhánh",
+     "url": "https://www.gwern.net/doc/ai/nn/1986-rumelhart-2.pdf"
+    },
+    {
+     "claim": "Huấn luyện trên 100 trong 104 bộ ba và đúng 4 bộ còn lại",
+     "url": "https://www.gwern.net/doc/ai/nn/1986-rumelhart-2.pdf"
+    },
+    {
+     "claim": "Phát hiện đối xứng gương chỉ với hai đơn vị ẩn",
+     "url": "https://www.gwern.net/doc/ai/nn/1986-rumelhart-2.pdf"
+    },
+    {
+     "claim": "Cực tiểu địa phương là mặt hạn chế rõ nhất, hiếm khi tệ, thêm kết nối thì đỡ",
+     "url": "https://www.gwern.net/doc/ai/nn/1986-rumelhart-2.pdf"
+    },
+    {
+     "claim": "Thủ tục không phải mô hình đáng tin về việc học của não",
+     "url": "https://www.gwern.net/doc/ai/nn/1986-rumelhart-2.pdf"
+    },
+    {
+     "claim": "Linnainmaa công bố phương pháp nền (đạo hàm tự động ngược) vào thập niên 1970",
+     "url": "https://en.wikipedia.org/wiki/Backpropagation"
+    },
+    {
+     "claim": "Werbos áp dụng cho mạng nhiều lớp trước 1986",
+     "url": "https://en.wikipedia.org/wiki/Backpropagation"
+    }
+   ],
+   "words": [
+    {
+     "term": "intermediate",
+     "pos": "adjective",
+     "ipa": "/ˌɪntərˈmiːdiət/",
+     "level": "B2",
+     "def_en": "positioned between two other stages, points or levels",
+     "meaning_vi": "trung gian",
+     "meaning_zh": "中间的",
+     "meaning_es": "intermedio"
+    },
+    {
+     "term": "discrepancy",
+     "pos": "noun",
+     "ipa": "/dɪˈskrepənsi/",
+     "level": "C1",
+     "def_en": "a difference between two things that should be the same",
+     "meaning_vi": "độ chênh lệch",
+     "meaning_zh": "差异",
+     "meaning_es": "discrepancia"
+    },
+    {
+     "term": "apportion",
+     "pos": "verb",
+     "ipa": "/əˈpɔːrʃən/",
+     "level": "C2",
+     "def_en": "to divide something fairly and give a share to each",
+     "meaning_vi": "phân chia",
+     "meaning_zh": "分摊",
+     "meaning_es": "repartir"
+    },
+    {
+     "term": "emerge",
+     "pos": "verb",
+     "ipa": "/ɪˈmɜːrdʒ/",
+     "level": "B2",
+     "def_en": "to appear gradually or become known",
+     "meaning_vi": "dần hiện ra",
+     "meaning_zh": "浮现",
+     "meaning_es": "surgir"
+    },
+    {
+     "term": "generalize",
+     "pos": "verb",
+     "ipa": "/ˈdʒenrəlaɪz/",
+     "level": "C1",
+     "def_en": "to apply what was learned to new and unseen cases",
+     "meaning_vi": "khái quát hoá",
+     "meaning_zh": "泛化",
+     "meaning_es": "generalizar"
+    },
+    {
+     "term": "symmetry",
+     "pos": "noun",
+     "ipa": "/ˈsɪmətri/",
+     "level": "C1",
+     "def_en": "the quality of having two halves that match each other exactly",
+     "meaning_vi": "tính đối xứng",
+     "meaning_zh": "对称性",
+     "meaning_es": "simetría"
+    },
+    {
+     "term": "popularize",
+     "pos": "verb",
+     "ipa": "/ˈpɑːpjələraɪz/",
+     "level": "C1",
+     "def_en": "to make something widely known and used by many people",
+     "meaning_vi": "phổ biến rộng",
+     "meaning_zh": "推广",
+     "meaning_es": "popularizar"
+    },
+    {
+     "term": "candid",
+     "pos": "adjective",
+     "ipa": "/ˈkændɪd/",
+     "level": "C1",
+     "def_en": "honest and direct, even about things that are uncomfortable",
+     "meaning_vi": "thẳng thắn",
+     "meaning_zh": "坦率的",
+     "meaning_es": "franco"
+    },
+    {
+     "term": "drawback",
+     "pos": "noun",
+     "ipa": "/ˈdrɔːbæk/",
+     "level": "B2",
+     "def_en": "a disadvantage or negative side of a plan or method",
+     "meaning_vi": "mặt hạn chế",
+     "meaning_zh": "弊端",
+     "meaning_es": "inconveniente"
+    },
+    {
+     "term": "plausible",
+     "pos": "adjective",
+     "ipa": "/ˈplɔːzəbəl/",
+     "level": "C1",
+     "def_en": "seeming reasonable and likely to be true",
+     "meaning_vi": "hợp lý, đáng tin",
+     "meaning_zh": "可信的",
+     "meaning_es": "verosímil"
+    }
+   ]
+  },
+  {
+   "id": "ai1_05",
+   "section": "s2",
+   "title": "ImageNet and the Year the Error Rate Fell",
+   "titleVi": "ImageNet và cú rơi của tỉ lệ lỗi",
+   "sources": [
+    {
+     "title": "ImageNet Classification with Deep Convolutional Neural Networks",
+     "publisher": "NeurIPS 2012",
+     "url": "https://proceedings.neurips.cc/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+    },
+    {
+     "title": "AlexNet",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/AlexNet"
+    },
+    {
+     "title": "ImageNet",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/ImageNet"
+    }
+   ],
+   "marked": "Two graphics cards in a bedroom at his parents' house: that is where Alex Krizhevsky trained the network now known as AlexNet. The machine was modest, but the result in 2012 surprised the computer vision community. To understand why, we need to begin a few years earlier, with a problem that had little to do with algorithms. Researchers were testing ever more elaborate methods on picture collections that were small by the standards of daily life. A child sees countless objects from many angles, in poor light and half hidden behind other things. By comparison, many labeled picture collections held only tens of thousands of images.\n\nIn 2006 the researcher Fei-Fei Li began working on an idea: perhaps models were weak because they had seen too little of the world. The team organized pictures according to a [hierarchy] of concepts, so that a husky belongs under dog and dog under animal. Someone then had to [annotate] millions of images. The answer was [crowdsourcing] through Amazon Mechanical Turk, where many online workers each completed small labeling tasks. The collection eventually exceeded 14 million labeled images, and an annual contest used a smaller set with 1,000 categories.\n\nKrizhevsky, Ilya Sutskever and Geoffrey Hinton entered that contest with a deep convolutional network. It had about 60 million adjustable parameters and learned from more than a million training photos. A version of their system reached a top-5 error of about 15 percent, meaning the correct label was missing from its five guesses that often. The [runner-up] in the contest scored about 26 percent. Such a wide [margin] was hard to ignore. In plain terms, it missed far fewer pictures than its nearest rival.\n\nSeveral choices made it work. A simple activation function called ReLU sped up learning. A technique named dropout randomly switched off some units during training to reduce [overfitting], the habit of memorizing examples instead of learning patterns. Depth mattered too, since removing a middle layer noticeably hurt performance. Finally, the [hardware] was essential: training took five to six days on two graphics processors, and the authors expected faster chips to bring further gains.\n\nThe story also has an uncomfortable side. The labels came from many people working online, and later researchers estimated that more than 6 percent of those in the validation set were wrong. Categories describing people raised deeper concerns, because many were judged potentially offensive, even [derogatory], or impossible to recognize from a picture. In 2021 the maintainers removed 2,702 categories from the branch about persons. Privacy also came under [scrutiny], and in 2021 faces in many of the pictures were blurred.\n\nAlexNet did not invent convolutional networks or training on graphics chips. Its importance was that data, computing power and method came together in one convincing demonstration. Many engineers treat 2012 as a [watershed], after which deep learning spread into search, medicine and phones. Behind every impressive score sits a huge pile of examples that somebody had to choose, label and, years later, sometimes correct.",
+   "vi": {
+    "hierarchy": "Nhóm nghiên cứu sắp xếp ảnh theo một hệ thống phân cấp khái niệm, để chó husky nằm dưới chó, còn chó nằm dưới động vật.",
+    "annotate": "Sau đó phải có người gắn nhãn cho hàng triệu bức ảnh.",
+    "crowdsourcing": "Lời giải là huy động đám đông qua Amazon Mechanical Turk, nơi rất nhiều người làm việc trực tuyến, mỗi người hoàn thành những việc gắn nhãn nhỏ.",
+    "runner-up": "Đội về nhì trong cuộc thi đạt khoảng 26 phần trăm.",
+    "margin": "Khoảng cách biệt lớn như vậy khó mà phớt lờ.",
+    "overfitting": "Một kỹ thuật tên dropout tắt ngẫu nhiên một số đơn vị khi huấn luyện để giảm học vẹt dữ liệu, tức thói ghi nhớ ví dụ thay vì học quy luật.",
+    "hardware": "Cuối cùng, phần cứng là yếu tố thiết yếu: huấn luyện mất năm đến sáu ngày trên hai bộ xử lý đồ hoạ, và các tác giả kỳ vọng chip nhanh hơn sẽ mang lại tiến bộ thêm.",
+    "derogatory": "Các hạng mục mô tả con người gây lo ngại sâu hơn, vì nhiều hạng mục bị đánh giá là có thể xúc phạm, thậm chí miệt thị, hoặc không thể nhận ra từ một bức ảnh.",
+    "scrutiny": "Quyền riêng tư cũng bị đưa ra soi xét, và năm 2021 khuôn mặt trong nhiều bức ảnh đã được làm mờ.",
+    "watershed": "Nhiều kỹ sư coi năm 2012 là một bước ngoặt, sau đó học sâu lan vào tìm kiếm, y khoa và điện thoại."
+   },
+   "facts": [
+    {
+     "claim": "AlexNet được huấn luyện trên hai GPU GTX 580 trong phòng ngủ ở nhà bố mẹ Krizhevsky",
+     "url": "https://en.wikipedia.org/wiki/AlexNet"
+    },
+    {
+     "claim": "Dùng ReLU và dropout; đã có CNN huấn luyện trên GPU trước đó",
+     "url": "https://en.wikipedia.org/wiki/AlexNet"
+    },
+    {
+     "claim": "Fei-Fei Li bắt đầu ý tưởng năm 2006",
+     "url": "https://en.wikipedia.org/wiki/ImageNet"
+    },
+    {
+     "claim": "Xây trên khoảng 22.000 danh từ của WordNet, bộ dữ liệu phân cấp",
+     "url": "https://en.wikipedia.org/wiki/ImageNet"
+    },
+    {
+     "claim": "Nhiều hạng mục về người bị coi là có thể xúc phạm hoặc không nhận ra được qua ảnh",
+     "url": "https://en.wikipedia.org/wiki/ImageNet"
+    },
+    {
+     "claim": "Năm 2021 làm mờ khuôn mặt vì quyền riêng tư",
+     "url": "https://en.wikipedia.org/wiki/ImageNet"
+    },
+    {
+     "claim": "Hơn 14 triệu ảnh được gắn nhãn, dùng Amazon Mechanical Turk",
+     "url": "https://en.wikipedia.org/wiki/ImageNet"
+    },
+    {
+     "claim": "Cuộc thi dùng danh sách rút gọn 1.000 lớp",
+     "url": "https://en.wikipedia.org/wiki/ImageNet"
+    },
+    {
+     "claim": "Hơn 6 phần trăm nhãn tập validation sai",
+     "url": "https://en.wikipedia.org/wiki/ImageNet"
+    },
+    {
+     "claim": "2.702 hạng mục về người bị gỡ năm 2021",
+     "url": "https://en.wikipedia.org/wiki/ImageNet"
+    },
+    {
+     "claim": "Tác giả Krizhevsky, Sutskever, Hinton; 60 triệu tham số, 1,2 triệu ảnh huấn luyện",
+     "url": "https://proceedings.neurips.cc/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+    },
+    {
+     "claim": "Biến thể dự thi ILSVRC-2012 đạt lỗi top-5 15,3 phần trăm so với 26,2 của đội nhì",
+     "url": "https://proceedings.neurips.cc/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+    },
+    {
+     "claim": "Bỏ một lớp giữa làm giảm hiệu năng",
+     "url": "https://proceedings.neurips.cc/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+    },
+    {
+     "claim": "Huấn luyện 5-6 ngày trên hai GPU; chờ GPU nhanh hơn sẽ tốt hơn",
+     "url": "https://proceedings.neurips.cc/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+    },
+    {
+     "claim": "Dropout giảm overfitting",
+     "url": "https://proceedings.neurips.cc/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+    },
+    {
+     "claim": "Trước đó các bộ ảnh gắn nhãn tương đối nhỏ, cỡ hàng chục nghìn",
+     "url": "https://proceedings.neurips.cc/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+    }
+   ],
+   "words": [
+    {
+     "term": "hierarchy",
+     "pos": "noun",
+     "ipa": "/ˈhaɪərɑːrki/",
+     "level": "C1",
+     "def_en": "a system that arranges things into levels from broad to narrow",
+     "meaning_vi": "hệ thống phân cấp",
+     "meaning_zh": "层级结构",
+     "meaning_es": "jerarquía"
+    },
+    {
+     "term": "annotate",
+     "pos": "verb",
+     "ipa": "/ˈænəteɪt/",
+     "level": "C1",
+     "def_en": "to add notes or labels that describe what something contains",
+     "meaning_vi": "gắn nhãn",
+     "meaning_zh": "标注",
+     "meaning_es": "anotar"
+    },
+    {
+     "term": "crowdsourcing",
+     "pos": "noun",
+     "ipa": "/ˈkraʊdsɔːrsɪŋ/",
+     "level": "C1",
+     "def_en": "getting work done by many people, usually over the internet",
+     "meaning_vi": "huy động đám đông",
+     "meaning_zh": "众包",
+     "meaning_es": "externalización colectiva"
+    },
+    {
+     "term": "runner-up",
+     "pos": "noun",
+     "ipa": "/ˌrʌnər ˈʌp/",
+     "level": "B2",
+     "def_en": "the competitor who finishes in second place",
+     "meaning_vi": "đội về nhì",
+     "meaning_zh": "亚军",
+     "meaning_es": "subcampeón"
+    },
+    {
+     "term": "margin",
+     "pos": "noun",
+     "ipa": "/ˈmɑːrdʒɪn/",
+     "level": "B2",
+     "def_en": "the amount by which one side beats another",
+     "meaning_vi": "khoảng cách biệt",
+     "meaning_zh": "差距",
+     "meaning_es": "margen"
+    },
+    {
+     "term": "overfitting",
+     "pos": "noun",
+     "ipa": "/ˌoʊvərˈfɪtɪŋ/",
+     "level": "C1",
+     "def_en": "when a model learns its training examples too exactly and fails elsewhere",
+     "meaning_vi": "học vẹt dữ liệu",
+     "meaning_zh": "过拟合",
+     "meaning_es": "sobreajuste"
+    },
+    {
+     "term": "hardware",
+     "pos": "noun",
+     "ipa": "/ˈhɑːrdwer/",
+     "level": "B2",
+     "def_en": "the physical parts of a computer system",
+     "meaning_vi": "phần cứng",
+     "meaning_zh": "硬件",
+     "meaning_es": "equipo físico"
+    },
+    {
+     "term": "derogatory",
+     "pos": "adjective",
+     "ipa": "/dɪˈrɑːɡətɔːri/",
+     "level": "C2",
+     "def_en": "insulting and showing that you have a low opinion of someone",
+     "meaning_vi": "miệt thị",
+     "meaning_zh": "贬损的",
+     "meaning_es": "despectivo"
+    },
+    {
+     "term": "scrutiny",
+     "pos": "noun",
+     "ipa": "/ˈskruːtəni/",
+     "level": "C1",
+     "def_en": "careful and critical examination of something",
+     "meaning_vi": "sự soi xét",
+     "meaning_zh": "审查",
+     "meaning_es": "escrutinio"
+    },
+    {
+     "term": "watershed",
+     "pos": "noun",
+     "ipa": "/ˈwɔːtərʃed/",
+     "level": "C2",
+     "def_en": "an event that marks an important change between two periods",
+     "meaning_vi": "bước ngoặt",
+     "meaning_zh": "分水岭",
+     "meaning_es": "punto de inflexión"
+    }
+   ]
+  },
+  {
+   "id": "ai1_06",
+   "section": "s2",
+   "title": "King Minus Man: How Words Became Numbers",
+   "titleVi": "Vua trừ đàn ông: từ ngữ biến thành con số",
+   "sources": [
+    {
+     "title": "Efficient Estimation of Word Representations in Vector Space",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/1301.3781"
+    },
+    {
+     "title": "Distributed Representations of Words and Phrases and their Compositionality",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/1310.4546"
+    },
+    {
+     "title": "Linguistic Regularities in Continuous Space Word Representations",
+     "publisher": "ACL Anthology",
+     "url": "https://aclanthology.org/N13-1090.pdf"
+    },
+    {
+     "title": "Man is to Computer Programmer as Woman is to Homemaker?",
+     "publisher": "arXiv",
+     "url": "https://arxiv.org/abs/1607.06520"
+    },
+    {
+     "title": "Word2vec",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Word2vec"
+    }
+   ],
+   "marked": "What do you get if you take \"king\", subtract \"man\" and add \"woman\"? A computer can answer \"queen\", or something very close to it. The answer sounds like a party trick, yet it reveals a powerful idea: the meaning of words can be partly captured by numbers. That matters whenever software must search documents, translate emails or recommend a product.\n\nOlder programs often treated each word as a separate symbol, so \"hotel\" was no more related to \"motel\" than to \"banana\". In a word embedding, every word receives a list of numbers, and each number works like a [coordinate] on a map with hundreds of directions. Training places words that appear in similar company close together. As a result, [proximity] on this map suggests that two words are used in related ways.\n\nIn 2013 Tomas Mikolov and colleagues published two simple model designs, known through the software called word2vec. Their main advance was efficiency: they reported learning good vectors from well over a billion words in less than a day. One design predicts a word from its neighbors, while the other predicts the neighbors from the word. A later paper added negative sampling, which makes training [inexpensive] by comparing each real pair with only a few false ones. It also learned short phrases, because the meaning of \"Air Canada\" cannot be built simply from \"air\" and \"Canada\", much like an [idiom].\n\nThe royal example comes from related research that Mikolov carried out the same year at Microsoft. Take the vector for the first word, remove the second, add the third, and look for the nearest neighbor. The difference between two vectors often stood for a relationship, and simple [arithmetic] could move it to another pair. This let the system complete an [analogy], although it was far from perfect: on questions about grammar, it was right in almost 40 percent of cases.\n\nNumbers learned from human writing also learn human habits. In 2016 a team studied vectors trained on Google News and found that they reproduced a [stereotype] about men's and women's jobs, linking \"receptionist\" with women. A hiring or search tool built on such vectors could [amplify] the pattern instead of merely reflecting it. The researchers proposed a way to [mitigate] the problem by removing part of the gender direction, while keeping reasonable links such as \"queen\" and female.\n\nThere is another limit. Each word gets only one vector, so \"bank\" must serve both money and rivers, losing much [nuance]. A word never seen in training gets no learned vector at all. Later systems compute a different representation for a word according to its sentence. Even so, the central idea survives: text is turned into points in a mathematical space, and useful relationships can appear there without anyone writing a dictionary by hand. The price of that convenience is that we must check what else was learned along the way, especially before the results influence decisions about people.",
+   "vi": {
+    "coordinate": "Trong phép nhúng từ, mỗi từ nhận một danh sách con số, và mỗi con số giống như một toạ độ trên tấm bản đồ có hàng trăm hướng.",
+    "proximity": "Nhờ vậy, sự gần nhau trên bản đồ này gợi ý rằng hai từ được dùng theo những cách liên quan.",
+    "inexpensive": "Một bài báo sau đó bổ sung lấy mẫu âm, giúp việc huấn luyện ít tốn kém nhờ so mỗi cặp thật với chỉ vài cặp giả.",
+    "idiom": "Nó cũng học các cụm từ ngắn, vì nghĩa của \"Air Canada\" không thể ghép đơn giản từ \"air\" và \"Canada\", khá giống một thành ngữ.",
+    "arithmetic": "Hiệu giữa hai vectơ thường đại diện cho một mối quan hệ, và phép tính số học đơn giản có thể chuyển mối quan hệ đó sang một cặp khác.",
+    "analogy": "Nhờ đó hệ thống hoàn thành được một phép loại suy, dù còn xa mới hoàn hảo: với các câu hỏi về ngữ pháp, nó đúng gần 40 phần trăm trường hợp.",
+    "stereotype": "Năm 2016, một nhóm nghiên cứu các vectơ huấn luyện trên Google News và thấy chúng lặp lại một định kiến về nghề của đàn ông và phụ nữ, gắn \"lễ tân\" với phụ nữ.",
+    "amplify": "Một công cụ tuyển dụng hay tìm kiếm xây trên những vectơ đó có thể khuếch đại khuôn mẫu ấy chứ không chỉ phản ánh nó.",
+    "mitigate": "Các nhà nghiên cứu đề xuất cách giảm nhẹ vấn đề bằng việc loại bỏ một phần của hướng giới tính, mà vẫn giữ những liên hệ hợp lý như \"queen\" với nữ.",
+    "nuance": "Mỗi từ chỉ có một vectơ, nên \"bank\" phải gánh cả nghĩa ngân hàng lẫn bờ sông, làm mất nhiều sắc thái."
+   },
+   "facts": [
+    {
+     "claim": "Mikolov và cộng sự công bố hai kiến trúc năm 2013",
+     "url": "https://arxiv.org/abs/1301.3781"
+    },
+    {
+     "claim": "Học vectơ tốt từ 1,6 tỉ từ trong chưa đầy một ngày",
+     "url": "https://arxiv.org/abs/1301.3781"
+    },
+    {
+     "claim": "Nhiều hệ thống NLP trước đó coi từ là đơn vị rời, không có độ tương tự",
+     "url": "https://arxiv.org/abs/1301.3781"
+    },
+    {
+     "claim": "CBOW đoán từ theo lân cận, skip-gram đoán lân cận theo từ",
+     "url": "https://en.wikipedia.org/wiki/Word2vec"
+    },
+    {
+     "claim": "Từ xuất hiện trong ngữ cảnh giống nhau nằm gần nhau",
+     "url": "https://en.wikipedia.org/wiki/Word2vec"
+    },
+    {
+     "claim": "Mỗi từ một vectơ",
+     "url": "https://en.wikipedia.org/wiki/Word2vec"
+    },
+    {
+     "claim": "Từ ngoài từ vựng không có vectơ đã học",
+     "url": "https://en.wikipedia.org/wiki/Word2vec"
+    },
+    {
+     "claim": "Về sau có biểu diễn theo ngữ cảnh như ELMo, BERT",
+     "url": "https://en.wikipedia.org/wiki/Word2vec"
+    },
+    {
+     "claim": "Negative sampling và học cụm từ như Air Canada",
+     "url": "https://arxiv.org/abs/1310.4546"
+    },
+    {
+     "claim": "Mikolov, Yih, Zweig tại Microsoft Research; King trừ Man cộng Woman gần Queen",
+     "url": "https://aclanthology.org/N13-1090.pdf"
+    },
+    {
+     "claim": "Đúng gần 40 phần trăm câu hỏi loại suy cú pháp",
+     "url": "https://aclanthology.org/N13-1090.pdf"
+    },
+    {
+     "claim": "Vectơ huấn luyện trên Google News mang định kiến giới, ví dụ receptionist",
+     "url": "https://arxiv.org/abs/1607.06520"
+    },
+    {
+     "claim": "Nguy cơ khuếch đại thiên lệch và thuật toán khử thiên lệch giữ liên hệ queen với nữ",
+     "url": "https://arxiv.org/abs/1607.06520"
+    }
+   ],
+   "words": [
+    {
+     "term": "coordinate",
+     "pos": "noun",
+     "ipa": "/koʊˈɔːrdɪnət/",
+     "level": "C1",
+     "def_en": "one of the numbers that fix the position of a point",
+     "meaning_vi": "toạ độ",
+     "meaning_zh": "坐标",
+     "meaning_es": "coordenada"
+    },
+    {
+     "term": "proximity",
+     "pos": "noun",
+     "ipa": "/prɑːkˈsɪməti/",
+     "level": "C1",
+     "def_en": "the state of being near in space or time",
+     "meaning_vi": "sự gần nhau",
+     "meaning_zh": "邻近",
+     "meaning_es": "proximidad"
+    },
+    {
+     "term": "inexpensive",
+     "pos": "adjective",
+     "ipa": "/ˌɪnɪkˈspensɪv/",
+     "level": "B2",
+     "def_en": "not costing much money, time or effort",
+     "meaning_vi": "ít tốn kém",
+     "meaning_zh": "廉价的",
+     "meaning_es": "económico"
+    },
+    {
+     "term": "idiom",
+     "pos": "noun",
+     "ipa": "/ˈɪdiəm/",
+     "level": "B2",
+     "def_en": "a phrase whose meaning differs from the meanings of its separate words",
+     "meaning_vi": "thành ngữ",
+     "meaning_zh": "习语",
+     "meaning_es": "modismo"
+    },
+    {
+     "term": "arithmetic",
+     "pos": "noun",
+     "ipa": "/əˈrɪθmətɪk/",
+     "level": "B2",
+     "def_en": "calculation using addition, subtraction and similar basic operations",
+     "meaning_vi": "phép tính số học",
+     "meaning_zh": "算术",
+     "meaning_es": "aritmética"
+    },
+    {
+     "term": "analogy",
+     "pos": "noun",
+     "ipa": "/əˈnælədʒi/",
+     "level": "C1",
+     "def_en": "a comparison showing that two relationships are similar",
+     "meaning_vi": "phép loại suy",
+     "meaning_zh": "类比",
+     "meaning_es": "analogía"
+    },
+    {
+     "term": "stereotype",
+     "pos": "noun",
+     "ipa": "/ˈsteriətaɪp/",
+     "level": "B2",
+     "def_en": "a fixed and oversimplified idea about a group of people",
+     "meaning_vi": "định kiến",
+     "meaning_zh": "刻板印象",
+     "meaning_es": "estereotipo"
+    },
+    {
+     "term": "amplify",
+     "pos": "verb",
+     "ipa": "/ˈæmplɪfaɪ/",
+     "level": "C1",
+     "def_en": "to make something stronger or larger in its effect",
+     "meaning_vi": "khuếch đại",
+     "meaning_zh": "放大",
+     "meaning_es": "amplificar"
+    },
+    {
+     "term": "mitigate",
+     "pos": "verb",
+     "ipa": "/ˈmɪtɪɡeɪt/",
+     "level": "C1",
+     "def_en": "to make a problem less harmful or serious",
+     "meaning_vi": "giảm nhẹ",
+     "meaning_zh": "缓解",
+     "meaning_es": "mitigar"
+    },
+    {
+     "term": "nuance",
+     "pos": "noun",
+     "ipa": "/ˈnuːɑːns/",
+     "level": "C1",
+     "def_en": "a small but important difference in meaning or feeling",
+     "meaning_vi": "sắc thái",
+     "meaning_zh": "细微差别",
+     "meaning_es": "matiz"
+    }
+   ]
+  },
+  {
+   "id": "ai1_07",
+   "section": "s2",
+   "title": "Move 37: AlphaGo Learns to Play Go",
+   "titleVi": "Nước đi 37: AlphaGo học chơi cờ vây",
+   "sources": [
+    {
+     "title": "Mastering the game of Go with deep neural networks and tree search (abstract)",
+     "publisher": "Nature",
+     "url": "https://www.nature.com/articles/nature16961"
+    },
+    {
+     "title": "Mastering the game of Go without human knowledge (abstract)",
+     "publisher": "Nature",
+     "url": "https://www.nature.com/articles/nature24270"
+    },
+    {
+     "title": "AlphaGo",
+     "publisher": "Google DeepMind",
+     "url": "https://deepmind.google/research/alphago/"
+    },
+    {
+     "title": "AlphaGo",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/AlphaGo"
+    }
+   ],
+   "marked": "Seoul, March 2016. In the second game against Lee Sedol, one of the strongest Go players of his era, the computer placed a stone where few professionals would have put it. DeepMind later estimated that a human would choose this move about once in ten thousand times. To many observers it seemed strange, but the stone, now famous as Move 37, helped AlphaGo to win.\n\nGo looks simple: two players take turns placing stones to surround territory. Its difficulty comes from the enormous number of positions. An [exhaustive] search of every possible continuation is out of reach. Even experienced observers may find it hard to [evaluate] who is ahead in an unfinished game. Expert players rely heavily on [intuition] built over many years, which is why many researchers thought a strong program was at least a decade away.\n\nAlphaGo combined several tools. One deep neural network, the policy network, suggested promising moves. Another, the value network, estimated the chance of winning from a position. First it studied games played by human experts. Then it played against versions of itself, using reinforcement learning, in which the only lasting [reward] is winning. A search method guided by both networks looked ahead along the most interesting branches. In this way the program spent its effort on a tiny, well chosen part of all possibilities. In October 2015 the system beat the European champion Fan Hui five games to nil, and the following March it defeated Lee four to one. More than 200 million people are said to have watched the Seoul match.\n\nLee's one victory was memorable too, a sign that careful, creative play could still find a way through. In the fourth game, his 78th move was equally [unconventional], and AlphaGo responded badly. The episode proved that a system far stronger than humans in general could still have a strange [flaw].\n\nIn 2017 DeepMind introduced AlphaGo Zero, which used no human games at all. Starting from random play and knowing only the rules, it went on to [surpass] the earlier champion version, winning 100 games to nil. This suggested that human examples are sometimes not necessary, and may even limit what a machine discovers. Its moves grew from practice alone, much as a player might develop a personal style without ever reading a book of openings.\n\nThe method has boundaries, however. Go has fixed rules, complete information and a clear winner, and a computer can simulate millions of games cheaply. A business decision is rarely so [well-defined], and experiments with real customers or patients are slow and risky. Skill at one board game also does not transfer automatically to other work. Lee announced his [retirement] in 2019, saying that AI could not be defeated. Other players may take a more hopeful view and study its games for new ideas, so a former [spectator] of the contest may now be learning from moves that once looked like mistakes.",
+   "vi": {
+    "exhaustive": "Tìm kiếm vét cạn mọi diễn biến có thể có là ngoài tầm với.",
+    "evaluate": "Ngay cả người quan sát giàu kinh nghiệm cũng có thể thấy khó đánh giá ai đang hơn trong một ván chưa kết thúc.",
+    "intuition": "Các kỳ thủ giỏi dựa nhiều vào trực giác tích luỹ qua nhiều năm, đó là lý do nhiều nhà nghiên cứu từng nghĩ một chương trình mạnh còn cách ít nhất mười năm.",
+    "reward": "Sau đó nó đấu với các phiên bản của chính mình bằng học tăng cường, trong đó phần thưởng duy nhất về lâu dài là chiến thắng.",
+    "unconventional": "Ở ván thứ tư, nước đi thứ 78 của Lee cũng khác thường không kém, và AlphaGo đáp trả kém.",
+    "flaw": "Chuyện này chứng tỏ một hệ thống mạnh hơn hẳn con người nói chung vẫn có thể mang một lỗ hổng kỳ lạ.",
+    "surpass": "Bắt đầu từ lối chơi ngẫu nhiên và chỉ biết luật, nó tiến tới vượt qua phiên bản vô địch trước đó, thắng 100 ván không thua ván nào.",
+    "well-defined": "Một quyết định kinh doanh hiếm khi được xác định rõ như vậy, còn thử nghiệm trên khách hàng hay bệnh nhân thật thì chậm và rủi ro.",
+    "retirement": "Lee tuyên bố việc giải nghệ của mình năm 2019, nói rằng AI không thể bị đánh bại.",
+    "spectator": "Những kỳ thủ khác có thể nhìn lạc quan hơn và nghiên cứu các ván của nó để tìm ý tưởng mới, nên một khán giả từng theo dõi trận đấu giờ có thể đang học từ những nước đi trước kia trông như sai lầm."
+   },
+   "facts": [
+    {
+     "claim": "Trận Seoul tháng 3/2016 thắng Lee Sedol 4-1, hơn 200 triệu người xem",
+     "url": "https://deepmind.google/research/alphago/"
+    },
+    {
+     "claim": "Ván 2 nước 37, xác suất 1 trên 10.000",
+     "url": "https://deepmind.google/research/alphago/"
+    },
+    {
+     "claim": "Ván 4 nước 78 của Lee, xác suất 1 trên 10.000",
+     "url": "https://deepmind.google/research/alphago/"
+    },
+    {
+     "claim": "Học bằng cách tự đấu với chính mình",
+     "url": "https://deepmind.google/research/alphago/"
+    },
+    {
+     "claim": "Mạng policy và value; học có giám sát từ ván của chuyên gia rồi học tăng cường tự đấu",
+     "url": "https://www.nature.com/articles/nature16961"
+    },
+    {
+     "claim": "Trước đây tưởng còn ít nhất một thập niên",
+     "url": "https://www.nature.com/articles/nature16961"
+    },
+    {
+     "claim": "Thắng nhà vô địch châu Âu 5-0",
+     "url": "https://www.nature.com/articles/nature16961"
+    },
+    {
+     "claim": "Thắng Fan Hui tháng 10/2015",
+     "url": "https://en.wikipedia.org/wiki/AlphaGo"
+    },
+    {
+     "claim": "Lee giải nghệ tháng 11/2019 vì cho rằng AI không thể bị đánh bại",
+     "url": "https://en.wikipedia.org/wiki/AlphaGo"
+    },
+    {
+     "claim": "Lỗi lộ ra ở ván 4",
+     "url": "https://en.wikipedia.org/wiki/AlphaGo"
+    },
+    {
+     "claim": "AlphaGo Zero năm 2017 không dùng dữ liệu người, thắng phiên bản trước 100-0",
+     "url": "https://www.nature.com/articles/nature24270"
+    }
+   ],
+   "words": [
+    {
+     "term": "exhaustive",
+     "pos": "adjective",
+     "ipa": "/ɪɡˈzɔːstɪv/",
+     "level": "C1",
+     "def_en": "including every possibility or detail without leaving any out",
+     "meaning_vi": "vét cạn",
+     "meaning_zh": "穷尽的",
+     "meaning_es": "exhaustivo"
+    },
+    {
+     "term": "evaluate",
+     "pos": "verb",
+     "ipa": "/ɪˈvæljueɪt/",
+     "level": "B2",
+     "def_en": "to judge how good or valuable something is",
+     "meaning_vi": "đánh giá",
+     "meaning_zh": "评估",
+     "meaning_es": "evaluar"
+    },
+    {
+     "term": "intuition",
+     "pos": "noun",
+     "ipa": "/ˌɪntuˈɪʃən/",
+     "level": "C1",
+     "def_en": "the ability to understand something without careful reasoning",
+     "meaning_vi": "trực giác",
+     "meaning_zh": "直觉",
+     "meaning_es": "intuición"
+    },
+    {
+     "term": "reward",
+     "pos": "noun",
+     "ipa": "/rɪˈwɔːrd/",
+     "level": "B2",
+     "def_en": "something given in return for success or good behavior",
+     "meaning_vi": "phần thưởng",
+     "meaning_zh": "奖励",
+     "meaning_es": "recompensa"
+    },
+    {
+     "term": "unconventional",
+     "pos": "adjective",
+     "ipa": "/ˌʌnkənˈvenʃənəl/",
+     "level": "C1",
+     "def_en": "very different from what most people usually do",
+     "meaning_vi": "khác thường",
+     "meaning_zh": "非常规的",
+     "meaning_es": "poco convencional"
+    },
+    {
+     "term": "flaw",
+     "pos": "noun",
+     "ipa": "/flɔː/",
+     "level": "B2",
+     "def_en": "a fault or weakness that stops something being perfect",
+     "meaning_vi": "lỗ hổng",
+     "meaning_zh": "漏洞",
+     "meaning_es": "fallo"
+    },
+    {
+     "term": "surpass",
+     "pos": "verb",
+     "ipa": "/sərˈpæs/",
+     "level": "C1",
+     "def_en": "to do or be better than someone or something",
+     "meaning_vi": "vượt qua",
+     "meaning_zh": "超越",
+     "meaning_es": "superar"
+    },
+    {
+     "term": "well-defined",
+     "pos": "adjective",
+     "ipa": "/ˌwel dɪˈfaɪnd/",
+     "level": "C1",
+     "def_en": "clearly described so that its limits are easy to understand",
+     "meaning_vi": "được xác định rõ",
+     "meaning_zh": "定义明确的",
+     "meaning_es": "bien definido"
+    },
+    {
+     "term": "retirement",
+     "pos": "noun",
+     "ipa": "/rɪˈtaɪərmənt/",
+     "level": "B2",
+     "def_en": "the act of permanently stopping your professional career",
+     "meaning_vi": "việc giải nghệ",
+     "meaning_zh": "退役",
+     "meaning_es": "retiro"
+    },
+    {
+     "term": "spectator",
+     "pos": "noun",
+     "ipa": "/ˈspekteɪtər/",
+     "level": "B2",
+     "def_en": "a person who watches a game or event",
+     "meaning_vi": "khán giả",
+     "meaning_zh": "观众",
+     "meaning_es": "espectador"
+    }
+   ]
+  },
+  {
+   "id": "ai1_08",
+   "section": "s2",
+   "title": "AlphaFold and the Shape of Life",
+   "titleVi": "AlphaFold và hình dạng của sự sống",
+   "sources": [
+    {
+     "title": "Highly accurate protein structure prediction with AlphaFold",
+     "publisher": "Nature",
+     "url": "https://www.nature.com/articles/s41586-021-03819-2"
+    },
+    {
+     "title": "Strengths and limitations of AlphaFold 2",
+     "publisher": "EMBL-EBI Training",
+     "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/"
+    },
+    {
+     "title": "AlphaFold reveals the structure of the protein universe",
+     "publisher": "Google DeepMind",
+     "url": "https://deepmind.google/blog/alphafold-reveals-the-structure-of-the-protein-universe/"
+    },
+    {
+     "title": "AlphaFold",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/AlphaFold"
+    }
+   ],
+   "marked": "Imagine receiving a long string of beads and being asked to say what knot it will form. Proteins pose a similar challenge. Each one is a chain of amino acids, and the [sequence] of those building blocks largely influences the three-dimensional shape the chain takes. That shape matters because it affects what the protein does, from carrying oxygen to fighting infection. Knowing the shape can therefore help scientists understand a disease or design a molecule that fits a particular spot. Finding it, however, has traditionally been the hard part.\n\nLaboratories can determine structures with methods such as X-ray crystallography, but the work is [painstaking] and can take months or years for a single protein. By 2021 only around 100,000 unique proteins had known structures, compared with billions of known chains. Predicting shape from the chain of letters had been a major open problem for more than 50 years.\n\nTo measure progress honestly, researchers run a blind [assessment] called CASP, in which teams predict structures that have been solved but not yet published. Nobody can quietly tune a model to the answers, because the answers are still secret. In its 2020 round, AlphaFold 2 from DeepMind performed far better than other entries. Its [median] error for the protein backbone was just under one angstrom, while the next best method was close to three. An angstrom is about the width of an atom.\n\nThe network learned from known structures and from comparing related proteins across many species. If two positions tend to change together during evolution, they may be close to each other in the folded chain. In July 2022 DeepMind and its European partners expanded a public database to more than 200 million predicted structures, making them [accessible] to researchers anywhere. In 2024 Demis Hassabis and John Jumper shared half of the Nobel Prize in Chemistry for this work, while David Baker received the other half for designing proteins. The award showed how far the influence of this work had reached beyond computer science.\n\nA prediction is still not an experiment. AlphaFold gives each region a confidence score, and users should read it carefully. The system struggles with [orphan] proteins that have few known relatives. It often produces one [static] shape, although many proteins move between several. A single [mutation] that causes disease may barely change the output, and the 2020 version did not model drugs, metals or other molecules bound to the protein. Scientists also note that it predicts the final form without explaining the physical process of folding, which remains [unresolved].\n\nThe practical value is that a researcher can start with a reasonable [hypothesis] about a shape instead of a blank page, then test it in the laboratory. That may save time in drug and enzyme research, although it cannot promise a new medicine. None of this came from the model alone: patiently shared laboratory results gave it something to learn from, and a blind contest showed that the learning was real.",
+   "vi": {
+    "sequence": "Mỗi protein là một chuỗi axit amin, và trình tự của các viên gạch ấy ảnh hưởng phần lớn đến hình dạng ba chiều mà chuỗi tạo thành.",
+    "painstaking": "Phòng thí nghiệm có thể xác định cấu trúc bằng các phương pháp như tinh thể học tia X, nhưng công việc rất tốn công phu và có thể mất hàng tháng hay hàng năm cho một protein.",
+    "assessment": "Để đo tiến bộ một cách trung thực, giới nghiên cứu tổ chức một đợt đánh giá mù gọi là CASP, trong đó các đội dự đoán những cấu trúc đã được giải nhưng chưa công bố.",
+    "median": "Sai số trung vị của nó ở khung xương protein chỉ hơi dưới một angstrom, trong khi phương pháp đứng kế gần ba.",
+    "accessible": "Tháng 7 năm 2022, DeepMind cùng các đối tác châu Âu mở rộng một cơ sở dữ liệu công khai lên hơn 200 triệu cấu trúc dự đoán, giúp nhà nghiên cứu ở bất cứ đâu dễ tiếp cận.",
+    "orphan": "Hệ thống gặp khó với các protein mồ côi, tức có rất ít họ hàng đã biết.",
+    "static": "Nó thường đưa ra một hình dạng tĩnh, trong khi nhiều protein chuyển qua lại giữa vài dạng.",
+    "mutation": "Một đột biến đơn lẻ gây bệnh có thể hầu như không làm đầu ra thay đổi, và phiên bản 2020 không mô hình hoá thuốc, kim loại hay phân tử khác gắn vào protein.",
+    "unresolved": "Các nhà khoa học cũng lưu ý rằng nó dự đoán dạng cuối cùng mà không giải thích quá trình vật lý của việc gấp, vốn vẫn chưa được giải quyết.",
+    "hypothesis": "Giá trị thực tế là nhà nghiên cứu có thể bắt đầu với một giả thuyết hợp lý về hình dạng thay vì một trang trắng, rồi kiểm chứng nó trong phòng thí nghiệm."
+   },
+   "facts": [
+    {
+     "claim": "Khoảng 100.000 protein duy nhất có cấu trúc, hàng tỉ trình tự; mất hàng tháng đến hàng năm",
+     "url": "https://www.nature.com/articles/s41586-021-03819-2"
+    },
+    {
+     "claim": "Bài toán mở hơn 50 năm",
+     "url": "https://www.nature.com/articles/s41586-021-03819-2"
+    },
+    {
+     "claim": "CASP14: trung vị khung xương 0,96 angstrom so với 2,8 của phương pháp kế",
+     "url": "https://www.nature.com/articles/s41586-021-03819-2"
+    },
+    {
+     "claim": "CASP là phép thử mù: cấu trúc đã giải nhưng chưa công bố",
+     "url": "https://www.nature.com/articles/s41586-021-03819-2"
+    },
+    {
+     "claim": "Nguyên tử carbon rộng khoảng 1,4 angstrom",
+     "url": "https://www.nature.com/articles/s41586-021-03819-2"
+    },
+    {
+     "claim": "Học từ cấu trúc đã biết và tương quan tiến hoá giữa các cặp vị trí",
+     "url": "https://www.nature.com/articles/s41586-021-03819-2"
+    },
+    {
+     "claim": "Có ước tính độ tin cậy cho từng vùng dự đoán",
+     "url": "https://www.nature.com/articles/s41586-021-03819-2"
+    },
+    {
+     "claim": "Kém với protein mồ côi",
+     "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/"
+    },
+    {
+     "claim": "Một cấu trúc tĩnh, không bắt được biến đổi hình dạng",
+     "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/"
+    },
+    {
+     "claim": "Không nhạy với đột biến điểm",
+     "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/"
+    },
+    {
+     "claim": "Không nhận biết phân tử tương tác như ligand, ion",
+     "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/"
+    },
+    {
+     "claim": "Tháng 7/2022 cơ sở dữ liệu mở rộng lên hơn 200 triệu cấu trúc, miễn phí",
+     "url": "https://deepmind.google/blog/alphafold-reveals-the-structure-of-the-protein-universe/"
+    },
+    {
+     "claim": "CASP14 diễn ra năm 2020",
+     "url": "https://en.wikipedia.org/wiki/AlphaFold"
+    },
+    {
+     "claim": "Nobel Hoá 2024: Hassabis và Jumper chung một nửa, Baker nửa còn lại",
+     "url": "https://en.wikipedia.org/wiki/AlphaFold"
+    },
+    {
+     "claim": "Chưa giải thích cơ chế gấp protein",
+     "url": "https://en.wikipedia.org/wiki/AlphaFold"
+    }
+   ],
+   "words": [
+    {
+     "term": "sequence",
+     "pos": "noun",
+     "ipa": "/ˈsiːkwəns/",
+     "level": "B2",
+     "def_en": "a set of things that follow each other in a particular order",
+     "meaning_vi": "trình tự",
+     "meaning_zh": "序列",
+     "meaning_es": "secuencia"
+    },
+    {
+     "term": "painstaking",
+     "pos": "adjective",
+     "ipa": "/ˈpeɪnzteɪkɪŋ/",
+     "level": "C1",
+     "def_en": "needing great care, effort and attention to detail",
+     "meaning_vi": "tốn nhiều công phu",
+     "meaning_zh": "费力细致的",
+     "meaning_es": "minucioso"
+    },
+    {
+     "term": "assessment",
+     "pos": "noun",
+     "ipa": "/əˈsesmənt/",
+     "level": "B2",
+     "def_en": "a process of judging the quality or level of something",
+     "meaning_vi": "đợt đánh giá",
+     "meaning_zh": "评估",
+     "meaning_es": "evaluación"
+    },
+    {
+     "term": "median",
+     "pos": "adjective",
+     "ipa": "/ˈmiːdiən/",
+     "level": "C1",
+     "def_en": "being the middle value when numbers are arranged in order",
+     "meaning_vi": "trung vị",
+     "meaning_zh": "中位数的",
+     "meaning_es": "mediano"
+    },
+    {
+     "term": "accessible",
+     "pos": "adjective",
+     "ipa": "/əkˈsesəbəl/",
+     "level": "B2",
+     "def_en": "easy for people to reach, get or use",
+     "meaning_vi": "dễ tiếp cận",
+     "meaning_zh": "可获取的",
+     "meaning_es": "accesible"
+    },
+    {
+     "term": "orphan",
+     "pos": "adjective",
+     "ipa": "/ˈɔːrfən/",
+     "level": "C1",
+     "def_en": "having no close relatives or connections, like a child without parents",
+     "meaning_vi": "mồ côi",
+     "meaning_zh": "孤立无亲的",
+     "meaning_es": "huérfano"
+    },
+    {
+     "term": "static",
+     "pos": "adjective",
+     "ipa": "/ˈstætɪk/",
+     "level": "C1",
+     "def_en": "not moving or changing at all",
+     "meaning_vi": "tĩnh",
+     "meaning_zh": "静态的",
+     "meaning_es": "estático"
+    },
+    {
+     "term": "mutation",
+     "pos": "noun",
+     "ipa": "/mjuːˈteɪʃən/",
+     "level": "C1",
+     "def_en": "a change in the genetic material of a living thing",
+     "meaning_vi": "đột biến",
+     "meaning_zh": "突变",
+     "meaning_es": "mutación"
+    },
+    {
+     "term": "unresolved",
+     "pos": "adjective",
+     "ipa": "/ˌʌnrɪˈzɑːlvd/",
+     "level": "C1",
+     "def_en": "not yet answered, explained or settled by anyone",
+     "meaning_vi": "chưa được giải quyết",
+     "meaning_zh": "悬而未决的",
+     "meaning_es": "sin resolver"
+    },
+    {
+     "term": "hypothesis",
+     "pos": "noun",
+     "ipa": "/haɪˈpɑːθəsɪs/",
+     "level": "C1",
+     "def_en": "an idea suggested as an explanation that still needs testing",
+     "meaning_vi": "giả thuyết",
+     "meaning_zh": "假设",
+     "meaning_es": "hipótesis"
+    }
+   ]
+  }
+ ]
+}

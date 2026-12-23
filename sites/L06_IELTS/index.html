@@ -114,6 +114,7 @@ button { font-family: inherit; cursor: pointer; border: none; }
   letter-spacing: 0.5px;
 }
 .nav-actions {
+  flex-wrap: wrap;
   display: flex;
   gap: 12px;
   align-items: center;
@@ -555,7 +556,7 @@ body {
         <div class="card-header">
           <span class="card-tag">Academic Reading</span>
           <h3 class="card-title">📖 Đọc Hiểu Học Thuật Chuyên Sâu</h3>
-          <p class="card-desc">2 bài thi hoàn chỉnh (6 Passages · 80 câu hỏi) bao quát các chủ đề kiến trúc sa mạc, âm học sinh vật, thuật toán lưu trữ và hải dương học.</p>
+          <p class="card-desc">4 bài thi hoàn chỉnh (12 Passages · 160 câu hỏi) bao quát lịch sử công nghệ, môi trường đô thị, sinh học, tâm lý và chính sách công.</p>
           <ul class="features-list">
             <li><span class="icon">✓</span> Giao diện chia đôi màn hình (Split-pane) chuyên nghiệp trên máy tính, chuyển tab mượt mà trên điện thoại.</li>
             <li><span class="icon">✓</span> Đầy đủ dạng bài: True/False/Not Given, Multiple Choice, Matching, Sentence Completion.</li>
@@ -569,6 +570,12 @@ body {
           <button type="button" class="btn-secondary" style="flex: 1;" id="btnReading1Tap2" onclick="window.IeltsApp.openReading(2)">
             Vào Test 2 (40 câu)
           </button>
+          <button type="button" class="btn-secondary" style="flex: 1;" onclick="window.IeltsApp.openReading(3)">
+            Vào Test 3 (40 câu)
+          </button>
+          <button type="button" class="btn-secondary" style="flex: 1;" onclick="window.IeltsApp.openReading(4)">
+            Vào Test 4 (40 câu)
+          </button>
         </div>
       </div>
 
@@ -577,7 +584,7 @@ body {
         <div class="card-header">
           <span class="card-tag indigo">Academic Listening</span>
           <h3 class="card-title">🎧 Nghe Hiểu Phản Xạ Đa Giọng Đọc</h3>
-          <p class="card-desc">2 bài thi nghe 4 Sections (80 câu hỏi) từ hội thoại đời sống đến độc thoại học thuật đại học, tích hợp công nghệ giọng đọc đa vùng.</p>
+          <p class="card-desc">4 bài thi nghe 4 Sections (160 câu hỏi) từ hội thoại đời sống đến độc thoại học thuật đại học, tích hợp công nghệ giọng đọc đa vùng.</p>
           <ul class="features-list">
             <li><span class="icon">✓</span> Tích hợp Web Speech API với ngữ điệu chuẩn Anh (en-GB), Úc (en-AU), Mỹ (en-US).</li>
             <li><span class="icon">✓</span> Chỉnh tốc độ đọc 0.85x, 1.0x, 1.15x theo năng lực của từng học viên.</li>
@@ -591,6 +598,12 @@ body {
             </button>
             <button type="button" class="btn-secondary" style="flex: 1;" id="btnListening1Tap2" onclick="window.IeltsApp.openListening(2)">
               Vào Test 2 (40 câu)
+            </button>
+            <button type="button" class="btn-secondary" style="flex: 1;" onclick="window.IeltsApp.openListening(3)">
+              Vào Test 3 (40 câu)
+            </button>
+            <button type="button" class="btn-secondary" style="flex: 1;" onclick="window.IeltsApp.openListening(4)">
+              Vào Test 4 (40 câu)
             </button>
           </div>
           <button type="button" class="btn-ghost" id="btnAudioSamplePlay" style="width: 100%; border-color: var(--accent2);">
@@ -767,7 +780,7 @@ body {
   </p>
 </footer>
 
-<script src="ielts-app.js"></script>
+<script src="ielts-app.js?v=2"></script>
 <script>
 function toggleTheme() {
   const cur = document.documentElement.getAttribute('data-theme');

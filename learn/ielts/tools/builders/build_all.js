@@ -10,8 +10,12 @@ const { execSync } = require('child_process');
 
 const testRd1 = require('./reading1.js');
 const testRd2 = require('./reading2.js');
+const testRd3 = require('./reading3.js');
+const testRd4 = require('./reading4.js');
 const testLs1 = require('./listening1.js');
 const testLs2 = require('./listening2.js');
+const testLs3 = require('./listening3.js');
+const testLs4 = require('./listening4.js');
 
 const DATA_DIR = path.resolve(__dirname, '../../data');
 const JSON_OUT = path.join(DATA_DIR, 'ielts-lr.json');
@@ -76,8 +80,8 @@ const masterData = {
   note: "Bộ đề IELTS Academic Listening & Reading 100% ORIGINAL do dự án TJ WordLoop tự biên soạn theo định dạng công bố chính thức trên ielts.org. Không sao chép đề thi thật hoặc tài liệu của Cambridge/IDP/British Council.",
   disclaimerVi: "Tài liệu luyện tập độc lập; điểm Band quy đổi là mức ước tính tham khảo dựa trên mốc công bố của ielts.org (độ khó từng đề thi thật có thể xê dịch ±0.5 band).",
   bandConversion: bandConversion,
-  reading: [testRd1, testRd2],
-  listening: [testLs1, testLs2]
+  reading: [testRd1, testRd2, testRd3, testRd4],
+  listening: [testLs1, testLs2, testLs3, testLs4]
 };
 
 console.log('Writing ielts-lr.json...');
