@@ -1,0 +1,1625 @@
+{
+ "id": "ea27_2",
+ "name": "EA 2027 · Part II Businesses",
+ "hub_id": "hub_ea2025",
+ "sort": 12,
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Entities & deductions"
+  },
+  {
+   "id": "s2",
+   "name": "Partnerships, corporations & others"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "ea2_01",
+   "section": "s1",
+   "title": "Five Ways to Own the Same Nail Salon",
+   "titleVi": "Năm cách sở hữu cùng một tiệm nail",
+   "sources": [
+    {
+     "title": "Limited liability company (LLC)",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc"
+    },
+    {
+     "title": "Forming a corporation",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/forming-a-corporation"
+    },
+    {
+     "title": "S corporations",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporations"
+    },
+    {
+     "title": "Choose a business structure",
+     "publisher": "US Small Business Administration",
+     "url": "https://www.sba.gov/business-guide/launch-your-business/choose-business-structure"
+    },
+    {
+     "title": "26 USC 11: Tax imposed on corporations",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/11"
+    }
+   ],
+   "marked": "On a cold Tuesday in January, Linh asks her tax preparer a question that sounds simple: what kind of business should I open? She plans a nail salon, expects a profit of about $100,000, and has heard from two cousins that an LLC saves tax. By itself, it does not. State law creates the company, while federal tax law decides separately how its income is taxed.\n\nIf Linh opens tomorrow with no paperwork, she is a [sole proprietor] and reports the salon on her own Form 1040. Forming an LLC with herself as the only member changes little about her income tax. The IRS normally treats such a company as a [disregarded entity], so its profit still lands on her personal return. What she gains is [limited liability] under state law, which in most cases keeps a lawsuit against the salon away from her house and savings.\n\nAdd a second owner and the picture shifts. An LLC with two members is taxed as a partnership [by default], unless it files Form 8832 and chooses to be a corporation. The partnership itself pays no income tax. It files an [information return] each year and gives every partner a Schedule K-1 showing that partner's share of profit or loss. A C corporation is different because it is a taxpayer in its own right. Suppose the salon were one, earned $100,000, and paid out everything left after tax. At the flat 21 percent rate, the corporation would owe $21,000, leaving $79,000. If Linh paid 15 percent on the dividend, she would owe another $11,850, for a combined $32,850. This is [double taxation] in practice, and the corporation gets no deduction for what it pays its shareholders. Even so, an owner who wants to reinvest may like the flat corporate rate, since the second layer waits until money leaves the company.\n\nAn S corporation sits somewhere between. It is a corporation that makes a special [election] on Form 2553, signed by all shareholders, and its income is then taxed on their personal returns. Owners often find it attractive because profit distributed beyond a reasonable salary is not hit by employment taxes. By contrast, Linh as a one-woman business would owe [self-employment tax] on her net earnings, whether or not she took the cash out. The price of the S corporation is a payroll, a separate return, and strict limits on who may own shares.\n\nNo form wins for everyone. A business expecting early losses may prefer a structure that lets them [flow through] to the owners, because shareholders of a C corporation cannot deduct its losses. Someone buying a building should be careful too. When a corporation liquidates and hands over [appreciated] property, tax law generally treats it as if it had sold the property at market value. That makes a corporation easy to enter and sometimes expensive to leave. A good adviser therefore compares several years of profit, losses, and exit plans instead of one year's tax bill. For Linh, the honest answer may be to start simple, protect herself under state law, and ask again when the profit becomes steady.",
+   "vi": {
+    "sole proprietor": "Nếu ngày mai Linh mở tiệm mà không làm giấy tờ gì, cô là chủ doanh nghiệp cá thể và khai tiệm trên chính Form 1040 của mình.",
+    "disregarded entity": "IRS thường coi một công ty như vậy là thực thể không tính riêng về thuế, nên lợi nhuận vẫn nằm trên tờ khai cá nhân của cô.",
+    "limited liability": "Cái cô được là trách nhiệm hữu hạn theo luật tiểu bang, trong đa số trường hợp giúp một vụ kiện nhắm vào tiệm không chạm tới nhà và tiền tiết kiệm của cô.",
+    "by default": "Một LLC có hai thành viên mặc định bị đánh thuế như partnership, trừ khi nộp Form 8832 và chọn làm corporation.",
+    "information return": "Hằng năm nó nộp một tờ khai thông tin và đưa cho mỗi thành viên góp vốn một Schedule K-1 ghi phần lời hoặc lỗ của người đó.",
+    "double taxation": "Đây chính là đánh thuế hai lần trong thực tế, và công ty không được khấu trừ khoản đã trả cho cổ đông.",
+    "election": "Đó là một corporation thực hiện một lựa chọn thuế đặc biệt trên Form 2553, có chữ ký của mọi cổ đông, và thu nhập của nó sau đó bị đánh thuế trên tờ khai cá nhân của họ.",
+    "self-employment tax": "Ngược lại, nếu Linh kinh doanh một mình, cô sẽ nợ thuế tự doanh trên thu nhập ròng, dù có rút tiền mặt ra hay không.",
+    "flow through": "Một doanh nghiệp dự kiến lỗ những năm đầu có thể thích cấu trúc cho phép khoản lỗ chuyển thẳng sang chủ, vì cổ đông của C corporation không được trừ lỗ của công ty.",
+    "appreciated": "Khi một corporation giải thể và giao lại tài sản đã tăng giá, luật thuế thường coi như nó đã bán tài sản đó theo giá thị trường."
+   },
+   "words": [
+    {
+     "term": "sole proprietor",
+     "pos": "noun",
+     "ipa": "/soʊl prəˈpraɪətər/",
+     "level": "C1",
+     "def_en": "a person who alone owns a business that is not incorporated",
+     "meaning_vi": "chủ doanh nghiệp cá thể",
+     "meaning_zh": "个体经营者",
+     "meaning_es": "empresario individual"
+    },
+    {
+     "term": "disregarded entity",
+     "pos": "noun",
+     "ipa": "/ˌdɪsrɪˈɡɑrdɪd ˈɛntəti/",
+     "level": "C2",
+     "def_en": "a business that income tax law treats as part of its single owner",
+     "meaning_vi": "thực thể không tính riêng về thuế",
+     "meaning_zh": "税务上被忽略的实体",
+     "meaning_es": "entidad no considerada separada"
+    },
+    {
+     "term": "limited liability",
+     "pos": "noun",
+     "ipa": "/ˈlɪmɪtɪd ˌlaɪəˈbɪləti/",
+     "level": "C1",
+     "def_en": "legal protection that keeps business debts from reaching the owner's personal property",
+     "meaning_vi": "trách nhiệm hữu hạn",
+     "meaning_zh": "有限责任",
+     "meaning_es": "responsabilidad limitada"
+    },
+    {
+     "term": "by default",
+     "pos": "phrase",
+     "ipa": "/baɪ dɪˈfɔlt/",
+     "level": "B2",
+     "def_en": "happening automatically because nobody has chosen anything else",
+     "meaning_vi": "theo mặc định",
+     "meaning_zh": "默认情况下",
+     "meaning_es": "de forma predeterminada"
+    },
+    {
+     "term": "information return",
+     "pos": "noun",
+     "ipa": "/ˌɪnfərˈmeɪʃən rɪˈtɜrn/",
+     "level": "C1",
+     "def_en": "a tax form that reports facts to the government without calculating a payment",
+     "meaning_vi": "tờ khai thông tin",
+     "meaning_zh": "信息申报表",
+     "meaning_es": "declaración informativa"
+    },
+    {
+     "term": "double taxation",
+     "pos": "noun",
+     "ipa": "/ˈdʌbəl tækˈseɪʃən/",
+     "level": "B2",
+     "def_en": "charging the same profit once at the company and again at its owners",
+     "meaning_vi": "đánh thuế hai lần",
+     "meaning_zh": "双重征税",
+     "meaning_es": "doble imposición"
+    },
+    {
+     "term": "election",
+     "pos": "noun",
+     "ipa": "/ɪˈlɛkʃən/",
+     "level": "C1",
+     "def_en": "a formal choice of tax treatment made by filing a form or statement",
+     "meaning_vi": "lựa chọn cách tính thuế",
+     "meaning_zh": "税务选择",
+     "meaning_es": "opción fiscal formal"
+    },
+    {
+     "term": "self-employment tax",
+     "pos": "noun",
+     "ipa": "/ˌsɛlf ɪmˈplɔɪmənt tæks/",
+     "level": "B2",
+     "def_en": "Social Security and Medicare contributions paid by people who work for themselves",
+     "meaning_vi": "thuế tự doanh",
+     "meaning_zh": "自雇税",
+     "meaning_es": "impuesto sobre el trabajo por cuenta propia"
+    },
+    {
+     "term": "flow through",
+     "pos": "verb",
+     "ipa": "/floʊ θru/",
+     "level": "C1",
+     "def_en": "to pass from a business directly onto the tax returns of its owners",
+     "meaning_vi": "chuyển thẳng sang chủ sở hữu",
+     "meaning_zh": "直接转给所有者",
+     "meaning_es": "trasladarse directamente a los dueños"
+    },
+    {
+     "term": "appreciated",
+     "pos": "adjective",
+     "ipa": "/əˈpriʃiˌeɪtɪd/",
+     "level": "C1",
+     "def_en": "having risen in value since it was bought",
+     "meaning_vi": "đã tăng giá trị",
+     "meaning_zh": "已增值的",
+     "meaning_es": "revalorizado"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "LLC do luật tiểu bang lập ra; cách tính thuế liên bang phụ thuộc số thành viên và lựa chọn",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc"
+    },
+    {
+     "claim": "Chủ duy nhất, không lập công ty = sole proprietor; khai trên Form 1040",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/sole-proprietorships"
+    },
+    {
+     "claim": "LLC một thành viên mặc định là disregarded entity về thuế thu nhập",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc"
+    },
+    {
+     "claim": "LLC bảo vệ tài sản cá nhân (nhà, tiết kiệm) trong đa số trường hợp",
+     "url": "https://www.sba.gov/business-guide/launch-your-business/choose-business-structure"
+    },
+    {
+     "claim": "LLC từ hai thành viên mặc định là partnership, trừ khi nộp Form 8832 để làm corporation",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc"
+    },
+    {
+     "claim": "Partnership không nộp thuế thu nhập, nộp information return hằng năm và phát Schedule K-1",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/partnerships"
+    },
+    {
+     "claim": "Thuế corporation 21 percent",
+     "url": "https://www.law.cornell.edu/uscode/text/26/11"
+    },
+    {
+     "claim": "Đánh thuế hai lần; corporation không được trừ cổ tức; cổ đông không được trừ lỗ của corporation",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/forming-a-corporation"
+    },
+    {
+     "claim": "Có bậc thuế 15 percent cho net capital gain, gồm qualified dividends (section 1(h)); trong bài là giả định cho Linh",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1"
+    },
+    {
+     "claim": "Số học: 100,000 × 21% = 21,000; 79,000 × 15% = 11,850; tổng 32,850 (ví dụ giả định)",
+     "url": "https://www.law.cornell.edu/uscode/text/26/11"
+    },
+    {
+     "claim": "Form 2553 do mọi cổ đông ký; thu nhập S corporation khai trên tờ khai cá nhân của cổ đông",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporations"
+    },
+    {
+     "claim": "Non-wage distributions không chịu employment taxes; phải trả lương hợp lý trước",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-compensation-and-medical-insurance-issues"
+    },
+    {
+     "claim": "Thu nhập ròng tự doanh chịu self-employment tax",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+    },
+    {
+     "claim": "Giới hạn ai được làm cổ đông S corporation",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1361"
+    },
+    {
+     "claim": "Giải thể: corporation ghi nhận lời/lỗ như bán theo fair market value",
+     "url": "https://www.law.cornell.edu/uscode/text/26/336"
+    }
+   ]
+  },
+  {
+   "id": "ea2_02",
+   "section": "s1",
+   "title": "What a Receipt Can and Cannot Prove",
+   "titleVi": "Tờ biên lai chứng minh được gì và không chứng minh được gì",
+   "sources": [
+    {
+     "title": "Publication 463: Travel, Gift, and Car Expenses",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p463"
+    },
+    {
+     "title": "Standard mileage rates",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/tax-professionals/standard-mileage-rates"
+    },
+    {
+     "title": "Internal Revenue Bulletin 2026-29, Announcement 2026-11",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/irb/2026-29_irb"
+    },
+    {
+     "title": "26 USC 274: Disallowance of certain entertainment, etc., expenses",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/274"
+    },
+    {
+     "title": "26 CFR 1.274-11: Disallowance of deductions for certain entertainment expenditures",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/cfr/text/26/1.274-11"
+    }
+   ],
+   "marked": "A shoebox full of receipts proves that money was spent. It does not prove that the spending belongs on a tax return. For that, a business cost must first be [ordinary and necessary], a phrase that is gentler than it sounds. Ordinary means common and accepted in the trade, and necessary means helpful and appropriate. A cost does not have to be essential, so a photographer may deduct a second camera bag even if one would do.\n\nConsider Minh, a wedding photographer who works for himself in Texas. His biggest running cost is his car, and here 2026 has a trap. The year began with a [standard mileage rate] of 72 and a half cents for each business mile. After fuel prices rose, the IRS lifted it to 76 cents for miles driven on or after July 1, 2026. Minh drove 4,000 business miles before that date and 5,000 after it. His deduction is $2,900 plus $3,800, or $6,700, and one annual total in his notebook would not have been enough to work it out.\n\nHe could instead claim [actual expenses], such as fuel, insurance, and repairs, multiplied by the share of business use. If he owns the car, though, he must pick the mileage method in the first year it is available for business in order to keep both doors open later. Whichever method he picks, the daily drive from home to a regular studio is [commuting], and it remains personal. A trip from the studio to a client's wedding is business.\n\nFood follows its own rules. When Minh buys a client lunch to discuss a contract, he or his employee must be present, the meal must not be [lavish], and generally only half the cost is deductible. A $600 total for the year therefore becomes $300. The full deduction for restaurant meals that some clients still remember covered only amounts paid before 2023.\n\nNow suppose he takes the same client to a basketball game. The tickets are [entertainment], and their cost is not deductible at all, however much business was discussed. Hot dogs at the arena can still get the 50 percent treatment if they are bought apart from the tickets or [separately stated] on the bill. Employers face a newer limit. For amounts paid after 2025, meals provided to staff on the premises for the [convenience of the employer] are generally no longer deductible, with narrow exceptions. A firm that feeds its team during the long nights of March should review that budget line and avoid copying last year's treatment.\n\nEverything finally depends on records. To [substantiate] a trip, Minh needs the date, the miles, the destination, and the business purpose, ideally written down close to the time. An app is fine, and so is a paper [logbook] kept in the car. What rarely works is a set of round numbers rebuilt from memory in April. Clients sometimes hear this as bureaucracy, but good notes are cheap insurance, and they often reveal deductions that would otherwise be forgotten.",
+   "vi": {
+    "ordinary and necessary": "Muốn vậy, trước hết chi phí kinh doanh phải thông thường và cần thiết, một cụm từ nghe nghiêm khắc hơn nghĩa thật của nó.",
+    "standard mileage rate": "Đầu năm, mức khấu trừ chuẩn theo dặm là 72 xu rưỡi cho mỗi dặm chạy vì công việc.",
+    "actual expenses": "Thay vào đó anh có thể khai chi phí thực tế, như xăng, bảo hiểm và sửa chữa, nhân với tỷ lệ dùng cho kinh doanh.",
+    "commuting": "Dù chọn cách nào, quãng đường hằng ngày từ nhà tới studio cố định là đi lại từ nhà đến chỗ làm, và vẫn là việc cá nhân.",
+    "lavish": "Khi Minh mời khách ăn trưa để bàn hợp đồng, anh hoặc nhân viên của anh phải có mặt, bữa ăn không được xa hoa, và thường chỉ một nửa chi phí được khấu trừ.",
+    "entertainment": "Vé xem là chi phí giải trí, và tiền vé hoàn toàn không được khấu trừ, dù hai bên có bàn công việc nhiều đến đâu.",
+    "separately stated": "Xúc xích mua ở nhà thi đấu vẫn có thể được tính mức 50 phần trăm nếu mua riêng với vé hoặc được ghi thành dòng riêng trên hóa đơn.",
+    "convenience of the employer": "Với các khoản trả sau năm 2025, bữa ăn cấp cho nhân viên tại nơi làm việc vì sự thuận tiện của chủ lao động thường không còn được khấu trừ, trừ vài ngoại lệ hẹp.",
+    "substantiate": "Để chứng minh một chuyến đi, Minh cần ngày, số dặm, nơi đến và mục đích công việc, tốt nhất là ghi lại gần thời điểm đó.",
+    "logbook": "Dùng ứng dụng cũng được, mà một cuốn sổ ghi hành trình bằng giấy để trong xe cũng được."
+   },
+   "words": [
+    {
+     "term": "ordinary and necessary",
+     "pos": "phrase",
+     "ipa": "/ˈɔrdəˌnɛri ənd ˈnɛsəˌsɛri/",
+     "level": "C1",
+     "def_en": "common in a trade and helpful to it, the basic test for business deductions",
+     "meaning_vi": "thông thường và cần thiết",
+     "meaning_zh": "通常且必要的",
+     "meaning_es": "ordinario y necesario"
+    },
+    {
+     "term": "standard mileage rate",
+     "pos": "noun",
+     "ipa": "/ˈstændərd ˈmaɪlɪdʒ reɪt/",
+     "level": "B2",
+     "def_en": "a fixed number of cents allowed for each business mile driven",
+     "meaning_vi": "mức khấu trừ chuẩn theo dặm",
+     "meaning_zh": "标准里程费率",
+     "meaning_es": "tarifa estándar por milla"
+    },
+    {
+     "term": "actual expenses",
+     "pos": "noun",
+     "ipa": "/ˈæktʃuəl ɪkˈspɛnsɪz/",
+     "level": "B2",
+     "def_en": "the real costs of running a vehicle, such as fuel and repairs",
+     "meaning_vi": "chi phí thực tế",
+     "meaning_zh": "实际费用",
+     "meaning_es": "gastos reales"
+    },
+    {
+     "term": "commuting",
+     "pos": "noun",
+     "ipa": "/kəˈmjutɪŋ/",
+     "level": "B2",
+     "def_en": "regular travel between home and a usual place of work",
+     "meaning_vi": "đi lại từ nhà đến chỗ làm",
+     "meaning_zh": "上下班通勤",
+     "meaning_es": "traslado diario al trabajo"
+    },
+    {
+     "term": "lavish",
+     "pos": "adjective",
+     "ipa": "/ˈlævɪʃ/",
+     "level": "C1",
+     "def_en": "far more expensive or generous than the situation reasonably needs",
+     "meaning_vi": "xa hoa quá mức",
+     "meaning_zh": "奢侈铺张的",
+     "meaning_es": "excesivamente lujoso"
+    },
+    {
+     "term": "entertainment",
+     "pos": "noun",
+     "ipa": "/ˌɛntərˈteɪnmənt/",
+     "level": "B2",
+     "def_en": "activities for amusement, such as sports events, concerts, or shows",
+     "meaning_vi": "hoạt động giải trí",
+     "meaning_zh": "娱乐活动",
+     "meaning_es": "actividades de ocio"
+    },
+    {
+     "term": "separately stated",
+     "pos": "phrase",
+     "ipa": "/ˈsɛprətli ˈsteɪtɪd/",
+     "level": "C1",
+     "def_en": "shown as its own line with its own price on a bill",
+     "meaning_vi": "được ghi thành dòng riêng",
+     "meaning_zh": "单独列明的",
+     "meaning_es": "detallado por separado"
+    },
+    {
+     "term": "convenience of the employer",
+     "pos": "phrase",
+     "ipa": "/kənˈvinjəns əv ði ɪmˈplɔɪər/",
+     "level": "C2",
+     "def_en": "a business reason of the company for giving staff meals at work",
+     "meaning_vi": "sự thuận tiện của chủ lao động",
+     "meaning_zh": "雇主的便利",
+     "meaning_es": "conveniencia del empleador"
+    },
+    {
+     "term": "substantiate",
+     "pos": "verb",
+     "ipa": "/səbˈstænʃiˌeɪt/",
+     "level": "C2",
+     "def_en": "to support a claim with documents or other solid evidence",
+     "meaning_vi": "chứng minh bằng chứng từ",
+     "meaning_zh": "用凭证证实",
+     "meaning_es": "justificar con pruebas"
+    },
+    {
+     "term": "logbook",
+     "pos": "noun",
+     "ipa": "/ˈlɔɡˌbʊk/",
+     "level": "B2",
+     "def_en": "a written record where trips or events are entered as they happen",
+     "meaning_vi": "sổ ghi hành trình",
+     "meaning_zh": "行程记录本",
+     "meaning_es": "cuaderno de registro"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Định nghĩa ordinary (common and accepted) và necessary (helpful and appropriate); không cần phải thiết yếu",
+     "url": "https://www.irs.gov/publications/p463"
+    },
+    {
+     "claim": "72.5 xu/dặm từ 1/1 đến 30/6/2026; 76 xu/dặm từ 1/7 đến 31/12/2026",
+     "url": "https://www.irs.gov/tax-professionals/standard-mileage-rates"
+    },
+    {
+     "claim": "Announcement 2026-11: tăng lên 76 xu do giá nhiên liệu, áp dụng từ July 1, 2026",
+     "url": "https://www.irs.gov/irb/2026-29_irb"
+    },
+    {
+     "claim": "Số học: 4,000 × 0.725 = 2,900; 5,000 × 0.76 = 3,800; tổng 6,700 (ví dụ giả định)",
+     "url": "https://www.irs.gov/tax-professionals/standard-mileage-rates"
+    },
+    {
+     "claim": "Xe sở hữu: muốn dùng mức dặm chuẩn phải chọn ở năm đầu xe được dùng cho kinh doanh; sau đó đổi qua lại được",
+     "url": "https://www.irs.gov/publications/p463"
+    },
+    {
+     "claim": "Đi từ nhà tới nơi làm việc cố định là commuting, không được trừ",
+     "url": "https://www.irs.gov/publications/p463"
+    },
+    {
+     "claim": "Bữa ăn: không lavish, người nộp thuế hoặc nhân viên có mặt (274(k)); chỉ 50 percent (274(n)): 600 → 300",
+     "url": "https://www.law.cornell.edu/uscode/text/26/274"
+    },
+    {
+     "claim": "Ngoại lệ 100 percent cho nhà hàng chỉ áp dụng chi phí trả trước January 1, 2023",
+     "url": "https://www.law.cornell.edu/uscode/text/26/274"
+    },
+    {
+     "claim": "Vé giải trí không được trừ (274(a)); đồ ăn mua riêng hoặc ghi riêng trên hóa đơn vẫn được 50 percent",
+     "url": "https://www.law.cornell.edu/cfr/text/26/1.274-11"
+    },
+    {
+     "claim": "274(o): bữa ăn vì convenience of the employer không được trừ với khoản trả sau December 31, 2025, có ngoại lệ (e)(8) và (n)(2)(C)",
+     "url": "https://www.law.cornell.edu/uscode/text/26/274"
+    },
+    {
+     "claim": "Cần hồ sơ ghi lại: ngày, số dặm, nơi đến, mục đích kinh doanh, ghi gần thời điểm phát sinh",
+     "url": "https://www.irs.gov/publications/p463"
+    }
+   ]
+  },
+  {
+   "id": "ea2_03",
+   "section": "s1",
+   "title": "Writing Off the Whole Oven in Year One",
+   "titleVi": "Trừ hết cái lò nướng ngay trong năm đầu",
+   "sources": [
+    {
+     "title": "Revenue Procedure 2025-32: 2026 adjusted items",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "title": "Notice 2026-11: Interim guidance on additional first year depreciation",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/n-26-11.pdf"
+    },
+    {
+     "title": "26 USC 179: Election to expense certain depreciable business assets",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/179"
+    },
+    {
+     "title": "26 USC 168: Accelerated cost recovery system",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/168"
+    },
+    {
+     "title": "Publication 946: How To Depreciate Property",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p946"
+    }
+   ],
+   "marked": "Hoa paid $60,000 for a used commercial oven in March 2026, and her bakery was baking with it the same week. Must she spread the cost over years, or can she deduct it now? Two generous rules compete for the same oven, and choosing between them is the real work. The starting point is still [depreciation], which matches the cost of a long-lasting asset to the years in which it helps earn income. Nothing begins until the asset is [placed in service], meaning ready and available for its job. An oven sitting in its crate on December 31 earns no deduction for that year.\n\nThe first shortcut is section 179, an election to expense equipment immediately. For tax years beginning in 2026, the ceiling is $2,560,000, and it shrinks [dollar for dollar] once purchases pass $4,090,000. A manufacturer that puts $4,290,000 of machines to work is $200,000 over the line, so its ceiling falls to $2,360,000. There is also a cap of $32,000 on what may be expensed for a [sport utility vehicle], which disappoints many clients who saw a video online.\n\nSection 179 has a second limit that matters more to small firms: it cannot exceed income from actively run businesses. Suppose Hoa's bakery earns $45,000 before the oven, and she has no wages or other business. She may deduct $45,000 now and [carry forward] the remaining $15,000.\n\nThe second shortcut is bonus depreciation. The One Big Beautiful Bill Act stopped its annual decline and set it permanently at 100 percent for [qualified property] acquired after January 19, 2025. Used equipment can count, provided the buyer never used it before and did not get it from a related party. No income ceiling applies. If Hoa takes the bonus on all $60,000, her bakery shows a [net loss] of $15,000, which may offset other income if the loss rules allow it.\n\nThe word acquired deserves attention. When a buyer signs a [binding contract], the law treats the property as acquired no later than that date for purposes of the cutoff. A machine ordered under a firm agreement in December 2024 can therefore miss the full rate, even if it arrives much later. Preparers should ask for the purchase agreement as well as the delivery slip.\n\nIs faster always better? Not necessarily. A young business in a low bracket may be using up deductions that would be worth more in a better year. The bonus applies automatically, so an owner who prefers slower write-offs must [opt out] for a whole class of property on a timely return. Section 179 is more flexible, because it can be chosen asset by asset. There is also a price for changing one's mind: if business use later falls to half or less, part of a section 179 deduction can come back as income through [recapture]. Before choosing, Hoa and her preparer should sketch the next three or four years of profit, because a deduction spent today cannot be spent again when she opens a second shop.",
+   "vi": {
+    "depreciation": "Điểm xuất phát vẫn là khấu hao, tức là phân bổ giá của một tài sản dùng lâu dài vào những năm nó giúp tạo ra thu nhập.",
+    "placed in service": "Chưa có gì bắt đầu cho tới khi tài sản được đưa vào sử dụng, nghĩa là đã sẵn sàng làm việc của nó.",
+    "dollar for dollar": "Với năm thuế bắt đầu trong 2026, mức trần là 2.560.000 đô la, và nó giảm một đô đổi một đô khi tổng mua vượt 4.090.000 đô la.",
+    "sport utility vehicle": "Ngoài ra còn mức trần 32.000 đô la cho phần được trừ ngay của một chiếc xe thể thao đa dụng, điều làm thất vọng nhiều khách hàng từng xem một video trên mạng.",
+    "carry forward": "Cô có thể khấu trừ 45.000 đô la ngay và chuyển sang năm sau 15.000 đô la còn lại.",
+    "qualified property": "Đạo luật One Big Beautiful Bill chặn đà giảm hằng năm và cố định mức 100 phần trăm vĩnh viễn cho tài sản đủ điều kiện được mua sau ngày 19 tháng 1 năm 2025.",
+    "net loss": "Nếu Hoa lấy khấu hao thưởng cho cả 60.000 đô la, tiệm bánh sẽ có khoản lỗ ròng 15.000 đô la, có thể bù vào thu nhập khác nếu các quy định về lỗ cho phép.",
+    "binding contract": "Khi người mua ký hợp đồng ràng buộc, luật coi tài sản được mua không muộn hơn ngày đó khi xét mốc thời gian.",
+    "opt out": "Khấu hao thưởng được áp dụng tự động, nên chủ nào muốn trừ chậm hơn phải chọn không áp dụng cho cả một nhóm tài sản trên tờ khai nộp đúng hạn.",
+    "recapture": "Đổi ý cũng có giá: nếu sau này tỷ lệ dùng cho kinh doanh giảm còn một nửa hoặc ít hơn, một phần khoản trừ theo section 179 có thể quay lại thành thu nhập qua việc thu hồi khấu trừ."
+   },
+   "words": [
+    {
+     "term": "depreciation",
+     "pos": "noun",
+     "ipa": "/dɪˌpriʃiˈeɪʃən/",
+     "level": "B2",
+     "def_en": "spreading the cost of a lasting asset over the years it is used",
+     "meaning_vi": "khấu hao",
+     "meaning_zh": "折旧",
+     "meaning_es": "depreciación"
+    },
+    {
+     "term": "placed in service",
+     "pos": "phrase",
+     "ipa": "/pleɪst ɪn ˈsɜrvɪs/",
+     "level": "C1",
+     "def_en": "ready and available for its intended use in the business",
+     "meaning_vi": "được đưa vào sử dụng",
+     "meaning_zh": "投入使用",
+     "meaning_es": "puesto en servicio"
+    },
+    {
+     "term": "dollar for dollar",
+     "pos": "phrase",
+     "ipa": "/ˈdɑlər fər ˈdɑlər/",
+     "level": "C1",
+     "def_en": "by exactly the same amount as something else changes",
+     "meaning_vi": "một đô đổi một đô",
+     "meaning_zh": "等额地",
+     "meaning_es": "dólar por dólar"
+    },
+    {
+     "term": "sport utility vehicle",
+     "pos": "noun",
+     "ipa": "/spɔrt juˈtɪləti ˈviɪkəl/",
+     "level": "B2",
+     "def_en": "a large, high passenger car often able to drive on rough roads",
+     "meaning_vi": "xe thể thao đa dụng",
+     "meaning_zh": "运动型多用途车",
+     "meaning_es": "vehículo utilitario deportivo"
+    },
+    {
+     "term": "carry forward",
+     "pos": "verb",
+     "ipa": "/ˈkæri ˈfɔrwərd/",
+     "level": "C1",
+     "def_en": "to save an unused deduction or loss for use in later years",
+     "meaning_vi": "chuyển sang năm sau",
+     "meaning_zh": "结转到以后年度",
+     "meaning_es": "trasladar a años futuros"
+    },
+    {
+     "term": "qualified property",
+     "pos": "noun",
+     "ipa": "/ˈkwɑləˌfaɪd ˈprɑpərti/",
+     "level": "C1",
+     "def_en": "assets that meet the legal conditions for a special tax benefit",
+     "meaning_vi": "tài sản đủ điều kiện",
+     "meaning_zh": "合格财产",
+     "meaning_es": "bienes que cumplen los requisitos"
+    },
+    {
+     "term": "net loss",
+     "pos": "noun",
+     "ipa": "/nɛt lɔs/",
+     "level": "B2",
+     "def_en": "the amount by which total costs are greater than total income",
+     "meaning_vi": "khoản lỗ ròng",
+     "meaning_zh": "净亏损",
+     "meaning_es": "pérdida neta"
+    },
+    {
+     "term": "binding contract",
+     "pos": "noun",
+     "ipa": "/ˈbaɪndɪŋ ˈkɑntrækt/",
+     "level": "C1",
+     "def_en": "an agreement that the law can force both sides to perform",
+     "meaning_vi": "hợp đồng ràng buộc",
+     "meaning_zh": "有约束力的合同",
+     "meaning_es": "contrato vinculante"
+    },
+    {
+     "term": "opt out",
+     "pos": "verb",
+     "ipa": "/ɑpt aʊt/",
+     "level": "B2",
+     "def_en": "to choose not to take part in something that otherwise applies",
+     "meaning_vi": "chọn không áp dụng",
+     "meaning_zh": "选择不适用",
+     "meaning_es": "renunciar a la aplicación"
+    },
+    {
+     "term": "recapture",
+     "pos": "noun",
+     "ipa": "/riˈkæptʃər/",
+     "level": "C2",
+     "def_en": "the return of an earlier tax deduction to income after conditions change",
+     "meaning_vi": "việc thu hồi khấu trừ",
+     "meaning_zh": "扣除额的追回",
+     "meaning_es": "recuperación fiscal de deducciones"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Section 179 cho năm 2026: tối đa $2,560,000; giảm khi vượt $4,090,000; SUV tối đa $32,000 (mục 4.24)",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "Giảm đúng bằng số vượt (179(b)(2)): 4,290,000 − 4,090,000 = 200,000; 2,560,000 − 200,000 = 2,360,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/179"
+    },
+    {
+     "claim": "Giới hạn thu nhập từ kinh doanh chủ động và chuyển sang năm sau (179(b)(3)): 60,000 − 45,000 = 15,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/179"
+    },
+    {
+     "claim": "Tiền lương cũng tính vào thu nhập kinh doanh của section 179",
+     "url": "https://www.irs.gov/publications/p946"
+    },
+    {
+     "claim": "Khấu hao bắt đầu khi tài sản placed in service, sẵn sàng dùng",
+     "url": "https://www.irs.gov/publications/p946"
+    },
+    {
+     "claim": "Bonus 100 percent vĩnh viễn cho tài sản mua sau January 19, 2025",
+     "url": "https://www.irs.gov/pub/irs-drop/n-26-11.pdf"
+    },
+    {
+     "claim": "Hàng đã qua sử dụng được tính nếu người mua chưa từng dùng và không mua từ bên liên quan (168(k)(2)(E), 179(d)(2))",
+     "url": "https://www.law.cornell.edu/uscode/text/26/168"
+    },
+    {
+     "claim": "Không có giới hạn thu nhập trong 168(k); lỗ 45,000 − 60,000 = −15,000 (ví dụ giả định)",
+     "url": "https://www.law.cornell.edu/uscode/text/26/168"
+    },
+    {
+     "claim": "Tài sản không được coi là mua sau ngày ký written binding contract; luật cũ giảm dần tỷ lệ hằng năm",
+     "url": "https://www.irs.gov/pub/irs-drop/n-26-11.pdf"
+    },
+    {
+     "claim": "Bonus tự áp dụng trừ khi chọn không dùng, theo từng class of property, trên tờ khai nộp đúng hạn; section 179 chọn được theo từng tài sản",
+     "url": "https://www.irs.gov/publications/p946"
+    },
+    {
+     "claim": "Thu hồi section 179 khi tỷ lệ kinh doanh còn 50 percent trở xuống",
+     "url": "https://www.irs.gov/publications/p946"
+    }
+   ]
+  },
+  {
+   "id": "ea2_04",
+   "section": "s1",
+   "title": "Four Gates Before a Loss Counts",
+   "titleVi": "Bốn cánh cổng trước khi khoản lỗ được tính",
+   "sources": [
+    {
+     "title": "Publication 925: Passive Activity and At-Risk Rules",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p925"
+    },
+    {
+     "title": "26 USC 704: Partner's distributive share",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/704"
+    },
+    {
+     "title": "26 USC 465: Deductions limited to amount at risk",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/465"
+    },
+    {
+     "title": "26 USC 469: Passive activity losses and credits limited",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/469"
+    },
+    {
+     "title": "26 USC 461: General rule for taxable year of deduction",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/461"
+    },
+    {
+     "title": "Revenue Procedure 2025-32: 2026 adjusted items",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    }
+   ],
+   "marked": "\"My K-1 says I lost sixty thousand dollars, so why can't I use it?\" Every preparer hears some version of this question each spring. The number on a Schedule K-1 is only a share of the business's loss. Whether the owner may deduct it depends on a series of gates, and they must be opened in the right order. Follow one investor through them. Huy put $40,000 of cash into a partnership that runs a printing plant. The partnership also bought equipment with a bank loan for which no partner is personally responsible, and Huy's share of it is $30,000. His share of the 2026 loss is $60,000.\n\nThe first gate is basis. A partner may deduct losses only up to the [adjusted basis] of the partnership interest, a running figure that begins with what was paid in. Because a partner's share of partnership debt counts as money contributed, Huy has $70,000, and the whole loss passes. The second gate asks a tougher question: how much could he really lose? Under the at-risk rules, his cash counts, but his share of a [nonrecourse loan] on equipment does not, since the lender can look only to the property. He has only $40,000 [at stake], so $20,000 of the loss stops here. It is not dead, merely [suspended] until a later year when he has more at risk. Real estate investors get a friendlier rule for certain bank financing secured by the property.\n\nThe third gate looks at the owner's time rather than money. Huy does not [materially participate] in the plant, a test most simply met by working more than 500 hours in the year. His share is therefore passive, and passive losses can generally offset only [passive income], not wages, interest, or dividends. He has $15,000 of such income from another investment, so he deducts $15,000 this year and the remaining $25,000 waits. So sixty thousand dollars of loss on paper has become fifteen thousand on the return.\n\nRental property is normally treated as passive no matter how hard the owner works, with two well-known escapes. Real estate professionals who meet strict hour tests can avoid the label. Others who [actively participate] in managing a rental may deduct up to $25,000, but this allowance shrinks as adjusted gross income rises above $100,000 and is gone at $150,000.\n\nA fourth gate catches large losses that survive everything else. For 2026, noncorporate taxpayers have an [excess business loss] when combined net business losses go beyond $256,000, or $512,000 on a joint return. A married couple with $700,000 of allowed losses and no business income could use $512,000 now, while $188,000 would become a [net operating loss] for future years.\n\nNone of this destroys a real economic loss forever. When Huy sells his entire interest to an unrelated buyer in a taxable sale, his passive losses are generally [released]. Until then, someone has to track each suspended amount by activity and by gate, and that dull worksheet is often the most valuable page in the client's file.",
+   "vi": {
+    "adjusted basis": "Thành viên góp vốn chỉ được trừ lỗ tới mức giá gốc điều chỉnh của phần vốn trong partnership, một con số chạy liên tục bắt đầu từ số đã góp.",
+    "nonrecourse loan": "Theo quy định về vốn chịu rủi ro, tiền mặt của anh được tính, nhưng phần của anh trong khoản vay không truy đòi để mua thiết bị thì không, vì bên cho vay chỉ có thể trông vào tài sản đó.",
+    "at stake": "Anh chỉ có 40.000 đô la có nguy cơ mất, nên 20.000 đô la tiền lỗ dừng lại ở đây.",
+    "suspended": "Nó không mất đi, chỉ bị tạm treo tới một năm sau khi anh có thêm vốn chịu rủi ro.",
+    "materially participate": "Huy không tham gia đáng kể vào nhà máy, một điều kiện dễ đạt nhất bằng cách làm hơn 500 giờ trong năm.",
+    "passive income": "Vì vậy phần của anh là thụ động, và lỗ thụ động thường chỉ bù được thu nhập thụ động, không bù được tiền lương, tiền lãi hay cổ tức.",
+    "actively participate": "Những người khác có tham gia chủ động vào việc quản lý nhà cho thuê được trừ tới 25.000 đô la, nhưng khoản này giảm dần khi tổng thu nhập điều chỉnh vượt 100.000 đô la và hết hẳn ở mức 150.000 đô la.",
+    "excess business loss": "Năm 2026, người nộp thuế không phải corporation có khoản lỗ kinh doanh vượt mức khi tổng lỗ kinh doanh ròng vượt 256.000 đô la, hoặc 512.000 đô la trên tờ khai chung.",
+    "net operating loss": "Một cặp vợ chồng có 700.000 đô la lỗ được phép trừ và không có thu nhập kinh doanh có thể dùng 512.000 đô la ngay, còn 188.000 đô la sẽ thành lỗ hoạt động ròng cho các năm sau.",
+    "released": "Khi Huy bán toàn bộ phần vốn cho một người mua không liên quan trong một vụ bán chịu thuế, các khoản lỗ thụ động của anh thường được giải phóng."
+   },
+   "words": [
+    {
+     "term": "adjusted basis",
+     "pos": "noun",
+     "ipa": "/əˈdʒʌstɪd ˈbeɪsɪs/",
+     "level": "C1",
+     "def_en": "the original cost of an investment after later increases and decreases",
+     "meaning_vi": "giá gốc điều chỉnh",
+     "meaning_zh": "调整后计税基础",
+     "meaning_es": "base ajustada"
+    },
+    {
+     "term": "nonrecourse loan",
+     "pos": "noun",
+     "ipa": "/ˌnɑnˈrikɔrs loʊn/",
+     "level": "C2",
+     "def_en": "borrowed money for which the lender can claim only the pledged property",
+     "meaning_vi": "khoản vay không truy đòi",
+     "meaning_zh": "无追索权贷款",
+     "meaning_es": "préstamo sin responsabilidad personal"
+    },
+    {
+     "term": "at stake",
+     "pos": "phrase",
+     "ipa": "/æt steɪk/",
+     "level": "B2",
+     "def_en": "able to be lost if things go badly",
+     "meaning_vi": "có nguy cơ mất",
+     "meaning_zh": "有可能失去的",
+     "meaning_es": "en juego"
+    },
+    {
+     "term": "suspended",
+     "pos": "adjective",
+     "ipa": "/səˈspɛndɪd/",
+     "level": "B2",
+     "def_en": "put on hold for now but not permanently lost",
+     "meaning_vi": "bị tạm treo",
+     "meaning_zh": "暂时搁置的",
+     "meaning_es": "en suspenso"
+    },
+    {
+     "term": "materially participate",
+     "pos": "verb",
+     "ipa": "/məˈtɪriəli pɑrˈtɪsəˌpeɪt/",
+     "level": "C2",
+     "def_en": "to work in a business regularly, continuously, and in a substantial way",
+     "meaning_vi": "tham gia đáng kể vào hoạt động",
+     "meaning_zh": "实质性参与经营",
+     "meaning_es": "intervenir de forma sustancial"
+    },
+    {
+     "term": "passive income",
+     "pos": "noun",
+     "ipa": "/ˈpæsɪv ˈɪnkʌm/",
+     "level": "B2",
+     "def_en": "earnings from a business or rental in which the owner does little work",
+     "meaning_vi": "thu nhập thụ động",
+     "meaning_zh": "被动收入",
+     "meaning_es": "ingresos pasivos"
+    },
+    {
+     "term": "actively participate",
+     "pos": "verb",
+     "ipa": "/ˈæktɪvli pɑrˈtɪsəˌpeɪt/",
+     "level": "C1",
+     "def_en": "to make real management decisions, such as approving tenants, without heavy hours",
+     "meaning_vi": "tham gia chủ động vào quản lý",
+     "meaning_zh": "积极参与管理",
+     "meaning_es": "participar en las decisiones de gestión"
+    },
+    {
+     "term": "excess business loss",
+     "pos": "noun",
+     "ipa": "/ɪkˈsɛs ˈbɪznəs lɔs/",
+     "level": "C2",
+     "def_en": "the part of yearly trade deductions above income plus a legal limit",
+     "meaning_vi": "lỗ kinh doanh vượt mức",
+     "meaning_zh": "超额经营亏损",
+     "meaning_es": "pérdida comercial excesiva"
+    },
+    {
+     "term": "net operating loss",
+     "pos": "noun",
+     "ipa": "/nɛt ˈɑpəˌreɪtɪŋ lɔs/",
+     "level": "C1",
+     "def_en": "an unused negative result that may reduce taxable income in other years",
+     "meaning_vi": "lỗ hoạt động ròng",
+     "meaning_zh": "净经营亏损",
+     "meaning_es": "pérdida operativa neta"
+    },
+    {
+     "term": "released",
+     "pos": "adjective",
+     "ipa": "/rɪˈlist/",
+     "level": "B2",
+     "def_en": "set free so that it can finally be used",
+     "meaning_vi": "được giải phóng",
+     "meaning_zh": "被解除限制的",
+     "meaning_es": "liberado"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Lỗ của partner chỉ được trừ tới adjusted basis của phần vốn (704(d))",
+     "url": "https://www.law.cornell.edu/uscode/text/26/704"
+    },
+    {
+     "claim": "Tăng phần nợ của partner coi như góp tiền (752(a)): 40,000 + 30,000 = 70,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/752"
+    },
+    {
+     "claim": "At-risk: tiền góp được tính; nợ không chịu trách nhiệm cá nhân không được tính; phần không trừ được chuyển năm sau: 60,000 − 40,000 = 20,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/465"
+    },
+    {
+     "claim": "Ngoại lệ qualified nonrecourse financing cho bất động sản (465(b)(6))",
+     "url": "https://www.law.cornell.edu/uscode/text/26/465"
+    },
+    {
+     "claim": "Thứ tự: basis, at-risk, passive, rồi excess business loss",
+     "url": "https://www.irs.gov/publications/p925"
+    },
+    {
+     "claim": "Hơn 500 giờ là một cách đạt material participation",
+     "url": "https://www.law.cornell.edu/cfr/text/26/1.469-5T"
+    },
+    {
+     "claim": "Tiền lương và portfolio income (lãi, cổ tức) không phải thu nhập thụ động",
+     "url": "https://www.irs.gov/publications/p925"
+    },
+    {
+     "claim": "Lỗ thụ động chỉ bù thu nhập thụ động, phần còn lại chuyển năm sau: 40,000 − 15,000 = 25,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/469"
+    },
+    {
+     "claim": "Cho thuê mặc định thụ động; ngoại lệ người chuyên bất động sản; mức $25,000 giảm 50 percent phần AGI vượt $100,000, tức hết ở 150,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/469"
+    },
+    {
+     "claim": "Excess business loss 2026: $256,000, tờ khai chung $512,000 (mục 4.31)",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "Phần vượt thành net operating loss, áp dụng sau section 469: 700,000 − 512,000 = 188,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/461"
+    },
+    {
+     "claim": "Bán toàn bộ phần vốn cho người không liên quan trong giao dịch chịu thuế thì lỗ thụ động được dùng (469(g))",
+     "url": "https://www.law.cornell.edu/uscode/text/26/469"
+    }
+   ]
+  },
+  {
+   "id": "ea2_05",
+   "section": "s2",
+   "title": "Two Friends, One Workshop, Two Kinds of Basis",
+   "titleVi": "Hai người bạn, một xưởng mộc, hai loại giá gốc",
+   "sources": [
+    {
+     "title": "Publication 541: Partnerships",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p541"
+    },
+    {
+     "title": "26 USC 721: Nonrecognition of gain or loss on contribution",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/721"
+    },
+    {
+     "title": "26 USC 722: Basis of contributing partner's interest",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/722"
+    },
+    {
+     "title": "26 USC 704: Partner's distributive share",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/704"
+    },
+    {
+     "title": "26 USC 705: Determination of basis of partner's interest",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/705"
+    },
+    {
+     "title": "26 USC 707: Transactions between partner and partnership",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/707"
+    },
+    {
+     "title": "26 USC 752: Treatment of certain liabilities",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/752"
+    }
+   ],
+   "marked": "Nam brings $50,000 in cash. Bao brings woodworking machines worth $50,000 that he bought years ago and has mostly depreciated, so his own tax basis in them is only $20,000. They shake hands, sign a [partnership agreement], and call themselves equal partners. In business terms they are equal. In tax terms they are not, and the gap follows them for years. Forming the partnership costs neither of them any tax. When property is given [in exchange for] an interest in a partnership, the law usually recognizes no gain or loss on either side. Bao's $30,000 of profit in the machines has not vanished, however. It has only been postponed, and the paperwork must remember whose it is.\n\nThat memory lives in two numbers. Each partner has an [outside basis], which measures the investment in the partnership itself: $50,000 for Nam and $20,000 for Bao. The partnership has an [inside basis] in its assets, and it simply takes over Bao's $20,000 for the machines. If the partnership sold them the next day for $50,000, the $30,000 of [built-in gain] would be taxed to Bao, not split with Nam. Without that rule, friends could quietly pass their tax bills to one another.\n\nNow let a year go by. Nam runs the workshop every day, so the partners agree to pay him $30,000 regardless of whether the business does well. Such a [guaranteed payment] is generally deductible by the partnership and ordinary income to Nam. It resembles a salary, but he is not an employee, so there is no Form W-2 and no withholding. Many new partners learn this only when the first estimated tax bill arrives.\n\nBefore that payment, the workshop earned $90,000. After it, $60,000 remains, and each partner's [distributive share] is $30,000. Nam therefore reports $60,000 in total and Bao reports $30,000. Notice that these amounts are taxed whether or not any cash is handed out. A partner can owe tax on money that is still sitting in the partnership's bank account, which is why a careful agreement often promises enough cash to cover it.\n\nBasis moves with the story. Bao starts at $20,000, adds $30,000 of income, and subtracts a $10,000 cash [withdrawal], ending at $40,000. The cash itself is not taxed again, because it came out of income already reported. Only money beyond his basis would produce a gain. If the partnership then borrows $40,000 and Bao's half of the [liabilities] is $20,000, his basis climbs to $60,000 as though he had contributed that sum. When the loan is repaid, the same amount comes back down.\n\nThese rules are elegant, yet they are easy to break in practice. Partnerships are not required to do Bao's personal calculation for him, and the capital account printed on his Schedule K-1 cannot simply be used in its place. A new preparer who inherits the file should [reconstruct] the history from old returns before the next large distribution or loss. The missing year is usually the one that matters.",
+   "vi": {
+    "partnership agreement": "Họ bắt tay, ký thỏa thuận hợp danh và gọi nhau là đối tác ngang bằng.",
+    "in exchange for": "Khi tài sản được giao để đổi lấy phần vốn trong partnership, luật thường không ghi nhận lời hay lỗ cho cả hai bên.",
+    "outside basis": "Mỗi người có một giá gốc phần vốn, đo khoản đầu tư vào chính partnership: 50.000 đô la với Nam và 20.000 đô la với Bảo.",
+    "inside basis": "Partnership có giá gốc nội bộ đối với tài sản của nó, và nó chỉ việc nhận lại con số 20.000 đô la của Bảo cho các máy móc.",
+    "built-in gain": "Nếu hôm sau partnership bán chúng với giá 50.000 đô la, khoản 30.000 đô la lời có sẵn từ trước sẽ bị tính thuế cho Bảo, không chia với Nam.",
+    "guaranteed payment": "Một khoản thanh toán bảo đảm như vậy thường được partnership khấu trừ và là thu nhập thông thường của Nam.",
+    "distributive share": "Sau khoản đó còn lại 60.000 đô la, và phần được phân bổ của mỗi người là 30.000 đô la.",
+    "withdrawal": "Bảo bắt đầu ở 20.000 đô la, cộng 30.000 đô la thu nhập, trừ một lần rút tiền mặt 10.000 đô la, và kết thúc ở 40.000 đô la.",
+    "liabilities": "Nếu sau đó partnership vay 40.000 đô la và một nửa nợ phải trả thuộc về Bảo là 20.000 đô la, giá gốc của anh tăng lên 60.000 đô la như thể anh đã góp số tiền đó.",
+    "reconstruct": "Người khai thuế mới nhận hồ sơ nên dựng lại lịch sử từ các tờ khai cũ trước lần chia tiền lớn hoặc khoản lỗ lớn tiếp theo."
+   },
+   "words": [
+    {
+     "term": "partnership agreement",
+     "pos": "noun",
+     "ipa": "/ˈpɑrtnərˌʃɪp əˈɡrimənt/",
+     "level": "B2",
+     "def_en": "the contract in which co-owners set out their rights, shares, and duties",
+     "meaning_vi": "thỏa thuận hợp danh",
+     "meaning_zh": "合伙协议",
+     "meaning_es": "contrato de sociedad"
+    },
+    {
+     "term": "in exchange for",
+     "pos": "phrase",
+     "ipa": "/ɪn ɪksˈtʃeɪndʒ fɔr/",
+     "level": "B2",
+     "def_en": "given so that something else is received back",
+     "meaning_vi": "để đổi lấy",
+     "meaning_zh": "以换取",
+     "meaning_es": "a cambio de"
+    },
+    {
+     "term": "outside basis",
+     "pos": "noun",
+     "ipa": "/ˈaʊtˌsaɪd ˈbeɪsɪs/",
+     "level": "C2",
+     "def_en": "an owner's tax investment in the interest held in the firm",
+     "meaning_vi": "giá gốc phần vốn của thành viên",
+     "meaning_zh": "合伙人权益的计税基础",
+     "meaning_es": "base del socio en su participación"
+    },
+    {
+     "term": "inside basis",
+     "pos": "noun",
+     "ipa": "/ˈɪnˌsaɪd ˈbeɪsɪs/",
+     "level": "C2",
+     "def_en": "the firm's own tax cost in the assets that it holds",
+     "meaning_vi": "giá gốc nội bộ của tài sản",
+     "meaning_zh": "合伙企业资产的计税基础",
+     "meaning_es": "base interna de los activos"
+    },
+    {
+     "term": "built-in gain",
+     "pos": "noun",
+     "ipa": "/ˌbɪlt ˈɪn ɡeɪn/",
+     "level": "C2",
+     "def_en": "profit that already existed in property before it was contributed",
+     "meaning_vi": "khoản lời có sẵn từ trước",
+     "meaning_zh": "内含收益",
+     "meaning_es": "ganancia latente previa"
+    },
+    {
+     "term": "guaranteed payment",
+     "pos": "noun",
+     "ipa": "/ˌɡærənˈtid ˈpeɪmənt/",
+     "level": "C1",
+     "def_en": "an amount owed to a co-owner without regard to the profit earned",
+     "meaning_vi": "khoản thanh toán bảo đảm",
+     "meaning_zh": "保证付款",
+     "meaning_es": "pago garantizado"
+    },
+    {
+     "term": "distributive share",
+     "pos": "noun",
+     "ipa": "/dɪˈstrɪbjətɪv ʃɛr/",
+     "level": "C2",
+     "def_en": "the part of yearly income or loss assigned to one co-owner",
+     "meaning_vi": "phần lời lỗ được phân bổ",
+     "meaning_zh": "分配份额",
+     "meaning_es": "participación asignada en resultados"
+    },
+    {
+     "term": "withdrawal",
+     "pos": "noun",
+     "ipa": "/wɪθˈdrɔəl/",
+     "level": "B2",
+     "def_en": "the act of taking money out of an account or business",
+     "meaning_vi": "lần rút tiền",
+     "meaning_zh": "提款",
+     "meaning_es": "retiro de dinero"
+    },
+    {
+     "term": "liabilities",
+     "pos": "noun",
+     "ipa": "/ˌlaɪəˈbɪlətiz/",
+     "level": "C1",
+     "def_en": "debts and other amounts that a business owes",
+     "meaning_vi": "nợ phải trả",
+     "meaning_zh": "负债",
+     "meaning_es": "deudas pendientes"
+    },
+    {
+     "term": "reconstruct",
+     "pos": "verb",
+     "ipa": "/ˌrikənˈstrʌkt/",
+     "level": "C1",
+     "def_en": "to build a full picture of past events again from evidence",
+     "meaning_vi": "dựng lại từ chứng cứ",
+     "meaning_zh": "重新还原",
+     "meaning_es": "recomponer a partir de pruebas"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Góp tài sản đổi lấy phần vốn: không ghi nhận lời lỗ cho partnership và partner",
+     "url": "https://www.law.cornell.edu/uscode/text/26/721"
+    },
+    {
+     "claim": "Outside basis = tiền góp + adjusted basis tài sản góp: Nam 50,000; Bao 20,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/722"
+    },
+    {
+     "claim": "Partnership nhận lại adjusted basis của người góp: 20,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/723"
+    },
+    {
+     "claim": "704(c): phần chênh giữa basis và giá trị lúc góp thuộc người góp: 50,000 − 20,000 = 30,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/704"
+    },
+    {
+     "claim": "Guaranteed payment không phụ thuộc thu nhập của partnership",
+     "url": "https://www.law.cornell.edu/uscode/text/26/707"
+    },
+    {
+     "claim": "Partnership thường trừ guaranteed payments; partner khai là ordinary income; không khấu lưu thuế",
+     "url": "https://www.irs.gov/publications/p541"
+    },
+    {
+     "claim": "Partner không phải nhân viên, không dùng Form W-2",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/partnerships"
+    },
+    {
+     "claim": "Số học: 90,000 − 30,000 = 60,000; mỗi người 30,000; Nam 30,000 + 30,000 = 60,000 (ví dụ giả định, chia đều)",
+     "url": "https://www.irs.gov/publications/p541"
+    },
+    {
+     "claim": "Partner chịu thuế trên phần thu nhập dù có được chia tiền hay không; partner tự theo dõi basis; capital account trên Schedule K-1 không dùng để tính basis",
+     "url": "https://www.irs.gov/instructions/i1065sk1"
+    },
+    {
+     "claim": "Basis tăng theo thu nhập, giảm theo phân phối: 20,000 + 30,000 − 10,000 = 40,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/705"
+    },
+    {
+     "claim": "Chỉ tiền vượt basis mới tạo lời",
+     "url": "https://www.law.cornell.edu/uscode/text/26/731"
+    },
+    {
+     "claim": "Tăng phần nợ coi như góp tiền, giảm nợ coi như được chia tiền: 40,000 + 20,000 = 60,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/752"
+    }
+   ]
+  },
+  {
+   "id": "ea2_06",
+   "section": "s2",
+   "title": "Into the Corporation Free, Out at a Price",
+   "titleVi": "Vào công ty thì miễn thuế, ra thì phải trả giá",
+   "sources": [
+    {
+     "title": "26 USC 351: Transfer to corporation controlled by transferor",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/351"
+    },
+    {
+     "title": "26 USC 368: Definition of control",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/368"
+    },
+    {
+     "title": "26 USC 358: Basis to distributees",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/358"
+    },
+    {
+     "title": "26 USC 316: Dividend defined",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/316"
+    },
+    {
+     "title": "26 USC 301: Distributions of property",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/301"
+    },
+    {
+     "title": "Forming a corporation",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/forming-a-corporation"
+    }
+   ],
+   "marked": "Moving a business into a corporation feels like putting on a new coat, since the same person owns the same machines the next morning. Tax law partly agrees with that feeling. Under section 351, owners who transfer property to a corporation solely for its stock, and who are in [control] immediately afterward, recognize no gain or loss. Control here means at least 80 percent of the voting power and at least 80 percent of the shares of every other class.\n\nTake Lan, who decides to [incorporate] her packaging business. She transfers equipment worth $100,000, with a tax basis of $30,000, and receives all the stock. So far, nothing is taxed. But she also wants money for a car, so the new corporation borrows from a bank and gives her $20,000 in cash along with the shares.\n\nThat cash is called [boot], the usual nickname for money or property received on top of the stock. Her [realized gain] is $70,000, the difference between what she received and her basis. She must report only $20,000 of it, because taxable gain in this setting cannot exceed the boot. Her basis in the stock remains $30,000, which is the old figure minus the cash plus the gain reported. The untaxed $50,000 is [deferred] and will surface when she sells the shares.\n\nTwo traps deserve a warning. Stock issued for services is not stock issued for property, so a friend who receives shares for designing a website has [ordinary income] equal to their value. If that friend ends up with more than 20 percent and contributed nothing else, the others may fail the 80 percent test, and the whole transfer can become taxable. Debt is the second trap. When the corporation takes over loans larger than the total basis of the property, the difference is generally taxed as gain.\n\nLeaving is a separate story. Money that travels from a C corporation to its shareholder passes through three layers, in strict order. It is first a [dividend] to the extent of the company's earnings and profits, either from the current year or from past years. After that comes a [return of capital], which reduces the stock basis without tax. Whatever is left is treated as gain from selling the shares.\n\nSuppose that two years later Lan's company has $40,000 of current and $10,000 of older [earnings and profits], and it pays her $90,000. The first $50,000 is a dividend. The next $30,000 reduces her basis to zero. The final $10,000 is gain. The company deducts none of it. Beginners often confuse this pool with retained earnings on the balance sheet. The two are cousins, not twins, because each starts from a different income figure and makes its own adjustments. A company can even show an old [deficit] and still pay a taxable dividend, provided that the current year was profitable. For that reason, a preparer who asks only about cash and book profit will sometimes label a payment wrongly. In small family corporations the calculation is frequently missing, and nobody notices until a large check has already been written.",
+   "vi": {
+    "control": "Theo section 351, những chủ sở hữu chuyển tài sản vào một corporation chỉ để lấy cổ phần của nó, và có quyền kiểm soát ngay sau đó, thì không ghi nhận lời hay lỗ.",
+    "incorporate": "Lấy ví dụ Lan, người quyết định lập corporation cho doanh nghiệp bao bì của mình.",
+    "boot": "Khoản tiền mặt đó gọi là phần nhận thêm ngoài cổ phần, tên gọi quen thuộc cho tiền hoặc tài sản nhận được bên cạnh cổ phần.",
+    "realized gain": "Khoản lời thực hiện của cô là 70.000 đô la, tức chênh lệch giữa thứ cô nhận được và giá gốc của cô.",
+    "deferred": "Phần 50.000 đô la chưa bị đánh thuế được hoãn lại và sẽ lộ ra khi cô bán cổ phần.",
+    "ordinary income": "Cổ phần phát hành để trả cho dịch vụ không phải là cổ phần phát hành để đổi tài sản, nên người bạn nhận cổ phần vì thiết kế trang web có thu nhập thông thường bằng giá trị số cổ phần đó.",
+    "dividend": "Trước hết nó là cổ tức, trong phạm vi lợi nhuận tích lũy tính thuế của công ty, từ năm hiện tại hoặc các năm trước.",
+    "return of capital": "Sau đó là phần hoàn vốn, làm giảm giá gốc cổ phần mà không bị đánh thuế.",
+    "earnings and profits": "Giả sử hai năm sau công ty của Lan có 40.000 đô la lợi nhuận tính thuế của năm hiện tại và 10.000 đô la của các năm trước, rồi trả cho cô 90.000 đô la.",
+    "deficit": "Một công ty thậm chí có thể mang khoản thâm hụt cũ mà vẫn trả cổ tức chịu thuế, miễn là năm hiện tại có lời."
+   },
+   "words": [
+    {
+     "term": "control",
+     "pos": "noun",
+     "ipa": "/kənˈtroʊl/",
+     "level": "C1",
+     "def_en": "ownership of enough stock to decide what a company does",
+     "meaning_vi": "quyền kiểm soát",
+     "meaning_zh": "控制权",
+     "meaning_es": "dominio accionarial"
+    },
+    {
+     "term": "incorporate",
+     "pos": "verb",
+     "ipa": "/ɪnˈkɔrpəˌreɪt/",
+     "level": "C1",
+     "def_en": "to turn a business into a separate legal company with shares",
+     "meaning_vi": "lập corporation",
+     "meaning_zh": "注册成立公司",
+     "meaning_es": "constituir en sociedad anónima"
+    },
+    {
+     "term": "boot",
+     "pos": "noun",
+     "ipa": "/but/",
+     "level": "C2",
+     "def_en": "cash or other property received on top of stock in an exchange",
+     "meaning_vi": "phần nhận thêm ngoài cổ phần",
+     "meaning_zh": "补价",
+     "meaning_es": "compensación adicional en un canje"
+    },
+    {
+     "term": "realized gain",
+     "pos": "noun",
+     "ipa": "/ˈriəˌlaɪzd ɡeɪn/",
+     "level": "C1",
+     "def_en": "the full economic profit on a sale or exchange, taxed or not",
+     "meaning_vi": "khoản lời thực hiện",
+     "meaning_zh": "已实现收益",
+     "meaning_es": "ganancia realizada"
+    },
+    {
+     "term": "deferred",
+     "pos": "adjective",
+     "ipa": "/dɪˈfɜrd/",
+     "level": "C1",
+     "def_en": "moved to a later time instead of being dealt with now",
+     "meaning_vi": "được hoãn lại",
+     "meaning_zh": "递延的",
+     "meaning_es": "aplazado"
+    },
+    {
+     "term": "ordinary income",
+     "pos": "noun",
+     "ipa": "/ˈɔrdəˌnɛri ˈɪnkʌm/",
+     "level": "B2",
+     "def_en": "earnings such as pay that are taxed at regular rates",
+     "meaning_vi": "thu nhập thông thường",
+     "meaning_zh": "普通收入",
+     "meaning_es": "ingreso ordinario"
+    },
+    {
+     "term": "dividend",
+     "pos": "noun",
+     "ipa": "/ˈdɪvəˌdɛnd/",
+     "level": "B2",
+     "def_en": "a payment to shareholders that comes out of company profits",
+     "meaning_vi": "cổ tức",
+     "meaning_zh": "股息",
+     "meaning_es": "reparto de beneficios"
+    },
+    {
+     "term": "return of capital",
+     "pos": "noun",
+     "ipa": "/rɪˈtɜrn əv ˈkæpɪtəl/",
+     "level": "C1",
+     "def_en": "a payment that gives owners back part of what they invested",
+     "meaning_vi": "phần hoàn vốn",
+     "meaning_zh": "资本返还",
+     "meaning_es": "devolución de capital"
+    },
+    {
+     "term": "earnings and profits",
+     "pos": "noun",
+     "ipa": "/ˈɜrnɪŋz ənd ˈprɑfɪts/",
+     "level": "C2",
+     "def_en": "a tax measure of a corporation's ability to pay its shareholders",
+     "meaning_vi": "lợi nhuận tích lũy tính thuế",
+     "meaning_zh": "税务盈余与利润",
+     "meaning_es": "utilidades acumuladas para fines fiscales"
+    },
+    {
+     "term": "deficit",
+     "pos": "noun",
+     "ipa": "/ˈdɛfəsɪt/",
+     "level": "C1",
+     "def_en": "a negative balance left by past losses",
+     "meaning_vi": "khoản thâm hụt",
+     "meaning_zh": "累计赤字",
+     "meaning_es": "saldo negativo"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "351(a): không ghi nhận lời lỗ khi chuyển tài sản chỉ lấy cổ phần và có control ngay sau đó",
+     "url": "https://www.law.cornell.edu/uscode/text/26/351"
+    },
+    {
+     "claim": "Control = ít nhất 80 percent quyền biểu quyết và ít nhất 80 percent số cổ phần các loại khác (368(c))",
+     "url": "https://www.law.cornell.edu/uscode/text/26/368"
+    },
+    {
+     "claim": "351(b): lời ghi nhận không vượt boot; 100,000 − 30,000 = 70,000; ghi nhận 20,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/351"
+    },
+    {
+     "claim": "358: basis cổ phần 30,000 − 20,000 + 20,000 = 30,000; cổ phần trị giá 80,000 nên còn hoãn 50,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/358"
+    },
+    {
+     "claim": "Cổ phần phát hành trả dịch vụ không coi là đổi lấy tài sản (351(d))",
+     "url": "https://www.law.cornell.edu/uscode/text/26/351"
+    },
+    {
+     "claim": "Tài sản nhận được vì làm dịch vụ tính vào thu nhập theo fair market value trừ số đã trả (83(a))",
+     "url": "https://www.law.cornell.edu/uscode/text/26/83"
+    },
+    {
+     "claim": "Nợ được nhận vượt tổng basis thì phần vượt là lời (357(c))",
+     "url": "https://www.law.cornell.edu/uscode/text/26/357"
+    },
+    {
+     "claim": "Ba lớp: dividend, giảm basis cổ phần, rồi lời như bán cổ phần (301(c))",
+     "url": "https://www.law.cornell.edu/uscode/text/26/301"
+    },
+    {
+     "claim": "Dividend = phân phối từ E&P năm hiện tại hoặc tích lũy; có E&P năm hiện tại thì vẫn là dividend (316(a))",
+     "url": "https://www.law.cornell.edu/uscode/text/26/316"
+    },
+    {
+     "claim": "Số học: 40,000 + 10,000 = 50,000 dividend; 30,000 giảm basis; 90,000 − 50,000 − 30,000 = 10,000 lời (ví dụ giả định)",
+     "url": "https://www.law.cornell.edu/uscode/text/26/301"
+    },
+    {
+     "claim": "Corporation không được trừ cổ tức",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/forming-a-corporation"
+    },
+    {
+     "claim": "E&P có các điều chỉnh riêng so với thu nhập chịu thuế",
+     "url": "https://www.law.cornell.edu/uscode/text/26/312"
+    }
+   ]
+  },
+  {
+   "id": "ea2_07",
+   "section": "s2",
+   "title": "The S Corporation Owner Who Forgot Payroll",
+   "titleVi": "Chủ S corporation quên trả lương cho chính mình",
+   "sources": [
+    {
+     "title": "S corporation compensation and medical insurance issues",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-compensation-and-medical-insurance-issues"
+    },
+    {
+     "title": "S corporation stock and debt basis",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-stock-and-debt-basis"
+    },
+    {
+     "title": "26 USC 1361: S corporation defined",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1361"
+    },
+    {
+     "title": "26 USC 1362: Election; revocation; termination",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1362"
+    },
+    {
+     "title": "26 CFR 1.1366-2: Limitations on deduction of passthrough items",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/cfr/text/26/1.1366-2"
+    }
+   ],
+   "marked": "The letter arrived because of a zero. Mai's landscaping company, an S corporation, had shown a healthy profit, and she had taken $55,000 out of it during the year. On the line for officer pay, her return said nothing at all. To an examiner, that zero is an invitation.\n\nThe rule is short. A shareholder who works for the company must receive [reasonable compensation] before taking other payments. Wages carry employment taxes and distributions do not, so the temptation to call everything a distribution is obvious. The IRS may [reclassify] such payments as wages, and courts have supported it. Neither the Code nor the regulations give a formula for how much is reasonable. The question is what brought in the money: Mai's own work, or her employees, trucks, and tools.\n\nBefore any of that, the company must be allowed to be an S corporation. It must be a domestic corporation with no more than 100 shareholders, and it may have only one [class of stock], although voting rights can differ. Owners must generally be individuals, certain trusts, or estates. A partnership cannot hold shares, and neither can a [nonresident alien], which matters in immigrant families where a brother overseas wants to invest. All shareholders must consent to the election, and the [deadline] is the fifteenth day of the third month of the year it should cover. If a forbidden shareholder later appears, the status will [terminate] on that day, often without anybody noticing.\n\nOnce the status is safe, the central skill is tracking [stock basis] every year. Imagine that Mai has fixed her payroll. She begins the year at $10,000, and after her salary the company passes $60,000 of ordinary income to her. She takes distributions of $55,000, and the company also had $1,000 of [nondeductible] costs, the lost half of business meals. The order is fixed. Income comes first and lifts her to $70,000. Distributions bring her to $15,000, and they are tax free because they do not exceed what was there. The meal costs leave her at $14,000. Had she tested the distribution against her opening $10,000, she would have reported a large gain that does not exist.\n\nLosses come last in that order, and they can use one more resource. If Mai lends her own money to the company, she gains [debt basis], which can absorb losses after the stock figure hits zero. Merely [cosigning] the company's bank loan gives her none until she actually pays. This surprises owners who come from partnerships, where a share of the firm's borrowing often helps.\n\nIs the structure still worth it? For a profitable service business it often is, although the savings are smaller than advertised once payroll filings, state fees, and an extra return are counted. A very low salary also invites exactly the kind of letter that opened this story. The best defense is modest and boring: a written note, prepared each year, explaining what the owner does, how many hours it takes, and what a stranger would be paid to do it.",
+   "vi": {
+    "reasonable compensation": "Cổ đông có làm việc cho công ty phải nhận mức lương hợp lý trước khi lấy các khoản khác.",
+    "reclassify": "IRS có thể xếp loại lại các khoản trả như vậy thành tiền lương, và tòa án đã ủng hộ điều đó.",
+    "class of stock": "Nó phải là corporation trong nước với không quá 100 cổ đông, và chỉ được có một loại cổ phần, dù quyền biểu quyết có thể khác nhau.",
+    "nonresident alien": "Partnership không được giữ cổ phần, và người nước ngoài không cư trú cũng không, điều quan trọng với các gia đình nhập cư có người anh em ở nước ngoài muốn đầu tư.",
+    "deadline": "Mọi cổ đông phải đồng ý với việc lựa chọn này, và hạn chót là ngày thứ mười lăm của tháng thứ ba trong năm muốn áp dụng.",
+    "terminate": "Nếu sau này xuất hiện một cổ đông bị cấm, tư cách này sẽ chấm dứt ngay ngày đó, thường không ai để ý.",
+    "stock basis": "Khi tư cách đã an toàn, kỹ năng trung tâm là theo dõi giá gốc cổ phần mỗi năm.",
+    "nondeductible": "Cô nhận phân phối 55.000 đô la, và công ty còn có 1.000 đô la chi phí không được khấu trừ, tức nửa bị mất của các bữa ăn kinh doanh.",
+    "debt basis": "Nếu Mai cho công ty vay tiền của chính mình, cô có thêm giá gốc khoản cho vay, có thể hấp thụ lỗ sau khi con số của cổ phần về không.",
+    "cosigning": "Chỉ ký bảo lãnh cho khoản vay ngân hàng của công ty thì cô không được gì cho tới khi thật sự trả tiền."
+   },
+   "words": [
+    {
+     "term": "reasonable compensation",
+     "pos": "noun",
+     "ipa": "/ˈrizənəbəl ˌkɑmpənˈseɪʃən/",
+     "level": "C1",
+     "def_en": "fair pay that similar work would earn at another company",
+     "meaning_vi": "mức lương hợp lý",
+     "meaning_zh": "合理薪酬",
+     "meaning_es": "remuneración razonable"
+    },
+    {
+     "term": "reclassify",
+     "pos": "verb",
+     "ipa": "/riˈklæsəˌfaɪ/",
+     "level": "C1",
+     "def_en": "to move something into a different official category",
+     "meaning_vi": "xếp loại lại",
+     "meaning_zh": "重新归类",
+     "meaning_es": "recalificar"
+    },
+    {
+     "term": "class of stock",
+     "pos": "noun",
+     "ipa": "/klæs əv stɑk/",
+     "level": "C1",
+     "def_en": "a group of shares with the same rights to profits and assets",
+     "meaning_vi": "loại cổ phần",
+     "meaning_zh": "股票类别",
+     "meaning_es": "clase de acciones"
+    },
+    {
+     "term": "nonresident alien",
+     "pos": "noun",
+     "ipa": "/ˌnɑnˈrɛzɪdənt ˈeɪliən/",
+     "level": "C1",
+     "def_en": "a foreign citizen who does not meet the tax tests for living here",
+     "meaning_vi": "người nước ngoài không cư trú",
+     "meaning_zh": "非居民外国人",
+     "meaning_es": "extranjero no residente"
+    },
+    {
+     "term": "deadline",
+     "pos": "noun",
+     "ipa": "/ˈdɛdˌlaɪn/",
+     "level": "B2",
+     "def_en": "the last date by which something must be done",
+     "meaning_vi": "hạn chót",
+     "meaning_zh": "截止日期",
+     "meaning_es": "fecha límite"
+    },
+    {
+     "term": "terminate",
+     "pos": "verb",
+     "ipa": "/ˈtɜrməˌneɪt/",
+     "level": "C1",
+     "def_en": "to come to an end, especially in a legal sense",
+     "meaning_vi": "chấm dứt hiệu lực",
+     "meaning_zh": "终止",
+     "meaning_es": "extinguirse"
+    },
+    {
+     "term": "stock basis",
+     "pos": "noun",
+     "ipa": "/stɑk ˈbeɪsɪs/",
+     "level": "C1",
+     "def_en": "a shareholder's tax investment in shares, updated each year",
+     "meaning_vi": "giá gốc cổ phần",
+     "meaning_zh": "股票计税基础",
+     "meaning_es": "base fiscal de las acciones"
+    },
+    {
+     "term": "nondeductible",
+     "pos": "adjective",
+     "ipa": "/ˌnɑndɪˈdʌktəbəl/",
+     "level": "B2",
+     "def_en": "not allowed to reduce taxable income",
+     "meaning_vi": "không được khấu trừ",
+     "meaning_zh": "不可扣除的",
+     "meaning_es": "no deducible"
+    },
+    {
+     "term": "debt basis",
+     "pos": "noun",
+     "ipa": "/dɛt ˈbeɪsɪs/",
+     "level": "C2",
+     "def_en": "the tax value of money an owner has personally lent the company",
+     "meaning_vi": "giá gốc khoản cho vay",
+     "meaning_zh": "债权计税基础",
+     "meaning_es": "base fiscal del préstamo"
+    },
+    {
+     "term": "cosigning",
+     "pos": "verb",
+     "ipa": "/ˈkoʊˌsaɪnɪŋ/",
+     "level": "C1",
+     "def_en": "adding your name to a debt and promising to pay if needed",
+     "meaning_vi": "ký bảo lãnh chung",
+     "meaning_zh": "共同签署担保",
+     "meaning_es": "firmar como avalista"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Phải trả lương hợp lý cho cổ đông làm việc trước khi chia khoản không phải lương; IRS được xếp loại lại, tòa ủng hộ",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-compensation-and-medical-insurance-issues"
+    },
+    {
+     "claim": "Code và regulations không có hướng dẫn cụ thể về mức lương hợp lý; tòa xét nhiệm vụ, thời gian, mức trả ở nơi tương tự",
+     "url": "https://www.irs.gov/pub/irs-news/fs-08-25.pdf"
+    },
+    {
+     "claim": "Distributions không chịu employment taxes, wages thì có; xét nguồn gốc doanh thu: công của cổ đông hay nhân viên, vốn, thiết bị",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-compensation-and-medical-insurance-issues"
+    },
+    {
+     "claim": "Không quá 100 cổ đông, một loại cổ phần (khác quyền biểu quyết vẫn được, 1361(c)(4)), không nonresident alien, cổ đông là cá nhân, estate, một số trust",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1361"
+    },
+    {
+     "claim": "Mọi cổ đông phải đồng ý; hạn ngày 15 của tháng thứ 3; mất điều kiện thì chấm dứt từ ngày đó",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1362"
+    },
+    {
+     "claim": "Thứ tự stock basis: thu nhập, phân phối, chi phí không được trừ, rồi lỗ",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-stock-and-debt-basis"
+    },
+    {
+     "claim": "Phân phối miễn thuế trong phạm vi stock basis, không xét debt basis",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-stock-and-debt-basis"
+    },
+    {
+     "claim": "Số học: 10,000 + 60,000 = 70,000; − 55,000 = 15,000; − 1,000 = 14,000 (ví dụ giả định)",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-stock-and-debt-basis"
+    },
+    {
+     "claim": "Chỉ 50 percent chi phí bữa ăn được trừ",
+     "url": "https://www.law.cornell.edu/uscode/text/26/274"
+    },
+    {
+     "claim": "Lỗ vượt stock basis được trừ vào debt basis từ khoản cổ đông trực tiếp cho vay",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-stock-and-debt-basis"
+    },
+    {
+     "claim": "Bảo lãnh không tạo debt basis cho tới khi thật sự trả",
+     "url": "https://www.law.cornell.edu/cfr/text/26/1.1366-2"
+    },
+    {
+     "claim": "Partner tính phần nợ của partnership vào basis",
+     "url": "https://www.law.cornell.edu/uscode/text/26/752"
+    }
+   ]
+  },
+  {
+   "id": "ea2_08",
+   "section": "s2",
+   "title": "Twenty Percent Off, With Conditions",
+   "titleVi": "Giảm hai mươi phần trăm, kèm điều kiện",
+   "sources": [
+    {
+     "title": "26 USC 199A: Qualified business income",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/199A"
+    },
+    {
+     "title": "Qualified business income deduction",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/newsroom/qualified-business-income-deduction"
+    },
+    {
+     "title": "Revenue Procedure 2025-32: 2026 adjusted items",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "title": "26 CFR 1.199A-5: Specified service trades or businesses",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/cfr/text/26/1.199A-5"
+    }
+   ],
+   "marked": "Few tax breaks are as easy to describe and as easy to calculate wrongly as section 199A. The slogan says that owners of businesses other than C corporations may deduct 20 percent of their profit. The slogan is a fair summary for many small firms. The conditions begin when income rises or when the work is of the wrong kind. Start with the easy case. Trang is single and owns a restaurant through an S corporation. Her share of its profit, after her salary, is $150,000 of [qualified business income], a term that leaves out her own wages, capital gains, and most investment income. Twenty percent is $30,000. A second test caps the deduction at 20 percent of [taxable income] before this deduction, minus net capital gain. Trang's figure is $180,000 with $10,000 of long-term gain, so the cap is $34,000. She deducts the smaller number, $30,000, even if she takes the standard deduction.\n\nShe can stop there because she is under the 2026 [threshold] of $201,750, which doubles to $403,500 on a joint return. Above it, two further questions appear, and their effect grows gradually over the next $75,000 of income, or $150,000 for couples.\n\nThe first question is about payroll. A married couple with taxable income of $600,000 owns a factory that produces $400,000 of qualifying profit and pays $120,000 in wages. Twenty percent would be $80,000. They are far beyond the phase-in, so the [wage limit] applies fully and holds them to half of those wages, or $60,000. A business with expensive buildings or machines may use another formula, which mixes a smaller share of wages with 2 and a half percent of the property's [original cost].\n\nThe second question is about the type of work. Health, law, accounting, consulting, and similar fields are a [specified service business], and at high incomes their owners lose the deduction completely. Readers of this lesson should look closely, because the regulations count enrolled agents and return preparers as accounting. Consider a single preparer with taxable income of $231,750, which is $30,000 over the line and 40 percent of the way through the range. Only the remaining 60 percent of the firm's income and wages counts, and the payroll test is also being [phased in]. At $276,750 nothing is left.\n\nThe law passed in 2025 made the deduction [permanent] and widened those ranges for 2026. It also created a small [floor] for owners who are active in their work. A taxpayer with at least $1,000 of qualifying income from businesses in which he or she materially participates gets no less than $400. Someone whose qualifying income from weekend tutoring comes to $1,500 would once have received $300, and now receives $400.\n\nThe rules reward the form of income over its substance, since an employee and a contractor doing identical work are taxed differently. There is a planning tension too. An S corporation salary shrinks the income that qualifies, yet at higher levels it can also raise the payroll cap. The best salary is therefore not always the lowest one, and the calculation has to be [rerun] whenever income changes.",
+   "vi": {
+    "qualified business income": "Phần lợi nhuận của cô, sau tiền lương, là 150.000 đô la thu nhập kinh doanh đủ điều kiện, một khái niệm không tính tiền lương của chính cô, lời từ vốn và phần lớn thu nhập đầu tư.",
+    "taxable income": "Phép thử thứ hai giới hạn khoản trừ ở 20 phần trăm thu nhập chịu thuế trước khoản trừ này, trừ đi lời vốn ròng.",
+    "threshold": "Cô có thể dừng ở đó vì cô nằm dưới ngưỡng năm 2026 là 201.750 đô la, con số tăng gấp đôi thành 403.500 đô la trên tờ khai chung.",
+    "wage limit": "Họ đã vượt xa khoảng áp dụng dần, nên giới hạn theo quỹ lương áp dụng đầy đủ và giữ họ ở mức một nửa số lương đó, tức 60.000 đô la.",
+    "original cost": "Doanh nghiệp có nhà xưởng hoặc máy móc đắt tiền có thể dùng công thức khác, kết hợp một tỷ lệ lương nhỏ hơn với 2 phần trăm rưỡi giá mua ban đầu của tài sản.",
+    "specified service business": "Y tế, luật, kế toán, tư vấn và các ngành tương tự là ngành dịch vụ bị hạn chế, và khi thu nhập cao thì chủ của chúng mất hẳn khoản trừ.",
+    "permanent": "Đạo luật thông qua năm 2025 biến khoản trừ này thành vĩnh viễn và nới rộng các khoảng đó cho năm 2026.",
+    "floor": "Nó cũng tạo ra một mức sàn nhỏ cho những chủ sở hữu tích cực làm việc.",
+    "phased in": "Chỉ 60 phần trăm còn lại của thu nhập và tiền lương trong hãng được tính, và phép thử về quỹ lương cũng đang được áp dụng dần.",
+    "rerun": "Vì vậy mức lương tốt nhất không phải lúc nào cũng là thấp nhất, và phép tính phải được chạy lại mỗi khi thu nhập thay đổi."
+   },
+   "words": [
+    {
+     "term": "qualified business income",
+     "pos": "noun",
+     "ipa": "/ˈkwɑləˌfaɪd ˈbɪznəs ˈɪnkʌm/",
+     "level": "C1",
+     "def_en": "net profit from an eligible trade that can earn the special deduction",
+     "meaning_vi": "thu nhập kinh doanh đủ điều kiện",
+     "meaning_zh": "合格经营收入",
+     "meaning_es": "renta empresarial calificada"
+    },
+    {
+     "term": "taxable income",
+     "pos": "noun",
+     "ipa": "/ˈtæksəbəl ˈɪnkʌm/",
+     "level": "B2",
+     "def_en": "the amount left after deductions, on which tax is calculated",
+     "meaning_vi": "thu nhập chịu thuế",
+     "meaning_zh": "应纳税所得额",
+     "meaning_es": "base imponible"
+    },
+    {
+     "term": "threshold",
+     "pos": "noun",
+     "ipa": "/ˈθrɛʃˌhoʊld/",
+     "level": "C1",
+     "def_en": "the level at which a different rule starts to apply",
+     "meaning_vi": "ngưỡng áp dụng",
+     "meaning_zh": "起始门槛",
+     "meaning_es": "umbral"
+    },
+    {
+     "term": "wage limit",
+     "pos": "noun",
+     "ipa": "/weɪdʒ ˈlɪmɪt/",
+     "level": "C1",
+     "def_en": "a cap on the deduction based on what the business pays employees",
+     "meaning_vi": "giới hạn theo quỹ lương",
+     "meaning_zh": "工资限额",
+     "meaning_es": "tope según los salarios"
+    },
+    {
+     "term": "original cost",
+     "pos": "noun",
+     "ipa": "/əˈrɪdʒənəl kɔst/",
+     "level": "B2",
+     "def_en": "the price paid for property before any depreciation is subtracted",
+     "meaning_vi": "giá mua ban đầu",
+     "meaning_zh": "原始成本",
+     "meaning_es": "costo original"
+    },
+    {
+     "term": "specified service business",
+     "pos": "noun",
+     "ipa": "/ˈspɛsəˌfaɪd ˈsɜrvɪs ˈbɪznəs/",
+     "level": "C2",
+     "def_en": "a professional field, such as law, whose high earners lose this benefit",
+     "meaning_vi": "ngành dịch vụ bị hạn chế",
+     "meaning_zh": "特定服务行业",
+     "meaning_es": "negocio de servicios restringido"
+    },
+    {
+     "term": "permanent",
+     "pos": "adjective",
+     "ipa": "/ˈpɜrmənənt/",
+     "level": "B2",
+     "def_en": "having no set date on which it will end",
+     "meaning_vi": "vĩnh viễn",
+     "meaning_zh": "永久的",
+     "meaning_es": "permanente"
+    },
+    {
+     "term": "floor",
+     "pos": "noun",
+     "ipa": "/flɔr/",
+     "level": "C1",
+     "def_en": "the lowest amount that a benefit or price can reach",
+     "meaning_vi": "mức sàn",
+     "meaning_zh": "最低限额",
+     "meaning_es": "importe mínimo"
+    },
+    {
+     "term": "phased in",
+     "pos": "verb",
+     "ipa": "/feɪzd ɪn/",
+     "level": "C1",
+     "def_en": "introduced step by step instead of all at once",
+     "meaning_vi": "áp dụng dần từng bước",
+     "meaning_zh": "逐步实施",
+     "meaning_es": "introducido gradualmente"
+    },
+    {
+     "term": "rerun",
+     "pos": "verb",
+     "ipa": "/riˈrʌn/",
+     "level": "B2",
+     "def_en": "to carry out a process or calculation again",
+     "meaning_vi": "chạy lại phép tính",
+     "meaning_zh": "重新计算",
+     "meaning_es": "volver a calcular"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Khoản trừ 20 percent QBI cho chủ không phải C corporation; được dùng cả khi lấy standard deduction",
+     "url": "https://www.irs.gov/newsroom/qualified-business-income-deduction"
+    },
+    {
+     "claim": "Làm công ăn lương không được khoản trừ này",
+     "url": "https://www.irs.gov/newsroom/qualified-business-income-deduction"
+    },
+    {
+     "claim": "QBI không gồm lương hợp lý, lời vốn, phần lớn thu nhập đầu tư (199A(c))",
+     "url": "https://www.law.cornell.edu/uscode/text/26/199A"
+    },
+    {
+     "claim": "Trần 20 percent × (taxable income − net capital gain): 20% × 150,000 = 30,000; 20% × (180,000 − 10,000) = 34,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/199A"
+    },
+    {
+     "claim": "Ngưỡng 2026: $201,750, tờ khai chung $403,500; hết khoảng ở $276,750 và $553,500 (mục 4.26)",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "Độ rộng khoảng $75,000, tờ khai chung $150,000, từ năm thuế 2026",
+     "url": "https://www.law.cornell.edu/uscode/text/26/199A"
+    },
+    {
+     "claim": "Giới hạn: 50 percent W-2 wages, hoặc 25 percent wages + 2.5 percent unadjusted basis của tài sản: 400,000 × 20% = 80,000; 120,000 × 50% = 60,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/199A"
+    },
+    {
+     "claim": "Ngành dịch vụ: health, law, accounting, consulting… (199A(d)(2) dẫn 1202(e)(3)(A))",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1202"
+    },
+    {
+     "claim": "Accounting gồm enrolled agents và return preparers",
+     "url": "https://www.law.cornell.edu/cfr/text/26/1.199A-5"
+    },
+    {
+     "claim": "Applicable percentage: 231,750 − 201,750 = 30,000; 30,000 / 75,000 = 40%; còn 60%",
+     "url": "https://www.law.cornell.edu/uscode/text/26/199A"
+    },
+    {
+     "claim": "Pub. L. 119-21 section 70105 (July 4, 2025) bỏ câu chấm dứt sau December 31, 2025 và nới khoảng từ $50,000/$100,000 lên $75,000/$150,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/199A"
+    },
+    {
+     "claim": "Mức tối thiểu $400 khi có ít nhất $1,000 QBI từ hoạt động có material participation, năm 2026",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "QBI 1,500 × 20% = 300, thấp hơn 400",
+     "url": "https://www.law.cornell.edu/uscode/text/26/199A"
+    }
+   ]
+  }
+ ]
+}

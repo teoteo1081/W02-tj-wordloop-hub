@@ -1,0 +1,1698 @@
+{
+ "id": "ea27_3",
+ "name": "EA 2027 · Part III Representation",
+ "hub_id": "hub_ea2025",
+ "sort": 13,
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Practice before the IRS"
+  },
+  {
+   "id": "s2",
+   "name": "Examination, appeals & collection"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "ea3_01",
+   "section": "s1",
+   "title": "Who May Speak for a Taxpayer",
+   "titleVi": "Ai được thay mặt người nộp thuế trước IRS",
+   "sources": [
+    {
+     "title": "Enrolled agents: Frequently asked questions",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/enrolled-agents-frequently-asked-questions"
+    },
+    {
+     "title": "Drawing the Line: Tax Return Preparation vs. Practice",
+     "publisher": "IRS Office of Professional Responsibility",
+     "url": "https://www.irs.gov/pub/opr-taxpros/2026-5-drawing-the-line-tax-return-preparation-vs-practice.pdf"
+    },
+    {
+     "title": "Instructions for Form 2848",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "title": "Maintain your enrolled agent status",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/maintain-your-enrolled-agent-status"
+    },
+    {
+     "title": "Enrolled agent news",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agent-news"
+    },
+    {
+     "title": "Annual Filing Season Program",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/tax-professionals/annual-filing-season-program"
+    },
+    {
+     "title": "31 CFR 10.3 Who may practice",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.3"
+    }
+   ],
+   "marked": "In May, a restaurant owner named Carlos walked into a small tax office in Houston with a letter from an IRS revenue officer. The preparer, Linh Tran, had completed his returns for six years, so he assumed she could argue his case too. She could not. Preparing returns for money requires a preparer tax identification number, and the IRS ethics office stresses that preparation alone is not practice before the agency. Speaking for a client about his rights or debts is different, and full [representation] is reserved for people whom the Treasury rules recognize.\n\nAttorneys, certified public accountants and enrolled agents have the widest rights, covering almost any taxpayer, tax matter or IRS office. Enrolled actuaries and enrolled retirement plan agents also qualify, but only for a narrow set of issues. Anyone in these groups is called a [practitioner] and must obey Circular 230, the Treasury regulation on professional conduct. Linh was still an [unenrolled preparer], whose voice is much weaker. Even with the yearly record from the Annual Filing Season Program, she could appear only in an examination of a return that she had prepared and signed. She could never deal with a revenue officer or an appeals officer on a client's behalf.\n\nCarlos hired an [enrolled agent] down the street, and Linh decided to become one. Most people earn this [credential] by passing a three-part examination on individuals, businesses and representation, although some former IRS employees qualify through experience. PSI Services replaced Prometric as the testing company on March 1, 2026. Each part contains 100 questions, of which 85 count, and lasts three and a half hours. The fee was $317 per part in 2026. Correct answers become a [scaled score] between 200 and 800, and 500 is enough to pass. A passed part normally stays valid for three years, so Linh cannot wait forever between sittings.\n\nShe should also check which law is being tested. For the window that closes on February 28, 2027, the IRS says questions follow the law as amended through December 31, 2025. The following window would normally move forward by one year, but the official candidate bulletin, not an online forum, should settle that question.\n\nPassing is not the finish line. Linh must apply within one year of passing her last part and pay a $140 enrollment fee. The IRS then runs a [suitability check] on her own tax compliance and criminal background. A [felony conviction] for a federal tax crime within the last ten years can hurt an application, and so can an overdue return.\n\nEnrollment must be renewed every three years, on a schedule set by the last digit of the Social Security number. Each cycle requires 72 hours of [continuing education], with at least 16 hours a year, two of them in ethics. The tax identification number for preparers is renewed separately every year. An agent who forgets the deadline may see the enrollment [lapse], and the right to represent clients then stops until it is restored. That may seem harsh to a busy office, yet Carlos cannot easily test a stranger's knowledge, so he depends on the system to do it.",
+   "vi": {
+    "representation": "Nói thay khách về quyền lợi hay khoản nợ của họ là chuyện khác, và quyền đại diện đầy đủ chỉ dành cho những người được quy định của Bộ Tài chính công nhận.",
+    "practitioner": "Bất kỳ ai thuộc các nhóm này đều được gọi là người hành nghề và phải tuân theo Circular 230, quy định của Bộ Tài chính về đạo đức nghề nghiệp.",
+    "unenrolled preparer": "Linh khi đó vẫn là người khai thuế chưa có tư cách đại diện, nên tiếng nói yếu hơn nhiều.",
+    "enrolled agent": "Carlos thuê một EA ở cuối phố, còn Linh quyết định sẽ trở thành một EA.",
+    "credential": "Hầu hết mọi người có được chứng chỉ hành nghề này bằng cách thi đậu kỳ thi ba phần về cá nhân, doanh nghiệp và đại diện, dù một số cựu nhân viên IRS đủ điều kiện nhờ kinh nghiệm.",
+    "scaled score": "Số câu đúng được đổi thành điểm quy đổi từ 200 đến 800, và 500 là đủ đậu.",
+    "suitability check": "Sau đó IRS xét tư cách của chính cô, gồm việc tuân thủ thuế và lý lịch hình sự.",
+    "felony conviction": "Một bản án trọng tội về thuế liên bang trong vòng mười năm gần nhất có thể gây bất lợi cho hồ sơ, và một tờ khai quá hạn cũng vậy.",
+    "continuing education": "Mỗi chu kỳ đòi hỏi 72 giờ học bổ túc nghề nghiệp, ít nhất 16 giờ mỗi năm, trong đó hai giờ về đạo đức.",
+    "lapse": "Người quên hạn có thể bị mất hiệu lực đăng ký, và quyền đại diện khách hàng dừng lại cho tới khi được khôi phục."
+   },
+   "facts": [
+    {
+     "claim": "Anyone with a PTIN can prepare tax returns for compensation",
+     "url": "https://www.irs.gov/tax-professionals/annual-filing-season-program"
+    },
+    {
+     "claim": "Merely preparing tax returns, even for pay, is not practice before the IRS",
+     "url": "https://www.irs.gov/pub/opr-taxpros/2026-5-drawing-the-line-tax-return-preparation-vs-practice.pdf"
+    },
+    {
+     "claim": "EAs, like attorneys and CPAs, are generally unrestricted as to taxpayers, tax matters and IRS offices",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/enrolled-agents-frequently-asked-questions"
+    },
+    {
+     "claim": "Enrolled actuaries and enrolled retirement plan agents have practice limited to listed issues",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.3"
+    },
+    {
+     "claim": "Practitioners are subject to the conduct standards of Circular 230",
+     "url": "https://www.irs.gov/pub/opr-taxpros/2026-5-drawing-the-line-tax-return-preparation-vs-practice.pdf"
+    },
+    {
+     "claim": "Unenrolled preparers with AFSP records may represent only in an examination of a return they prepared and signed, not before appeals officers or revenue officers",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "claim": "Certain former IRS employees may be exempt from the exam",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/enrolled-agents-frequently-asked-questions"
+    },
+    {
+     "claim": "PSI replaced Prometric effective March 1, 2026",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agent-news"
+    },
+    {
+     "claim": "Three parts: Individuals; Businesses; Representation, Practices and Procedures",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/enrolled-agents-frequently-asked-questions"
+    },
+    {
+     "claim": "100 questions per part, 85 scored; 3.5 hours",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/enrolled-agents-frequently-asked-questions"
+    },
+    {
+     "claim": "Fee $317 per part (FAQ updated April 9, 2026)",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/enrolled-agents-frequently-asked-questions"
+    },
+    {
+     "claim": "Scaled score 200 to 800, passing 500",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/enrolled-agents-frequently-asked-questions"
+    },
+    {
+     "claim": "Passing scores carry over up to three years from the date passed",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/enrolled-agents-frequently-asked-questions"
+    },
+    {
+     "claim": "Current window ends Feb. 28, 2027 for domestic candidates; exam references law as amended through Dec. 31, 2025",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/enrolled-agents-frequently-asked-questions"
+    },
+    {
+     "claim": "Apply within one year of passing the third part; $140 enrollment fee",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/enrolled-agents-frequently-asked-questions"
+    },
+    {
+     "claim": "Suitability check covers tax compliance and criminal background",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/enrolled-agents-frequently-asked-questions"
+    },
+    {
+     "claim": "Felony conviction under federal tax laws less than ten years old, or overdue returns, can negatively affect an application",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/enrolled-agents-frequently-asked-questions"
+    },
+    {
+     "claim": "Renewal generally every 3 years based on last digit of SSN; PTIN renewed every year",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/maintain-your-enrolled-agent-status"
+    },
+    {
+     "claim": "72 hours per cycle, minimum 16 hours per year including 2 in ethics",
+     "url": "https://www.irs.gov/tax-professionals/enrolled-agents/maintain-your-enrolled-agent-status"
+    },
+    {
+     "claim": "An EA who fails to renew on time cannot practice until eligibility is restored",
+     "url": "https://www.irs.gov/pub/opr-taxpros/2026-5-drawing-the-line-tax-return-preparation-vs-practice.pdf"
+    }
+   ],
+   "words": [
+    {
+     "term": "representation",
+     "pos": "noun",
+     "ipa": "/ˌreprɪzenˈteɪʃn/",
+     "level": "B2",
+     "def_en": "the act of officially speaking or acting for another person",
+     "meaning_vi": "sự đại diện",
+     "meaning_zh": "代理",
+     "meaning_es": "representación"
+    },
+    {
+     "term": "practitioner",
+     "pos": "noun",
+     "ipa": "/prækˈtɪʃənər/",
+     "level": "C1",
+     "def_en": "a professional who is officially allowed to work in a regulated field",
+     "meaning_vi": "người hành nghề",
+     "meaning_zh": "执业者",
+     "meaning_es": "profesional autorizado"
+    },
+    {
+     "term": "unenrolled preparer",
+     "pos": "noun phrase",
+     "ipa": "/ˌʌnɪnˈroʊld prɪˈperər/",
+     "level": "C2",
+     "def_en": "a person paid to complete tax returns who holds no professional tax license",
+     "meaning_vi": "người khai thuế không có chứng chỉ",
+     "meaning_zh": "无执照报税员",
+     "meaning_es": "preparador no inscrito"
+    },
+    {
+     "term": "enrolled agent",
+     "pos": "noun phrase",
+     "ipa": "/ɪnˈroʊld ˈeɪdʒənt/",
+     "level": "C1",
+     "def_en": "a federally licensed tax professional who may speak for any taxpayer before the IRS",
+     "meaning_vi": "chuyên viên thuế được IRS cấp phép",
+     "meaning_zh": "注册税务代理人",
+     "meaning_es": "agente registrado"
+    },
+    {
+     "term": "credential",
+     "pos": "noun",
+     "ipa": "/krəˈdenʃl/",
+     "level": "C1",
+     "def_en": "an official qualification that shows a person is fit for certain work",
+     "meaning_vi": "chứng nhận chuyên môn",
+     "meaning_zh": "资格证书",
+     "meaning_es": "acreditación"
+    },
+    {
+     "term": "scaled score",
+     "pos": "noun phrase",
+     "ipa": "/skeɪld skɔːr/",
+     "level": "C1",
+     "def_en": "a test result converted from correct answers to a standard range",
+     "meaning_vi": "điểm quy đổi",
+     "meaning_zh": "标准化分数",
+     "meaning_es": "puntuación ajustada"
+    },
+    {
+     "term": "suitability check",
+     "pos": "noun phrase",
+     "ipa": "/ˌsuːtəˈbɪləti tʃek/",
+     "level": "C1",
+     "def_en": "a review of whether an applicant is honest and fit for a license",
+     "meaning_vi": "việc xét tư cách",
+     "meaning_zh": "资格审查",
+     "meaning_es": "control de idoneidad"
+    },
+    {
+     "term": "felony conviction",
+     "pos": "noun phrase",
+     "ipa": "/ˈfeləni kənˈvɪkʃn/",
+     "level": "C2",
+     "def_en": "a court finding that a person is guilty of a serious crime",
+     "meaning_vi": "bản án trọng tội",
+     "meaning_zh": "重罪判决",
+     "meaning_es": "condena por delito grave"
+    },
+    {
+     "term": "continuing education",
+     "pos": "noun phrase",
+     "ipa": "/kənˈtɪnjuɪŋ ˌedʒuˈkeɪʃn/",
+     "level": "B2",
+     "def_en": "courses that professionals must take regularly to keep their knowledge current",
+     "meaning_vi": "đào tạo bổ túc bắt buộc",
+     "meaning_zh": "继续教育",
+     "meaning_es": "formación continua"
+    },
+    {
+     "term": "lapse",
+     "pos": "verb",
+     "ipa": "/læps/",
+     "level": "C1",
+     "def_en": "to stop being valid because nobody renewed it in time",
+     "meaning_vi": "mất hiệu lực",
+     "meaning_zh": "失效",
+     "meaning_es": "caducar"
+    }
+   ]
+  },
+  {
+   "id": "ea3_02",
+   "section": "s1",
+   "title": "A Loyal Client and a Wrong Return",
+   "titleVi": "Khách quen và tờ khai sai: bổn phận theo Circular 230",
+   "sources": [
+    {
+     "title": "31 CFR 10.21 Knowledge of client's omission",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.21"
+    },
+    {
+     "title": "31 CFR 10.27 Fees",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.27"
+    },
+    {
+     "title": "31 CFR 10.29 Conflicting interests",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.29"
+    },
+    {
+     "title": "31 CFR 10.50 Sanctions",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.50"
+    },
+    {
+     "title": "31 CFR 10.51 Incompetence and disreputable conduct",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.51"
+    },
+    {
+     "title": "Regulations Governing Practice Before the Internal Revenue Service (proposed rule, December 26, 2024)",
+     "publisher": "Federal Register, GovInfo",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-26/html/2024-29371.htm"
+    }
+   ],
+   "marked": "What should an enrolled agent do on discovering that a good client's old return is wrong? Minh Vo met this problem when he opened the books of Hoa, the owner of two nail salons. Her 2024 return, filed by another office, left out about $40,000 of card receipts. Circular 230 gives him a clear first step. Minh must tell Hoa promptly about the [omission] and explain what consequences the law attaches to it. The rule itself stops there. It does not order him to report her to the IRS, and the decision to amend belongs to Hoa.\n\nOther duties continue, however. Minh may generally trust the figures that Hoa supplies without checking every receipt, but he must ask questions when something looks incorrect, inconsistent or incomplete. If the IRS makes a lawful request for records, he has to hand them over promptly unless he reasonably believes they are [privileged].\n\nMoney creates its own traps. The regulation bars any fee that is [unconscionable], although it sets no dollar limit. Its printed text also restricts the [contingent fee], a price that depends on the result, such as a percentage of the refund. Exceptions cover an IRS examination, certain claims about interest or penalties, and court cases. Here the text and the courts disagree. In 2014, a federal district court decided that the IRS could not forbid these fees for ordinary refund claims. Treasury proposed a broad rewrite of Circular 230 in December 2024, but no final version had appeared when this lesson was prepared in December 2026. A candidate therefore needs to know both the printed rule and the dispute around it. One point is not disputed: Minh may never deposit Hoa's refund check in his own account.\n\nNow suppose that Hoa's brother, who owns part of one salon, asks Minh to defend him in the same matter. If each blames the other for the missing receipts, Minh faces a [conflict of interest]. He may continue only if he reasonably believes he can serve both of them well and no law prohibits it. Each client must also give [informed consent], confirmed in writing no later than 30 days afterward. Minh keeps those papers for at least 36 months after the work ends.\n\nMarketing is regulated as well. Any [solicitation] that contains a false or misleading claim is forbidden, whether it appears on television or in a private message. An enrolled agent may not use the word \"certified\" to describe the title, or suggest that he works for the IRS.\n\nWhat happens to those who break the rules? The mildest formal sanction is [censure], which is a public reprimand. More serious cases may lead to suspension or even [disbarment] from practice before the IRS. A money penalty is also possible, up to the gross income earned from the improper conduct. The list of [disreputable conduct] contains obvious crimes, but also a quieter failure that is easy to overlook: deliberately not filing one's own federal tax return. Minh advises clients for a living, so his own file has to be clean first.",
+   "vi": {
+    "omission": "Minh phải báo ngay cho Hoa về phần bỏ sót và giải thích hậu quả mà luật gắn với nó.",
+    "privileged": "Nếu IRS yêu cầu hồ sơ một cách hợp pháp, anh phải nộp ngay trừ khi có lý do hợp lý để tin rằng hồ sơ đó được miễn tiết lộ theo luật.",
+    "unconscionable": "Quy định cấm mọi mức phí quá đáng, dù không đặt ra giới hạn bằng số tiền.",
+    "contingent fee": "Văn bản in của quy định cũng hạn chế phí theo kết quả, tức mức giá tùy vào kết quả, chẳng hạn một phần trăm của tiền hoàn thuế.",
+    "conflict of interest": "Nếu mỗi người đổ lỗi cho người kia về số tiền bị thiếu, Minh rơi vào tình trạng xung đột lợi ích.",
+    "informed consent": "Mỗi khách hàng còn phải đồng ý sau khi hiểu rõ sự việc, và xác nhận bằng văn bản không trễ hơn 30 ngày sau đó.",
+    "solicitation": "Mọi lời mời chào có nội dung sai hoặc gây hiểu lầm đều bị cấm, dù xuất hiện trên truyền hình hay trong tin nhắn riêng.",
+    "censure": "Hình thức kỷ luật chính thức nhẹ nhất là khiển trách, tức một lời phê bình công khai.",
+    "disbarment": "Những vụ nghiêm trọng hơn có thể dẫn tới đình chỉ hoặc thậm chí bị tước quyền hành nghề trước IRS.",
+    "disreputable conduct": "Danh sách hành vi làm mất uy tín nghề nghiệp có những tội rõ ràng, nhưng cũng có một lỗi âm thầm dễ bị bỏ qua: cố ý không nộp tờ khai thuế liên bang của chính mình."
+   },
+   "facts": [
+    {
+     "claim": "A practitioner who knows of a client's noncompliance, error or omission must advise the client promptly of the fact and its consequences",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.21"
+    },
+    {
+     "claim": "May rely in good faith on client information without verification, but must make reasonable inquiries if it appears incorrect, inconsistent or incomplete",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.34"
+    },
+    {
+     "claim": "Must promptly submit records on a proper and lawful IRS request unless believed in good faith to be privileged",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.20"
+    },
+    {
+     "claim": "No unconscionable fee; contingent fee restricted, with exceptions for examination, interest or penalty claims, and judicial proceedings",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.27"
+    },
+    {
+     "claim": "In 2014 a district court (Ridgely v. Lew) held the IRS cannot prohibit contingent fees for ordinary refund claims",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-26/html/2024-29371.htm"
+    },
+    {
+     "claim": "Proposed rewrite of Circular 230 published December 26, 2024; it is a proposed rule",
+     "url": "https://www.federalregister.gov/documents/2024/12/26/2024-29371/regulations-governing-practice-before-the-internal-revenue-service"
+    },
+    {
+     "claim": "No final rewrite as of December 23, 2026: eCFR version history shows the latest amendment of 31 CFR part 10 is dated 2020-11-06",
+     "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-31.json?part=10"
+    },
+    {
+     "claim": "A practitioner may not negotiate a client's government check, including deposit into the practitioner's own account",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.31"
+    },
+    {
+     "claim": "Conflict rules: reasonable belief, not prohibited by law, informed consent confirmed in writing no later than 30 days; keep consents at least 36 months after representation ends",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.29"
+    },
+    {
+     "claim": "No false or misleading solicitation; EAs may not use the term certified or imply an employment relationship with the IRS",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.30"
+    },
+    {
+     "claim": "Censure is a public reprimand; suspension, disbarment; monetary penalty not above gross income from the conduct",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.50"
+    },
+    {
+     "claim": "Willfully failing to make a federal tax return is disreputable conduct",
+     "url": "https://www.law.cornell.edu/cfr/text/31/10.51"
+    }
+   ],
+   "words": [
+    {
+     "term": "omission",
+     "pos": "noun",
+     "ipa": "/oʊˈmɪʃn/",
+     "level": "C1",
+     "def_en": "something that was left out, by mistake or on purpose",
+     "meaning_vi": "phần bỏ sót",
+     "meaning_zh": "遗漏",
+     "meaning_es": "omisión"
+    },
+    {
+     "term": "privileged",
+     "pos": "adjective",
+     "ipa": "/ˈprɪvəlɪdʒd/",
+     "level": "C1",
+     "def_en": "legally protected from being shown to officials or a court",
+     "meaning_vi": "được miễn tiết lộ theo luật",
+     "meaning_zh": "受保密特权保护的",
+     "meaning_es": "protegido por secreto profesional"
+    },
+    {
+     "term": "unconscionable",
+     "pos": "adjective",
+     "ipa": "/ʌnˈkɑːnʃənəbl/",
+     "level": "C2",
+     "def_en": "so unfair or excessive that no honest person would accept it",
+     "meaning_vi": "quá đáng, trái lương tâm",
+     "meaning_zh": "极不合理的",
+     "meaning_es": "abusivo"
+    },
+    {
+     "term": "contingent fee",
+     "pos": "noun phrase",
+     "ipa": "/kənˈtɪndʒənt fiː/",
+     "level": "C2",
+     "def_en": "a payment for services that depends on the result achieved",
+     "meaning_vi": "phí tính theo kết quả",
+     "meaning_zh": "按结果收取的费用",
+     "meaning_es": "honorario condicionado al resultado"
+    },
+    {
+     "term": "conflict of interest",
+     "pos": "noun phrase",
+     "ipa": "/ˈkɑːnflɪkt əv ˈɪntrəst/",
+     "level": "B2",
+     "def_en": "a situation where duties to one person harm duties to another",
+     "meaning_vi": "xung đột lợi ích",
+     "meaning_zh": "利益冲突",
+     "meaning_es": "conflicto de intereses"
+    },
+    {
+     "term": "informed consent",
+     "pos": "noun phrase",
+     "ipa": "/ɪnˈfɔːrmd kənˈsent/",
+     "level": "C1",
+     "def_en": "permission given by someone who fully understands the facts and risks",
+     "meaning_vi": "sự đồng ý khi đã hiểu rõ",
+     "meaning_zh": "知情同意",
+     "meaning_es": "consentimiento informado"
+    },
+    {
+     "term": "solicitation",
+     "pos": "noun",
+     "ipa": "/səˌlɪsɪˈteɪʃn/",
+     "level": "C1",
+     "def_en": "an attempt to win customers by contacting or inviting them",
+     "meaning_vi": "sự mời chào khách hàng",
+     "meaning_zh": "招揽客户",
+     "meaning_es": "captación de clientes"
+    },
+    {
+     "term": "censure",
+     "pos": "noun",
+     "ipa": "/ˈsenʃər/",
+     "level": "C2",
+     "def_en": "formal public criticism of a professional by an authority",
+     "meaning_vi": "sự khiển trách công khai",
+     "meaning_zh": "公开谴责",
+     "meaning_es": "amonestación pública"
+    },
+    {
+     "term": "disbarment",
+     "pos": "noun",
+     "ipa": "/dɪsˈbɑːrmənt/",
+     "level": "C2",
+     "def_en": "the removal of a professional's right to practice",
+     "meaning_vi": "sự tước quyền hành nghề",
+     "meaning_zh": "取消执业资格",
+     "meaning_es": "inhabilitación profesional"
+    },
+    {
+     "term": "disreputable conduct",
+     "pos": "noun phrase",
+     "ipa": "/dɪsˈrepjətəbl ˈkɑːndʌkt/",
+     "level": "C2",
+     "def_en": "dishonest or shameful behavior that makes a professional unfit to be trusted",
+     "meaning_vi": "hành vi làm mất uy tín nghề",
+     "meaning_zh": "不名誉行为",
+     "meaning_es": "conducta deshonrosa"
+    }
+   ]
+  },
+  {
+   "id": "ea3_03",
+   "section": "s1",
+   "title": "Two Forms, Two Very Different Powers",
+   "titleVi": "Form 2848 và Form 8821: hai mẫu, hai loại quyền",
+   "sources": [
+    {
+     "title": "Instructions for Form 2848",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "title": "Instructions for Form 8821",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/instructions/i8821"
+    }
+   ],
+   "marked": "Two calls reached Thao's desk on the same Monday. A mortgage lender wanted proof of income for Mai Le, a freelance designer in San Jose. An hour later Mai herself phoned, because the IRS was questioning deductions on the 2024 joint return that she had filed with her husband. Both requests meant that the government would share Mai's records with someone else, yet they called for different forms.\n\nThe lender's request fits Form 8821, Tax Information Authorization. It names a [designee], which can be a person, a company or another organization, and no tax license is needed. That party may [inspect] Mai's confidential information for the types of tax and years she lists. It may not [advocate] her position, sign agreements or bargain with an agent. Because a loan is not a tax matter, the IRS must receive the form within 120 days of Mai's signature. Sometimes no authorization is necessary, since lenders often accept a [transcript], a computer summary that Mai can order herself.\n\nThe audit needs something stronger. Form 2848 creates a [power of attorney], and only an individual who is eligible to practice before the IRS may be named. Once it is accepted, Thao, an enrolled agent, can present facts, argue the law and sign a [waiver] or similar document for Mai. Limits remain even here. Thao may never [endorse] Mai's refund check or send the money to an account she controls. She may sign Mai's tax return only in narrow situations, such as illness, or absence from the country for at least 60 days before the filing deadline, and the form must say so. Mai's husband cannot simply share her form. Each spouse must submit a separate one, even though the return was joint.\n\nSmall details can cause a rejection. Line 3 has to describe the matter, the form number and the years involved. A phrase such as \"all years\" is a [general reference], and the IRS will send the paper back. Future years may be listed, but the system records only those ending no more than three years after December 31 of the year the IRS receives the form. Normally Mai signs first, and Thao then has 45 days to sign as the representative.\n\nMost authorizations enter a database called the Centralized Authorization File, or CAF. Thao's nine-digit CAF number identifies her there, but it is not evidence that she has a right to practice. A newly recorded Form 2848 generally cancels an older one for the same matter unless Mai checks a box and attaches a copy of the earlier form. It does not affect any Form 8821 already in place. If Mai signs electronically from home, Thao normally has to [authenticate] her identity, for instance by comparing a photo ID with her face on a video call. Mai can later [revoke] the power by writing that word across a copy, then signing, dating and sending it to the IRS.\n\nChoosing by habit is the usual mistake. A lender with Form 8821 sees the numbers and stays silent, which is exactly right. An audited taxpayer with only Form 8821 has an observer, not a defender.",
+   "vi": {
+    "designee": "Mẫu này ghi tên bên được chỉ định, có thể là một người, một công ty hay một tổ chức khác, và không cần chứng chỉ hành nghề thuế.",
+    "inspect": "Bên đó được xem thông tin mật của Mai đối với các loại thuế và những năm mà cô liệt kê.",
+    "advocate": "Bên đó không được bênh vực quan điểm của cô, không được ký thỏa thuận hay thương lượng với nhân viên thuế.",
+    "transcript": "Đôi khi không cần giấy ủy quyền nào, vì bên cho vay thường chấp nhận bản tóm lược hồ sơ thuế do máy tính in ra mà Mai có thể tự yêu cầu.",
+    "power of attorney": "Form 2848 lập ra giấy ủy quyền đại diện, và chỉ cá nhân đủ điều kiện hành nghề trước IRS mới được ghi tên.",
+    "waiver": "Khi mẫu được chấp nhận, Thảo, một EA, có thể trình bày sự việc, tranh luận về luật và ký giấy từ bỏ quyền hoặc văn bản tương tự thay cho Mai.",
+    "endorse": "Thảo không bao giờ được ký hậu tấm séc hoàn thuế của Mai hay chuyển tiền vào tài khoản do mình kiểm soát.",
+    "general reference": "Một cụm như \"tất cả các năm\" là cách ghi chung chung, và IRS sẽ gửi trả giấy lại.",
+    "authenticate": "Nếu Mai ký điện tử ở nhà, Thảo thường phải xác thực danh tính của cô, chẳng hạn bằng cách so giấy tờ có ảnh với khuôn mặt cô qua cuộc gọi video.",
+    "revoke": "Sau này Mai có thể hủy bỏ quyền đó bằng cách viết chữ ấy ngang một bản sao, rồi ký, ghi ngày và gửi cho IRS."
+   },
+   "facts": [
+    {
+     "claim": "Form 8821 lets any individual, corporation, firm, organization or partnership inspect or receive confidential information for the taxes and years listed",
+     "url": "https://www.irs.gov/instructions/i8821"
+    },
+    {
+     "claim": "Form 8821 designee may not advocate, execute waivers, consents or closing agreements, or represent the taxpayer",
+     "url": "https://www.irs.gov/instructions/i8821"
+    },
+    {
+     "claim": "For non-tax purposes such as income verification for a lender, the IRS must receive Form 8821 within 120 days of the signature",
+     "url": "https://www.irs.gov/instructions/i8821"
+    },
+    {
+     "claim": "Transcripts are often used instead of a copy of the return for mortgage applications",
+     "url": "https://www.irs.gov/instructions/i8821"
+    },
+    {
+     "claim": "Form 2848 representative must be eligible to practice before the IRS and may sign agreements, consents, waivers",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "claim": "Representative may not endorse or negotiate a government check or direct payment into an account the representative controls",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "claim": "Authority to sign a return only in limited situations: disease or injury, or continuous absence from the US for at least 60 days before the filing date, stated on line 5a",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "claim": "Spouses who filed jointly must each submit a separate Form 2848",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "claim": "Line 3 needs matter, form number and years; general references such as All years are returned",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "claim": "CAF does not record future periods exceeding 3 years from December 31 of the year of receipt",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "claim": "Representative must sign within 45 days of the taxpayer for domestic authorizations",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "claim": "CAF number is a unique nine-digit number and is not an indication of authority to practice",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "claim": "A newly recorded Form 2848 generally revokes an earlier one for the same matter unless the line 6 box is checked and a copy attached; it does not revoke a Form 8821",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "claim": "Remote electronic signature: compare government photo ID by self-taken picture or video conferencing, unless personal knowledge applies",
+     "url": "https://www.irs.gov/instructions/i2848"
+    },
+    {
+     "claim": "Revoke by writing REVOKE across the first page with a current signature and date and sending a copy to the IRS",
+     "url": "https://www.irs.gov/instructions/i2848"
+    }
+   ],
+   "words": [
+    {
+     "term": "designee",
+     "pos": "noun",
+     "ipa": "/ˌdezɪɡˈniː/",
+     "level": "C2",
+     "def_en": "a person or organization officially named to receive something",
+     "meaning_vi": "bên được chỉ định",
+     "meaning_zh": "被指定人",
+     "meaning_es": "persona designada"
+    },
+    {
+     "term": "inspect",
+     "pos": "verb",
+     "ipa": "/ɪnˈspekt/",
+     "level": "B2",
+     "def_en": "to look at records or objects closely and officially",
+     "meaning_vi": "xem xét hồ sơ",
+     "meaning_zh": "查阅",
+     "meaning_es": "inspeccionar"
+    },
+    {
+     "term": "advocate",
+     "pos": "verb",
+     "ipa": "/ˈædvəkeɪt/",
+     "level": "C1",
+     "def_en": "to argue publicly in support of a person or position",
+     "meaning_vi": "bênh vực",
+     "meaning_zh": "为……辩护",
+     "meaning_es": "defender"
+    },
+    {
+     "term": "transcript",
+     "pos": "noun",
+     "ipa": "/ˈtrænskrɪpt/",
+     "level": "B2",
+     "def_en": "an official printed summary of information from a tax account or return",
+     "meaning_vi": "bản tóm lược hồ sơ thuế",
+     "meaning_zh": "税务记录副本",
+     "meaning_es": "extracto de la declaración"
+    },
+    {
+     "term": "power of attorney",
+     "pos": "noun phrase",
+     "ipa": "/ˈpaʊər əv əˈtɜːrni/",
+     "level": "C1",
+     "def_en": "a document that lets one person act legally for another",
+     "meaning_vi": "giấy ủy quyền",
+     "meaning_zh": "授权委托书",
+     "meaning_es": "poder de representación"
+    },
+    {
+     "term": "waiver",
+     "pos": "noun",
+     "ipa": "/ˈweɪvər/",
+     "level": "C1",
+     "def_en": "a signed statement giving up a legal right or claim",
+     "meaning_vi": "giấy từ bỏ quyền",
+     "meaning_zh": "弃权书",
+     "meaning_es": "renuncia"
+    },
+    {
+     "term": "endorse",
+     "pos": "verb",
+     "ipa": "/ɪnˈdɔːrs/",
+     "level": "C1",
+     "def_en": "to sign the back of a check so it can be paid",
+     "meaning_vi": "ký hậu séc",
+     "meaning_zh": "背书",
+     "meaning_es": "endosar"
+    },
+    {
+     "term": "general reference",
+     "pos": "noun phrase",
+     "ipa": "/ˈdʒenrəl ˈrefrəns/",
+     "level": "B2",
+     "def_en": "a broad description that does not name exact items or periods",
+     "meaning_vi": "cách ghi chung chung",
+     "meaning_zh": "笼统说明",
+     "meaning_es": "mención genérica"
+    },
+    {
+     "term": "authenticate",
+     "pos": "verb",
+     "ipa": "/ɔːˈθentɪkeɪt/",
+     "level": "C1",
+     "def_en": "to prove that a person or document is real",
+     "meaning_vi": "xác thực",
+     "meaning_zh": "验证身份",
+     "meaning_es": "autenticar"
+    },
+    {
+     "term": "revoke",
+     "pos": "verb",
+     "ipa": "/rɪˈvoʊk/",
+     "level": "C1",
+     "def_en": "to officially cancel a right or permission given earlier",
+     "meaning_vi": "hủy bỏ quyền đã cấp",
+     "meaning_zh": "撤销",
+     "meaning_es": "revocar"
+    }
+   ]
+  },
+  {
+   "id": "ea3_04",
+   "section": "s1",
+   "title": "What a Careless Return Costs the Preparer",
+   "titleVi": "Khai thuế cẩu thả, người khai thuê trả giá bao nhiêu",
+   "sources": [
+    {
+     "title": "26 US Code 6694 Understatement of taxpayer's liability by tax return preparer",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6694"
+    },
+    {
+     "title": "26 US Code 6695 Other assessable penalties",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6695"
+    },
+    {
+     "title": "Rev. Proc. 2025-32",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "title": "Rev. Proc. 2024-40",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf"
+    },
+    {
+     "title": "Instructions for Form 8867",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/instructions/i8867"
+    },
+    {
+     "title": "26 CFR 1.6695-2 Tax return preparer due diligence requirements",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/cfr/text/26/1.6695-2"
+    }
+   ],
+   "marked": "Six hundred sixty-five dollars sounds modest until it is multiplied. That is the penalty for each failure to verify eligibility for certain tax benefits on a return filed in 2027, up from $650 for returns filed in 2026. The benefits are the earned income credit, the child tax credit group, the American opportunity credit and head of household status. One careless return claiming all four could therefore cost its preparer $2,660 in 2027.\n\nConsider Kevin, a warehouse worker who told An Pham that his niece had lived with him \"most of the year.\" He hoped to claim head of household status, the child tax credit and the earned income credit. The law expects An to use [due diligence], which means more than typing what a client says. She must complete Form 8867, work out the credits on a worksheet, question doubtful information, and keep the records for three years. Since Kevin's answer was vague, An had to make reasonable [inquiries] about where the girl slept, which school she attended and who else might claim her. She also needed to record his replies [contemporaneously], rather than rebuild the conversation months later when a letter arrived. A preparer can avoid the penalty if the office normally follows sound procedures and the failure was isolated and [inadvertent].\n\nA second group of penalties concerns the tax positions themselves. When an unreasonable position causes an [understatement] of tax, section 6694 reaches the preparer who knew, or should have known, about it. The charge is $1,000 or half of the income earned from that return, whichever is greater. If the conduct was willful or [reckless], the figures rise to $5,000 or 75 percent. Suppose An had charged $4,000 for a complicated business return. Half of her fee is $2,000, so the lower penalty would be $2,000. At the higher level, 75 percent is only $3,000, so the $5,000 minimum would apply instead.\n\nWhat counts as reasonable? A position that is not disclosed to the IRS generally needs [substantial authority], meaning strong support in the law when weighed against the opposing sources. If the position is properly disclosed, a [reasonable basis] is normally enough, although tax shelters face a tougher test. At the lower level, An may also escape by showing reasonable cause for the error and proving that she acted in [good faith]. These standards leave room for argument, and two experienced advisers may grade the same position differently.\n\nThen come the small, mechanical duties. For returns filed in 2027, failing to give the client a copy, to sign the return or to show an identifying number costs $65 each time, with a yearly maximum of $33,000 for each type of failure. A preparer must never [negotiate] a client's refund check, for example by cashing it, because the penalty is $665 per check. None of this makes Form 8867 a magic shield. A checklist with every box ticked and no notes behind it proves little about what was actually asked. In Kevin's case, An's best protection was ten extra minutes of conversation and one page of honest notes.",
+   "vi": {
+    "due diligence": "Luật đòi hỏi An phải thẩm tra cẩn trọng, tức là làm nhiều hơn việc gõ lại lời khách nói.",
+    "inquiries": "Vì câu trả lời của Kevin mơ hồ, An phải hỏi thêm một cách hợp lý về việc cô bé ngủ ở đâu, học trường nào và còn ai khác có thể khai cô bé.",
+    "contemporaneously": "Cô cũng phải ghi lại câu trả lời của anh ngay tại thời điểm đó, thay vì dựng lại cuộc trò chuyện nhiều tháng sau khi có thư gửi tới.",
+    "inadvertent": "Người khai thuế có thể tránh được tiền phạt nếu văn phòng thường ngày vẫn theo đúng quy trình tốt và sai sót chỉ là cá biệt, vô ý.",
+    "understatement": "Khi một quan điểm thuế không hợp lý gây ra việc khai thiếu thuế, điều 6694 nhắm tới người khai thuế đã biết, hoặc đáng lẽ phải biết, về điều đó.",
+    "reckless": "Nếu hành vi là cố ý hoặc bất chấp hậu quả, các mức này tăng lên 5.000 đô la hoặc 75 phần trăm.",
+    "substantial authority": "Một quan điểm không được công khai với IRS thường cần có căn cứ pháp lý vững chắc, nghĩa là được luật ủng hộ mạnh khi cân với các nguồn trái chiều.",
+    "reasonable basis": "Nếu quan điểm được công khai đúng cách, một cơ sở hợp lý thường là đủ, dù các chương trình trốn tránh thuế phải chịu tiêu chuẩn khắt khe hơn.",
+    "good faith": "Ở mức thấp hơn, An cũng có thể thoát phạt nếu cho thấy sai sót có nguyên do hợp lý và chứng minh mình đã hành động thiện chí.",
+    "negotiate": "Người khai thuế không bao giờ được chuyển séc hoàn thuế của khách thành tiền, chẳng hạn bằng cách đem đổi tiền mặt, vì mức phạt là 665 đô la cho mỗi tấm séc."
+   },
+   "facts": [
+    {
+     "claim": "Section 6695(g) penalty is $665 per failure for returns filed in 2027",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "Section 6695(g) penalty is $650 per failure for returns filed in 2026",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf"
+    },
+    {
+     "claim": "Covered benefits: EIC, CTC/ACTC/ODC, AOTC, head of household; $2,660 for all four on a return filed in 2027",
+     "url": "https://www.irs.gov/instructions/i8867"
+    },
+    {
+     "claim": "Four duties: Form 8867, computation worksheet, knowledge with reasonable inquiries, retention for three years",
+     "url": "https://www.law.cornell.edu/cfr/text/26/1.6695-2"
+    },
+    {
+     "claim": "Inquiries and responses must be documented contemporaneously",
+     "url": "https://www.irs.gov/instructions/i8867"
+    },
+    {
+     "claim": "Exception when normal office procedures are reasonably designed and routinely followed and the failure was isolated and inadvertent",
+     "url": "https://www.law.cornell.edu/cfr/text/26/1.6695-2"
+    },
+    {
+     "claim": "6694(a): greater of $1,000 or 50 percent of income from the return; knew or reasonably should have known",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6694"
+    },
+    {
+     "claim": "6694(b): greater of $5,000 or 75 percent of income from the return, for willful or reckless conduct",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6694"
+    },
+    {
+     "claim": "Worked example on a $4,000 fee: 50 percent is $2,000 (above $1,000); 75 percent is $3,000 (below $5,000)",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6694"
+    },
+    {
+     "claim": "Undisclosed position needs substantial authority; disclosed needs reasonable basis; tax shelters more likely than not; reasonable cause and good faith exception to 6694(a)",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6694"
+    },
+    {
+     "claim": "$65 per failure and $33,000 yearly maximum under 6695(a), (b), (c) for returns filed in 2027",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "6695(f) negotiation of a check: $665 per check for returns filed in 2027",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    }
+   ],
+   "words": [
+    {
+     "term": "due diligence",
+     "pos": "noun phrase",
+     "ipa": "/duː ˈdɪlɪdʒəns/",
+     "level": "C1",
+     "def_en": "the careful checking that a responsible professional is expected to do",
+     "meaning_vi": "sự thẩm tra cẩn trọng",
+     "meaning_zh": "尽职调查",
+     "meaning_es": "diligencia debida"
+    },
+    {
+     "term": "inquiries",
+     "pos": "noun",
+     "ipa": "/ˈɪnkwəriz/",
+     "level": "B2",
+     "def_en": "questions asked in order to get facts or information",
+     "meaning_vi": "những câu hỏi tìm hiểu",
+     "meaning_zh": "询问",
+     "meaning_es": "indagaciones"
+    },
+    {
+     "term": "contemporaneously",
+     "pos": "adverb",
+     "ipa": "/kənˌtempəˈreɪniəsli/",
+     "level": "C2",
+     "def_en": "at the same time as the event, not later",
+     "meaning_vi": "ngay tại thời điểm đó",
+     "meaning_zh": "同时地",
+     "meaning_es": "en el mismo momento"
+    },
+    {
+     "term": "inadvertent",
+     "pos": "adjective",
+     "ipa": "/ˌɪnədˈvɜːrtnt/",
+     "level": "C1",
+     "def_en": "not done on purpose; caused by lack of attention",
+     "meaning_vi": "vô ý",
+     "meaning_zh": "无意的",
+     "meaning_es": "involuntario"
+    },
+    {
+     "term": "understatement",
+     "pos": "noun",
+     "ipa": "/ˌʌndərˈsteɪtmənt/",
+     "level": "C1",
+     "def_en": "the reporting of a tax amount lower than the correct one",
+     "meaning_vi": "sự khai thiếu thuế",
+     "meaning_zh": "少报税额",
+     "meaning_es": "declaración inferior a la debida"
+    },
+    {
+     "term": "reckless",
+     "pos": "adjective",
+     "ipa": "/ˈrekləs/",
+     "level": "B2",
+     "def_en": "showing no concern for rules or for the harm that may result",
+     "meaning_vi": "bất chấp hậu quả",
+     "meaning_zh": "鲁莽的",
+     "meaning_es": "temerario"
+    },
+    {
+     "term": "substantial authority",
+     "pos": "noun phrase",
+     "ipa": "/səbˈstænʃl əˈθɔːrəti/",
+     "level": "C2",
+     "def_en": "strong legal support for a tax position compared with sources against it",
+     "meaning_vi": "căn cứ pháp lý vững chắc",
+     "meaning_zh": "充分的法律依据",
+     "meaning_es": "respaldo jurídico sustancial"
+    },
+    {
+     "term": "reasonable basis",
+     "pos": "noun phrase",
+     "ipa": "/ˈriːznəbl ˈbeɪsɪs/",
+     "level": "C1",
+     "def_en": "a moderate level of support that makes a tax position arguable",
+     "meaning_vi": "cơ sở hợp lý",
+     "meaning_zh": "合理依据",
+     "meaning_es": "fundamento razonable"
+    },
+    {
+     "term": "good faith",
+     "pos": "noun phrase",
+     "ipa": "/ɡʊd feɪθ/",
+     "level": "C1",
+     "def_en": "an honest intention, without any wish to deceive",
+     "meaning_vi": "sự thiện chí, trung thực",
+     "meaning_zh": "善意",
+     "meaning_es": "buena fe"
+    },
+    {
+     "term": "negotiate",
+     "pos": "verb",
+     "ipa": "/nɪˈɡoʊʃieɪt/",
+     "level": "C2",
+     "def_en": "to turn a check into money by cashing or transferring it",
+     "meaning_vi": "chuyển séc thành tiền",
+     "meaning_zh": "兑现支票",
+     "meaning_es": "cobrar un cheque"
+    }
+   ]
+  },
+  {
+   "id": "ea3_05",
+   "section": "s2",
+   "title": "The Audit Letter and the Clock Behind It",
+   "titleVi": "Thư kiểm tra thuế và chiếc đồng hồ thời hiệu",
+   "sources": [
+    {
+     "title": "26 US Code 6501 Limitations on assessment and collection",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6501"
+    },
+    {
+     "title": "IRS audits",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/irs-audits"
+    },
+    {
+     "title": "Publication 1035, Extending the Tax Assessment Period",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-pdf/p1035.pdf"
+    },
+    {
+     "title": "Publication 556, Examination of Returns, Appeal Rights, and Claims for Refund",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-pdf/p556.pdf"
+    },
+    {
+     "title": "Publication 5, Your Appeal Rights",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5.pdf"
+    }
+   ],
+   "marked": "Filed early, on April 3, 2024, Peter Dang's 2023 return already felt like ancient history when an IRS letter arrived in October 2026. His enrolled agent reached for a calendar before opening a single receipt. The general [statute of limitations] in this area is three years from the filing of the return. After it ends, the IRS normally cannot [assess] any more tax for that year. A return sent in early is treated as filed on the due date, so Peter's clock started on April 15, 2024 and pointed to April 15, 2027.\n\nThe letter itself looked real. The IRS says that it notifies people of an audit by mail and does not start one by telephone. Some cases remain a [correspondence audit] from beginning to end, with copies of documents travelling through the post. Others take place at an IRS office. Peter, who installs kitchens, was facing a [field audit], held at a home, a business or a representative's office. Being chosen did not prove that he had cheated. A computer formula may compare a return with similar ones, or the return may be linked to a partner who is already under review.\n\nThe [examiner] asked for invoices, bank statements and vehicle records. Peter's task was to substantiate each deduction with documents, not with memories. With a signed power of attorney, his agent could attend the meetings without him. An audit can end with no change, with changes that the taxpayer accepts, or with changes that he [disputes].\n\nThree years is not always the limit. The period doubles to six years when taxpayers [omit] income worth more than 25 percent of the gross income stated on the return. Peter reported $200,000 of gross receipts, so leaving out more than $50,000 would open that longer window. For a business, gross income here means total sales before the cost of materials is subtracted, a detail that is easy to miss. If a return is [fraudulent] and meant to evade tax, there is no time limit at all. The same is true when no return was filed.\n\nBy January the work was unfinished, and the IRS asked Peter for his written consent to extend the period. He had three choices: sign, negotiate the terms, or refuse. Refusing carries no penalty, but it usually pushes the IRS to issue a formal notice based on the information it already has. Signing gives both sides more time, including time for the government to examine other items. A [fixed-date] agreement ends on a named day. By contrast, an [open-ended] agreement generally runs until 90 days after either side sends a notice ending it.\n\nAdvisers disagree about the best answer, because it depends on the facts. If the records are strong but slow to collect, time helps the taxpayer. The independent Appeals office may also decline a case when too little time remains on the clock. Peter finally signed for a fixed period, limited to his vehicle expenses. The rest of his 2023 return was allowed to grow old in peace.",
+   "vi": {
+    "statute of limitations": "Thời hiệu chung trong lĩnh vực này là ba năm kể từ khi nộp tờ khai.",
+    "assess": "Sau khi hết hạn, IRS thông thường không thể ấn định thêm thuế cho năm đó.",
+    "correspondence audit": "Một số vụ là kiểm tra qua thư từ đầu đến cuối, với bản sao giấy tờ gửi qua bưu điện.",
+    "field audit": "Peter, người lắp đặt nhà bếp, đang đối diện với một cuộc kiểm tra tại chỗ, tổ chức ở nhà, nơi kinh doanh hoặc văn phòng người đại diện.",
+    "examiner": "Nhân viên kiểm tra yêu cầu hóa đơn, sao kê ngân hàng và hồ sơ xe cộ.",
+    "disputes": "Một cuộc kiểm tra có thể kết thúc mà không thay đổi gì, với những thay đổi mà người nộp thuế chấp nhận, hoặc với những thay đổi mà họ phản bác.",
+    "omit": "Thời hạn tăng gấp đôi lên sáu năm khi người nộp thuế bỏ sót khoản thu nhập lớn hơn 25 phần trăm tổng thu nhập ghi trên tờ khai.",
+    "fraudulent": "Nếu tờ khai là gian lận và nhằm trốn thuế thì hoàn toàn không có giới hạn thời gian.",
+    "fixed-date": "Một thỏa thuận có ngày kết thúc cố định sẽ hết hiệu lực vào một ngày ghi rõ.",
+    "open-ended": "Ngược lại, một thỏa thuận không định ngày kết thúc thường kéo dài tới 90 ngày sau khi một trong hai bên gửi thông báo chấm dứt."
+   },
+   "facts": [
+    {
+     "claim": "General rule: tax must be assessed within 3 years after the return was filed",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6501"
+    },
+    {
+     "claim": "An early return is considered filed on the last day prescribed for filing (April 3, 2024 becomes April 15, 2024, so three years end April 15, 2027)",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6501"
+    },
+    {
+     "claim": "IRS notifies of an audit by mail and does not initiate one by telephone",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/irs-audits"
+    },
+    {
+     "claim": "Audits by mail, at an IRS office, or at home, place of business or representative's office (field audit)",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/irs-audits"
+    },
+    {
+     "claim": "Selection does not always suggest a problem; statistical formula and related examinations",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/irs-audits"
+    },
+    {
+     "claim": "Records must support items on the return; IRS sends a written document request",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/irs-audits"
+    },
+    {
+     "claim": "A representative with proper written authorization may act in the taxpayer's absence",
+     "url": "https://www.irs.gov/pub/irs-pdf/p556.pdf"
+    },
+    {
+     "claim": "Outcomes: no change, agreed, disagreed",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/irs-audits"
+    },
+    {
+     "claim": "6 years if omitted income exceeds 25 percent of gross income stated in the return; for a business, gross income is before cost of sales (25 percent of $200,000 is $50,000)",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6501"
+    },
+    {
+     "claim": "No time limit for a false or fraudulent return with intent to evade tax, or when no return is filed",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6501"
+    },
+    {
+     "claim": "Written consent before expiry; taxpayer may refuse, or limit to particular issues or period",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6501"
+    },
+    {
+     "claim": "Three options: sign, negotiate, refuse; no penalty for not signing; refusal leads to formal notice; IRS may examine any relevant issue during an unrestricted extension",
+     "url": "https://www.irs.gov/pub/irs-pdf/p1035.pdf"
+    },
+    {
+     "claim": "Fixed-date consent ends on the stated date; open-ended consent generally runs until 90 days after notice",
+     "url": "https://www.irs.gov/pub/irs-pdf/p1035.pdf"
+    },
+    {
+     "claim": "Appeals needs enough time remaining on the statute of limitations and otherwise will not accept the case",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5.pdf"
+    }
+   ],
+   "words": [
+    {
+     "term": "statute of limitations",
+     "pos": "noun phrase",
+     "ipa": "/ˈstætʃuːt əv ˌlɪmɪˈteɪʃnz/",
+     "level": "C1",
+     "def_en": "a law that sets the deadline for taking legal action",
+     "meaning_vi": "thời hiệu pháp lý",
+     "meaning_zh": "诉讼时效",
+     "meaning_es": "plazo de prescripción"
+    },
+    {
+     "term": "assess",
+     "pos": "verb",
+     "ipa": "/əˈses/",
+     "level": "C1",
+     "def_en": "to officially record the amount of tax that someone owes",
+     "meaning_vi": "ấn định thuế",
+     "meaning_zh": "核定税款",
+     "meaning_es": "liquidar un impuesto"
+    },
+    {
+     "term": "correspondence audit",
+     "pos": "noun phrase",
+     "ipa": "/ˌkɔːrəˈspɑːndəns ˈɔːdɪt/",
+     "level": "C1",
+     "def_en": "a tax review done by exchanging letters and documents",
+     "meaning_vi": "kiểm tra thuế qua thư",
+     "meaning_zh": "信函审计",
+     "meaning_es": "auditoría por correo"
+    },
+    {
+     "term": "field audit",
+     "pos": "noun phrase",
+     "ipa": "/fiːld ˈɔːdɪt/",
+     "level": "C1",
+     "def_en": "a tax review held in person at a home or business",
+     "meaning_vi": "kiểm tra thuế tại chỗ",
+     "meaning_zh": "实地审计",
+     "meaning_es": "auditoría de campo"
+    },
+    {
+     "term": "examiner",
+     "pos": "noun",
+     "ipa": "/ɪɡˈzæmɪnər/",
+     "level": "B2",
+     "def_en": "an official who checks whether records and tax returns are correct",
+     "meaning_vi": "nhân viên kiểm tra",
+     "meaning_zh": "审查员",
+     "meaning_es": "inspector"
+    },
+    {
+     "term": "disputes",
+     "pos": "verb",
+     "ipa": "/dɪˈspjuːts/",
+     "level": "B2",
+     "def_en": "says that a decision or statement is wrong",
+     "meaning_vi": "phản bác",
+     "meaning_zh": "对……提出异议",
+     "meaning_es": "impugna"
+    },
+    {
+     "term": "omit",
+     "pos": "verb",
+     "ipa": "/oʊˈmɪt/",
+     "level": "B2",
+     "def_en": "to leave something out that should be included",
+     "meaning_vi": "bỏ sót",
+     "meaning_zh": "漏报",
+     "meaning_es": "omitir"
+    },
+    {
+     "term": "fraudulent",
+     "pos": "adjective",
+     "ipa": "/ˈfrɔːdʒələnt/",
+     "level": "C1",
+     "def_en": "intended to deceive others in order to gain money or avoid paying",
+     "meaning_vi": "gian lận",
+     "meaning_zh": "欺诈性的",
+     "meaning_es": "fraudulento"
+    },
+    {
+     "term": "fixed-date",
+     "pos": "adjective",
+     "ipa": "/ˌfɪkst ˈdeɪt/",
+     "level": "B2",
+     "def_en": "ending on a particular day that was agreed in advance",
+     "meaning_vi": "có ngày kết thúc cố định",
+     "meaning_zh": "有确定截止日的",
+     "meaning_es": "con fecha determinada"
+    },
+    {
+     "term": "open-ended",
+     "pos": "adjective",
+     "ipa": "/ˌoʊpən ˈendɪd/",
+     "level": "C1",
+     "def_en": "having no fixed finishing date or limit",
+     "meaning_vi": "không định ngày kết thúc",
+     "meaning_zh": "无固定期限的",
+     "meaning_es": "sin fecha límite"
+    }
+   ]
+  },
+  {
+   "id": "ea3_06",
+   "section": "s2",
+   "title": "Thirty Days, Then Ninety",
+   "titleVi": "Thư 30 ngày, thư 90 ngày và Tòa án Thuế",
+   "sources": [
+    {
+     "title": "Publication 5, Your Appeal Rights and How to Prepare a Protest If You Disagree",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5.pdf"
+    },
+    {
+     "title": "Publication 556, Examination of Returns, Appeal Rights, and Claims for Refund",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-pdf/p556.pdf"
+    },
+    {
+     "title": "26 US Code 6213 Restrictions applicable to deficiencies; petition to Tax Court",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6213"
+    },
+    {
+     "title": "26 US Code 7463 Disputes involving $50,000 or less",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/7463"
+    },
+    {
+     "title": "Court Fees",
+     "publisher": "United States Tax Court",
+     "url": "https://www.ustaxcourt.gov/pay_filing_fee.html"
+    }
+   ],
+   "marked": "Two envelopes, sent months apart, can look almost identical. Confusing them may cost a taxpayer the chance to argue in court before paying. Grace Ho, who runs a bakery in Portland, received the first one after an audit of her 2023 return. The IRS wanted another $18,000 in tax and penalties, mostly because it doubted her supply costs.\n\nThat first envelope held a 30-day letter. It explained the proposed changes and gave Grace 30 days to accept them or ask for a review by the Independent Office of Appeals. Appeals belongs to the IRS, but it is separate from the examiners and is supposed to be [impartial]. How she asks depends on the amount. For a dispute of $25,000 or less in each tax period, a brief written statement, called a small case request, is enough. That figure is the threshold between two procedures. For a larger sum, she would have to send a formal written [protest] with her facts, her legal arguments and a declaration signed under penalties of perjury.\n\nGrace's agent liked this stage. Conferences are informal, and most disagreements can reach a [settlement] there without a trial. The office has limits, though. It will not listen to arguments based only on moral, religious or political objections to tax, and important new evidence may be returned to the examiner first.\n\nThe second envelope is far more serious. If Grace ignores the first letter, or if the talks fail, the IRS mails a [notice of deficiency], also called the 90-day letter. She then has 90 days from the mailing date, or 150 days if it is addressed to her outside the United States, to send a [petition] to the Tax Court. Friendly calls with an agent do not stop this clock, and the IRS cannot extend it. The filing fee is $60, which may be [waived] for people who qualify. The great advantage is [prepayment] review, because a judge can consider the tax before Grace has paid it.\n\nMissing the deadline does not end every option, but it changes the price. The tax is assessed and billed. Grace would generally have to pay the full amount, claim a refund, and then sue in a district court or the Court of Federal Claims. Such a suit must normally begin within two years after the IRS mails its notice of [disallowance].\n\nIf Grace does petition, she may choose the simplified small case procedure, because the amount in dispute is not above $50,000 for the year. The rules are simpler, but convenience has a cost. Neither side can appeal the decision, and the result does not serve as [precedent] for anyone else. Representation changes too. An enrolled agent who handled Appeals well may speak for her in Tax Court only if admitted to practice there. Finally, honesty matters more than volume. A taxpayer who wastes the court's time with a [frivolous] position can be ordered to pay a penalty of up to $25,000. Grace had receipts for flour and butter, not theories about the Constitution, so her agent sent that brief statement to Appeals on day twelve and marked the calendar anyway.",
+   "vi": {
+    "impartial": "Bộ phận Khiếu nại thuộc IRS, nhưng tách khỏi các nhân viên kiểm tra và phải giữ sự vô tư.",
+    "waived": "Lệ phí nộp đơn là 60 đô la, và có thể được miễn cho người đủ điều kiện.",
+    "protest": "Với số tiền lớn hơn, cô sẽ phải gửi một bản phản đối chính thức bằng văn bản gồm các sự kiện, lập luận pháp lý và lời khai ký dưới hình phạt về tội khai man.",
+    "settlement": "Các buổi họp diễn ra thân mật, và phần lớn bất đồng có thể đi tới dàn xếp tại đó mà không cần ra tòa.",
+    "notice of deficiency": "Nếu Grace bỏ qua lá thư đầu, hoặc nếu thương lượng thất bại, IRS sẽ gửi thông báo thiếu thuế, còn gọi là thư 90 ngày.",
+    "petition": "Khi đó cô có 90 ngày kể từ ngày gửi thư, hoặc 150 ngày nếu thư gửi tới địa chỉ ngoài Hoa Kỳ, để nộp đơn khởi kiện lên Tòa án Thuế.",
+    "prepayment": "Lợi thế lớn là được xét xử trước khi đóng tiền, vì thẩm phán có thể xem xét khoản thuế trước khi Grace trả.",
+    "disallowance": "Vụ kiện như vậy thường phải bắt đầu trong vòng hai năm sau khi IRS gửi thông báo bác đơn.",
+    "precedent": "Không bên nào được kháng cáo phán quyết, và kết quả cũng không trở thành án lệ cho người khác.",
+    "frivolous": "Người nộp thuế làm mất thời gian của tòa bằng lập luận vô căn cứ có thể bị buộc trả tiền phạt tới 25.000 đô la."
+   },
+   "facts": [
+    {
+     "claim": "30-day letter gives 30 days to accept or appeal proposed changes",
+     "url": "https://www.irs.gov/pub/irs-pdf/p556.pdf"
+    },
+    {
+     "claim": "Appeals is an independent function separate from the division that proposed the changes; fair and impartial",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5.pdf"
+    },
+    {
+     "claim": "Small case request if tax and penalties for each period are $25,000 or less; above that, a formal written protest with facts, law and perjury statement",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5.pdf"
+    },
+    {
+     "claim": "Appeals conferences are informal; most disputes can be settled at the Appeals level without litigation",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5.pdf"
+    },
+    {
+     "claim": "Appeals cannot consider arguments based only on moral, religious or political grounds; new information may be returned to the originating office",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5.pdf"
+    },
+    {
+     "claim": "If no response or no agreement, the IRS sends a 90-day letter, also known as a notice of deficiency",
+     "url": "https://www.irs.gov/pub/irs-pdf/p556.pdf"
+    },
+    {
+     "claim": "90 days after mailing, or 150 days if addressed to a person outside the United States",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6213"
+    },
+    {
+     "claim": "The IRS cannot change the petition period, and continued talks do not extend it; Tax Court is generally a prepayment forum",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5.pdf"
+    },
+    {
+     "claim": "Tax Court filing fee $60, may be waived",
+     "url": "https://www.ustaxcourt.gov/pay_filing_fee.html"
+    },
+    {
+     "claim": "If no petition is filed, the deficiency is assessed and payable on notice and demand",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6213"
+    },
+    {
+     "claim": "District Court or Court of Federal Claims generally only after full payment and refund claim; suit within 2 years of the notice of claim disallowance",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5.pdf"
+    },
+    {
+     "claim": "Small tax case: $50,000 or less for any one taxable year; decision not reviewable and not precedent",
+     "url": "https://www.law.cornell.edu/uscode/text/26/7463"
+    },
+    {
+     "claim": "Representative in Tax Court must be admitted to that court",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5.pdf"
+    },
+    {
+     "claim": "Penalty up to $25,000 for frivolous or groundless positions or delay",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5.pdf"
+    }
+   ],
+   "words": [
+    {
+     "term": "impartial",
+     "pos": "adjective",
+     "ipa": "/ɪmˈpɑːrʃl/",
+     "level": "C1",
+     "def_en": "treating both sides fairly and not favoring either of them",
+     "meaning_vi": "vô tư, không thiên vị",
+     "meaning_zh": "公正的",
+     "meaning_es": "imparcial"
+    },
+    {
+     "term": "waived",
+     "pos": "verb",
+     "ipa": "/weɪvd/",
+     "level": "C1",
+     "def_en": "officially not required in a particular case, as with a fee",
+     "meaning_vi": "được miễn",
+     "meaning_zh": "获免除",
+     "meaning_es": "exonerado"
+    },
+    {
+     "term": "protest",
+     "pos": "noun",
+     "ipa": "/ˈproʊtest/",
+     "level": "C1",
+     "def_en": "a formal written statement that disagrees with a proposed tax change",
+     "meaning_vi": "bản phản đối chính thức",
+     "meaning_zh": "书面抗辩",
+     "meaning_es": "escrito de impugnación"
+    },
+    {
+     "term": "settlement",
+     "pos": "noun",
+     "ipa": "/ˈsetlmənt/",
+     "level": "B2",
+     "def_en": "an agreement that ends a dispute without a court decision",
+     "meaning_vi": "sự dàn xếp",
+     "meaning_zh": "和解",
+     "meaning_es": "acuerdo"
+    },
+    {
+     "term": "notice of deficiency",
+     "pos": "noun phrase",
+     "ipa": "/ˈnoʊtɪs əv dɪˈfɪʃnsi/",
+     "level": "C2",
+     "def_en": "a formal IRS letter stating extra tax owed and allowing a court challenge",
+     "meaning_vi": "thông báo thiếu thuế",
+     "meaning_zh": "欠税通知书",
+     "meaning_es": "notificación de deficiencia"
+    },
+    {
+     "term": "petition",
+     "pos": "noun",
+     "ipa": "/pəˈtɪʃn/",
+     "level": "C1",
+     "def_en": "a formal written request asking a court to decide a matter",
+     "meaning_vi": "đơn khởi kiện",
+     "meaning_zh": "起诉状",
+     "meaning_es": "demanda"
+    },
+    {
+     "term": "prepayment",
+     "pos": "adjective",
+     "ipa": "/priːˈpeɪmənt/",
+     "level": "C1",
+     "def_en": "happening before the money owed has been handed over",
+     "meaning_vi": "trước khi đóng tiền",
+     "meaning_zh": "付款前的",
+     "meaning_es": "previo al pago"
+    },
+    {
+     "term": "disallowance",
+     "pos": "noun",
+     "ipa": "/ˌdɪsəˈlaʊəns/",
+     "level": "C2",
+     "def_en": "an official refusal to accept a claim or deduction",
+     "meaning_vi": "sự bác bỏ",
+     "meaning_zh": "驳回",
+     "meaning_es": "denegación"
+    },
+    {
+     "term": "precedent",
+     "pos": "noun",
+     "ipa": "/ˈpresɪdənt/",
+     "level": "C1",
+     "def_en": "an earlier court decision that guides later similar cases",
+     "meaning_vi": "án lệ",
+     "meaning_zh": "判例",
+     "meaning_es": "precedente"
+    },
+    {
+     "term": "frivolous",
+     "pos": "adjective",
+     "ipa": "/ˈfrɪvələs/",
+     "level": "C1",
+     "def_en": "having no serious legal or factual support",
+     "meaning_vi": "vô căn cứ",
+     "meaning_zh": "毫无根据的",
+     "meaning_es": "sin fundamento"
+    }
+   ]
+  },
+  {
+   "id": "ea3_07",
+   "section": "s2",
+   "title": "Can They Take My Truck?",
+   "titleVi": "IRS thu nợ: họ có lấy xe tải của tôi không?",
+   "sources": [
+    {
+     "title": "Publication 594, The IRS Collection Process",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-pdf/p594.pdf"
+    },
+    {
+     "title": "Understanding a federal tax lien",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-a-federal-tax-lien"
+    },
+    {
+     "title": "26 US Code 6330 Notice and opportunity for hearing before levy",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6330"
+    },
+    {
+     "title": "Payment plans; installment agreements",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/payments/payment-plans-installment-agreements"
+    },
+    {
+     "title": "Form 656 Booklet, Offer in Compromise",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-pdf/f656b.pdf"
+    },
+    {
+     "title": "Time IRS can collect tax",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/filing/time-irs-can-collect-tax"
+    }
+   ],
+   "marked": "\"Can they take my truck?\" That was Tuan Bui's first question. He drives his own delivery truck around Atlanta, and after two bad years he owed the IRS $38,000. His enrolled agent, Nga, did not promise him that everything would be fine. Instead, she explained two words that worried clients often mix up.\n\nA federal tax lien is a legal claim, not a [seizure]. It arises by law once the tax has been assessed, a bill has been sent and the debt remains unpaid. It covers everything Tuan owns, and even things he buys later. The public paper, called a Notice of Federal Tax Lien, is a separate step that warns every other [creditor] about the claim. Filing it also establishes the government's [priority] when several parties want the same asset. If Tuan needs a new loan, he may request [subordination], which lets the lender move ahead of the IRS while the tax debt survives. After full payment, the IRS releases the claim within 30 days.\n\nA [levy], by contrast, actually takes property, such as wages, money in a bank or, yes, a truck. Because Tuan earns his living with that vehicle, though, a senior IRS official must normally approve its seizure in writing. Nor should the action come as a surprise. Before the first one for a tax period, the IRS must generally give written notice at least 30 days ahead and offer a hearing with Appeals. A bank that receives such an order holds the funds for 21 days before sending them. The law also requires release when the IRS determines that the seizure is creating an [economic hardship] for the taxpayer.\n\nTuan had better choices than waiting. An [installment agreement] lets a taxpayer clear the debt through monthly payments. Individuals who owe $50,000 or less and have filed their returns can apply online. In 2026 the online setup fee is $29 with automatic bank payments and $69 with other methods, while a short plan of up to 180 days costs nothing to open. Interest continues to grow, and missing payments can put the plan in [default], after which collection may resume.\n\nRadio advertisements talk more about the [offer in compromise], in which the IRS accepts less than the full debt. It is real, but it is not a discount for everyone. The IRS studies income, living costs and the value of assets, and it generally points people who could pay in full toward monthly payments. An application costs $205. Anyone who proposes a [lump sum] must also send 20 percent of the offer at the start and finish in five or fewer payments. Low-income applicants may be excused from both. Even an accepted offer can collapse if the taxpayer fails to file or pay on time during the next five years.\n\nTime matters here as well. The IRS generally has 10 years from assessment to collect, but a pending offer or a timely hearing request pauses that clock. A hopeless offer filed only for delay may therefore help the government more than the client. Nga compared Tuan's income with his bills and recommended monthly payments. He kept the truck, which was sensible for everyone, because the truck was what paid the tax.",
+   "vi": {
+    "seizure": "Quyền giữ tài sản vì nợ thuế liên bang là một đòi hỏi pháp lý, không phải là việc tịch thu.",
+    "creditor": "Tờ giấy công khai, gọi là Thông báo về quyền giữ tài sản vì nợ thuế liên bang, là một bước riêng để cảnh báo mọi chủ nợ khác về đòi hỏi này.",
+    "priority": "Việc nộp thông báo cũng xác lập thứ tự ưu tiên của chính phủ khi nhiều bên cùng muốn một tài sản.",
+    "subordination": "Nếu cần khoản vay mới, Tuấn có thể xin hạ thứ tự ưu tiên, cho phép bên cho vay đứng trước IRS trong khi nợ thuế vẫn còn.",
+    "levy": "Ngược lại, lệnh cưỡng chế thực sự lấy tài sản, như tiền lương, tiền trong ngân hàng, hoặc đúng vậy, cả xe tải.",
+    "economic hardship": "Luật cũng buộc phải giải tỏa khi IRS xác định việc tịch thu đang gây khó khăn kinh tế cho người nộp thuế.",
+    "installment agreement": "Thỏa thuận trả góp cho phép người nộp thuế trả hết nợ bằng các khoản trả hằng tháng.",
+    "default": "Tiền lãi vẫn tiếp tục tăng, và việc bỏ lỡ các kỳ trả có thể khiến kế hoạch rơi vào tình trạng vi phạm, sau đó việc thu nợ có thể tiếp tục.",
+    "offer in compromise": "Quảng cáo trên radio nói nhiều hơn về đề nghị thỏa hiệp nợ thuế, trong đó IRS chấp nhận ít hơn toàn bộ món nợ.",
+    "lump sum": "Ai đề nghị trả một khoản gọn cũng phải gửi trước 20 phần trăm số tiền đề nghị ngay từ đầu và trả xong trong tối đa năm lần."
+   },
+   "facts": [
+    {
+     "claim": "Lien exists after assessment, a bill (notice and demand) and failure to pay; it attaches to current and future property",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-a-federal-tax-lien"
+    },
+    {
+     "claim": "A Notice of Federal Tax Lien gives public notice to creditors and establishes the priority of the claim",
+     "url": "https://www.irs.gov/pub/irs-pdf/p594.pdf"
+    },
+    {
+     "claim": "Subordination lets other creditors move ahead of the IRS but does not remove the lien; release within 30 days after full payment",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-a-federal-tax-lien"
+    },
+    {
+     "claim": "A levy takes property, including wages, bank accounts and vehicles",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/levy"
+    },
+    {
+     "claim": "Written notice of the right to a hearing at least 30 days before the first levy for the period; hearing held by Appeals",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6330"
+    },
+    {
+     "claim": "Tangible property used in an individual's trade or business is exempt from levy unless a senior IRS official personally approves in writing or collection is in jeopardy",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6334"
+    },
+    {
+     "claim": "Bank holds levied funds for 21 days",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/levy"
+    },
+    {
+     "claim": "Levy must be released if the IRS determines it creates an economic hardship",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6343"
+    },
+    {
+     "claim": "Long-term payment plan online: $50,000 or less and all required returns filed; $29 direct debit, $69 other methods; short-term plan 180 days or less $0; interest and penalties continue (updated March 3, 2026)",
+     "url": "https://www.irs.gov/payments/payment-plans-installment-agreements"
+    },
+    {
+     "claim": "An agreement may be terminated for failure to pay an installment when due",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6159"
+    },
+    {
+     "claim": "Offer in compromise application fee $205",
+     "url": "https://www.irs.gov/payments/offer-in-compromise"
+    },
+    {
+     "claim": "If the IRS finds the taxpayer can pay in full, an installment agreement is the alternative",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/offer-in-compromise-faqs"
+    },
+    {
+     "claim": "Lump sum: 20 percent with the offer, balance in 5 or fewer payments; low-income applicants excused from fee and initial payment; default possible if not compliant for five years after acceptance",
+     "url": "https://www.irs.gov/pub/irs-pdf/f656b.pdf"
+    },
+    {
+     "claim": "IRS generally has 10 years from assessment to collect; pending offers and Collection Due Process hearings suspend the period",
+     "url": "https://www.irs.gov/filing/time-irs-can-collect-tax"
+    }
+   ],
+   "words": [
+    {
+     "term": "seizure",
+     "pos": "noun",
+     "ipa": "/ˈsiːʒər/",
+     "level": "C1",
+     "def_en": "the act of taking property by legal force",
+     "meaning_vi": "sự tịch thu",
+     "meaning_zh": "查封没收",
+     "meaning_es": "incautación"
+    },
+    {
+     "term": "creditor",
+     "pos": "noun",
+     "ipa": "/ˈkredɪtər/",
+     "level": "C1",
+     "def_en": "a person or company to whom money is owed",
+     "meaning_vi": "chủ nợ",
+     "meaning_zh": "债权人",
+     "meaning_es": "acreedor"
+    },
+    {
+     "term": "priority",
+     "pos": "noun",
+     "ipa": "/praɪˈɔːrəti/",
+     "level": "C1",
+     "def_en": "the right to be paid or dealt with before others",
+     "meaning_vi": "thứ tự ưu tiên",
+     "meaning_zh": "优先受偿权",
+     "meaning_es": "prelación"
+    },
+    {
+     "term": "subordination",
+     "pos": "noun",
+     "ipa": "/səˌbɔːrdɪˈneɪʃn/",
+     "level": "C2",
+     "def_en": "the placing of one claim behind another in order of payment",
+     "meaning_vi": "sự hạ thứ tự ưu tiên",
+     "meaning_zh": "次级受偿安排",
+     "meaning_es": "subordinación"
+    },
+    {
+     "term": "levy",
+     "pos": "noun",
+     "ipa": "/ˈlevi/",
+     "level": "C1",
+     "def_en": "the legal taking of property to pay a tax debt",
+     "meaning_vi": "lệnh cưỡng chế lấy tài sản",
+     "meaning_zh": "强制扣押",
+     "meaning_es": "embargo"
+    },
+    {
+     "term": "economic hardship",
+     "pos": "noun phrase",
+     "ipa": "/ˌiːkəˈnɑːmɪk ˈhɑːrdʃɪp/",
+     "level": "C1",
+     "def_en": "a condition in which someone cannot pay basic living costs",
+     "meaning_vi": "hoàn cảnh khó khăn kinh tế",
+     "meaning_zh": "经济困难",
+     "meaning_es": "dificultad económica"
+    },
+    {
+     "term": "installment agreement",
+     "pos": "noun phrase",
+     "ipa": "/ɪnˈstɔːlmənt əˈɡriːmənt/",
+     "level": "C1",
+     "def_en": "an arrangement to pay a debt in regular parts over time",
+     "meaning_vi": "thỏa thuận trả góp",
+     "meaning_zh": "分期付款协议",
+     "meaning_es": "plan de pagos a plazos"
+    },
+    {
+     "term": "default",
+     "pos": "noun",
+     "ipa": "/dɪˈfɔːlt/",
+     "level": "C1",
+     "def_en": "failure to do what a contract requires, especially to pay",
+     "meaning_vi": "sự vi phạm nghĩa vụ trả nợ",
+     "meaning_zh": "违约",
+     "meaning_es": "incumplimiento"
+    },
+    {
+     "term": "offer in compromise",
+     "pos": "noun phrase",
+     "ipa": "/ˈɔːfər ɪn ˈkɑːmprəmaɪz/",
+     "level": "C2",
+     "def_en": "a proposal to end a tax debt by paying less than is owed",
+     "meaning_vi": "đề nghị thỏa hiệp nợ thuế",
+     "meaning_zh": "税务和解提议",
+     "meaning_es": "oferta de transacción"
+    },
+    {
+     "term": "lump sum",
+     "pos": "noun phrase",
+     "ipa": "/ˌlʌmp ˈsʌm/",
+     "level": "B2",
+     "def_en": "an amount of money paid at once or nearly at once",
+     "meaning_vi": "khoản trả gọn",
+     "meaning_zh": "一次性付款",
+     "meaning_es": "suma global"
+    }
+   ]
+  },
+  {
+   "id": "ea3_08",
+   "section": "s1",
+   "title": "The Morning the Client Files Disappeared",
+   "titleVi": "Buổi sáng hồ sơ khách hàng biến mất: bảo mật, lưu giữ và e-file",
+   "sources": [
+    {
+     "title": "Publication 1345, Authorized IRS e-file Providers of Individual Income Tax Returns",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-pdf/p1345.pdf"
+    },
+    {
+     "title": "16 CFR 314.4 Elements (Safeguards Rule)",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/cfr/text/16/314.4"
+    },
+    {
+     "title": "16 CFR 314.6 Exceptions",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/cfr/text/16/314.6"
+    },
+    {
+     "title": "Publication 5708, Creating a Written Information Security Plan",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5708.pdf"
+    },
+    {
+     "title": "26 US Code 7216 Disclosure or use of information by preparers of returns",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/7216"
+    },
+    {
+     "title": "26 US Code 6713 Disclosure or use of information by preparers of returns",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6713"
+    },
+    {
+     "title": "E-file requirements for specified tax return preparers",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/e-file-providers/frequently-asked-questions-e-file-requirements-for-specified-tax-return-preparers-sometimes-referred-to-as-the-e-file-mandate"
+    }
+   ],
+   "marked": "At twenty to eight on a February morning, none of the client folders in Bao Lam's office would open. The day before, a seasonal assistant had clicked a link in a [phishing] email that claimed to come from a new customer. By noon a technician had confirmed the worst. Someone had copied unprotected data on 620 people, including Elena Ortega, a nurse whose refund paid for her daughter's braces every spring.\n\nBao now had two clocks to watch. As an authorized e-file provider, he had to report the incident to the IRS no later than the next business day after confirming it. A quick report helps the agency block false returns filed in clients' names. Because the [breach] involved the unencrypted information of at least 500 consumers, he also had to notify the Federal Trade Commission within 30 days of discovering it. State laws could add further duties.\n\nPrevention had been a legal duty as well. The commission's rule covers tax preparers and demands a written security program that fits the size of the firm, led by a named qualified person. In most cases, staff must use [multi-factor authentication] to enter any system that holds client data. The rule also calls for [encryption] of customer information, both in storage and when it travels over outside networks. Firms with fewer than 5,000 consumers are excused from certain items, such as the written risk assessment and the incident response plan. They are not excused from the program itself, and the IRS publishes a sample that small offices can adapt.\n\nCriminals are not the only danger to privacy. Suppose a friendly mortgage broker asked Bao for Elena's return. He could not [disclose] it without her knowing and voluntary written consent. Doing so knowingly or recklessly is a [misdemeanor], punishable by a fine of up to $1,000, a year in prison, or both. A separate civil penalty of $250 for each improper use or disclosure can reach $10,000 in a calendar year, and the amounts are higher when identity theft is involved.\n\nElectronic filing brings its own routine. A firm that expects to file 11 or more covered income tax returns in a year must generally e-file them, although a client may still choose paper. If Bao enters Elena's PIN for her, he needs her signed Form 8879 before he can [transmit] the return. The IRS then sends an [acknowledgment] showing whether it accepted or rejected the file. If a rejection cannot be fixed, he should take reasonable steps to tell her within 24 hours.\n\nHow long should all this be kept? The signed Form 8879 stays available for three years from the due date or the date the IRS received the return, whichever is later. A copy of each return, or a list of clients, is also held for three years after the return period closes. Yet endless [retention] is risky, because the security rule generally requires disposal within two years of the last use unless law or business needs justify keeping the data. Every old folder is evidence, but it is also something to steal. Bao kept what the law required and [shredded] the rest.",
+   "vi": {
+    "phishing": "Hôm trước, một phụ tá thời vụ đã bấm vào đường dẫn trong một email lừa đảo giả danh khách hàng mới.",
+    "breach": "Vì vụ rò rỉ dữ liệu liên quan tới thông tin không mã hóa của ít nhất 500 người tiêu dùng, ông còn phải báo Ủy ban Thương mại Liên bang trong vòng 30 ngày kể từ khi phát hiện.",
+    "multi-factor authentication": "Trong đa số trường hợp, nhân viên phải dùng xác thực nhiều lớp để vào bất kỳ hệ thống nào chứa dữ liệu khách hàng.",
+    "encryption": "Quy định cũng đòi hỏi mã hóa thông tin khách hàng, cả khi lưu trữ lẫn khi truyền qua mạng bên ngoài.",
+    "disclose": "Ông không được tiết lộ tờ khai đó nếu không có văn bản đồng ý tự nguyện và hiểu rõ của cô.",
+    "misdemeanor": "Cố ý hoặc bất cẩn nghiêm trọng làm việc đó là một tội tiểu hình, có thể bị phạt tới 1.000 đô la, một năm tù, hoặc cả hai.",
+    "transmit": "Nếu Bảo nhập mã PIN thay cho Elena, ông cần có Form 8879 cô đã ký trước khi truyền tờ khai đi.",
+    "acknowledgment": "Sau đó IRS gửi lại thông báo xác nhận cho biết đã nhận hay từ chối tập tin.",
+    "retention": "Tuy vậy, lưu giữ vô thời hạn lại có rủi ro, vì quy định bảo mật nói chung buộc phải hủy trong vòng hai năm kể từ lần dùng cuối, trừ khi luật hoặc nhu cầu kinh doanh cho phép giữ dữ liệu.",
+    "shredded": "Bảo giữ những gì luật yêu cầu và cắt vụn phần còn lại."
+   },
+   "facts": [
+    {
+     "claim": "Authorized e-file providers must report security incidents to the IRS no later than the next business day after confirmation",
+     "url": "https://www.irs.gov/pub/irs-pdf/p1345.pdf"
+    },
+    {
+     "claim": "Quick reporting lets the IRS take steps to block fraudulent returns; states may also require notice",
+     "url": "https://www.irs.gov/individuals/data-theft-information-for-tax-professionals"
+    },
+    {
+     "claim": "Notify the FTC no later than 30 days after discovery if the information of at least 500 consumers is involved",
+     "url": "https://www.law.cornell.edu/cfr/text/16/314.4"
+    },
+    {
+     "claim": "The FTC Safeguards Rule applies to tax professionals: qualified individual, security program, multi-factor authentication; IRS sample plan",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5708.pdf"
+    },
+    {
+     "claim": "Qualified individual; multi-factor authentication unless equivalent controls approved in writing; encryption in transit over external networks and at rest; disposal no later than two years after last use with exceptions",
+     "url": "https://www.law.cornell.edu/cfr/text/16/314.4"
+    },
+    {
+     "claim": "Written security program appropriate to size and complexity",
+     "url": "https://www.law.cornell.edu/cfr/text/16/314.3"
+    },
+    {
+     "claim": "Fewer than 5,000 consumers: exempt from written risk assessment and incident response plan (among others)",
+     "url": "https://www.law.cornell.edu/cfr/text/16/314.6"
+    },
+    {
+     "claim": "Disclosure to third parties needs knowing and voluntary written consent",
+     "url": "https://www.law.cornell.edu/cfr/text/26/301.7216-3"
+    },
+    {
+     "claim": "7216: knowing or reckless disclosure is a misdemeanor, fine up to $1,000, up to 1 year in prison, or both",
+     "url": "https://www.law.cornell.edu/uscode/text/26/7216"
+    },
+    {
+     "claim": "6713: $250 per disclosure or use, up to $10,000 per calendar year; higher amounts for identity theft",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6713"
+    },
+    {
+     "claim": "11 or more covered returns in a calendar year triggers the e-file requirement; clients may choose paper",
+     "url": "https://www.irs.gov/e-file-providers/frequently-asked-questions-e-file-requirements-for-specified-tax-return-preparers-sometimes-referred-to-as-the-e-file-mandate"
+    },
+    {
+     "claim": "Taxpayer must sign Form 8879 before the ERO originates the electronic submission; tell the taxpayer of an unfixable rejection within 24 hours",
+     "url": "https://www.irs.gov/pub/irs-pdf/p1345.pdf"
+    },
+    {
+     "claim": "Form 8879 kept for three years from the due date or IRS received date, whichever is later",
+     "url": "https://www.irs.gov/pub/irs-pdf/p1345.pdf"
+    },
+    {
+     "claim": "Copy of return or list of taxpayers kept for 3 years after the close of the return period",
+     "url": "https://www.law.cornell.edu/uscode/text/26/6107"
+    }
+   ],
+   "words": [
+    {
+     "term": "phishing",
+     "pos": "adjective",
+     "ipa": "/ˈfɪʃɪŋ/",
+     "level": "B2",
+     "def_en": "using fake messages to trick people into giving secret information",
+     "meaning_vi": "lừa đảo qua thư giả",
+     "meaning_zh": "网络钓鱼的",
+     "meaning_es": "de suplantación de identidad"
+    },
+    {
+     "term": "breach",
+     "pos": "noun",
+     "ipa": "/briːtʃ/",
+     "level": "C1",
+     "def_en": "an event in which protected information is reached without permission",
+     "meaning_vi": "vụ rò rỉ dữ liệu",
+     "meaning_zh": "数据泄露",
+     "meaning_es": "filtración de datos"
+    },
+    {
+     "term": "multi-factor authentication",
+     "pos": "noun phrase",
+     "ipa": "/ˌmʌlti ˈfæktər ɔːˌθentɪˈkeɪʃn/",
+     "level": "C1",
+     "def_en": "a login method that requires two or more kinds of proof",
+     "meaning_vi": "xác thực nhiều lớp",
+     "meaning_zh": "多因素认证",
+     "meaning_es": "autenticación multifactor"
+    },
+    {
+     "term": "encryption",
+     "pos": "noun",
+     "ipa": "/ɪnˈkrɪpʃn/",
+     "level": "C1",
+     "def_en": "the changing of data into a code that outsiders cannot read",
+     "meaning_vi": "sự mã hóa",
+     "meaning_zh": "加密",
+     "meaning_es": "cifrado"
+    },
+    {
+     "term": "disclose",
+     "pos": "verb",
+     "ipa": "/dɪsˈkloʊz/",
+     "level": "C1",
+     "def_en": "to give private information to another person",
+     "meaning_vi": "tiết lộ",
+     "meaning_zh": "披露",
+     "meaning_es": "divulgar"
+    },
+    {
+     "term": "misdemeanor",
+     "pos": "noun",
+     "ipa": "/ˌmɪsdɪˈmiːnər/",
+     "level": "C2",
+     "def_en": "a crime that is less serious than a felony",
+     "meaning_vi": "tội tiểu hình",
+     "meaning_zh": "轻罪",
+     "meaning_es": "delito menor"
+    },
+    {
+     "term": "transmit",
+     "pos": "verb",
+     "ipa": "/trænzˈmɪt/",
+     "level": "B2",
+     "def_en": "to send information electronically from one place to another",
+     "meaning_vi": "truyền đi",
+     "meaning_zh": "传送",
+     "meaning_es": "transmitir"
+    },
+    {
+     "term": "acknowledgment",
+     "pos": "noun",
+     "ipa": "/əkˈnɑːlɪdʒmənt/",
+     "level": "C1",
+     "def_en": "a message confirming that something sent has been received",
+     "meaning_vi": "thông báo xác nhận",
+     "meaning_zh": "回执",
+     "meaning_es": "acuse de recibo"
+    },
+    {
+     "term": "retention",
+     "pos": "noun",
+     "ipa": "/rɪˈtenʃn/",
+     "level": "C1",
+     "def_en": "the keeping of records for a period of time",
+     "meaning_vi": "sự lưu giữ",
+     "meaning_zh": "保存",
+     "meaning_es": "conservación"
+    },
+    {
+     "term": "shredded",
+     "pos": "verb",
+     "ipa": "/ˈʃredɪd/",
+     "level": "B2",
+     "def_en": "cut paper into tiny pieces so that nobody could read it",
+     "meaning_vi": "cắt vụn giấy tờ",
+     "meaning_zh": "粉碎",
+     "meaning_es": "trituró"
+    }
+   ]
+  }
+ ]
+}

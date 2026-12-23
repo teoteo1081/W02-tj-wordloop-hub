@@ -126,3 +126,7 @@ Khắc phục triệt để 6 lỗi UI, PWA offline và lỗi console đã đư�
 
 ## Ngoại lệ làn (TJ cho phép 2026-10-22)
 * Làn D (`fix/debug-plan`, mã ứng dụng) được đưa lên `main` theo ngoại lệ do TJ cho phép. Đã QA độc lập (3 luồng PASS); sửa thêm: số SU khớp bỏ số 0 đầu (`SU02`↔`SU2`). Làn R phải rebase lại lên `main`. Còn lại (L3): khối xử lý hash trong `boot()` lặp 2 lần, dọn sau.
+
+## Hotfix nội dung 2026-12-23 (nhánh `content/ielts-2026-12`, commit 178a0d9)
+* `learn/ielts/ielts-lr.js`: trang Reading/Listening không đọc `?test=` nên mọi nút "Vào Test N" đều mở Test 1. Đã sửa vì chặn việc thêm Test 3–4.
+* `learn/ielts/ielts-lr.css`: hết tràn ngang trên điện thoại (Chrome + WebKit 390px).

@@ -1,0 +1,1646 @@
+{
+ "id": "ea27_1",
+ "name": "EA 2027 · Part I Individuals",
+ "hub_id": "hub_ea2025",
+ "sort": 11,
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Income & filing"
+  },
+  {
+   "id": "s2",
+   "name": "Deductions, credits & transfers"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "ea1_01",
+   "section": "s1",
+   "title": "Who Counts as Family on a Tax Return",
+   "titleVi": "Ai được tính là người nhà trên tờ khai thuế",
+   "sources": [
+    {
+     "title": "26 U.S. Code § 2 - Definitions and special rules",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2"
+    },
+    {
+     "title": "26 U.S. Code § 7703 - Determination of marital status",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/7703"
+    },
+    {
+     "title": "26 U.S. Code § 152 - Dependent defined",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/152"
+    },
+    {
+     "title": "Revenue Procedure 2025-32",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "title": "Publication 501, Dependents, Standard Deduction, and Filing Information",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p501"
+    }
+   ],
+   "marked": "A marriage certificate signed at four in the afternoon on December 31 changes a couple's federal taxes for the entire year. The law takes a snapshot on the last day, so [marital status] at midnight decides which boxes are open on Form 1040. Someone who is separated under a court [decree] of divorce or separate maintenance counts as unmarried, while a couple who simply stopped speaking in March does not. If a husband or wife died during the year, the survivor is still treated as married for that year.\n\nHead of household rewards a person who is unmarried and who carries a home for somebody else. The filer must pay more than half the cost of its [upkeep], which includes rent, utilities, repairs and the food eaten there. A child or relative normally has to share the same [principal place of abode] for more than half the year, although time away at school does not break the count. A parent is the exception, since a dependent mother may live in her own apartment across town. Some married parents also count as unmarried here if, among other tests, the other spouse was out of the home for the last six months of the year.\n\nDependents come under two sets of rules. A qualifying child must be related to the taxpayer, live with that person for more than half the year, and be under 19, or under 24 if a student. A [qualifying relative] faces different tests: gross income below $5,300 for 2026, and more than half of the year's living costs paid by the taxpayer. Age is irrelevant in this second group, so it often fits retired parents. Residence matters as well. A grandmother who is a Vietnamese citizen living in Da Nang cannot be claimed, even if her son in Texas provides all of her [financial support].\n\nConsider Linh, a single nail technician in Houston. Her mother, a green card holder who lives alone, rents a small apartment nearby and has $4,900 of taxable pension income for 2026. Linh provides $14,000 of the $22,000 spent on her mother's needs, and she pays most of the rent and bills there. The mother passes the income test with $400 of [leeway], and Linh's share comes to about 64 percent. Linh may therefore file as head of household, so her basic deduction becomes $24,150 instead of $16,100, a difference of $8,050.\n\nTrouble starts when two adults claim the same child. Under the [tiebreaker rule], a parent wins over a nonparent, and between parents who file separately the one who housed the child longer comes first. After a divorce, the [custodial parent] can sign a written release that lets the other parent claim the child. That signature is less powerful than many clients assume, because it does not hand over head of household status or the earned income credit.\n\nOne more status is easy to miss. A [widowed] taxpayer who keeps a home for a dependent son or daughter may use joint return rates for the two years after the year of death, unless a new marriage takes place first. None of these answers can be read from a family photo. The preparer has to ask who slept where, who paid, and who earned what.",
+   "vi": {
+    "marital status": "Luật chụp lại tình trạng vào ngày cuối cùng của năm, nên tình trạng hôn nhân lúc nửa đêm quyết định những ô nào được chọn trên Form 1040.",
+    "decree": "Người đã ly thân theo phán quyết ly hôn hoặc cấp dưỡng riêng của tòa được tính là chưa kết hôn, còn cặp vợ chồng chỉ thôi nói chuyện với nhau từ tháng Ba thì không.",
+    "upkeep": "Người khai phải trả hơn một nửa chi phí duy trì ngôi nhà, gồm tiền thuê, điện nước, sửa chữa và thức ăn dùng trong nhà.",
+    "principal place of abode": "Con hoặc người thân thường phải có chung nơi cư ngụ chính với người khai hơn nửa năm, dù thời gian đi học xa không làm gián đoạn việc tính này.",
+    "qualifying relative": "Người thân đủ điều kiện phải qua các tiêu chí khác: tổng thu nhập dưới 5.300 đô la cho năm 2026, và hơn một nửa chi phí sinh hoạt trong năm do người khai trả.",
+    "financial support": "Người bà là công dân Việt Nam sống ở Đà Nẵng thì không thể được khai là người phụ thuộc, dù con trai ở Texas chu cấp toàn bộ tài chính cho bà.",
+    "leeway": "Người mẹ qua được tiêu chí thu nhập với khoảng dư 400 đô la, và phần Linh đóng góp vào khoảng 64 phần trăm.",
+    "tiebreaker rule": "Theo quy tắc phân định khi trùng, cha mẹ được ưu tiên hơn người không phải cha mẹ, và giữa cha và mẹ khai riêng thì người cho con ở cùng lâu hơn được xếp trước.",
+    "custodial parent": "Sau khi ly hôn, người cha hoặc mẹ trực tiếp nuôi con có thể ký giấy nhường để người kia khai đứa con.",
+    "widowed": "Người khai thuế góa vợ hoặc góa chồng mà duy trì nhà cho con trai hay con gái phụ thuộc có thể dùng biểu thuế khai chung trong hai năm sau năm người kia mất, trừ khi tái hôn trước đó."
+   },
+   "facts": [
+    {
+     "claim": "Marital status is determined at the close of the taxable year; a legally separated person under a decree of divorce or separate maintenance is not married",
+     "url": "https://www.law.cornell.edu/uscode/text/26/7703"
+    },
+    {
+     "claim": "A taxpayer whose spouse died during the year is considered married for that year",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2"
+    },
+    {
+     "claim": "Head of household: unmarried, more than half the cost of the household, more than half the year; a dependent parent may live elsewhere",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2"
+    },
+    {
+     "claim": "A married person who files separately, keeps a home for a child and whose spouse was out of the household for the last 6 months is treated as not married",
+     "url": "https://www.law.cornell.edu/uscode/text/26/7703"
+    },
+    {
+     "claim": "Household costs include rent, utilities, repairs and food eaten in the home; time away at school is a temporary absence; a dependent parent does not have to live with the filer",
+     "url": "https://www.irs.gov/publications/p501"
+    },
+    {
+     "claim": "Qualifying child: relationship, same abode more than half the year, under 19 or under 24 if a student",
+     "url": "https://www.law.cornell.edu/uscode/text/26/152"
+    },
+    {
+     "claim": "Qualifying relative: income below the exemption amount and over half of support from the taxpayer; no age test",
+     "url": "https://www.law.cornell.edu/uscode/text/26/152"
+    },
+    {
+     "claim": "Qualifying relative gross income limit for 2026 is $5,300",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "A dependent must be a US citizen or national, or a resident of the US or a contiguous country",
+     "url": "https://www.law.cornell.edu/uscode/text/26/152"
+    },
+    {
+     "claim": "2026 standard deduction: $24,150 head of household, $16,100 single; the difference is $8,050",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "Example arithmetic: 5,300 - 4,900 = 400; 14,000 / 22,000 = 63.6 percent",
+     "url": "https://www.law.cornell.edu/uscode/text/26/152"
+    },
+    {
+     "claim": "Tiebreaker: a parent first, then the parent with whom the child lived longest",
+     "url": "https://www.law.cornell.edu/uscode/text/26/152"
+    },
+    {
+     "claim": "A custodial parent may release the claim in writing; this does not transfer head of household status or the earned income credit",
+     "url": "https://www.irs.gov/publications/p501"
+    },
+    {
+     "claim": "Surviving spouse status covers the two taxable years after the year of death unless remarried",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2"
+    }
+   ],
+   "words": [
+    {
+     "term": "marital status",
+     "pos": "noun",
+     "ipa": "/ˈmærɪtl ˈstætəs/",
+     "level": "B2",
+     "def_en": "whether a person is single, married, divorced or separated",
+     "meaning_vi": "tình trạng hôn nhân",
+     "meaning_zh": "婚姻状况",
+     "meaning_es": "estado civil"
+    },
+    {
+     "term": "decree",
+     "pos": "noun",
+     "ipa": "/dɪˈkriː/",
+     "level": "C1",
+     "def_en": "an official order or decision made by a court",
+     "meaning_vi": "phán quyết của tòa",
+     "meaning_zh": "法院判决",
+     "meaning_es": "sentencia judicial"
+    },
+    {
+     "term": "upkeep",
+     "pos": "noun",
+     "ipa": "/ˈʌpkiːp/",
+     "level": "C1",
+     "def_en": "the cost or work of keeping a home in good condition",
+     "meaning_vi": "chi phí duy trì nhà",
+     "meaning_zh": "维持费用",
+     "meaning_es": "mantenimiento del hogar"
+    },
+    {
+     "term": "principal place of abode",
+     "pos": "phrase",
+     "ipa": "/ˈprɪnsəpəl pleɪs əv əˈboʊd/",
+     "level": "C2",
+     "def_en": "the main home where a person actually lives",
+     "meaning_vi": "nơi cư ngụ chính",
+     "meaning_zh": "主要住所",
+     "meaning_es": "residencia principal"
+    },
+    {
+     "term": "qualifying relative",
+     "pos": "noun",
+     "ipa": "/ˈkwɑːləfaɪɪŋ ˈrelətɪv/",
+     "level": "C1",
+     "def_en": "a family or household member who meets the low income and support tests",
+     "meaning_vi": "người thân đủ điều kiện",
+     "meaning_zh": "符合条件的亲属",
+     "meaning_es": "pariente calificado"
+    },
+    {
+     "term": "financial support",
+     "pos": "noun",
+     "ipa": "/faɪˈnænʃəl səˈpɔːrt/",
+     "level": "B2",
+     "def_en": "money given to pay for another person's living needs",
+     "meaning_vi": "sự chu cấp tài chính",
+     "meaning_zh": "经济资助",
+     "meaning_es": "apoyo económico"
+    },
+    {
+     "term": "leeway",
+     "pos": "noun",
+     "ipa": "/ˈliːweɪ/",
+     "level": "C1",
+     "def_en": "extra room before a limit is reached",
+     "meaning_vi": "khoảng dư cho phép",
+     "meaning_zh": "余地",
+     "meaning_es": "margen"
+    },
+    {
+     "term": "tiebreaker rule",
+     "pos": "noun",
+     "ipa": "/ˈtaɪbreɪkər ruːl/",
+     "level": "C1",
+     "def_en": "a way of deciding who wins when two people have equal claims",
+     "meaning_vi": "quy tắc phân định khi trùng",
+     "meaning_zh": "优先判定规则",
+     "meaning_es": "regla de desempate"
+    },
+    {
+     "term": "custodial parent",
+     "pos": "noun",
+     "ipa": "/kʌˈstoʊdiəl ˈperənt/",
+     "level": "C1",
+     "def_en": "the mother or father with whom a child lives most nights",
+     "meaning_vi": "cha hoặc mẹ trực tiếp nuôi con",
+     "meaning_zh": "有监护权的父母",
+     "meaning_es": "progenitor con custodia"
+    },
+    {
+     "term": "widowed",
+     "pos": "adjective",
+     "ipa": "/ˈwɪdoʊd/",
+     "level": "B2",
+     "def_en": "having lost a husband or wife through death",
+     "meaning_vi": "góa vợ hoặc góa chồng",
+     "meaning_zh": "丧偶的",
+     "meaning_es": "viudo"
+    }
+   ]
+  },
+  {
+   "id": "ea1_02",
+   "section": "s1",
+   "title": "Money That Counts and Money That Does Not",
+   "titleVi": "Khoản nào tính là thu nhập, khoản nào không",
+   "sources": [
+    {
+     "title": "26 U.S. Code § 61 - Gross income defined",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/61"
+    },
+    {
+     "title": "26 U.S. Code § 102 - Gifts and inheritances",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/102"
+    },
+    {
+     "title": "26 U.S. Code § 101 - Certain death benefits",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/101"
+    },
+    {
+     "title": "26 U.S. Code § 103 - Interest on State and local bonds",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/103"
+    },
+    {
+     "title": "26 U.S. Code § 104 - Compensation for injuries or sickness",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/104"
+    },
+    {
+     "title": "26 U.S. Code § 86 - Social security and tier 1 railroad retirement benefits",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/86"
+    },
+    {
+     "title": "26 U.S. Code § 165 - Losses",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/165"
+    },
+    {
+     "title": "Publication 525, Taxable and Nontaxable Income",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p525"
+    }
+   ],
+   "marked": "Section 61 of the tax code works like a fishing net with a very fine mesh. It catches every kind of income unless another section cuts a hole in it, so a client who wants to leave something off the return must point to a specific [exclusion]. Wages, tips, rent, interest, dividends and business profit are the obvious catch. Other items are easier to overlook. When a plumber fixes a dentist's sink in return for a filling, that [bartering] is income to both of them at fair value. If a lender cancels $5,000 that a borrower owed, the [forgiven debt] normally counts too, because the borrower is richer by that amount. Unemployment benefits are taxable as well, even though they arrive in a year when money is short.\n\nThe holes in the net are narrow. Property received as a gift or an [inheritance] stays out of gross income, although the rent or interest it later earns does not. Life insurance paid because the insured person died is generally left out. So are workers' compensation and money received for a physical injury, but [punitive damages] awarded in the same lawsuit remain taxable. An employer cannot borrow the gift rule either: a red envelope of cash from the boss at Lunar New Year is pay, whatever the card says.\n\nSome receipts live in between. Interest on state and local bonds is usually [tax-exempt], yet it still enters the formula that decides whether Social Security is taxed. That formula adds half of the benefits to the client's other income and compares the sum with a [base amount] of $25,000 for a single filer or $32,000 on a joint return. At higher levels, as much as 85 percent of the benefits can be included. Congress wrote these figures into the statute without any inflation adjustment, so ordinary yearly raises can [nudge] more retirees over the line.\n\nTake Minh, an unmarried machinist in San Jose. In 2026 he earned wages of $52,000, bank interest of $600 and city bond interest of $900. His father gave him $30,000, his late aunt's insurance policy paid him $100,000, and he won $2,000 at a casino. His gross income is $54,600, which is the wages, the bank interest and the casino prize. The other $130,900 never enters the total, though the bond interest must still be shown on the return.\n\nNow suppose Minh also lost $2,000 at the same tables. Before 2026, those losses could have erased the win if he itemized. Under the new rule, only 90 percent of [wagering] losses can be deducted, and the result still cannot exceed the gains. He could therefore deduct $1,800 at most, leaving $200 taxable although he went home with nothing. Accountants have a name for profit that exists only on paper: they call it [phantom income]. If he takes the standard deduction, the outcome is harsher, because his losses do not help him and the full $2,000 stays in income.\n\nThe habit worth building is simple. Start by assuming that a receipt is taxable, and then look for the section that says otherwise.",
+   "vi": {
+    "exclusion": "Nó bắt mọi loại thu nhập trừ khi có một điều luật khác khoét lỗ, nên khách hàng muốn bỏ khoản nào khỏi tờ khai thì phải chỉ ra một quy định loại trừ cụ thể.",
+    "bartering": "Khi một thợ ống nước sửa bồn rửa cho nha sĩ để đổi lấy việc trám răng, việc trao đổi đó là thu nhập của cả hai theo giá trị hợp lý.",
+    "forgiven debt": "Nếu bên cho vay xóa 5.000 đô la mà người vay còn thiếu, khoản nợ được xóa thường cũng bị tính là thu nhập, vì người vay giàu thêm đúng số đó.",
+    "inheritance": "Tài sản nhận được do tặng hoặc thừa kế không nằm trong tổng thu nhập, dù tiền thuê hay tiền lãi mà nó sinh ra sau này thì có.",
+    "punitive damages": "Tiền bồi thường tai nạn lao động và tiền nhận do thương tích thân thể cũng vậy, nhưng khoản bồi thường mang tính trừng phạt trong cùng vụ kiện thì vẫn chịu thuế.",
+    "tax-exempt": "Tiền lãi trái phiếu của tiểu bang và địa phương thường được miễn thuế, nhưng nó vẫn đi vào công thức quyết định Social Security có bị đánh thuế hay không.",
+    "base amount": "Công thức đó cộng một nửa số trợ cấp với thu nhập khác của khách rồi so tổng với mức cơ sở 25.000 đô la cho người độc thân hoặc 32.000 đô la khi khai chung.",
+    "nudge": "Quốc hội ghi các con số này vào luật mà không điều chỉnh theo lạm phát, nên những lần tăng thu nhập bình thường hằng năm có thể đẩy thêm nhiều người về hưu vượt ngưỡng.",
+    "wagering": "Theo quy định mới, chỉ 90 phần trăm số tiền thua cá cược được khấu trừ, và kết quả vẫn không được vượt quá tiền thắng.",
+    "phantom income": "Giới kế toán có tên gọi cho khoản lời chỉ tồn tại trên giấy tờ: họ gọi đó là thu nhập ảo."
+   },
+   "facts": [
+    {
+     "claim": "Gross income means all income from whatever source, including wages, interest, rents, dividends, business income and discharge of indebtedness",
+     "url": "https://www.law.cornell.edu/uscode/text/26/61"
+    },
+    {
+     "claim": "Bartered services are income at fair market value",
+     "url": "https://www.irs.gov/publications/p525"
+    },
+    {
+     "claim": "Unemployment compensation is included in gross income",
+     "url": "https://www.law.cornell.edu/uscode/text/26/85"
+    },
+    {
+     "claim": "Gifts and inheritances are excluded, but income from the property is not; employer transfers to employees are not excluded gifts",
+     "url": "https://www.law.cornell.edu/uscode/text/26/102"
+    },
+    {
+     "claim": "Life insurance proceeds paid by reason of death are generally excluded",
+     "url": "https://www.law.cornell.edu/uscode/text/26/101"
+    },
+    {
+     "claim": "Workers compensation and physical injury damages are excluded; punitive damages are not",
+     "url": "https://www.law.cornell.edu/uscode/text/26/104"
+    },
+    {
+     "claim": "Interest on state and local bonds is generally excluded",
+     "url": "https://www.law.cornell.edu/uscode/text/26/103"
+    },
+    {
+     "claim": "Social Security test: half of benefits plus modified AGI including tax-exempt interest; base amounts $25,000 and $32,000; up to 85 percent included; no indexing in the section",
+     "url": "https://www.law.cornell.edu/uscode/text/26/86"
+    },
+    {
+     "claim": "Beginning in 2026 the deduction equals 90 percent of wagering losses and cannot exceed gains",
+     "url": "https://www.law.cornell.edu/uscode/text/26/165"
+    },
+    {
+     "claim": "Tax-exempt interest is still reported on the 2026 Form 1040, line 2a",
+     "url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
+    },
+    {
+     "claim": "Gambling losses are an itemized deduction on Schedule A for 2026",
+     "url": "https://www.irs.gov/pub/irs-dft/i1040sca--dft.pdf"
+    },
+    {
+     "claim": "Example arithmetic: 52,000 + 600 + 2,000 = 54,600; 900 + 30,000 + 100,000 = 130,900; 90 percent of 2,000 = 1,800; 2,000 - 1,800 = 200",
+     "url": "https://www.law.cornell.edu/uscode/text/26/61"
+    }
+   ],
+   "words": [
+    {
+     "term": "exclusion",
+     "pos": "noun",
+     "ipa": "/ɪkˈskluːʒən/",
+     "level": "C1",
+     "def_en": "a rule that keeps certain money out of gross income",
+     "meaning_vi": "quy định loại trừ khỏi thu nhập",
+     "meaning_zh": "免计收入规定",
+     "meaning_es": "exención de ingresos"
+    },
+    {
+     "term": "bartering",
+     "pos": "noun",
+     "ipa": "/ˈbɑːrtərɪŋ/",
+     "level": "C1",
+     "def_en": "trading goods or services directly without using money",
+     "meaning_vi": "trao đổi hàng hoặc dịch vụ",
+     "meaning_zh": "以物易物",
+     "meaning_es": "trueque"
+    },
+    {
+     "term": "forgiven debt",
+     "pos": "noun",
+     "ipa": "/fərˈɡɪvən det/",
+     "level": "B2",
+     "def_en": "money owed that the lender no longer asks to be repaid",
+     "meaning_vi": "khoản nợ được xóa",
+     "meaning_zh": "被免除的债务",
+     "meaning_es": "deuda condonada"
+    },
+    {
+     "term": "inheritance",
+     "pos": "noun",
+     "ipa": "/ɪnˈherɪtəns/",
+     "level": "B2",
+     "def_en": "money or property received from someone who has died",
+     "meaning_vi": "tài sản thừa kế",
+     "meaning_zh": "遗产",
+     "meaning_es": "herencia"
+    },
+    {
+     "term": "punitive damages",
+     "pos": "noun",
+     "ipa": "/ˈpjuːnətɪv ˈdæmɪdʒɪz/",
+     "level": "C1",
+     "def_en": "court money meant to punish a wrongdoer rather than repay a loss",
+     "meaning_vi": "tiền bồi thường mang tính trừng phạt",
+     "meaning_zh": "惩罚性赔偿",
+     "meaning_es": "daños punitivos"
+    },
+    {
+     "term": "tax-exempt",
+     "pos": "adjective",
+     "ipa": "/ˌtæks ɪɡˈzempt/",
+     "level": "B2",
+     "def_en": "not subject to tax under the law",
+     "meaning_vi": "được miễn thuế",
+     "meaning_zh": "免税的",
+     "meaning_es": "libre de impuestos"
+    },
+    {
+     "term": "base amount",
+     "pos": "noun",
+     "ipa": "/beɪs əˈmaʊnt/",
+     "level": "B2",
+     "def_en": "the starting figure used for comparison in a formula",
+     "meaning_vi": "mức cơ sở để so",
+     "meaning_zh": "基准金额",
+     "meaning_es": "monto base"
+    },
+    {
+     "term": "nudge",
+     "pos": "verb",
+     "ipa": "/nʌdʒ/",
+     "level": "C1",
+     "def_en": "to push something gently or a little at a time",
+     "meaning_vi": "đẩy nhẹ dần",
+     "meaning_zh": "轻推",
+     "meaning_es": "empujar suavemente"
+    },
+    {
+     "term": "wagering",
+     "pos": "noun",
+     "ipa": "/ˈweɪdʒərɪŋ/",
+     "level": "C1",
+     "def_en": "the act of betting money on a game or event",
+     "meaning_vi": "việc cá cược",
+     "meaning_zh": "投注",
+     "meaning_es": "apuestas"
+    },
+    {
+     "term": "phantom income",
+     "pos": "noun",
+     "ipa": "/ˈfæntəm ˈɪnkʌm/",
+     "level": "C2",
+     "def_en": "taxable profit that a person never receives as real cash",
+     "meaning_vi": "thu nhập ảo trên giấy",
+     "meaning_zh": "虚幻收入",
+     "meaning_es": "ingreso ficticio"
+    }
+   ]
+  },
+  {
+   "id": "ea1_03",
+   "section": "s1",
+   "title": "Four New Deductions With an Expiry Date",
+   "titleVi": "Bốn khoản khấu trừ mới có ngày hết hạn",
+   "sources": [
+    {
+     "title": "26 U.S. Code § 224 - Qualified tips",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/224"
+    },
+    {
+     "title": "26 U.S. Code § 225 - Qualified overtime compensation",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/225"
+    },
+    {
+     "title": "26 U.S. Code § 163 - Interest",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/163"
+    },
+    {
+     "title": "26 U.S. Code § 151 - Allowance of deductions for personal exemptions",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/151"
+    },
+    {
+     "title": "26 U.S. Code § 63 - Taxable income defined",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/63"
+    },
+    {
+     "title": "One, Big, Beautiful Bill Act: Tax deductions for working Americans and seniors",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors"
+    },
+    {
+     "title": "Final regulations listing occupations that receive tips",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/newsroom/treasury-irs-issue-final-regulations-listing-occupations-where-workers-customarily-and-regularly-receive-tips-under-the-one-big-beautiful-bill"
+    },
+    {
+     "title": "Questions and answers about the deduction for qualified overtime compensation, FS-2026-13",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/taxpros/fs-2026-13.pdf"
+    }
+   ],
+   "marked": "Slogans are short and statutes are long. What voters heard as \"no tax on tips\" and \"no tax on overtime\" became a group of deductions, each with a cap, an income limit and a closing date. Nothing disappears from the [paycheck] itself, because the wages are still reported in full. Overtime is still subject to federal income tax [withholding] unless the worker gives the employer a new Form W-4. The deductions also arrive after adjusted gross income has been figured, so they reduce taxable income without lowering that earlier number.\n\nStart with tips. Up to $25,000 a year can be deducted when the job is on the official Treasury list, where wait staff and manicurists both appear. The customer must pay freely, so an automatic [gratuity] of 18 percent that a large party cannot change or remove does not qualify. Overtime has a cap of $12,500, or $25,000 on a joint return. Only the [premium] counts, meaning the extra half in time and a half pay that federal labor law requires. An employee who is [exempt] from that law gets no deduction, even if a union contract pays extra for long weeks.\n\nTwo more groups benefit. Buyers of new vehicles may deduct up to $10,000 of loan interest if the loan began after 2024, the vehicle is for personal use, and the lender holds a first [lien] on it. Final [assembly] must have taken place in the United States, and the vehicle identification number has to appear on the return. Each person who has reached 65 by the end of the year may claim $6,000, on top of the older extra amount for age.\n\nAll four shrink as income rises, but not in the same way. The measure is [modified adjusted gross income], which for most clients equals the ordinary figure because it only adds back certain foreign and territorial income. Tips and overtime each lose $100 for every $1,000 above $150,000, or above $300,000 for joint filers. Car loan interest loses $200 for every $1,000, or part of it, above $100,000 or $200,000. The senior amount simply [erodes] by 6 percent of the income above $75,000 or $150,000.\n\nHere is how that works for Huy, a single electrician whose modified figure for 2026 is $104,300. He received $9,000 for overtime hours at time and a half, so one third of it, $3,000, is the qualified part. He also paid $3,200 of interest on a new truck that meets every test. His income is $4,300 over the car limit, which counts as five steps and costs him $1,000. He deducts $2,200 of interest and $3,000 of overtime, or $5,200 altogether.\n\nPaperwork decides many cases. Married clients must file jointly to claim the tip, overtime or senior deduction, and a Social Security number is required for all three. Every one of the four is open to people who do not itemize. They also share a [sunset]: under current law, none survives after 2028. A deduction, moreover, gives nothing to a worker whose income is already too low to be taxed, which is a fair criticism of the whole design.",
+   "vi": {
+    "paycheck": "Không có gì biến mất khỏi chính phiếu lương, vì tiền công vẫn được báo cáo đầy đủ.",
+    "withholding": "Tiền làm thêm giờ vẫn bị khấu lưu thuế thu nhập liên bang, trừ khi người lao động nộp cho chủ một Form W-4 mới.",
+    "gratuity": "Khách phải tự nguyện trả, nên khoản tiền phục vụ tự động 18 phần trăm mà một nhóm đông không thể sửa hay bỏ thì không đủ điều kiện.",
+    "premium": "Chỉ phần trả thêm mới được tính, tức là phần nửa thêm trong mức lương gấp rưỡi mà luật lao động liên bang bắt buộc.",
+    "exempt": "Nhân viên thuộc diện không áp dụng luật đó thì không được khấu trừ, dù hợp đồng công đoàn có trả thêm cho những tuần làm dài.",
+    "lien": "Người mua xe mới có thể khấu trừ tối đa 10.000 đô la tiền lãi vay nếu khoản vay bắt đầu sau năm 2024, xe dùng cho cá nhân, và bên cho vay giữ quyền thế chấp hàng đầu trên xe.",
+    "assembly": "Khâu lắp ráp cuối cùng phải diễn ra tại Hoa Kỳ, và số nhận dạng xe phải được ghi trên tờ khai.",
+    "modified adjusted gross income": "Thước đo là tổng thu nhập điều chỉnh có sửa đổi, mà với đa số khách hàng thì bằng con số thông thường vì nó chỉ cộng lại một số thu nhập ở nước ngoài và ở các lãnh thổ.",
+    "erodes": "Khoản dành cho người cao tuổi thì đơn giản là hao dần theo 6 phần trăm của phần thu nhập vượt 75.000 hoặc 150.000 đô la.",
+    "sunset": "Chúng cũng có chung một thời điểm hết hiệu lực: theo luật hiện hành, không khoản nào tồn tại sau năm 2028."
+   },
+   "facts": [
+    {
+     "claim": "These deductions are taken in arriving at taxable income and are open to non-itemizers",
+     "url": "https://www.law.cornell.edu/uscode/text/26/63"
+    },
+    {
+     "claim": "Overtime remains subject to federal income tax withholding unless the employee furnishes an updated Form W-4",
+     "url": "https://www.irs.gov/pub/taxpros/fs-2026-13.pdf"
+    },
+    {
+     "claim": "Tips: $25,000 cap; $100 reduction per $1,000 of MAGI above $150,000 or $300,000 joint; joint return and SSN required; ends after 2028",
+     "url": "https://www.law.cornell.edu/uscode/text/26/224"
+    },
+    {
+     "claim": "Wait staff and manicurists are on the Treasury list",
+     "url": "https://www.irs.gov/TippedOccupations"
+    },
+    {
+     "claim": "An automatic 18 percent service charge that the customer cannot disregard or modify is not a qualified tip",
+     "url": "https://www.irs.gov/newsroom/treasury-irs-issue-final-regulations-listing-occupations-where-workers-customarily-and-regularly-receive-tips-under-the-one-big-beautiful-bill"
+    },
+    {
+     "claim": "Overtime: $12,500 cap, $25,000 joint; same phaseout; only pay above the regular rate required by section 7 of the FLSA; joint return and SSN required; ends after 2028",
+     "url": "https://www.law.cornell.edu/uscode/text/26/225"
+    },
+    {
+     "claim": "Only the half portion of time and a half qualifies; FLSA-ineligible employees get no deduction even if a union contract pays overtime",
+     "url": "https://www.irs.gov/pub/taxpros/fs-2026-13.pdf"
+    },
+    {
+     "claim": "Car loan interest: $10,000 cap; debt incurred after December 31, 2024; first lien; personal use; US final assembly; original use; VIN; $200 per $1,000 or portion above $100,000 or $200,000; years before 2029",
+     "url": "https://www.law.cornell.edu/uscode/text/26/163"
+    },
+    {
+     "claim": "Senior deduction: $6,000 per person aged 65 by year end; 6 percent of MAGI above $75,000 or $150,000; joint return and SSN required; years before 2029",
+     "url": "https://www.law.cornell.edu/uscode/text/26/151"
+    },
+    {
+     "claim": "The senior deduction is in addition to the existing additional standard deduction",
+     "url": "https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors"
+    },
+    {
+     "claim": "Example arithmetic: 9,000 / 3 = 3,000; 104,300 - 100,000 = 4,300, five steps x 200 = 1,000; 3,200 - 1,000 = 2,200; total 5,200",
+     "url": "https://www.law.cornell.edu/uscode/text/26/163"
+    }
+   ],
+   "words": [
+    {
+     "term": "paycheck",
+     "pos": "noun",
+     "ipa": "/ˈpeɪtʃek/",
+     "level": "B2",
+     "def_en": "the regular payment a worker gets from an employer",
+     "meaning_vi": "phiếu lương",
+     "meaning_zh": "工资单",
+     "meaning_es": "cheque de sueldo"
+    },
+    {
+     "term": "withholding",
+     "pos": "noun",
+     "ipa": "/wɪðˈhoʊldɪŋ/",
+     "level": "C1",
+     "def_en": "tax that an employer takes out of wages in advance",
+     "meaning_vi": "việc khấu lưu thuế tại nguồn",
+     "meaning_zh": "预扣税款",
+     "meaning_es": "retención de impuestos"
+    },
+    {
+     "term": "gratuity",
+     "pos": "noun",
+     "ipa": "/ɡrəˈtuːəti/",
+     "level": "C1",
+     "def_en": "extra money added to a bill for the people who served",
+     "meaning_vi": "tiền phục vụ trả thêm",
+     "meaning_zh": "小费服务费",
+     "meaning_es": "propina"
+    },
+    {
+     "term": "premium",
+     "pos": "noun",
+     "ipa": "/ˈpriːmiəm/",
+     "level": "C1",
+     "def_en": "an extra amount paid above the normal rate",
+     "meaning_vi": "phần trả cao hơn mức thường",
+     "meaning_zh": "加价部分",
+     "meaning_es": "recargo adicional"
+    },
+    {
+     "term": "exempt",
+     "pos": "adjective",
+     "ipa": "/ɪɡˈzempt/",
+     "level": "C1",
+     "def_en": "not covered by a rule that applies to others",
+     "meaning_vi": "thuộc diện không áp dụng",
+     "meaning_zh": "豁免的",
+     "meaning_es": "exento"
+    },
+    {
+     "term": "lien",
+     "pos": "noun",
+     "ipa": "/liːn/",
+     "level": "C2",
+     "def_en": "a lender's legal claim on property until a loan is repaid",
+     "meaning_vi": "quyền thế chấp trên tài sản",
+     "meaning_zh": "留置权",
+     "meaning_es": "gravamen"
+    },
+    {
+     "term": "assembly",
+     "pos": "noun",
+     "ipa": "/əˈsembli/",
+     "level": "B2",
+     "def_en": "the process of putting parts together to make a product",
+     "meaning_vi": "khâu lắp ráp",
+     "meaning_zh": "组装",
+     "meaning_es": "ensamblaje"
+    },
+    {
+     "term": "modified adjusted gross income",
+     "pos": "noun",
+     "ipa": "/ˈmɑːdɪfaɪd əˈdʒʌstɪd ɡroʊs ˈɪnkʌm/",
+     "level": "C1",
+     "def_en": "yearly income after certain subtractions, with some excluded amounts added back",
+     "meaning_vi": "tổng thu nhập điều chỉnh có sửa đổi",
+     "meaning_zh": "修正后调整总收入",
+     "meaning_es": "ingreso bruto ajustado modificado"
+    },
+    {
+     "term": "erodes",
+     "pos": "verb",
+     "ipa": "/ɪˈroʊdz/",
+     "level": "C1",
+     "def_en": "becomes smaller little by little over time",
+     "meaning_vi": "hao mòn dần",
+     "meaning_zh": "逐渐减少",
+     "meaning_es": "se reduce poco a poco"
+    },
+    {
+     "term": "sunset",
+     "pos": "noun",
+     "ipa": "/ˈsʌnset/",
+     "level": "C1",
+     "def_en": "the date when a law automatically stops working",
+     "meaning_vi": "thời điểm luật hết hiệu lực",
+     "meaning_zh": "法律失效日",
+     "meaning_es": "fecha de caducidad legal"
+    }
+   ]
+  },
+  {
+   "id": "ea1_04",
+   "section": "s2",
+   "title": "The Choice Between a Flat Amount and a List",
+   "titleVi": "Chọn mức khấu trừ cố định hay liệt kê từng khoản",
+   "sources": [
+    {
+     "title": "Revenue Procedure 2025-32",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "title": "26 U.S. Code § 63 - Taxable income defined",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/63"
+    },
+    {
+     "title": "26 U.S. Code § 164 - Taxes",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/164"
+    },
+    {
+     "title": "26 U.S. Code § 170 - Charitable, etc., contributions and gifts",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/170"
+    },
+    {
+     "title": "26 U.S. Code § 68 - Overall limitation on itemized deductions",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/68"
+    },
+    {
+     "title": "2026 Instructions for Schedule A (draft)",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-dft/i1040sca--dft.pdf"
+    }
+   ],
+   "marked": "Every filing season, a shoebox of receipts lands on some preparer's desk, and much of it may turn out to be useless. The receipts matter only when the listed expenses add up to more than the [standard deduction]. For 2026 that flat amount is $16,100 for a single filer, $24,150 for a head of household and $32,200 for a married couple filing jointly. A married person who is 65 or blind adds $1,650, and an unmarried one adds $2,050.\n\nFor clients who [itemize], state and local taxes have the most moving parts. They may count property taxes plus either income taxes or sales taxes, but not both of the last two. The [ceiling] for 2026 is $40,400, or half of that for a married person filing separately. Once modified income passes $505,000, the limit drops by 30 percent of the excess, although it never falls below $10,000. It is scheduled to rise by 1 percent a year through 2029 and then [revert] to $10,000 in 2030, so advice given today has a limited life.\n\nCharitable giving changed in two directions at once. An itemizer now loses the first slice of every year's gifts, because only the part above half of one percent of [adjusted gross income] can be deducted. Cash given to public charities is also limited to 60 percent of income, with a five-year [carryover] for the excess. Meanwhile, people who take the flat amount can deduct up to $1,000 of gifts, or $2,000 on a joint return. That smaller benefit covers cash only, so used furniture and other [in-kind] gifts are left out. Money sent to a [donor-advised fund], where the giver suggests grants over time, does not count for it either.\n\nPicture An and Thao, who file jointly with both ordinary and modified income of $525,000. They paid $48,000 in state income and property taxes, $14,000 of deductible mortgage interest, and $12,000 in cash to a food bank. Their income is $20,000 over the line, which removes $6,000 from the tax limit and leaves $34,400. The first $2,625 of their giving is lost, so $9,375 remains. The list totals $57,775, which beats the flat amount by $25,575.\n\nAt the very top there is one more [haircut]. Clients whose income reaches the 37 percent bracket must cut their itemized deductions by a small fraction, two thirty-sevenths of the lesser of two amounts. In practice, a dollar of deductions in that bracket saves about 35 cents instead of 37. An and Thao are not affected, since that bracket starts at $768,700 for joint filers.\n\nWhat can an ordinary donor do about the new floor? One common answer is [bunching], which means giving two years of donations in a single calendar year and taking the flat amount in the other. The arithmetic can be attractive, because the lost slice is paid once rather than twice. It also demands spare cash, and a small charity may prefer steady support to a large check every second December. The better plan depends on the client, so run both years on paper before anyone writes a check.",
+   "vi": {
+    "standard deduction": "Các biên lai chỉ có ý nghĩa khi tổng những khoản liệt kê lớn hơn mức khấu trừ tiêu chuẩn.",
+    "itemize": "Với khách hàng khai chi tiết từng khoản, thuế tiểu bang và địa phương là phần có nhiều chi tiết thay đổi nhất.",
+    "ceiling": "Mức trần cho năm 2026 là 40.400 đô la, hoặc một nửa số đó với người đã kết hôn mà khai riêng.",
+    "revert": "Theo lịch, nó sẽ tăng 1 phần trăm mỗi năm đến hết 2029 rồi quay về 10.000 đô la vào năm 2030, nên lời khuyên hôm nay chỉ có giá trị trong một thời gian.",
+    "adjusted gross income": "Người khai chi tiết nay mất lát đầu tiên của số tiền tặng mỗi năm, vì chỉ phần vượt quá nửa phần trăm của tổng thu nhập điều chỉnh mới được khấu trừ.",
+    "carryover": "Tiền mặt tặng cho các tổ chức từ thiện công cũng bị giới hạn ở 60 phần trăm thu nhập, phần vượt được chuyển sang các năm sau trong năm năm.",
+    "in-kind": "Quyền lợi nhỏ hơn đó chỉ áp dụng cho tiền mặt, nên đồ nội thất cũ và các món tặng bằng hiện vật khác không được tính.",
+    "donor-advised fund": "Tiền gửi vào quỹ do người tặng tư vấn, nơi người cho đề xuất các khoản tài trợ dần theo thời gian, cũng không được tính cho quyền lợi này.",
+    "haircut": "Ở mức cao nhất còn có thêm một lần cắt giảm nữa.",
+    "bunching": "Một cách thường dùng là dồn khoản tặng, tức là tặng phần của hai năm trong cùng một năm dương lịch rồi lấy mức cố định ở năm còn lại."
+   },
+   "facts": [
+    {
+     "claim": "2026 standard deduction $16,100 / $24,150 / $32,200; aged or blind add $1,650, or $2,050 if unmarried and not a surviving spouse; joint 37 percent bracket starts above $768,700",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "Property taxes plus either income taxes or general sales taxes",
+     "url": "https://www.irs.gov/pub/irs-dft/i1040sca--dft.pdf"
+    },
+    {
+     "claim": "SALT limit 2026 $40,400, half for married filing separately; reduced by 30 percent of MAGI above $505,000, not below $10,000; 101 percent yearly before 2030; $10,000 after 2029",
+     "url": "https://www.law.cornell.edu/uscode/text/26/164"
+    },
+    {
+     "claim": "Itemizers deduct only gifts above 0.5 percent of the contribution base, which is adjusted gross income; 60 percent limit on cash gifts to public charities; five-year carryover",
+     "url": "https://www.law.cornell.edu/uscode/text/26/170"
+    },
+    {
+     "claim": "Non-itemizers: up to $1,000, $2,000 joint, cash only, not to donor advised funds",
+     "url": "https://www.law.cornell.edu/uscode/text/26/170"
+    },
+    {
+     "claim": "Itemized deductions are reduced by 2/37 of the lesser of the deductions or taxable income above the start of the 37 percent bracket; 37 x (1 - 2/37) = 35",
+     "url": "https://www.law.cornell.edu/uscode/text/26/68"
+    },
+    {
+     "claim": "Example arithmetic: 525,000 - 505,000 = 20,000; x 30 percent = 6,000; 40,400 - 6,000 = 34,400; half of one percent of 525,000 = 2,625; 12,000 - 2,625 = 9,375; 34,400 + 14,000 + 9,375 = 57,775; minus 32,200 = 25,575",
+     "url": "https://www.law.cornell.edu/uscode/text/26/164"
+    }
+   ],
+   "words": [
+    {
+     "term": "standard deduction",
+     "pos": "noun",
+     "ipa": "/ˈstændərd dɪˈdʌkʃən/",
+     "level": "B2",
+     "def_en": "a fixed sum taken off income without listing any expenses",
+     "meaning_vi": "mức khấu trừ tiêu chuẩn",
+     "meaning_zh": "标准扣除额",
+     "meaning_es": "deducción estándar"
+    },
+    {
+     "term": "itemize",
+     "pos": "verb",
+     "ipa": "/ˈaɪtəmaɪz/",
+     "level": "C1",
+     "def_en": "to list expenses one by one on a tax return",
+     "meaning_vi": "khai chi tiết từng khoản",
+     "meaning_zh": "逐项列举",
+     "meaning_es": "detallar gastos"
+    },
+    {
+     "term": "ceiling",
+     "pos": "noun",
+     "ipa": "/ˈsiːlɪŋ/",
+     "level": "B2",
+     "def_en": "the highest amount that a rule allows",
+     "meaning_vi": "mức trần",
+     "meaning_zh": "上限",
+     "meaning_es": "tope máximo"
+    },
+    {
+     "term": "revert",
+     "pos": "verb",
+     "ipa": "/rɪˈvɜːrt/",
+     "level": "C1",
+     "def_en": "to go back to an earlier state or level",
+     "meaning_vi": "quay về mức cũ",
+     "meaning_zh": "恢复原状",
+     "meaning_es": "volver al nivel anterior"
+    },
+    {
+     "term": "adjusted gross income",
+     "pos": "noun",
+     "ipa": "/əˈdʒʌstɪd ɡroʊs ˈɪnkʌm/",
+     "level": "B2",
+     "def_en": "total yearly income after certain early subtractions on the return",
+     "meaning_vi": "tổng thu nhập điều chỉnh",
+     "meaning_zh": "调整后总收入",
+     "meaning_es": "ingreso bruto ajustado"
+    },
+    {
+     "term": "carryover",
+     "pos": "noun",
+     "ipa": "/ˈkæriˌoʊvər/",
+     "level": "C1",
+     "def_en": "an unused amount that may be claimed in a later year",
+     "meaning_vi": "phần chuyển sang năm sau",
+     "meaning_zh": "结转额",
+     "meaning_es": "saldo trasladado"
+    },
+    {
+     "term": "in-kind",
+     "pos": "adjective",
+     "ipa": "/ˌɪn ˈkaɪnd/",
+     "level": "C1",
+     "def_en": "given as goods or services instead of money",
+     "meaning_vi": "bằng hiện vật",
+     "meaning_zh": "实物的",
+     "meaning_es": "en especie"
+    },
+    {
+     "term": "donor-advised fund",
+     "pos": "noun",
+     "ipa": "/ˈdoʊnər ədˈvaɪzd fʌnd/",
+     "level": "C2",
+     "def_en": "a charity account whose giver recommends later grants",
+     "meaning_vi": "quỹ từ thiện do người tặng tư vấn",
+     "meaning_zh": "捐赠者建议基金",
+     "meaning_es": "fondo asesorado por el donante"
+    },
+    {
+     "term": "haircut",
+     "pos": "noun",
+     "ipa": "/ˈherkʌt/",
+     "level": "C1",
+     "def_en": "a cut that slightly reduces the value of something",
+     "meaning_vi": "lần cắt giảm nhỏ",
+     "meaning_zh": "削减",
+     "meaning_es": "recorte"
+    },
+    {
+     "term": "bunching",
+     "pos": "noun",
+     "ipa": "/ˈbʌntʃɪŋ/",
+     "level": "C1",
+     "def_en": "grouping several years of payments into one year",
+     "meaning_vi": "việc dồn các khoản vào một năm",
+     "meaning_zh": "集中支付",
+     "meaning_es": "agrupación de pagos"
+    }
+   ]
+  },
+  {
+   "id": "ea1_05",
+   "section": "s2",
+   "title": "When a Credit Pays Out in Cash",
+   "titleVi": "Khi tín thuế được trả thành tiền",
+   "sources": [
+    {
+     "title": "Revenue Procedure 2025-32",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "title": "26 U.S. Code § 24 - Child tax credit",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/24"
+    },
+    {
+     "title": "26 U.S. Code § 32 - Earned income",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/32"
+    },
+    {
+     "title": "Treasury, IRS issue final rules on refundable tax credits, IR-2026-153",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-protect-refundable-tax-credits-from-abuse-by-illegal-aliens"
+    }
+   ],
+   "marked": "A deduction trims the income that is taxed, while a credit cuts the bill itself. For a client in the 12 percent bracket, a $1,000 deduction saves $120, but a $1,000 credit can [offset] the full $1,000 of tax. What happens when the bill reaches zero is the next question, and it separates two families of credits. A [nonrefundable] credit stops there, and whatever remains brings no cash. A refundable one keeps going and sends the rest to the taxpayer.\n\nThe child tax credit belongs partly to each family. For 2026 it is worth $2,200 for every qualifying child who is under 17 at the end of the year. The child needs a valid Social Security number, and so does the filer, or at least one spouse on a joint return. The credit begins to [taper] once modified income passes $200,000, or $400,000 for joint filers, falling by $50 for each $1,000 or part of it. Up to $1,700 per child can be paid out as money, generally limited to 15 percent of [earned income] above $2,500. An older [dependent], such as a college student or a retired parent, may bring a separate $500 credit, but that one is never refunded.\n\nThe earned income credit was built for low-wage workers and is refundable in full under the tax code. Its 2026 maximum runs from $664 for a worker with no qualifying children to $8,231 for a family with three or more. The amount climbs with pay, stays on a [plateau] for a while, and then slides back down as income grows. More than $12,200 of investment income will [disqualify] a worker completely, however small the wages are. Someone without a child must also be at least 25 and under 65.\n\nMai's return shows how the pieces fit. She is a US citizen who files as head of household with two children, aged 6 and 9, and she earned $22,000 as a cook in 2026. Her standard deduction of $24,150 is larger than her wages, so her income [tax liability] is zero and the part of the child credit that only reduces tax is no use to her. For the refundable part, she subtracts $2,500 from her pay and takes 15 percent of the remaining $19,500. That gives $2,925, which is under the $3,400 limit for two children. At her level of pay, the earned income credit is at its maximum of $7,316. Together, the two payments come to $10,241.\n\nA newer question now comes before the arithmetic. Under final regulations announced on December 21, 2026, the refunded part of these credits is treated as a federal public benefit. To be paid that part, starting with tax year 2026, the filer must on the filing date be a citizen, a US national or a [qualified alien], a group that includes green card holders and refugees. On a joint return, one spouse with such status is enough. The filer must also declare this eligibility under penalty of [perjury].\n\nA client who does not meet the test may still use an affected credit to bring income tax down, provided that the other rules are met. So the preparer should separate the part that reduces tax from the part that would be paid out, and should do so before promising anyone a refund.",
+   "vi": {
+    "offset": "Với khách hàng ở bậc thuế 12 phần trăm, khấu trừ 1.000 đô la chỉ tiết kiệm 120 đô la, còn tín thuế 1.000 đô la có thể bù trọn 1.000 đô la tiền thuế.",
+    "nonrefundable": "Tín thuế không hoàn lại dừng ở đó, phần còn dư không mang về đồng tiền mặt nào.",
+    "taper": "Tín thuế bắt đầu giảm dần khi thu nhập sửa đổi vượt 200.000 đô la, hoặc 400.000 đô la với người khai chung, cứ mỗi 1.000 đô la hay một phần của số đó thì giảm 50 đô la.",
+    "earned income": "Tối đa 1.700 đô la mỗi con có thể được trả thành tiền, thường giới hạn ở 15 phần trăm của phần thu nhập từ lao động vượt 2.500 đô la.",
+    "dependent": "Một người phụ thuộc lớn tuổi hơn, như sinh viên đại học hoặc cha mẹ đã về hưu, có thể mang lại một tín thuế riêng 500 đô la, nhưng khoản này không bao giờ được hoàn tiền.",
+    "plateau": "Số tiền tăng theo lương, giữ ở mức ngang một đoạn, rồi trượt xuống khi thu nhập tăng thêm.",
+    "disqualify": "Thu nhập đầu tư trên 12.200 đô la sẽ khiến người lao động mất hẳn quyền hưởng, dù tiền lương có nhỏ đến đâu.",
+    "tax liability": "Khấu trừ tiêu chuẩn 24.150 đô la của chị lớn hơn tiền lương, nên nghĩa vụ thuế thu nhập của chị bằng không và phần tín thuế trẻ em chỉ dùng để giảm thuế chẳng giúp được gì.",
+    "qualified alien": "Để được trả phần đó, kể từ năm thuế 2026, vào ngày nộp tờ khai người khai phải là công dân, người có quốc tịch Hoa Kỳ hoặc người nước ngoài đủ tiêu chuẩn, nhóm này gồm người có thẻ xanh và người tị nạn.",
+    "perjury": "Người khai cũng phải tuyên bố mình đủ điều kiện và chấp nhận bị phạt về tội khai man nếu nói sai."
+   },
+   "facts": [
+    {
+     "claim": "Child tax credit for 2026 is $2,200; refundable amount $1,700",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "Child under 17; SSN for the child and at least one spouse; thresholds $200,000 and $400,000; $50 per $1,000 or fraction; 15 percent of earned income above $2,500; $500 credit for other dependents outside the refundable part",
+     "url": "https://www.law.cornell.edu/uscode/text/26/24"
+    },
+    {
+     "claim": "EITC 2026: maximum $664 with no children, $7,316 with two, $8,231 with three or more; maximum reached at $18,290 and phaseout starts at $23,890 for unmarried filers with two children; investment income limit $12,200",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "Without a qualifying child, at least 25 and under 65",
+     "url": "https://www.law.cornell.edu/uscode/text/26/32"
+    },
+    {
+     "claim": "The 12 percent bracket exists for 2026; 12 percent of 1,000 = 120",
+     "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    },
+    {
+     "claim": "Head of household standard deduction for 2026 is $24,150",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "Final regulations announced December 21, 2026: the refunded portion is a federal public benefit; citizen, national or qualified alien, including lawful permanent residents and refugees; one spouse is enough; declaration under penalty of perjury; starts with tax year 2026; the part offsetting tax is still allowed",
+     "url": "https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-protect-refundable-tax-credits-from-abuse-by-illegal-aliens"
+    },
+    {
+     "claim": "Example arithmetic: 22,000 - 2,500 = 19,500; x 15 percent = 2,925; 2 x 1,700 = 3,400; 2,925 + 7,316 = 10,241",
+     "url": "https://www.law.cornell.edu/uscode/text/26/24"
+    }
+   ],
+   "words": [
+    {
+     "term": "offset",
+     "pos": "verb",
+     "ipa": "/ˌɔːfˈset/",
+     "level": "C1",
+     "def_en": "to cancel or balance one amount with another",
+     "meaning_vi": "bù trừ",
+     "meaning_zh": "抵消",
+     "meaning_es": "compensar"
+    },
+    {
+     "term": "nonrefundable",
+     "pos": "adjective",
+     "ipa": "/ˌnɑːnrɪˈfʌndəbəl/",
+     "level": "C1",
+     "def_en": "not able to be paid back as cash",
+     "meaning_vi": "không được hoàn tiền",
+     "meaning_zh": "不可退还的",
+     "meaning_es": "no reembolsable"
+    },
+    {
+     "term": "taper",
+     "pos": "verb",
+     "ipa": "/ˈteɪpər/",
+     "level": "C1",
+     "def_en": "to become gradually smaller toward an end",
+     "meaning_vi": "giảm dần",
+     "meaning_zh": "逐步递减",
+     "meaning_es": "disminuir gradualmente"
+    },
+    {
+     "term": "earned income",
+     "pos": "noun",
+     "ipa": "/ɜːrnd ˈɪnkʌm/",
+     "level": "B2",
+     "def_en": "money from working, such as wages or self-employment profit",
+     "meaning_vi": "thu nhập từ lao động",
+     "meaning_zh": "劳动所得",
+     "meaning_es": "ingresos del trabajo"
+    },
+    {
+     "term": "dependent",
+     "pos": "noun",
+     "ipa": "/dɪˈpendənt/",
+     "level": "B2",
+     "def_en": "a person who relies on a taxpayer for a home or money",
+     "meaning_vi": "người phụ thuộc",
+     "meaning_zh": "受抚养人",
+     "meaning_es": "persona a cargo"
+    },
+    {
+     "term": "plateau",
+     "pos": "noun",
+     "ipa": "/plæˈtoʊ/",
+     "level": "C1",
+     "def_en": "a flat stage where an amount stays the same",
+     "meaning_vi": "mức giữ ngang",
+     "meaning_zh": "平稳期",
+     "meaning_es": "meseta"
+    },
+    {
+     "term": "disqualify",
+     "pos": "verb",
+     "ipa": "/dɪsˈkwɑːləfaɪ/",
+     "level": "B2",
+     "def_en": "to make someone no longer allowed to receive something",
+     "meaning_vi": "làm mất quyền hưởng",
+     "meaning_zh": "取消资格",
+     "meaning_es": "descalificar"
+    },
+    {
+     "term": "tax liability",
+     "pos": "noun",
+     "ipa": "/tæks ˌlaɪəˈbɪləti/",
+     "level": "B2",
+     "def_en": "the total amount a person owes the government for the year",
+     "meaning_vi": "nghĩa vụ thuế phải nộp",
+     "meaning_zh": "应纳税额",
+     "meaning_es": "impuesto adeudado"
+    },
+    {
+     "term": "qualified alien",
+     "pos": "noun",
+     "ipa": "/ˈkwɑːləfaɪd ˈeɪliən/",
+     "level": "C2",
+     "def_en": "a noncitizen whose immigration status allows certain federal benefits",
+     "meaning_vi": "người nước ngoài đủ tiêu chuẩn",
+     "meaning_zh": "合格外籍人士",
+     "meaning_es": "extranjero calificado"
+    },
+    {
+     "term": "perjury",
+     "pos": "noun",
+     "ipa": "/ˈpɜːrdʒəri/",
+     "level": "C2",
+     "def_en": "the crime of lying after promising to tell the truth",
+     "meaning_vi": "tội khai man",
+     "meaning_zh": "伪证罪",
+     "meaning_es": "falso testimonio"
+    }
+   ]
+  },
+  {
+   "id": "ea1_06",
+   "section": "s2",
+   "title": "Why a Gift and an Inheritance Are Taxed Differently",
+   "titleVi": "Vì sao quà tặng và thừa kế bị đánh thuế khác nhau",
+   "sources": [
+    {
+     "title": "26 U.S. Code § 1014 - Basis of property acquired from a decedent",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1014"
+    },
+    {
+     "title": "26 U.S. Code § 1015 - Basis of property acquired by gifts and transfers in trust",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1015"
+    },
+    {
+     "title": "26 U.S. Code § 1223 - Holding period of property",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1223"
+    },
+    {
+     "title": "26 U.S. Code § 1211 - Limitation on capital losses",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1211"
+    },
+    {
+     "title": "Revenue Procedure 2025-32",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "title": "Publication 551, Basis of Assets",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p551"
+    },
+    {
+     "title": "Topic no. 409, Capital gains and losses",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/taxtopics/tc409"
+    },
+    {
+     "title": "Publication 559, Survivors, Executors, and Administrators",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p559"
+    }
+   ],
+   "marked": "Two cousins sell identical blocks of company stock on the same morning in 2026, and each receives $54,000. One reports a gain of $34,000 and the other a gain of $4,000. Nobody made a mistake. Lan was given her shares by a grandfather who is still alive, while Khoa received his under the will of a grandmother who died two years earlier.\n\nThe explanation lies in [basis], which is the tax system's memory of what has been invested in an asset. It normally starts with the purchase price and grows when the owner pays for lasting [improvements], such as a new roof on a rental house. Gain is the sale proceeds minus that figure, so a larger number means less tax. The question is whose memory follows the asset when it changes hands without a sale.\n\nFor a gift, the giver's figure usually travels with the property, and this is called [carryover basis]. Lan's grandfather had paid $20,000 for his shares, so she is treated as if she had paid the same. For an inheritance, the slate is wiped clean and the figure becomes the [fair market value] on the date of death. Khoa's shares were worth $50,000 that day, although his grandmother had also paid only $20,000. Accountants call this reset a [step-up], but the name is a little too cheerful, because the figure falls instead when the property has lost value.\n\nGifts that have dropped in value follow a stranger rule. Suppose shares that cost the giver $15,000 are worth only $9,000 when they are given away. The [donee] uses $15,000 to measure a gain and $9,000 to measure a loss. If she later sells for $11,000, neither calculation works, so she reports no gain and no loss at all. The law prevents families from moving a paper loss to whichever relative could use it best.\n\nTime matters as well as price. An asset kept for more than one year produces a long-term result, and Lan may add her grandfather's [holding period] to her own. Inherited property is treated as long-term even if the heir sells within weeks. For 2026, long-term gains are taxed at zero while taxable income is no more than $49,450 for a single person or $98,900 for a couple filing jointly. Above those levels the usual rate is 15 percent, and 20 percent applies once income passes $545,500 or $613,700. Some assets are treated less kindly: art, coins and other [collectibles] can be taxed at up to 28 percent. Losses have limits of their own. A [capital loss] first reduces capital gains, and then up to $3,000 of other income each year, with any remainder carried into later years.\n\nOne trap deserves a warning. The reset at death does not reach income that the [decedent] had earned but not yet received, such as a final unpaid salary, so the heir reports it as ordinary pay. The reset is also open to debate. Heirs seldom know what a parent paid for a house decades ago, which makes a fresh start practical, yet it means that a lifetime of growth may never be taxed as income.",
+   "vi": {
+    "basis": "Lời giải thích nằm ở giá gốc tính thuế, thứ mà hệ thống thuế dùng để ghi nhớ số tiền đã bỏ vào một tài sản.",
+    "improvements": "Nó thường bắt đầu từ giá mua và tăng lên khi chủ sở hữu chi cho các hạng mục nâng cấp lâu dài, như mái mới cho căn nhà cho thuê.",
+    "carryover basis": "Với quà tặng, con số của người cho thường đi theo tài sản, và đó gọi là giá gốc chuyển tiếp.",
+    "fair market value": "Với thừa kế, mọi thứ được xóa đi làm lại và con số trở thành giá trị thị trường hợp lý vào ngày mất.",
+    "step-up": "Giới kế toán gọi việc đặt lại này là nâng giá gốc, nhưng cái tên hơi quá lạc quan, vì con số sẽ giảm nếu tài sản đã mất giá.",
+    "donee": "Người nhận quà dùng 15.000 đô la để tính lãi và 9.000 đô la để tính lỗ.",
+    "holding period": "Tài sản giữ hơn một năm cho kết quả dài hạn, và Lan có thể cộng thời gian nắm giữ của ông vào thời gian của mình.",
+    "collectibles": "Một số tài sản bị đối xử kém ưu đãi hơn: tranh nghệ thuật, tiền xu và các món đồ sưu tầm khác có thể bị đánh thuế tới 28 phần trăm.",
+    "capital loss": "Khoản lỗ vốn trước hết làm giảm lãi vốn, sau đó giảm tối đa 3.000 đô la thu nhập khác mỗi năm, phần còn lại chuyển sang các năm sau.",
+    "decedent": "Việc đặt lại khi qua đời không áp dụng cho thu nhập mà người đã mất làm ra nhưng chưa nhận, như tháng lương cuối chưa trả, nên người thừa kế phải khai đó là tiền công thông thường."
+   },
+   "facts": [
+    {
+     "claim": "Inherited property takes fair market value at the date of death; not for income in respect of a decedent",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1014"
+    },
+    {
+     "claim": "Gift property keeps the donor basis; if that basis exceeds fair market value at the gift, fair market value is used for loss",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1015"
+    },
+    {
+     "claim": "Gift sold between the two figures gives neither gain nor loss; improvements increase basis",
+     "url": "https://www.irs.gov/publications/p551"
+    },
+    {
+     "claim": "The donor holding period is added when basis carries over; inherited property sold within one year is treated as held more than one year",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1223"
+    },
+    {
+     "claim": "More than one year is long-term; collectibles up to 28 percent; 20 percent above the 15 percent threshold; losses carry forward",
+     "url": "https://www.irs.gov/taxtopics/tc409"
+    },
+    {
+     "claim": "2026 maximum zero rate amount $49,450 single and $98,900 joint; maximum 15 percent rate amount $545,500 single and $613,700 joint",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "Excess capital loss deductible up to $3,000 a year",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1211"
+    },
+    {
+     "claim": "Income the decedent would have received is income in respect of a decedent and keeps its character for the recipient",
+     "url": "https://www.irs.gov/publications/p559"
+    },
+    {
+     "claim": "Example arithmetic: 54,000 - 20,000 = 34,000; 54,000 - 50,000 = 4,000; 11,000 is between 9,000 and 15,000",
+     "url": "https://www.irs.gov/publications/p551"
+    }
+   ],
+   "words": [
+    {
+     "term": "basis",
+     "pos": "noun",
+     "ipa": "/ˈbeɪsɪs/",
+     "level": "C1",
+     "def_en": "the amount treated as invested in an asset for tax purposes",
+     "meaning_vi": "giá gốc tính thuế",
+     "meaning_zh": "计税基础",
+     "meaning_es": "base fiscal"
+    },
+    {
+     "term": "improvements",
+     "pos": "noun",
+     "ipa": "/ɪmˈpruːvmənts/",
+     "level": "B2",
+     "def_en": "work that adds lasting value to a property",
+     "meaning_vi": "hạng mục nâng cấp",
+     "meaning_zh": "改良工程",
+     "meaning_es": "mejoras"
+    },
+    {
+     "term": "carryover basis",
+     "pos": "noun",
+     "ipa": "/ˈkæriˌoʊvər ˈbeɪsɪs/",
+     "level": "C2",
+     "def_en": "the giver's old cost figure, kept by the new owner",
+     "meaning_vi": "giá gốc chuyển tiếp từ người cho",
+     "meaning_zh": "结转基础",
+     "meaning_es": "base trasladada del donante"
+    },
+    {
+     "term": "fair market value",
+     "pos": "noun",
+     "ipa": "/fer ˈmɑːrkɪt ˈvæljuː/",
+     "level": "B2",
+     "def_en": "the price a willing buyer and seller would agree on",
+     "meaning_vi": "giá trị thị trường hợp lý",
+     "meaning_zh": "公平市价",
+     "meaning_es": "valor justo de mercado"
+    },
+    {
+     "term": "step-up",
+     "pos": "noun",
+     "ipa": "/ˈstep ʌp/",
+     "level": "C1",
+     "def_en": "a rise in an asset's tax cost when its owner dies",
+     "meaning_vi": "việc nâng giá gốc",
+     "meaning_zh": "基础上调",
+     "meaning_es": "aumento de la base"
+    },
+    {
+     "term": "donee",
+     "pos": "noun",
+     "ipa": "/ˌdoʊˈniː/",
+     "level": "C2",
+     "def_en": "a person who receives a gift",
+     "meaning_vi": "người nhận quà",
+     "meaning_zh": "受赠人",
+     "meaning_es": "donatario"
+    },
+    {
+     "term": "holding period",
+     "pos": "noun",
+     "ipa": "/ˈhoʊldɪŋ ˈpɪriəd/",
+     "level": "C1",
+     "def_en": "the length of time someone has owned an asset",
+     "meaning_vi": "thời gian nắm giữ",
+     "meaning_zh": "持有期",
+     "meaning_es": "período de tenencia"
+    },
+    {
+     "term": "collectibles",
+     "pos": "noun",
+     "ipa": "/kəˈlektəbəlz/",
+     "level": "C1",
+     "def_en": "rare objects people buy and keep, such as coins or art",
+     "meaning_vi": "đồ sưu tầm",
+     "meaning_zh": "收藏品",
+     "meaning_es": "objetos de colección"
+    },
+    {
+     "term": "capital loss",
+     "pos": "noun",
+     "ipa": "/ˈkæpɪtl lɔːs/",
+     "level": "B2",
+     "def_en": "money lost when an investment sells for less than it cost",
+     "meaning_vi": "khoản lỗ vốn",
+     "meaning_zh": "资本损失",
+     "meaning_es": "pérdida de capital"
+    },
+    {
+     "term": "decedent",
+     "pos": "noun",
+     "ipa": "/dɪˈsiːdnt/",
+     "level": "C2",
+     "def_en": "a legal word for a person who has died",
+     "meaning_vi": "người đã mất",
+     "meaning_zh": "逝者",
+     "meaning_es": "difunto"
+    }
+   ]
+  },
+  {
+   "id": "ea1_07",
+   "section": "s2",
+   "title": "Too Early Costs Ten, Too Late Costs Twenty-Five",
+   "titleVi": "Rút quá sớm mất 10, rút quá muộn mất 25",
+   "sources": [
+    {
+     "title": "401(k) limit increases to $24,500 for 2026, IRA limit increases to $7,500",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+    },
+    {
+     "title": "Retirement topics: IRA contribution limits",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits"
+    },
+    {
+     "title": "26 U.S. Code § 72 - Annuities; certain proceeds of endowment and life insurance contracts",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/72"
+    },
+    {
+     "title": "26 U.S. Code § 4974 - Excise tax on certain accumulations in qualified retirement plans",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/4974"
+    },
+    {
+     "title": "26 U.S. Code § 401 - Qualified pension, profit-sharing, and stock bonus plans",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/401"
+    },
+    {
+     "title": "Publication 590-B, Distributions from Individual Retirement Arrangements",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p590b"
+    },
+    {
+     "title": "Retirement plan and IRA required minimum distributions FAQs",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs"
+    },
+    {
+     "title": "Exceptions to tax on early distributions",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"
+    },
+    {
+     "title": "Notice 2025-67",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf"
+    }
+   ],
+   "marked": "Take money out of a retirement account too soon and the penalty is usually 10 percent. Leave it there too long and the penalty can be 25 percent. Between those two dates the owner is mostly free, which is why a preparer's first question is about a birthday rather than a balance.\n\nPutting money in is the simple part. For 2026 a person may contribute $7,500 to IRAs, and anyone aged 50 or older may add a [catch-up contribution] of $1,100, for a total of $8,600. The contribution cannot be larger than the year's taxable [compensation], so a retiree who lives only on dividends normally cannot contribute. There is no upper age limit. Whether a traditional contribution is deductible is a separate matter. For a single worker with a plan at work, the deduction fades out between $81,000 and $91,000 of income, and the right to fund a Roth IRA fades between $153,000 and $168,000.\n\nThe early line sits at age 59 and a half. Before it, the taxable part of a withdrawal normally carries a 10 percent [surcharge] on top of ordinary income tax. Death, disability and large medical bills are among the exceptions, but the account type matters. College costs, and up to $10,000 over a lifetime for a first home, protect only an IRA [distribution]. Leaving a job at 55 or later protects only money in that employer's plan. An exception removes the extra charge and never the regular tax.\n\nThe late line starts at 73. The first required withdrawal may wait until April 1 of the following year, though the second is then due by December 31 of that same year, which can push two payments into one return. An employee who still works at 73 can often [postpone] withdrawals from the current employer's plan, unless that person owns more than 5 percent of the business. Traditional IRAs offer no such delay, and Roth IRAs require nothing while the owner lives. For people who turn 74 after 2032, the starting age moves to 75.\n\nBao, a retired machinist, shows the arithmetic. He turns 78 in 2026, and his traditional IRA held $330,000 at the end of 2025. The IRS table gives a [divisor] of 22 for his age, so he must withdraw $15,000 during the year. He took only $9,000, which leaves a [shortfall] of $6,000. The [excise tax] is a quarter of that, or $1,500. If he withdraws the missing amount and files the proper return within the correction window, the rate drops to 10 percent and the cost to $600. The IRS may also [waive] the tax completely when the mistake was reasonable and is being fixed.\n\nClients who do not need the money have one more option. From age 70 and a half, an owner can ask the IRA [trustee] to send funds straight to a qualified charity, up to $111,000 for 2026. That payment stays out of income and still counts toward the yearly minimum. It is not free money, since the same gift cannot also be claimed as a charitable deduction. For a client who takes the standard deduction, however, it may be the more useful of the two routes.",
+   "vi": {
+    "catch-up contribution": "Năm 2026, một người có thể góp 7.500 đô la vào các tài khoản IRA, và ai từ 50 tuổi trở lên có thể thêm khoản góp bù 1.100 đô la, tổng cộng 8.600 đô la.",
+    "compensation": "Khoản góp không được lớn hơn thù lao chịu thuế trong năm, nên người về hưu chỉ sống bằng cổ tức thường không thể góp.",
+    "surcharge": "Trước mốc đó, phần chịu thuế của khoản rút thường phải chịu thêm khoản phụ thu 10 phần trăm ngoài thuế thu nhập thông thường.",
+    "distribution": "Chi phí đại học, và tối đa 10.000 đô la trong cả đời cho căn nhà đầu tiên, chỉ che chở cho khoản rút từ IRA.",
+    "postpone": "Nhân viên vẫn làm việc ở tuổi 73 thường có thể hoãn việc rút tiền từ chương trình của chủ hiện tại, trừ khi người đó sở hữu hơn 5 phần trăm doanh nghiệp.",
+    "divisor": "Bảng của IRS cho số chia là 22 ở tuổi của ông, nên ông phải rút 15.000 đô la trong năm.",
+    "shortfall": "Ông chỉ rút 9.000 đô la, tức là còn thiếu hụt 6.000 đô la.",
+    "excise tax": "Thuế phạt đặc biệt bằng một phần tư số đó, tức 1.500 đô la.",
+    "waive": "IRS cũng có thể miễn hoàn toàn khoản thuế này khi sai sót là hợp lý và đang được khắc phục.",
+    "trustee": "Từ 70 tuổi rưỡi, chủ tài khoản có thể yêu cầu đơn vị quản lý IRA chuyển tiền thẳng cho một tổ chức từ thiện đủ điều kiện, tối đa 111.000 đô la cho năm 2026."
+   },
+   "facts": [
+    {
+     "claim": "2026 IRA limit $7,500; catch-up $1,100; deduction phaseout $81,000 to $91,000 for single covered workers; Roth phaseout $153,000 to $168,000 for singles",
+     "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+    },
+    {
+     "claim": "Total $8,600 at age 50 or older, limited to taxable compensation; no age limit",
+     "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits"
+    },
+    {
+     "claim": "10 percent additional tax before 59 and a half on the taxable part; exceptions for death, disability, medical expenses; IRA only for higher education and first home; separation at 55 for employer plans; $10,000 lifetime first home limit",
+     "url": "https://www.law.cornell.edu/uscode/text/26/72"
+    },
+    {
+     "claim": "IRA and plan columns of the exceptions table differ for education",
+     "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"
+    },
+    {
+     "claim": "RMDs start at 73; delay for employees still working unless a 5 percent owner of the business; none for Roth IRA owners during life",
+     "url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs"
+    },
+    {
+     "claim": "A 5-percent owner is a person who owns more than 5 percent of the business",
+     "url": "https://www.law.cornell.edu/uscode/text/26/416"
+    },
+    {
+     "claim": "Required beginning date is April 1 of the following year; age 75 for those who attain 74 after December 31, 2032",
+     "url": "https://www.law.cornell.edu/uscode/text/26/401"
+    },
+    {
+     "claim": "Table III divisor at age 78 is 22.0; divide the prior year-end balance; QCD is made directly by the trustee, from age 70 and a half, and is nontaxable",
+     "url": "https://www.irs.gov/publications/p590b"
+    },
+    {
+     "claim": "25 percent excise tax on the shortfall; 10 percent if corrected in the window; waiver for reasonable error",
+     "url": "https://www.law.cornell.edu/uscode/text/26/4974"
+    },
+    {
+     "claim": "2026 QCD limit $111,000",
+     "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf"
+    },
+    {
+     "claim": "A QCD can satisfy the required minimum",
+     "url": "https://www.irs.gov/retirement-plans/retirement-plans-faqs-regarding-iras-distributions-withdrawals"
+    },
+    {
+     "claim": "Example arithmetic: 330,000 / 22 = 15,000; 15,000 - 9,000 = 6,000; x 25 percent = 1,500; x 10 percent = 600",
+     "url": "https://www.irs.gov/publications/p590b"
+    }
+   ],
+   "words": [
+    {
+     "term": "catch-up contribution",
+     "pos": "noun",
+     "ipa": "/ˈkætʃ ʌp ˌkɑːntrɪˈbjuːʃən/",
+     "level": "C1",
+     "def_en": "extra retirement savings allowed for people aged 50 or older",
+     "meaning_vi": "khoản góp bù cho người từ 50 tuổi",
+     "meaning_zh": "补缴供款",
+     "meaning_es": "aportación adicional por edad"
+    },
+    {
+     "term": "compensation",
+     "pos": "noun",
+     "ipa": "/ˌkɑːmpənˈseɪʃən/",
+     "level": "B2",
+     "def_en": "pay that a person receives for work",
+     "meaning_vi": "thù lao lao động",
+     "meaning_zh": "工作报酬",
+     "meaning_es": "remuneración"
+    },
+    {
+     "term": "surcharge",
+     "pos": "noun",
+     "ipa": "/ˈsɜːrtʃɑːrdʒ/",
+     "level": "C1",
+     "def_en": "an extra amount added to a normal charge",
+     "meaning_vi": "khoản phụ thu",
+     "meaning_zh": "附加费",
+     "meaning_es": "sobrecargo"
+    },
+    {
+     "term": "distribution",
+     "pos": "noun",
+     "ipa": "/ˌdɪstrɪˈbjuːʃən/",
+     "level": "C1",
+     "def_en": "money paid out of a retirement account to its owner",
+     "meaning_vi": "khoản rút từ tài khoản hưu trí",
+     "meaning_zh": "账户提款",
+     "meaning_es": "retiro de fondos"
+    },
+    {
+     "term": "postpone",
+     "pos": "verb",
+     "ipa": "/poʊˈspoʊn/",
+     "level": "B2",
+     "def_en": "to delay something until a later time",
+     "meaning_vi": "hoãn lại",
+     "meaning_zh": "推迟",
+     "meaning_es": "aplazar"
+    },
+    {
+     "term": "divisor",
+     "pos": "noun",
+     "ipa": "/dɪˈvaɪzər/",
+     "level": "C1",
+     "def_en": "the number by which another number is split",
+     "meaning_vi": "số chia",
+     "meaning_zh": "除数",
+     "meaning_es": "cifra divisora"
+    },
+    {
+     "term": "shortfall",
+     "pos": "noun",
+     "ipa": "/ˈʃɔːrtfɔːl/",
+     "level": "C1",
+     "def_en": "the difference between a required amount and a smaller actual one",
+     "meaning_vi": "phần thiếu hụt",
+     "meaning_zh": "差额",
+     "meaning_es": "faltante"
+    },
+    {
+     "term": "excise tax",
+     "pos": "noun",
+     "ipa": "/ˈeksaɪz tæks/",
+     "level": "C1",
+     "def_en": "a special charge the government puts on certain actions or goods",
+     "meaning_vi": "thuế phạt đặc biệt",
+     "meaning_zh": "特种税",
+     "meaning_es": "impuesto especial"
+    },
+    {
+     "term": "waive",
+     "pos": "verb",
+     "ipa": "/weɪv/",
+     "level": "C1",
+     "def_en": "to choose not to demand a payment or enforce a rule",
+     "meaning_vi": "miễn không thu",
+     "meaning_zh": "免除",
+     "meaning_es": "eximir"
+    },
+    {
+     "term": "trustee",
+     "pos": "noun",
+     "ipa": "/ˌtrʌˈstiː/",
+     "level": "C1",
+     "def_en": "a person or company that manages money for someone else",
+     "meaning_vi": "đơn vị quản lý tài sản hộ",
+     "meaning_zh": "受托人",
+     "meaning_es": "fideicomisario"
+    }
+   ]
+  },
+  {
+   "id": "ea1_08",
+   "section": "s2",
+   "title": "Giving It Away Now or Leaving It Later",
+   "titleVi": "Cho ngay bây giờ hay để lại về sau",
+   "sources": [
+    {
+     "title": "Revenue Procedure 2025-32",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "title": "26 U.S. Code § 2503 - Taxable gifts",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2503"
+    },
+    {
+     "title": "26 U.S. Code § 2010 - Unified credit against estate tax",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2010"
+    },
+    {
+     "title": "26 U.S. Code § 2001 - Imposition and rate of tax",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2001"
+    },
+    {
+     "title": "26 U.S. Code § 2513 - Gift by husband or wife to third party",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2513"
+    },
+    {
+     "title": "26 U.S. Code § 2523 - Gift to spouse",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2523"
+    },
+    {
+     "title": "Instructions for Form 709 (2026)",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/instructions/i709"
+    },
+    {
+     "title": "Instructions for Form 706",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/instructions/i706"
+    }
+   ],
+   "marked": "A family can owe no federal tax on its wealth and still have a good reason to file a return about it. That is the odd feature of the American [transfer tax], a single system that watches both gifts made during life and property left at death. It falls on the giver or the estate. A [recipient] of a cash gift has no income tax to pay on it, which is often the first thing an anxious client wants to know.\n\nSmall gifts are ignored on purpose. For 2026 each person may give up to $19,000 to each of any number of people without using any lifetime allowance. The gift must be a [present interest], which means that the other person can use it now rather than at some future date. Tuition paid straight to a school and medical bills paid straight to a hospital are not treated as gifts at all, whatever their size. A check handed to the student does not get this treatment, so the route the money takes is important.\n\nMarriage changes the picture. Gifts to a spouse who is a US citizen are normally covered by an unlimited [marital deduction]. When the spouse is not a citizen, that protection is replaced by a yearly limit, which is $194,000 for 2026. Couples may also agree to treat a gift to somebody else as if each had given half, but both must give their [consent] in writing.\n\nSuppose Tuan and Hoa, a married couple who are both US citizens, use Tuan's savings to give their daughter $100,000 for a house in 2026. If they split the gift, each is treated as giving $50,000. Subtracting $19,000 leaves a taxable gift of $31,000 apiece. Both file Form 709 by April 15, 2027, yet neither pays anything, because the amount is simply charged against a [lifetime exclusion] of $15,000,000. With no earlier taxable gifts, each still has $14,969,000 left. That large figure is new. Lawmakers set it in the 2025 tax act with no expiry date, and it will be [indexed] for inflation for deaths after 2026. Wealth beyond it faces a top rate of 40 percent. A future Congress could always lower the number, so calling it permanent only means that no end date is written into the law today.\n\nMarried couples can also save what the first spouse did not use. If a husband dies in 2026 after using $4,000,000 of his allowance, the unused $11,000,000 can pass to his widow through a choice known as [portability]. It does not happen by itself. The [executor] must file Form 706 on time, normally within nine months of the death or during a six-month extension, even if the estate owes nothing. An estate that had no other duty to file may have until the fifth anniversary of the death. Once made, the election is [irrevocable], so the family should understand it before the form is signed.\n\nIs it wiser to give early? There is a hidden cost. A house given away today keeps the parent's old tax cost, while the same house left in a will usually receives a new one equal to its value at death. For a family far below the limit, a generous gift may save no estate tax and create a larger income tax bill for the children.",
+   "vi": {
+    "transfer tax": "Đó là điểm lạ của thuế chuyển giao tài sản ở Mỹ, một hệ thống duy nhất theo dõi cả quà tặng lúc còn sống lẫn tài sản để lại khi qua đời.",
+    "recipient": "Người nhận một món quà tiền mặt không phải nộp thuế thu nhập cho nó, và đây thường là điều đầu tiên mà khách hàng đang lo lắng muốn biết.",
+    "present interest": "Món quà phải là quyền lợi hiện tại, nghĩa là người kia dùng được ngay chứ không phải vào một ngày nào đó trong tương lai.",
+    "marital deduction": "Quà tặng cho vợ hoặc chồng là công dân Mỹ thường được bao trọn bởi khoản khấu trừ hôn nhân không giới hạn.",
+    "consent": "Vợ chồng cũng có thể thỏa thuận xem món quà cho người khác như mỗi người cho một nửa, nhưng cả hai phải đồng ý bằng văn bản.",
+    "lifetime exclusion": "Cả hai nộp Form 709 chậm nhất ngày 15 tháng 4 năm 2027, nhưng không ai phải trả gì, vì số tiền chỉ được trừ vào mức miễn trừ trọn đời 15.000.000 đô la.",
+    "indexed": "Các nhà lập pháp đặt con số này trong đạo luật thuế 2025 mà không có ngày hết hạn, và nó sẽ được điều chỉnh theo lạm phát cho các trường hợp qua đời sau năm 2026.",
+    "portability": "Nếu người chồng mất năm 2026 sau khi đã dùng 4.000.000 đô la trong hạn mức, phần 11.000.000 đô la chưa dùng có thể chuyển cho vợ qua một lựa chọn gọi là quyền chuyển hạn mức.",
+    "executor": "Người thi hành di chúc phải nộp Form 706 đúng hạn, thường trong chín tháng kể từ ngày mất hoặc trong thời gian gia hạn sáu tháng, dù di sản không nợ thuế.",
+    "irrevocable": "Một khi đã thực hiện, lựa chọn này không thể rút lại, nên gia đình cần hiểu rõ trước khi ký tờ khai."
+   },
+   "facts": [
+    {
+     "claim": "2026 annual exclusion $19,000 per person; $194,000 for a noncitizen spouse",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "claim": "Exclusion does not cover future interests; tuition and medical payments made directly are not gifts",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2503"
+    },
+    {
+     "claim": "Unlimited deduction for gifts to a citizen spouse",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2523"
+    },
+    {
+     "claim": "The donor is generally responsible for paying gift tax",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes"
+    },
+    {
+     "claim": "Gift value is not income to the recipient",
+     "url": "https://www.law.cornell.edu/uscode/text/26/102"
+    },
+    {
+     "claim": "Gift splitting: each spouse treated as making half, both citizens or residents, both consent",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2513"
+    },
+    {
+     "claim": "Both spouses file Form 709 when splitting; due April 15, 2027 for 2026 gifts; written Notice of Consent",
+     "url": "https://www.irs.gov/instructions/i709"
+    },
+    {
+     "claim": "Basic exclusion amount $15,000,000 set by Public Law 119-21, indexed for deaths after 2026; portability needs an election by the executor on a timely estate tax return and is irrevocable",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2010"
+    },
+    {
+     "claim": "Estates of decedents who die in 2026 have a $15,000,000 basic exclusion",
+     "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    },
+    {
+     "claim": "Top rate 40 percent",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2001"
+    },
+    {
+     "claim": "Form 706 due within 9 months; automatic 6-month extension; under Rev. Proc. 2022-32 estates without a filing requirement may elect portability on or before the fifth anniversary of the death",
+     "url": "https://www.irs.gov/instructions/i706"
+    },
+    {
+     "claim": "Gifts keep the donor basis",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1015"
+    },
+    {
+     "claim": "Inherited property takes its value at death",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1014"
+    },
+    {
+     "claim": "Example arithmetic: 100,000 / 2 = 50,000; - 19,000 = 31,000; 15,000,000 - 31,000 = 14,969,000; 15,000,000 - 4,000,000 = 11,000,000",
+     "url": "https://www.law.cornell.edu/uscode/text/26/2010"
+    }
+   ],
+   "words": [
+    {
+     "term": "transfer tax",
+     "pos": "noun",
+     "ipa": "/ˈtrænsfɜːr tæks/",
+     "level": "C1",
+     "def_en": "a government charge on passing wealth to other people",
+     "meaning_vi": "thuế chuyển giao tài sản",
+     "meaning_zh": "财产转移税",
+     "meaning_es": "impuesto a la transferencia"
+    },
+    {
+     "term": "recipient",
+     "pos": "noun",
+     "ipa": "/rɪˈsɪpiənt/",
+     "level": "B2",
+     "def_en": "a person who is given something",
+     "meaning_vi": "người nhận",
+     "meaning_zh": "接收者",
+     "meaning_es": "destinatario"
+    },
+    {
+     "term": "present interest",
+     "pos": "noun",
+     "ipa": "/ˈpreznt ˈɪntrəst/",
+     "level": "C2",
+     "def_en": "the right to use or enjoy property immediately",
+     "meaning_vi": "quyền lợi hiện tại",
+     "meaning_zh": "现时权益",
+     "meaning_es": "interés presente"
+    },
+    {
+     "term": "marital deduction",
+     "pos": "noun",
+     "ipa": "/ˈmærɪtl dɪˈdʌkʃən/",
+     "level": "C1",
+     "def_en": "a tax rule that lets wealth pass freely between husband and wife",
+     "meaning_vi": "khấu trừ dành cho vợ chồng",
+     "meaning_zh": "配偶扣除",
+     "meaning_es": "deducción matrimonial"
+    },
+    {
+     "term": "consent",
+     "pos": "noun",
+     "ipa": "/kənˈsent/",
+     "level": "B2",
+     "def_en": "permission or agreement to do something",
+     "meaning_vi": "sự đồng ý",
+     "meaning_zh": "同意",
+     "meaning_es": "consentimiento"
+    },
+    {
+     "term": "lifetime exclusion",
+     "pos": "noun",
+     "ipa": "/ˈlaɪftaɪm ɪkˈskluːʒən/",
+     "level": "C1",
+     "def_en": "the total wealth a person can give or leave tax free",
+     "meaning_vi": "mức miễn trừ trọn đời",
+     "meaning_zh": "终身免税额",
+     "meaning_es": "exclusión vitalicia"
+    },
+    {
+     "term": "indexed",
+     "pos": "adjective",
+     "ipa": "/ˈɪndekst/",
+     "level": "C1",
+     "def_en": "automatically adjusted to follow rising prices",
+     "meaning_vi": "được điều chỉnh theo lạm phát",
+     "meaning_zh": "与通胀挂钩的",
+     "meaning_es": "ajustado por inflación"
+    },
+    {
+     "term": "portability",
+     "pos": "noun",
+     "ipa": "/ˌpɔːrtəˈbɪləti/",
+     "level": "C2",
+     "def_en": "the ability to move an unused allowance to a surviving spouse",
+     "meaning_vi": "quyền chuyển hạn mức chưa dùng",
+     "meaning_zh": "可转移性",
+     "meaning_es": "portabilidad"
+    },
+    {
+     "term": "executor",
+     "pos": "noun",
+     "ipa": "/ɪɡˈzekjətər/",
+     "level": "C1",
+     "def_en": "the person named to carry out a dead person's will",
+     "meaning_vi": "người thi hành di chúc",
+     "meaning_zh": "遗嘱执行人",
+     "meaning_es": "albacea"
+    },
+    {
+     "term": "irrevocable",
+     "pos": "adjective",
+     "ipa": "/ɪˈrevəkəbəl/",
+     "level": "C2",
+     "def_en": "impossible to change or cancel later",
+     "meaning_vi": "không thể rút lại",
+     "meaning_zh": "不可撤销的",
+     "meaning_es": "irreversible"
+    }
+   ]
+  }
+ ]
+}
