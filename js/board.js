@@ -51,8 +51,24 @@
       ov.addEventListener("click", function (e) { if (e.target === ov || e.target.closest(".bd-cf-no")) done(false); else if (e.target.closest(".bd-cf-yes")) done(true); });
     });
   }
+  /* chữ + chú giải của thanh âm thanh theo tiếng giao diện; nút Dừng / công tắc tiếng do paintReadBtn / paintSndBtn tự ghi theo trạng thái */
+  function paintAudioText() {
+    var bar = $("#bd-vtbar"), l = api && api.lang ? api.lang() : "vi"; if (!bar || bar.dataset.lg === l) return; bar.dataset.lg = l;
+    [['[data-vt="readall"]', L("Đọc tất cả từ", "Read all words", "朗读全部单词", "Leer todas las palabras"), 1],
+     ['[data-vt="readdef"]', L("Đọc + định nghĩa", "Read + definitions", "朗读单词和释义", "Leer + definición"), 1],
+     ["[data-wlread]", L("Đọc bài", "Read the text", "朗读课文", "Leer el texto"), 1],
+     [".bd-vol", L("Âm lượng (riêng máy này, chung với game)", "Volume (this device only, shared with the game)", "音量（仅本设备，与游戏共用）", "Volumen (solo este dispositivo, igual que en el juego)")],
+     ["#bd-ml", L("Nghĩa hiện bằng tiếng mẹ đẻ (riêng máy này)", "Meaning language (this device only)", "释义语言（仅本设备）", "Idioma de los significados (solo este dispositivo)")],
+     ["#bd-vtvoice", L("Giọng đọc (chọn riêng cho máy này)", "Voice (this device only)", "朗读声音（仅本设备）", "Voz (solo este dispositivo)")],
+     ["#bd-vtrate", L("Tốc độ đọc (host chọn, cả phòng theo)", "Reading speed (set by the host for the room)", "朗读速度（主持人设定，全房间生效）", "Velocidad (la elige el anfitrión para toda la sala)")]
+    ].forEach(function (x) { var b = bar.querySelector(x[0]), sp = b && x[2] && b.querySelector("span"); if (b) b.title = x[1]; if (sp) sp.textContent = x[1]; });
+    var o = bar.querySelector('#bd-vtvoice option[value=""]'); if (o) o.textContent = autoVoice();
+    ["[data-snd]", '[data-vt="stop"]'].forEach(function (q) { var b = bar.querySelector(q); if (b) { delete b.dataset.on; delete b.dataset.m; } });
+    paintReadBtn();
+  }
+  function autoVoice() { return "🗣 " + L("Giọng tự động", "Auto voice", "自动声音", "Voz automática"); }
   function relabel() {
-    [["readall", L("Đọc tất cả từ", "Read all words", "朗读全部单词", "Leer todas las palabras")], ["readdef", L("Đọc + định nghĩa", "Read + definitions", "朗读单词和释义", "Leer + definición")], ["stop", L("Dừng", "Stop", "停止", "Parar")]].forEach(function (x) { var b = document.querySelector('#bd-vtbar [data-vt="' + x[0] + '"]'), sp = b && b.querySelector("span"); if (b) b.title = x[1]; if (sp && x[0] !== "stop") sp.textContent = x[1]; });
+    paintAudioText();
     document.querySelectorAll("[data-bt]").forEach(function (e) { var tx = t(e.dataset.bt); if (e.dataset.ico) { e.title = tx; tx = String(tx).split(" ")[0]; } e.textContent = tx; });
     document.querySelectorAll("[data-btt]").forEach(function (e) { e.title = t(e.dataset.btt); });
   }
@@ -189,7 +205,7 @@
         var s = $("#bd-vtvoice"); if (!s) return;
         var cur = ""; try { cur = localStorage.getItem(KEY) || ""; } catch (e) {}
         var vs = (syn.getVoices() || []).filter(function (v) { return /^en/i.test(v.lang); });
-        s.innerHTML = '<option value="">🗣 Giọng tự động</option>' + vs.map(function (v) { return '<option value="' + esc(v.name) + '"' + (v.name === cur ? " selected" : "") + ">" + esc(shortName(v.name)) + "</option>"; }).join("");
+        s.innerHTML = '<option value="">' + autoVoice() + "</option>" + vs.map(function (v) { return '<option value="' + esc(v.name) + '"' + (v.name === cur ? " selected" : "") + ">" + esc(shortName(v.name)) + "</option>"; }).join("");
       }
       paint(); try { syn.addEventListener("voiceschanged", paint); } catch (e) {}
       el.addEventListener("change", function (e) {
@@ -1200,7 +1216,7 @@
     var on = api.soundOn(), k = on ? "1" : "0"; if (vr) vr.disabled = !on;
     if (b.dataset.on === k) return; b.dataset.on = k;
     b.innerHTML = (on ? "🔊" : "🔇") + ' <span>' + (on ? L("Có tiếng", "Sound on", "有声", "Con sonido") : L("Tắt tiếng", "Muted", "静音", "Sin sonido")) + "</span>"; b.classList.toggle("off", !on);
-    b.title = on ? "Đang BẬT tiếng trên máy này (đeo tai nghe thì cứ bật) — bấm để tắt" : "Đang TẮT tiếng trên máy này — bấm để bật";
+    b.title = on ? L("Đang BẬT tiếng trên máy này (đeo tai nghe thì cứ bật) — bấm để tắt", "Sound is ON on this device: press to mute", "本设备声音已开启，点击静音", "Sonido ACTIVADO en este dispositivo: pulsa para silenciar") : L("Đang TẮT tiếng trên máy này — bấm để bật", "Sound is OFF on this device: press to turn on", "本设备已静音，点击开启", "Sonido DESACTIVADO en este dispositivo: pulsa para activar");
   }
   /* máy KHÔNG bấm đọc nhưng đang BẬT tiếng: tự đọc theo đúng câu / từ máy đọc đang tới (nghe riêng bằng tai nghe); hết câu thì chờ tin của câu kế */
   var rsTok = 0;
@@ -1231,8 +1247,8 @@
     var mode = readOn ? "pause" : readPos ? "resume" : "idle";
     if (st.dataset.m !== mode) {
       st.dataset.m = mode;
-      st.innerHTML = mode === "pause" ? '⏸ <span>Tạm dừng</span>' : mode === "resume" ? '▶ <span>Tiếp tục</span>' : '■ <span>Dừng</span>';
-      st.title = mode === "pause" ? "Tạm dừng (giữ vị trí)" : mode === "resume" ? "Đọc tiếp từ chỗ đang dừng" : "Chưa đọc";
+      st.innerHTML = mode === "pause" ? "⏸ <span>" + L("Tạm dừng", "Pause", "暂停", "Pausa") + "</span>" : mode === "resume" ? "▶ <span>" + L("Tiếp tục", "Resume", "继续", "Seguir") + "</span>" : "■ <span>" + L("Dừng", "Stop", "停止", "Parar") + "</span>";
+      st.title = mode === "pause" ? L("Tạm dừng (giữ vị trí)", "Pause (keeps your place)", "暂停（保留位置）", "Pausa (guarda la posición)") : mode === "resume" ? L("Đọc tiếp từ chỗ đang dừng", "Continue from where it stopped", "从停下的地方继续", "Seguir desde donde paró") : L("Chưa đọc", "Not reading", "尚未朗读", "Sin lectura en curso");
     }
     st.classList.toggle("pri", mode === "resume"); st.disabled = mode === "idle";
     var g = document.querySelector("#bd-vtbar [data-wlread]"); if (g) g.classList.toggle("on", readOn && readPos && readPos.k === "wl");
