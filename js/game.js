@@ -129,28 +129,28 @@
     vi: { force_me: "🔒 Host đang ép cả phòng xem nghĩa bằng: {l}. Bỏ ép thì nghĩa lại theo tiếng mẹ đẻ của bạn.", snd_on: "🔊 Có tiếng", ring_on: "🔔 Gạt im lặng vẫn phát", ring_off: "🎵 Phát chung với app khác", snd_off: "🔇 Đã tắt tiếng", snd_on_t: "Bấm để tắt tiếng trên máy này (chơi kèm HelloTalk)", snd_off_t: "Bấm để bật lại tiếng", vol: "Âm lượng", taphint: "🔈 Chạm vào màn hình 1 lần để bật tiếng đọc", tap_listen: "Chạm để nghe", snd_you: "Âm thanh của bạn:", tstats_btn: "📊 Điểm TOEIC", tmarks_btn: "🔖 Đoạn nghe", t_doneg: "Xong nhóm này", t_skipg: "Qua nhóm sau", t_backg: "Quay lại nhóm đang nghe", t_next: "Xem trước nhóm câu sau", tips_btn: "🧠 Chiến thuật", tips_h: "Chiến thuật đạt điểm TOEIC cao", replay_q: "Chơi lại ván này ngay với những người đang trong phòng?", replay_btn: "🔁 Chơi lại ván này", ex_left: "Còn {t} · đã làm {n}/{m} câu — chọn số câu để chuyển, đổi đáp án thoải mái", ex_submit: "Nộp bài", ex_confirm: "Còn {n} câu chưa làm. Vẫn nộp bài?", ex_done: "Đã nộp bài", ex_total: "Tổng ước lượng", ex_note: "Điểm quy đổi theo bảng tham khảo (ETS mỗi đề 1 bảng riêng). Xem đáp án + lời giải ở 📖 Xem lại.", t_listen: "Nghe", t_pend: "Bạn chọn {a} — chờ đáp án", t_nokey: "Câu này chưa có đáp án — xem phiếu trả lời cả phòng ở màn kết quả, host sẽ nhập đáp án để chấm.", tsh_who: "Người chơi", tsh_h: "Phiếu trả lời · Test {t} · Part {p}", tsh_graded: "Đã có đáp án — xanh đúng, đỏ sai. Hàng Σ: mỗi đáp án bao nhiêu người chọn.", tsh_nokey: "Chưa có đáp án — đây là lựa chọn cuối của mỗi người. Hàng Σ: mỗi đáp án bao nhiêu người chọn.", tsh_key: "Nhập đáp án để chấm", tsh_keytip: "Gõ kiểu \"{a}C {a}A …\" hoặc chỉ dãy chữ (CABD…) tính lần lượt từ câu {a} tới {b}. Lưu luôn vào đề cho các ván sau.", tsh_save: "Lưu & chấm", tsh_bad: "Chưa đọc được đáp án nào — gõ vd: 7C 8A 9B", tsh_fail: "Đã chấm, nhưng {n} câu chưa lưu được vào đề.", tsh_ok: "✓ Đã chấm và lưu {n} đáp án vào đề.", t_ptr: "📖 Dịch cả bài đọc", t_traps: "Bẫy", t_pick: "Đã chọn — còn giờ thì đổi được, hết giờ tự sang câu sau", t_alldone: "🏁 Bạn đã làm hết — chờ hết giờ hoặc host bấm Kết thúc để xem kết quả", rv_listen: "🔊 Nghe lại", tv_h: "Từ vựng cần học", tv_tip: "Chạm từ trong câu để chọn — chạm từ kế bên để nối thành cụm, rồi bấm ⭐ Lưu", tv_save: "Lưu để học", tv_saved: "Đã lưu", tv_nomean: "Chưa tra được nghĩa — vẫn lưu được", tv_err: "Chưa lưu được, thử lại nhé.", t_claude: "Đáp án do Claude tự giải — chờ đối chiếu đáp án chính thức.", t_saved: "Đã ghi nhận — đáp án và lời giải xem ở 📖 Xem lại sau khi làm xong", t_skip: "Bỏ qua câu này", t_right: "Bạn chọn đúng", t_wrong: "Bạn chọn sai", q_toeic: "Chọn đáp án đúng (A, B, C, D)", lang_room: "🌐 Theo phòng", q_order: "Ghép các mảnh thành câu tiếng Anh đúng nghĩa", q_chunk: "Chọn chunk còn thiếu trong câu", q_listen: "Nghe câu rồi chọn nghĩa đúng", q_polite: "Chọn câu đúng mức lịch sự", redo: "Làm lại", reg_casual: "Nói với bạn thân", reg_neutral: "Nói với đồng nghiệp", reg_formal: "Nói với khách hàng / sếp lớn", no_voice: "🔇 Máy này chưa có giọng đọc {l} nên game không đọc to. Cài thêm: Windows › Cài đặt › Thời gian & ngôn ngữ › Giọng nói · Mac/iPhone › Trợ năng › Nội dung được đọc › Giọng nói.", type_ph_zh: "Gõ chữ Hán hoặc pinyin (vd: pangxie)…", learning_now: "đang học", pair_note: "🎯 Học: {t} · Nghĩa: {m}", pair_tt: "Phòng đang học {t}. Nghĩa hiện bằng {m} (tiếng mẹ đẻ của bạn — đổi ở hàng “Nghĩa hiển thị bằng” trong phòng chờ; không chọn được tiếng đang học).", force_note: "🔒 Nghĩa: {l}", force_tt: "Host đã chọn tiếng nghĩa cho cả phòng: {l}. Ô Language chỉ đổi chữ giao diện.", back_hist: "← Về Lịch sử", rv_all: "📖 Từ đã chơi →", rv_wrong: "❌ Chỉ từ hay sai", rv_word: "từ {n}/{m}", rv_tally: "Tất cả các ván: ✓ đúng {c} lần · ✗ sai {w} lần", rv_none_wrong: "Bạn chưa sai từ nào 🎉", past_ok: "✓ Bạn trả lời đúng từ này", past_bad: "✗ Bạn trả lời sai từ này — nên để dành học lại", no_answers: "Ván này chưa có câu trả lời nào của bạn được lưu.", next_q: "Câu tiếp ▶", reveal_btn: "👁 Hiện đáp án", wait_nextq: "Chờ host sang câu tiếp…", no_time: "∞ không tính giờ", review_btn: "📖 Xem lại đáp án", review_last: "📖 Xem lại ván vừa chơi", review_h: "📖 Xem lại đáp án", prev: "◀ Trước", next: "Sau ▶", back_res: "← Về kết quả", you_typed: "Bạn trả lời: {a}", you_none: "Bạn chưa trả lời câu này", right_ans: "Đáp án đúng: {a}", same_name: "Tên \"{n}\" đã có người dùng: {list}.\nNếu là BẠN (chơi ở máy/trình duyệt khác) -> gõ số của bạn (vd 1) để giữ lịch sử.\nNếu là người khác -> để trống và bấm OK.", tab_other: "Game đã được mở ở tab khác — tab này tạm dừng.", tab_busy: "Ván đang chơi ở tab khác — tab này không vào phòng để khỏi làm hỏng ván.", tab_use: "Dùng game ở tab này", q_en2m: "Chọn nghĩa đúng của từ tiếng Anh này", pts_speed: "điểm tốc độ", h_right: "✓ Đúng", h_wrong: "✗ Sai", s_bestc: "nhiều câu đúng nhất / 1 ván", q_sheet: "Chọn từ cho TẤT CẢ chỗ trống rồi bấm Nộp", q_write: "Đặt 1 câu tiếng Anh có dùng từ này", q_dict: "Bấm 🔊 nghe rồi gõ lại CẢ CÂU", listen: "🔊 Nghe", headphones: "🎧 Dùng tai nghe để không lọt tiếng vào voice", submit_sheet: "📄 Nộp bài", grading: "✍️ Đang chấm câu của mọi người…", write_ph: "Viết 1 câu tiếng Anh…", dict_ph: "Gõ lại câu vừa nghe…", r_sheet: "✓ {k}/{n} chỗ đúng", r_dict: "✓ {k}/{n} từ đúng", d_you: "Bạn gõ:", d_key: "Đáp án:", dcard_h: "🎧 Dictation của bạn", d_enonly_p: "🔒 Kiểu host đang chọn chỉ có tiếng Anh. Muốn học tiếng khác: nhờ host chọn kiểu có nhãn “Mọi tiếng”.", d_sum_v: "➜ Bạn nghe nghĩa bằng {m}, gõ từ bằng {t}.", d_sum_w: "➜ Bạn nghe và gõ {t}, gợi ý là định nghĩa tiếng Anh.", d_sum_f: "➜ Bạn nghe định nghĩa tiếng Anh, gõ từ bằng {t}.", d_sum_d: "➜ Bạn nghe và chép lại cả câu định nghĩa tiếng Anh.", d_sum_s: "➜ Bạn nghe và chép lại cả câu tiếng Anh trong bài đọc.", d_sum_n: "➜ Bạn chỉ nghe và gõ lại {t}, không có gợi ý.", rv_nowrong: "Không có câu sai nào trong ván này.", d_priv: "· riêng máy này, không ảnh hưởng người khác", mytgt_s: "(tiếng bạn nghe và gõ)", mother_h2: "💬 Nghĩa hiện bằng", mother_s: "(tiếng mẹ đẻ của bạn)", d_sum: "➜ Bạn sẽ nghe và gõ {t}, nghĩa hiện bằng {m}.", d_enonly: "🔒 Kiểu đang chọn chỉ có tiếng Anh. Muốn học tiếng khác: chọn kiểu có nhãn “Mọi tiếng”.", d_forced: "🔒 Host chọn cho cả phòng: {l}", say_all: "Nghe tất cả", q_dictn: "🎧 Chỉ nghe → gõ lại từ tiếng Anh · 🔊 nghe lại", q_dictv: "🎧 Nghe nghĩa → gõ từ tiếng Anh · 🔊 nghe lại", q_dictf: "🎧 Nghe định nghĩa tiếng Anh → gõ từ · 🔊 nghe lại", dictf_ph: "Gõ từ đúng với định nghĩa vừa nghe…", hint_btn: "💡 Gợi ý chữ ({n}/{m})", hint_left: " · còn {p} điểm", mytgt_h: "🎯 Tôi đang học", th_en: "Không phân biệt chữ hoa, chữ thường — nhưng phải đúng chính tả", th_zh: "Gõ chữ Hán hoặc pinyin, không cần dấu thanh (vd: chucun = 储存)", th_es: "Không cần gõ dấu (á → a, ñ → n)", th_vi: "Không cần gõ dấu (vd: ca hoi = cá hồi)", q_dictm: "Nghe rồi gõ lại từ tiếng Anh (nghĩa ở trên là gợi ý) · 🔊 nghe lại", q_dictw: "Nghe rồi gõ lại TỪ (định nghĩa ở trên là gợi ý) · 🔊 nghe lại", q_dictd: "Nghe rồi gõ lại ĐỊNH NGHĨA tiếng Anh của từ trên · 🔊 nghe lại", dictw_ph: "Gõ từ vừa nghe…", dictd_ph: "Gõ định nghĩa vừa nghe…", dict_muted: "🔇 Máy đang tắt tiếng — bấm 🔊 Nghe để nghe", r_write: "Điểm câu {p}/100 (ngữ pháp {g}/50 · dùng từ {u}/50)", fix: "Sửa:", your_ans: "Bạn gõ:", sent_ok: "Đã nộp — chờ mọi người…", mother_h: "💬 Nghĩa hiển thị bằng (tiếng mẹ đẻ)", mother_tt: "Ngôn ngữ giao diện (chữ trên màn hình). Tiếng nghĩa chọn ở hàng Nghĩa hiển thị bằng", name_h: "Bạn tên gì?", name_sub: "Máy này sẽ nhớ tên cho lần sau — không cần email.", name_ph: "Nhập tên…", avatar_h: "Chọn ảnh đại diện", upload: "📷 Tải ảnh của bạn", save: "Lưu & tiếp tục →", need_name: "Nhập tên trước nhé.", saving: "Đang lưu…", uploading: "Đang tải ảnh…", not_image: "File này không phải ảnh.",
       join_h: "Vào phòng", code_ph: "MÃ PHÒNG", go: "Vào", hist_btn: "📜 Lịch sử & Xếp hạng", no_room: "Không tìm thấy phòng {c}.", room: "Phòng", room_code: "Mã phòng", copy_link: "🔗 Copy link mời", copied: "✓ Đã copy", screen_btn: "📺 Màn hình chung", players: "Người chơi", vocab: "Từ vựng", wait_host: "Chờ host bắt đầu", host_away: "Host chưa vào phòng — xem trước, chờ host tới nhé", take_host: "👑 Lấy quyền host về máy này", wait_next: "Chờ host mở ván mới…", host_lost: "⚠ Host mất kết nối — chờ host quay lại…", host_lost_free: "⚠ Host mất kết nối — bạn cứ làm tiếp, đáp án sẽ tự gửi khi host quay lại",
       m_kahoot: "Cùng 1 câu", m_free: "Tự do", left_q: "còn {n} câu", per_min: "{n} câu/ph", missed: "bỏ {n}", st_right: "Đúng", st_wrong: "Sai", st_done: "Đã làm", st_left: "Còn lại", st_acc: "Chính xác", st_pace: "Câu/phút", st_avg: "TB/câu", st_q: "Câu", t_acc: "Tỉ lệ đúng trên các câu đã trả lời", t_pace: "Số câu làm được mỗi phút", t_avg: "Thời gian trung bình để chọn đáp án mỗi câu", t_miss: "Số câu hết giờ mà chưa chọn", t_left: "Số câu còn lại của ván", avg_s: "TB {n}s", react_s: "⚡TB {n}s", q_of: "Câu {i} / {n}", done_of: "đã làm {a}/{n}", m_race: "⚡ Đua tốc độ", m_calm: "🐢 Thong thả", sec_q: "giây/câu", q_meaning: "Chọn từ tiếng Anh đúng nghĩa", q_gap: "Chọn từ điền vào chỗ trống", q_recall: "Gõ từ tiếng Anh của nghĩa này", type_ph: "Gõ từ tiếng Anh…", submit: "Gửi",
-      picked: "Đã trả lời — chờ mọi người…", picked_change: "Đã chọn — còn giờ thì bấm đáp án khác để đổi", answered: "{n} người đã trả lời", right: "✓ Đúng!", wrong: "✗ Sai — đáp án: {a}", timeout: "⏱ Hết giờ — đáp án: {a}", answer: "Đáp án: {a}", fastest: "⚡ Nhanh nhất: {n}", n_right: "{n} người đúng", time_up: "⏱ Hết giờ — chờ tổng kết…", loading: "Đang tải từ vựng…", mc: "Bạn đang làm MC — mở 📺 Màn hình chung để cả nhóm cùng xem.",
+      picked: "Đã trả lời — chờ mọi người…", picked_change: "Đã chọn — còn giờ thì bấm đáp án khác để đổi", answered: "{n} người đã trả lời", right: "✓ Đúng!", wrong: "✗ Sai — đáp án: {a}", timeout: "⏱ Hết giờ — đáp án: {a}", answer: "Đáp án: {a}", fastest: "⚡ Nhanh nhất: {n}", n_right: "{n} người đúng", time_up: "⏱ Hết giờ — chờ tổng kết…", loading: "Đang tải từ vựng…", t_load: "⏳ Đang tải đề…", t_loaderr: "⚠ Chưa tải được đề — đang thử lại…", w_ng: "Chưa chấm", w_ngmsg: "⚠ Chưa chấm được (dịch vụ chấm không trả lời). Câu này chưa tính điểm.", w_retry: "↻ Chấm lại", mc: "Bạn đang làm MC — mở 📺 Màn hình chung để cả nhóm cùng xem.",
       results: "🏁 Kết quả", back: "← Về trang game", nobody: "Chưa ai trả lời câu nào.", ppl: "người", avg: "TB", team_red: "Đội Đỏ", team_blue: "Đội Xanh", team_green: "Đội Lá", team_yellow: "Đội Vàng", click_team: "· host bấm tên để đổi đội",
       tab_me: "Của tôi", tab_week: "Tuần này", tab_all: "Mọi thời gian", h_player: "Người chơi", h_total: "Tổng điểm", h_games: "Trận", h_best: "Cao nhất", h_acc: "Đúng", h_date: "Ngày", h_topic: "Chủ đề", h_score: "Điểm", h_rank: "Hạng", h_rw: "Đúng/Sai",
       s_games: "trận", s_wins: "lần 🥇", s_best: "kỷ lục điểm", s_streak: "chuỗi dài nhất", no_name: "Bạn chưa đặt tên trên máy này.", no_games: "Bạn chưa chơi trận nào.", no_week: "Chưa có trận nào trong 7 ngày qua.", no_all: "Chưa có trận nào.", loading2: "Đang tải…", join_at: "Vào phòng tại", race: "🏁 Đua tự do!", ended: "🏁 Kết thúc!", q_no: "Câu {n}", err: "Lỗi" },
     en: { force_me: "🔒 The host shows meanings to the whole room in: {l}. When that is turned off, your own native language is used again.", snd_on: "🔊 Sound on", ring_on: "🔔 Plays even on silent", ring_off: "🎵 Mix with other apps", snd_off: "🔇 Muted", snd_on_t: "Tap to mute this device (e.g. when on a HelloTalk call)", snd_off_t: "Tap to turn the sound back on", vol: "Volume", taphint: "🔈 Tap the screen once to enable audio", tap_listen: "Tap to listen", snd_you: "Your sound:", tstats_btn: "📊 TOEIC scores", tmarks_btn: "🔖 Saved audio", t_doneg: "Done with these", t_skipg: "Go to next questions", t_backg: "Back to current questions", t_next: "Preview the next questions", tips_btn: "🧠 Strategies", tips_h: "TOEIC high-score strategies", replay_q: "Replay this game now with everyone in the room?", replay_btn: "🔁 Replay this game", ex_left: "{t} left · answered {n}/{m} — tap a number to jump, change answers freely", ex_submit: "Submit", ex_confirm: "{n} questions unanswered. Submit anyway?", ex_done: "Submitted", ex_total: "Estimated total", ex_note: "Scaled with a reference table (ETS uses a table per test). See answers and explanations in 📖 Review.", t_listen: "Listen", t_pend: "You chose {a} — waiting for the answer key", t_nokey: "No answer key yet — see the room's answer sheet on the results screen; the host will enter the key.", tsh_who: "Player", tsh_h: "Answer sheet · Test {t} · Part {p}", tsh_graded: "Key entered — green right, red wrong. Row Σ: how many chose each letter.", tsh_nokey: "No key yet — these are everyone's final choices. Row Σ: how many chose each letter.", tsh_key: "Enter the answer key", tsh_keytip: "Type like \"{a}C {a}A …\" or just letters (CABD…) counted from question {a} to {b}. Saved to the test for later games.", tsh_save: "Save & grade", tsh_bad: "No answers recognised — type e.g. 7C 8A 9B", tsh_fail: "Graded, but {n} answers could not be saved to the test.", tsh_ok: "✓ Graded and saved {n} answers to the test.", t_ptr: "📖 Passage translation", t_traps: "Traps", t_pick: "Picked — you can change it until time runs out, then the next question starts", t_alldone: "🏁 You have finished — wait for time to run out or the host to end the game", rv_listen: "🔊 Listen again", tv_h: "Words to learn", tv_tip: "Tap words in the sentence — tap the next word to make a phrase, then press ⭐ Save", tv_save: "Save to learn", tv_saved: "Saved", tv_nomean: "No meaning found — you can still save it", tv_err: "Could not save, please try again.", t_claude: "Answer solved by Claude — not yet checked against the official key.", t_saved: "Saved — see answers and explanations in 📖 Review after the test", t_skip: "Skipped", t_right: "You chose correctly", t_wrong: "You chose wrong", q_toeic: "Choose the correct answer (A, B, C, D)", lang_room: "🌐 Room language", q_order: "Put the pieces in order to build the English sentence", q_chunk: "Choose the missing chunk", q_listen: "Listen, then choose the meaning", q_polite: "Choose the sentence with the right politeness", redo: "Reset", reg_casual: "Talking to a close friend", reg_neutral: "Talking to a colleague", reg_formal: "Talking to a client / senior boss", no_voice: "🔇 This device has no {l} voice, so the game will not read aloud. Add one: Windows › Settings › Time & language › Speech · Mac/iPhone › Accessibility › Spoken Content › Voices.", type_ph_zh: "Type hanzi or pinyin (e.g. pangxie)…", learning_now: "learning", pair_note: "🎯 Learning: {t} · Meanings: {m}", pair_tt: "The room is learning {t}. Meanings are shown in {m} (your native language — change it in “Show meanings in” in the lobby; the language being learned cannot be chosen).", force_note: "🔒 Meanings: {l}", force_tt: "The host set the meaning language for the whole room: {l}. Language only changes the interface text.", back_hist: "← Back to history", rv_all: "📖 Words played →", rv_wrong: "❌ Only words I missed", rv_word: "word {n}/{m}", rv_tally: "All games: ✓ right {c}× · ✗ wrong {w}×", rv_none_wrong: "You have not missed any word 🎉", past_ok: "✓ You got this word right", past_bad: "✗ You got this word wrong — worth saving to study again", no_answers: "No saved answers of yours in this match.", next_q: "Next ▶", reveal_btn: "👁 Show answer", wait_nextq: "Waiting for the host to go on…", no_time: "∞ untimed", review_btn: "📖 Review answers", review_last: "📖 Review last game", review_h: "📖 Review answers", prev: "◀ Previous", next: "Next ▶", back_res: "← Back to results", you_typed: "Your answer: {a}", you_none: "You did not answer this one", right_ans: "Correct answer: {a}", same_name: "The name \"{n}\" is already used: {list}.\nIf that is YOU (on another device/browser) -> type your number (e.g. 1) to keep your history.\nIf it is someone else -> leave empty and press OK.", tab_other: "The game was opened in another tab — this tab is paused.", tab_busy: "A round is being played in another tab — this tab stays out so it won't break the round.", tab_use: "Use the game in this tab", q_en2m: "Choose the correct meaning of this English word", pts_speed: "speed pts", h_right: "✓ Correct", h_wrong: "✗ Wrong", s_bestc: "most correct in one game", q_sheet: "Fill in ALL the blanks, then press Submit", q_write: "Write one English sentence using this word", q_dict: "Press 🔊 to listen, then type the WHOLE sentence", listen: "🔊 Listen", headphones: "🎧 Use headphones so the sound stays out of the voice call", submit_sheet: "📄 Submit", grading: "✍️ Grading everyone's sentences…", write_ph: "Write one English sentence…", dict_ph: "Type the sentence you heard…", r_sheet: "✓ {k}/{n} blanks correct", r_dict: "✓ {k}/{n} words correct", d_you: "You typed:", d_key: "Answer:", dcard_h: "🎧 Your dictation", d_enonly_p: "🔒 The host picked an English-only type. To learn another language, ask the host for a type tagged “All languages”.", d_sum_v: "➜ You hear the meaning in {m} and type the word in {t}.", d_sum_w: "➜ You hear and type {t}; the hint is an English definition.", d_sum_f: "➜ You hear an English definition and type the word in {t}.", d_sum_d: "➜ You hear and copy the whole English definition.", d_sum_s: "➜ You hear and copy the whole English sentence from the reading.", d_sum_n: "➜ You only hear and type {t}, no hint.", rv_nowrong: "No wrong answers in this game.", d_priv: "· only on this device, nobody else is affected", mytgt_s: "(the language you hear and type)", mother_h2: "💬 Show meanings in", mother_s: "(your native language)", d_sum: "➜ You will hear and type {t}; meanings shown in {m}.", d_enonly: "🔒 This type is English only. To learn another language, pick a type tagged “All languages”.", d_forced: "🔒 The host set the language for everyone: {l}", say_all: "Play all", q_dictn: "🎧 Listen only → type the English word · 🔊 to replay", q_dictv: "🎧 Hear the meaning → type the English word · 🔊 to replay", q_dictf: "🎧 Hear the English definition → type the word · 🔊 to replay", dictf_ph: "Type the word for the definition you heard…", hint_btn: "💡 Letter hint ({n}/{m})", hint_left: " · {p} pts left", mytgt_h: "🎯 I am learning", th_en: "Capital letters don't matter — spelling does", th_zh: "Type Chinese characters or pinyin, tone marks optional (e.g. chucun = 储存)", th_es: "Accents optional (á → a, ñ → n)", th_vi: "Vietnamese tone marks optional (e.g. ca hoi = cá hồi)", q_dictm: "Listen, then type the English word (the meaning above is a hint) · 🔊 to replay", q_dictw: "Listen, then type the WORD (the definition above is a hint) · 🔊 to replay", q_dictd: "Listen, then type the English DEFINITION of this word · 🔊 to replay", dictw_ph: "Type the word you heard…", dictd_ph: "Type the definition you heard…", dict_muted: "🔇 Sound is off — tap 🔊 Listen", r_write: "Sentence score {p}/100 (grammar {g}/50 · word use {u}/50)", fix: "Fix:", your_ans: "You typed:", sent_ok: "Submitted — waiting for others…", mother_h: "💬 Show meanings in (your native language)", mother_tt: "Interface language (on-screen text). Meaning language is set in Show meanings in", name_h: "What's your name?", name_sub: "This device will remember you next time — no email needed.", name_ph: "Enter your name…", avatar_h: "Choose an avatar", upload: "📷 Upload your photo", save: "Save & continue →", need_name: "Please enter a name.", saving: "Saving…", uploading: "Uploading…", not_image: "That file is not an image.",
       join_h: "Join a room", code_ph: "ROOM CODE", go: "Join", hist_btn: "📜 History & Rankings", no_room: "Room {c} not found.", room: "Room", room_code: "Room code", copy_link: "🔗 Copy invite link", copied: "✓ Copied", screen_btn: "📺 Shared screen", players: "Players", vocab: "Vocabulary", wait_host: "Waiting for the host to start", host_away: "The host is not here yet — feel free to look around", take_host: "👑 Host from this device", wait_next: "Waiting for the host to start a new round…", host_lost: "⚠ Host disconnected — waiting for the host to return…", host_lost_free: "⚠ Host disconnected — keep playing, your answers will be sent when the host is back",
       m_kahoot: "Same question", m_free: "Free play", left_q: "{n} left", per_min: "{n}/min", missed: "{n} missed", st_right: "Right", st_wrong: "Wrong", st_done: "Done", st_left: "Left", st_acc: "Accuracy", st_pace: "Per min", st_avg: "Avg/Q", st_q: "Question", t_acc: "Accuracy on answered questions", t_pace: "Questions answered per minute", t_avg: "Average time to pick an answer", t_miss: "Questions that timed out unanswered (not counted as wrong)", t_left: "Questions left in this round", avg_s: "avg {n}s", react_s: "⚡avg {n}s", q_of: "Question {i} / {n}", done_of: "done {a}/{n}", m_race: "⚡ Speed race", m_calm: "🐢 Relaxed", sec_q: "s/question", q_meaning: "Choose the English word for this meaning", q_gap: "Choose the word that fills the blank", q_recall: "Type the English word for this meaning", type_ph: "Type the English word…", submit: "Submit",
-      picked: "Answered — waiting for others…", picked_change: "Picked — tap another answer to change while time is left", answered: "{n} answered", right: "✓ Correct!", wrong: "✗ Wrong — answer: {a}", timeout: "⏱ Time's up — answer: {a}", answer: "Answer: {a}", fastest: "⚡ Fastest: {n}", n_right: "{n} correct", time_up: "⏱ Time's up — waiting for results…", loading: "Loading vocabulary…", mc: "You are the MC — open 📺 Shared screen so everyone can watch.",
+      picked: "Answered — waiting for others…", picked_change: "Picked — tap another answer to change while time is left", answered: "{n} answered", right: "✓ Correct!", wrong: "✗ Wrong — answer: {a}", timeout: "⏱ Time's up — answer: {a}", answer: "Answer: {a}", fastest: "⚡ Fastest: {n}", n_right: "{n} correct", time_up: "⏱ Time's up — waiting for results…", loading: "Loading vocabulary…", t_load: "⏳ Loading the test…", t_loaderr: "⚠ Could not load the test — trying again…", w_ng: "Not graded", w_ngmsg: "⚠ Not graded yet (the grading service did not answer). No points counted.", w_retry: "↻ Grade again", mc: "You are the MC — open 📺 Shared screen so everyone can watch.",
       results: "🏁 Results", back: "← Back to game home", nobody: "Nobody answered yet.", ppl: "players", avg: "avg", team_red: "Red Team", team_blue: "Blue Team", team_green: "Green Team", team_yellow: "Yellow Team", click_team: "· host taps a name to switch team",
       tab_me: "Mine", tab_week: "This week", tab_all: "All time", h_player: "Player", h_total: "Total", h_games: "Games", h_best: "Best", h_acc: "Correct", h_date: "Date", h_topic: "Topic", h_score: "Score", h_rank: "Rank", h_rw: "Right/Wrong",
       s_games: "games", s_wins: "🥇 wins", s_best: "best score", s_streak: "longest streak", no_name: "You haven't set a name on this device.", no_games: "You haven't played yet.", no_week: "No games in the last 7 days.", no_all: "No games yet.", loading2: "Loading…", join_at: "Join at", race: "🏁 Free race!", ended: "🏁 Finished!", q_no: "Question {n}", err: "Error" },
     es: { force_me: "🔒 El anfitrión muestra los significados a toda la sala en: {l}. Al quitarlo, se vuelve a usar tu idioma materno.", snd_on: "🔊 Con sonido", ring_on: "🔔 Suena aunque esté en silencio", ring_off: "🎵 Mezclar con otras apps", snd_off: "🔇 Silenciado", snd_on_t: "Toca para silenciar este dispositivo (p. ej. en una llamada de HelloTalk)", snd_off_t: "Toca para volver a activar el sonido", vol: "Volumen", taphint: "🔈 Toca la pantalla una vez para activar el audio", tap_listen: "Toca para escuchar", snd_you: "Tu sonido:", tstats_btn: "📊 Notas TOEIC", tmarks_btn: "🔖 Audios guardados", t_doneg: "Terminé este grupo", t_skipg: "Ir a las siguientes", t_backg: "Volver a las actuales", t_next: "Vista previa de las siguientes preguntas", tips_btn: "🧠 Estrategias", tips_h: "Estrategias para una nota alta en TOEIC", replay_q: "¿Volver a jugar esta partida ahora con todos en la sala?", replay_btn: "🔁 Repetir esta partida", ex_left: "Quedan {t} · respondidas {n}/{m} — toca un número para saltar, cambia respuestas libremente", ex_submit: "Entregar", ex_confirm: "Quedan {n} preguntas sin responder. ¿Entregar igualmente?", ex_done: "Entregado", ex_total: "Total estimado", ex_note: "Puntuación según una tabla de referencia (ETS usa una por examen). Respuestas y explicaciones en 📖 Revisar.", t_listen: "Escuchar", t_pend: "Elegiste {a} — esperando la clave", t_nokey: "Aún no hay clave — mira la hoja de respuestas de la sala al final; el anfitrión la introducirá.", tsh_who: "Jugador", tsh_h: "Hoja de respuestas · Test {t} · Part {p}", tsh_graded: "Clave introducida — verde bien, rojo mal. Fila Σ: cuántos eligieron cada letra.", tsh_nokey: "Aún sin clave — son las elecciones finales de cada uno. Fila Σ: cuántos eligieron cada letra.", tsh_key: "Introducir la clave", tsh_keytip: "Escribe \"{a}C {a}A …\" o solo letras (CABD…) desde la pregunta {a} hasta la {b}.", tsh_save: "Guardar y corregir", tsh_bad: "No se reconoció ninguna respuesta — p. ej. 7C 8A 9B", tsh_fail: "Corregido, pero {n} respuestas no se guardaron.", tsh_ok: "✓ Corregido y guardadas {n} respuestas.", t_ptr: "📖 Traducción del texto", t_traps: "Trampas", t_pick: "Elegida — puedes cambiarla hasta que se acabe el tiempo; luego pasa sola a la siguiente", t_alldone: "🏁 Has terminado — espera a que acabe el tiempo o el anfitrión termine la partida", rv_listen: "🔊 Escuchar de nuevo", tv_h: "Vocabulario para aprender", tv_tip: "Toca palabras de la frase — toca la siguiente para formar una expresión y pulsa ⭐ Guardar", tv_save: "Guardar", tv_saved: "Guardado", tv_nomean: "Sin significado — puedes guardarla igual", tv_err: "No se pudo guardar, inténtalo de nuevo.", t_claude: "Respuesta resuelta por Claude — pendiente de verificar con la clave oficial.", t_saved: "Guardado — respuestas y explicaciones en 📖 Revisar al terminar", t_skip: "Omitida", t_right: "Elegiste bien", t_wrong: "Elegiste mal", q_toeic: "Elige la respuesta correcta (A, B, C, D)", lang_room: "🌐 Idioma de la sala", q_order: "Ordena las piezas para formar la frase en inglés", q_chunk: "Elige el fragmento que falta", q_listen: "Escucha y elige el significado", q_polite: "Elige la frase con el nivel de cortesía correcto", redo: "Reiniciar", reg_casual: "Hablando con un amigo", reg_neutral: "Hablando con un colega", reg_formal: "Hablando con un cliente / jefe", no_voice: "🔇 Este dispositivo no tiene voz {l}, así que el juego no leerá en voz alta. Añádela en los ajustes de idioma/voz del sistema.", type_ph_zh: "Escribe hanzi o pinyin (ej.: pangxie)…", learning_now: "aprendiendo", pair_note: "🎯 Aprendes: {t} · Significados: {m}", pair_tt: "La sala aprende {t}. Los significados se muestran en {m} (tu lengua materna — cámbiala en “Mostrar significados en” en la sala de espera; no puedes elegir el idioma que aprendes).", force_note: "🔒 Significados: {l}", force_tt: "El anfitrión fijó el idioma de los significados para toda la sala: {l}. Language solo cambia el texto de la interfaz.", back_hist: "← Volver al historial", rv_all: "📖 Palabras jugadas →", rv_wrong: "❌ Solo palabras falladas", rv_word: "palabra {n}/{m}", rv_tally: "Todas las partidas: ✓ {c} aciertos · ✗ {w} fallos", rv_none_wrong: "No has fallado ninguna palabra 🎉", past_ok: "✓ Acertaste esta palabra", past_bad: "✗ Fallaste esta palabra — guárdala para repasar", no_answers: "No hay respuestas tuyas guardadas en esta partida.", next_q: "Siguiente ▶", reveal_btn: "👁 Mostrar respuesta", wait_nextq: "Esperando a que el anfitrión continúe…", no_time: "∞ sin tiempo", review_btn: "📖 Revisar respuestas", review_last: "📖 Revisar la última partida", review_h: "📖 Revisar respuestas", prev: "◀ Anterior", next: "Siguiente ▶", back_res: "← Volver a resultados", you_typed: "Tu respuesta: {a}", you_none: "No respondiste esta", right_ans: "Respuesta correcta: {a}", same_name: "El nombre \"{n}\" ya existe: {list}.\nSi eres TÚ (en otro dispositivo/navegador) -> escribe tu número (p. ej. 1) para conservar tu historial.\nSi es otra persona -> déjalo vacío y pulsa OK.", tab_other: "El juego se abrió en otra pestaña — esta pestaña está en pausa.", tab_busy: "Hay una partida en otra pestaña — esta pestaña no entra para no romperla.", tab_use: "Usar el juego en esta pestaña", q_en2m: "Elige el significado correcto de esta palabra en inglés", pts_speed: "pts de velocidad", h_right: "✓ Aciertos", h_wrong: "✗ Fallos", s_bestc: "más aciertos en una partida", q_sheet: "Completa TODOS los espacios y pulsa Enviar", q_write: "Escribe una oración en inglés con esta palabra", q_dict: "Pulsa 🔊 para escuchar y escribe la oración COMPLETA", listen: "🔊 Escuchar", headphones: "🎧 Usa auriculares para que el sonido no pase a la llamada", submit_sheet: "📄 Enviar", grading: "✍️ Corrigiendo las oraciones…", write_ph: "Escribe una oración en inglés…", dict_ph: "Escribe la oración que escuchaste…", r_sheet: "✓ {k}/{n} espacios correctos", r_dict: "✓ {k}/{n} palabras correctas", d_you: "Escribiste:", d_key: "Respuesta:", dcard_h: "🎧 Tu dictado", d_enonly_p: "🔒 El anfitrión eligió un tipo solo en inglés. Para otro idioma, pídele un tipo marcado “Mọi tiếng” (todos los idiomas).", d_sum_v: "➜ Escuchas el significado {m} y escribes la palabra {t}.", d_sum_w: "➜ Escuchas y escribes {t}; la pista es una definición en inglés.", d_sum_f: "➜ Escuchas una definición en inglés y escribes la palabra {t}.", d_sum_d: "➜ Escuchas y copias la definición completa en inglés.", d_sum_s: "➜ Escuchas y copias la frase completa en inglés de la lectura.", d_sum_n: "➜ Solo escuchas y escribes {t}, sin pistas.", rv_nowrong: "No hay respuestas incorrectas en esta partida.", d_priv: "· solo en este dispositivo, no afecta a nadie más", mytgt_s: "(el idioma que escuchas y escribes)", mother_h2: "💬 Mostrar significados en", mother_s: "(tu idioma materno)", d_sum: "➜ Escucharás y escribirás {t}; significados {m}.", d_enonly: "🔒 Este tipo es solo en inglés. Para otro idioma, elige un tipo marcado “All languages” (todos los idiomas).", d_forced: "🔒 El anfitrión eligió el idioma para todos: {l}", say_all: "Escuchar todo", q_dictn: "🎧 Solo escucha → escribe la palabra en inglés · 🔊 repetir", q_dictv: "🎧 Escucha el significado → escribe la palabra en inglés · 🔊 repetir", q_dictf: "🎧 Escucha la definición en inglés → escribe la palabra · 🔊 repetir", dictf_ph: "Escribe la palabra de la definición…", hint_btn: "💡 Pista de letras ({n}/{m})", hint_left: " · quedan {p} puntos", mytgt_h: "🎯 Estoy aprendiendo", th_en: "Las mayúsculas no importan; la ortografía sí", th_zh: "Escribe caracteres chinos o pinyin, sin tonos (ej.: chucun = 储存)", th_es: "No hace falta escribir tildes (á → a, ñ → n)", th_vi: "Los acentos vietnamitas son opcionales (ej.: ca hoi = cá hồi)", q_dictm: "Escucha y escribe la palabra en inglés (el significado es una pista) · 🔊 repetir", q_dictw: "Escucha y escribe la PALABRA (la definición es una pista) · 🔊 repetir", q_dictd: "Escucha y escribe la DEFINICIÓN en inglés de esta palabra · 🔊 repetir", dictw_ph: "Escribe la palabra que escuchaste…", dictd_ph: "Escribe la definición que escuchaste…", dict_muted: "🔇 Sin sonido — toca 🔊 Escuchar", r_write: "Nota de la oración {p}/100 (gramática {g}/50 · uso {u}/50)", fix: "Corrección:", your_ans: "Escribiste:", sent_ok: "Enviado — esperando a los demás…", mother_h: "💬 Mostrar significados en (tu idioma materno)", mother_tt: "Idioma de la interfaz (texto en pantalla). El idioma de los significados se elige en Mostrar significados en", name_h: "¿Cómo te llamas?", name_sub: "Este dispositivo recordará tu nombre — sin correo.", name_ph: "Escribe tu nombre…", avatar_h: "Elige un avatar", upload: "📷 Sube tu foto", save: "Guardar y continuar →", need_name: "Escribe un nombre primero.", saving: "Guardando…", uploading: "Subiendo…", not_image: "Ese archivo no es una imagen.",
       join_h: "Entrar a una sala", code_ph: "CÓDIGO", go: "Entrar", hist_btn: "📜 Historial y ranking", no_room: "No se encontró la sala {c}.", room: "Sala", room_code: "Código de sala", copy_link: "🔗 Copiar enlace", copied: "✓ Copiado", screen_btn: "📺 Pantalla compartida", players: "Jugadores", vocab: "Vocabulario", wait_host: "Esperando a que el anfitrión empiece", host_away: "El anfitrión aún no ha llegado — puedes mirar mientras tanto", take_host: "👑 Ser anfitrión desde este dispositivo", wait_next: "Esperando a que el anfitrión abra otra ronda…", host_lost: "⚠ El anfitrión se desconectó — esperando a que vuelva…", host_lost_free: "⚠ El anfitrión se desconectó — sigue jugando, tus respuestas se enviarán cuando vuelva",
       m_kahoot: "Misma pregunta", m_free: "Libre", left_q: "quedan {n}", per_min: "{n}/min", missed: "{n} sin responder", st_right: "Bien", st_wrong: "Mal", st_done: "Hechas", st_left: "Quedan", st_acc: "Precisión", st_pace: "Por min", st_avg: "Prom", st_q: "Pregunta", t_acc: "Precisión en las respondidas", t_pace: "Preguntas por minuto", t_avg: "Tiempo medio por respuesta", t_miss: "Preguntas sin responder a tiempo (no cuentan como error)", t_left: "Preguntas restantes", avg_s: "prom {n}s", react_s: "⚡prom {n}s", q_of: "Pregunta {i} / {n}", done_of: "hechas {a}/{n}", m_race: "⚡ Carrera", m_calm: "🐢 Sin prisa", sec_q: "s/pregunta", q_meaning: "Elige la palabra en inglés de este significado", q_gap: "Elige la palabra que completa el espacio", q_recall: "Escribe la palabra en inglés de este significado", type_ph: "Escribe la palabra en inglés…", submit: "Enviar",
-      picked: "Respondido — esperando a los demás…", picked_change: "Elegido — toca otra respuesta para cambiarla mientras quede tiempo", answered: "{n} respondieron", right: "✓ ¡Correcto!", wrong: "✗ Incorrecto — respuesta: {a}", timeout: "⏱ Se acabó el tiempo — respuesta: {a}", answer: "Respuesta: {a}", fastest: "⚡ Más rápido: {n}", n_right: "{n} acertaron", time_up: "⏱ Se acabó el tiempo — esperando resultados…", loading: "Cargando vocabulario…", mc: "Eres el presentador — abre 📺 Pantalla compartida para que todos vean.",
+      picked: "Respondido — esperando a los demás…", picked_change: "Elegido — toca otra respuesta para cambiarla mientras quede tiempo", answered: "{n} respondieron", right: "✓ ¡Correcto!", wrong: "✗ Incorrecto — respuesta: {a}", timeout: "⏱ Se acabó el tiempo — respuesta: {a}", answer: "Respuesta: {a}", fastest: "⚡ Más rápido: {n}", n_right: "{n} acertaron", time_up: "⏱ Se acabó el tiempo — esperando resultados…", loading: "Cargando vocabulario…", t_load: "⏳ Cargando la prueba…", t_loaderr: "⚠ No se pudo cargar la prueba — reintentando…", w_ng: "Sin calificar", w_ngmsg: "⚠ Aún sin calificar (el servicio no respondió). No cuenta puntos.", w_retry: "↻ Calificar de nuevo", mc: "Eres el presentador — abre 📺 Pantalla compartida para que todos vean.",
       results: "🏁 Resultados", back: "← Volver", nobody: "Nadie ha respondido todavía.", ppl: "jugadores", avg: "prom.", team_red: "Equipo Rojo", team_blue: "Equipo Azul", team_green: "Equipo Verde", team_yellow: "Equipo Amarillo", click_team: "· el anfitrión toca un nombre para cambiar de equipo",
       tab_me: "Mío", tab_week: "Esta semana", tab_all: "Siempre", h_player: "Jugador", h_total: "Total", h_games: "Partidas", h_best: "Mejor", h_acc: "Aciertos", h_date: "Fecha", h_topic: "Tema", h_score: "Puntos", h_rank: "Puesto", h_rw: "Bien/Mal",
       s_games: "partidas", s_wins: "veces 🥇", s_best: "récord", s_streak: "racha más larga", no_name: "Aún no tienes nombre en este dispositivo.", no_games: "Aún no has jugado.", no_week: "No hubo partidas en los últimos 7 días.", no_all: "Aún no hay partidas.", loading2: "Cargando…", join_at: "Entra en", race: "🏁 ¡Carrera libre!", ended: "🏁 ¡Terminado!", q_no: "Pregunta {n}", err: "Error" },
     zh: { force_me: "🔒 房主让全房间用这个语言显示词义：{l}。取消后恢复为你的母语。", snd_on: "🔊 有声音", ring_on: "🔔 静音模式也播放", ring_off: "🎵 与其他应用同时播放", snd_off: "🔇 已静音", snd_on_t: "点击让本设备静音（例如在 HelloTalk 通话时）", snd_off_t: "点击重新打开声音", vol: "音量", taphint: "🔈 点一下屏幕以开启声音", tap_listen: "点击收听", snd_you: "你的声音：", tstats_btn: "📊 TOEIC 成绩", tmarks_btn: "🔖 收藏的听力", t_doneg: "完成本组", t_skipg: "前往下一组", t_backg: "返回当前题组", t_next: "预览下一组题目", tips_btn: "🧠 应试策略", tips_h: "TOEIC 高分策略", replay_q: "现在和房间里的所有人重玩这一局？", replay_btn: "🔁 重玩这一局", ex_left: "剩余 {t} · 已答 {n}/{m} — 点题号跳转，可随时改答案", ex_submit: "交卷", ex_confirm: "还有 {n} 题未作答。确定交卷？", ex_done: "已交卷", ex_total: "估计总分", ex_note: "按参考换算表估算（ETS 每套题有各自的换算表）。在 📖 查看答案 中看答案和解析。", t_listen: "听", t_pend: "你选了 {a} — 等待答案", t_nokey: "暂无答案 — 结果页可看全房间答题卡，主持人会输入答案批改。", tsh_who: "玩家", tsh_h: "答题卡 · Test {t} · Part {p}", tsh_graded: "已有答案 — 绿色对，红色错。Σ 行：每个选项多少人选。", tsh_nokey: "暂无答案 — 这是每个人的最终选择。Σ 行：每个选项多少人选。", tsh_key: "输入答案批改", tsh_keytip: "输入 \"{a}C {a}A …\" 或只输入字母（CABD…），从第 {a} 题到第 {b} 题依次对应。", tsh_save: "保存并批改", tsh_bad: "没有识别到答案 — 例如 7C 8A 9B", tsh_fail: "已批改，但有 {n} 个答案未能保存。", tsh_ok: "✓ 已批改并保存 {n} 个答案。", t_ptr: "📖 全文翻译", t_traps: "陷阱", t_pick: "已选择——时间结束前可以更改，时间到自动进入下一题", t_alldone: "🏁 你已做完——等待时间结束或主持人结束游戏", rv_listen: "🔊 再听一遍", tv_h: "要学的词汇", tv_tip: "点句子里的词——再点旁边的词连成词组，然后点 ⭐ 保存", tv_save: "保存学习", tv_saved: "已保存", tv_nomean: "暂无释义——仍可保存", tv_err: "保存失败，请再试一次。", t_claude: "答案由 Claude 解答，尚未与官方答案核对。", t_saved: "已记录 — 做完后在 📖 查看答案 中看答案和解析", t_skip: "已跳过", t_right: "你选对了", t_wrong: "你选错了", q_toeic: "选出正确答案（A、B、C、D）", lang_room: "🌐 跟随房间", q_order: "把词块排成正确的英文句子", q_chunk: "选出缺少的词块", q_listen: "听句子，选出正确意思", q_polite: "选出礼貌程度合适的句子", redo: "重来", reg_casual: "对好朋友说", reg_neutral: "对同事说", reg_formal: "对客户 / 上级说", no_voice: "🔇 此设备没有{l}语音，游戏不会朗读。请在系统的语言/语音设置中添加。", type_ph_zh: "输入汉字或拼音（如 pangxie）…", learning_now: "正在学", pair_note: "🎯 学习：{t} · 词义：{m}", pair_tt: "本房间正在学习{t}。词义以{m}显示（你的母语 — 在等候室的「释义显示语言」中更改；不能选择正在学习的语言）。", force_note: "🔒 词义：{l}", force_tt: "主持人为全房间设定了词义语言：{l}。Language 只改变界面文字。", back_hist: "← 返回历史", rv_all: "📖 玩过的词 →", rv_wrong: "❌ 只看答错的词", rv_word: "第 {n}/{m} 个词", rv_tally: "所有比赛：✓ 对 {c} 次 · ✗ 错 {w} 次", rv_none_wrong: "你还没有答错过 🎉", past_ok: "✓ 这个词你答对了", past_bad: "✗ 这个词你答错了 — 建议收藏复习", no_answers: "这场比赛没有保存你的答案。", next_q: "下一题 ▶", reveal_btn: "👁 显示答案", wait_nextq: "等待主持人进入下一题…", no_time: "∞ 不计时", review_btn: "📖 查看答案", review_last: "📖 查看上一局", review_h: "📖 查看答案", prev: "◀ 上一题", next: "下一题 ▶", back_res: "← 返回结果", you_typed: "你的答案：{a}", you_none: "你没有回答这题", right_ans: "正确答案：{a}", same_name: "名字 \"{n}\" 已被使用：{list}。\n如果是你（换了设备/浏览器）-> 输入你的编号（如 1）以保留历史记录。\n如果是别人 -> 留空并点确定。", tab_other: "游戏已在另一个标签页打开——此标签页已暂停。", tab_busy: "另一个标签页正在进行比赛——此标签页不进入房间，以免打乱比赛。", tab_use: "在此标签页使用游戏", q_en2m: "选出这个英文单词的正确意思", pts_speed: "速度分", h_right: "✓ 答对", h_wrong: "✗ 答错", s_bestc: "单局最多答对", q_sheet: "给所有空格选词，然后点提交", q_write: "用这个词写一个英文句子", q_dict: "点 🔊 听，然后输入整句话", listen: "🔊 听", headphones: "🎧 请戴耳机，避免声音传进语音通话", submit_sheet: "📄 提交", grading: "✍️ 正在批改大家的句子…", write_ph: "写一个英文句子…", dict_ph: "输入你听到的句子…", r_sheet: "✓ {k}/{n} 空正确", r_dict: "✓ {k}/{n} 词正确", d_you: "你输入：", d_key: "答案：", dcard_h: "🎧 你的听写", d_enonly_p: "🔒 主持人选的题型只有英文。想学其他语言，请主持人选标有“Mọi tiếng”（所有语言）的题型。", d_sum_v: "➜ 你听{m}释义，用{t}输入单词。", d_sum_w: "➜ 你听写{t}，提示是英文释义。", d_sum_f: "➜ 你听英文释义，用{t}输入单词。", d_sum_d: "➜ 你听并抄写整句英文释义。", d_sum_s: "➜ 你听并抄写阅读中的整句英文。", d_sum_n: "➜ 你只听并输入{t}，没有提示。", rv_nowrong: "这局没有答错的题。", d_priv: "· 仅限本设备，不影响其他人", mytgt_s: "（你听和输入的语言）", mother_h2: "💬 释义显示为", mother_s: "（你的母语）", d_sum: "➜ 你将听写{t}，释义显示为{m}。", d_enonly: "🔒 此题型只有英文。要学其他语言，请选标有“All languages”（所有语言）的题型。", d_forced: "🔒 主持人为全房间选定：{l}", say_all: "全部播放", q_dictn: "🎧 只听 → 输入英文单词 · 🔊 重听", q_dictv: "🎧 听意思 → 输入英文单词 · 🔊 重听", q_dictf: "🎧 听英文释义 → 输入单词 · 🔊 重听", dictf_ph: "输入与释义对应的单词…", hint_btn: "💡 字母提示（{n}/{m}）", hint_left: " · 剩 {p} 分", mytgt_h: "🎯 我正在学", th_en: "不分大小写，但拼写要正确", th_zh: "可输入汉字或拼音，不用标声调（例：chucun = 储存）", th_es: "不用输入重音符号（á → a，ñ → n）", th_vi: "越南语声调符号可省略（例：ca hoi = cá hồi）", q_dictm: "听后输入这个英文单词（上面的意思是提示）· 🔊 重听", q_dictw: "听后输入这个单词（上面的释义是提示）· 🔊 重听", q_dictd: "听后输入这个单词的英文释义 · 🔊 重听", dictw_ph: "输入你听到的单词…", dictd_ph: "输入你听到的释义…", dict_muted: "🔇 已静音 — 点 🔊 听", r_write: "句子得分 {p}/100（语法 {g}/50 · 用词 {u}/50）", fix: "修改：", your_ans: "你输入的：", sent_ok: "已提交——等待其他人…", mother_h: "💬 释义显示语言（你的母语）", mother_tt: "界面语言（屏幕文字）。释义语言在「释义显示语言」中设置", name_h: "你叫什么名字？", name_sub: "本设备会记住你的名字——无需邮箱。", name_ph: "输入名字…", avatar_h: "选择头像", upload: "📷 上传照片", save: "保存并继续 →", need_name: "请先输入名字。", saving: "保存中…", uploading: "上传中…", not_image: "这个文件不是图片。",
       join_h: "加入房间", code_ph: "房间码", go: "加入", hist_btn: "📜 历史与排名", no_room: "找不到房间 {c}。", room: "房间", room_code: "房间码", copy_link: "🔗 复制邀请链接", copied: "✓ 已复制", screen_btn: "📺 共享屏幕", players: "玩家", vocab: "词汇", wait_host: "等待主持人开始", host_away: "主持人还没进房间——可以先看看", take_host: "👑 在此设备上主持", wait_next: "等待主持人开始新一局…", host_lost: "⚠ 主持人断线了——等待主持人回来…", host_lost_free: "⚠ 主持人断线了——继续答题，主持人回来后会自动提交",
       m_kahoot: "同一题", m_free: "自由模式", left_q: "剩 {n} 题", per_min: "{n} 题/分", missed: "漏 {n}", st_right: "对", st_wrong: "错", st_done: "已做", st_left: "剩余", st_acc: "正确率", st_pace: "题/分", st_avg: "平均", st_q: "题", t_acc: "已答题正确率", t_pace: "每分钟答题数", t_avg: "平均作答时间", t_miss: "超时未作答（不算错）", t_left: "本局剩余题数", avg_s: "均 {n}秒", react_s: "⚡均 {n}秒", q_of: "第 {i} / {n} 题", done_of: "已做 {a}/{n}", m_race: "⚡ 竞速", m_calm: "🐢 不计时", sec_q: "秒/题", q_meaning: "选出这个意思的英文单词", q_gap: "选出填入空格的单词", q_recall: "输入这个意思的英文单词", type_ph: "输入英文单词…", submit: "提交",
-      picked: "已作答——等待其他人…", picked_change: "已选择——时间未到可点其他答案更改", answered: "{n} 人已作答", right: "✓ 正确！", wrong: "✗ 错误——答案：{a}", timeout: "⏱ 时间到——答案：{a}", answer: "答案：{a}", fastest: "⚡ 最快：{n}", n_right: "{n} 人答对", time_up: "⏱ 时间到——等待结果…", loading: "正在加载词汇…", mc: "你是主持人——打开 📺 共享屏幕让大家一起看。",
+      picked: "已作答——等待其他人…", picked_change: "已选择——时间未到可点其他答案更改", answered: "{n} 人已作答", right: "✓ 正确！", wrong: "✗ 错误——答案：{a}", timeout: "⏱ 时间到——答案：{a}", answer: "答案：{a}", fastest: "⚡ 最快：{n}", n_right: "{n} 人答对", time_up: "⏱ 时间到——等待结果…", loading: "正在加载词汇…", t_load: "⏳ 正在加载试题…", t_loaderr: "⚠ 试题加载失败——正在重试…", w_ng: "未评分", w_ngmsg: "⚠ 尚未评分（评分服务没有响应），本题暂不计分。", w_retry: "↻ 重新评分", mc: "你是主持人——打开 📺 共享屏幕让大家一起看。",
       results: "🏁 结果", back: "← 返回", nobody: "还没有人作答。", ppl: "人", avg: "平均", team_red: "红队", team_blue: "蓝队", team_green: "绿队", team_yellow: "黄队", click_team: "· 主持人点名字可换队",
       tab_me: "我的", tab_week: "本周", tab_all: "全部", h_player: "玩家", h_total: "总分", h_games: "场次", h_best: "最高分", h_acc: "正确率", h_date: "日期", h_topic: "主题", h_score: "分数", h_rank: "名次", h_rw: "对/错",
       s_games: "场", s_wins: "次 🥇", s_best: "最高分", s_streak: "最长连对", no_name: "你还没有在本设备设置名字。", no_games: "你还没有玩过。", no_week: "最近 7 天没有比赛。", no_all: "还没有比赛。", loading2: "加载中…", join_at: "加入地址", race: "🏁 自由赛跑！", ended: "🏁 结束！", q_no: "第 {n} 题", err: "错误" }
@@ -1381,15 +1381,19 @@
   });
   function levelsOf() { return (G.st && G.st.levels) || []; }
   /* 🎯 đề thi: câu hỏi ở bảng test_items (Supabase), theo đề + Part */
+  function testKey(t) { t = t || {}; return "toeic:" + t.test + ":" + (t.parts && t.parts.length ? t.parts : [+t.part]).join(",") + ":" + (t.from || "") + "-" + (t.to || "") + ":" + (t.tag || "") + ":" + (t.only ? t.only.join(",") : ""); }
+  function testReady() { return !!(G.st && G.st.test && G.tLoaded === testKey(G.st.test)); }   /* đề đang có trong máy ĐÚNG là đề của ván này */
   async function ensureTest(t) {
     t = t || {}; var parts = t.parts && t.parts.length ? t.parts : [+t.part];
-    var k = "toeic:" + t.test + ":" + parts.join(",") + ":" + (t.from || "") + "-" + (t.to || "") + ":" + (t.tag || "") + ":" + (t.only ? t.only.join(",") : "");
-    if (G.poolKey === k && (G.tItems || []).length) return;
+    var k = testKey(t);
+    if (G.poolKey === k && G.tLoaded === k && (G.tItems || []).length) return;
     G.poolKey = k; decks = {};
     var cols = "id,num,part,stem,stem_vi,opts,answer,tag,explain,passage,answer_src,vocab", q0 = function (c) { return sb.from("test_items").select(c).eq("exam", tExam(t.test)).eq("test", tDbTest(t.test)).in("part", parts).order("num"); };
     var r = await q0(cols + ",i18n");
     if (r.error) r = await q0(cols);   /* bảng chưa có cột i18n (chưa chạy ALTER) -> vẫn chơi được, chỉ có lời giải tiếng Việt */
     if (G.poolKey !== k) return;
+    if (r.error) { G.poolKey = null; G.tLoaded = null; G.tItems = []; G.pool = []; throw new Error("test_items: " + (r.error.message || "lỗi")); }   /* rớt mạng: không coi là "đề rỗng / đã làm hết" */
+    G.tLoaded = k;
     G.tItems = (r.data || []).filter(function (x) {   /* đoạn câu + chủ điểm host chọn */
       return (!t.from || x.num >= t.from) && (!t.to || x.num <= t.to) && (!t.tag || x.tag === t.tag) && (!t.only || t.only.indexOf(x.num) >= 0);
     });
@@ -1397,6 +1401,7 @@
     G.gaps = []; G.sheets = []; G.dicts = []; G.dictW = []; G.dictD = [];
   }
   async function ensurePool(scope) {   /* bọc: đang tải đúng kho này thì chờ nó, lỗi thì xoá khoá để lần sau tải lại (audit vòng 3) */
+    if (G.st && G.st.qtype === "toeic" && G.st.test && G.st.test.test) return ensureTest(G.st.test).catch(function (er) { console.warn("đề thi", er); });   /* WL-QA-07: khoá kho TỪ VỰNG của ván trước còn khớp -> trước đây trả lời hứa cũ, không tải đề */
     var k = scopeKey(scope);
     if (G.poolKey === k && G.poolP) return G.poolP;
     var pr = ensurePool0(scope); G.poolP = pr;
@@ -1409,7 +1414,7 @@
     }
     var k = scopeKey(scope);
     if (G.poolKey === k) return;
-    G.poolKey = k; decks = {};
+    G.poolKey = k; decks = {}; G.tLoaded = null;   /* kho từ vựng thay chỗ đề thi */
     if (!scope || !scope.length) { G.pool = []; G.gaps = []; return; }
     await loadPool(scope);
   }
@@ -2244,10 +2249,10 @@
     G.ch.on("broadcast", { event: "graded" }, function (m) {   /* Tự do + đặt câu: kết quả chấm riêng của mình */
       var d = m.payload; if (!G.me || d.pid !== G.me.id || !G.myQ || !G.waitGrade) return;
       G.waitGrade = false;
-      G.myQ.res = {}; G.myQ.res[G.me.id] = Object.assign({}, d.r, { p: d.p, text: d.r.text || $("#p-typein").value });
+      G.myQ.res = {}; G.myQ.res[G.me.id] = Object.assign({}, d.r, { p: d.p, text: d.r.text || $("#p-typein").value, ms0: d.ms });
       revealRich(G.myQ, {}, "#p-msg", "#p-res", "#p-vi");
-      logQ(G.myQ, G.myQ.res[G.me.id].text, d.r.g + d.r.u >= 60);
-      recordMyProgress(G.myQ.wid, d.r.g + d.r.u >= 60);
+      if (d.r.ng) { $("#p-next").hidden = false; return; }   /* chưa chấm: đứng yên, để người chơi Chấm lại hoặc Câu tiếp */
+      logQ(G.myQ, G.myQ.res[G.me.id].text, d.r.g + d.r.u >= 60);   /* recordMyProgress đã gọi trong revealRich (trước đây ghi 2 lần) */
       showNext(6000);
     });
     clearInterval(G.aliveTimer);
@@ -2355,6 +2360,7 @@
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".g-takehost")) takeHost(); });
   function setHost(on) {
     G.isHost = on; paintTake();
+    $("#p-stop").hidden = !on;   /* WL-QA-08: host F5 giữa ván -> màn chơi dựng xong TRƯỚC khi lấy lại quyền, nút Kết thúc phải hiện lại */
     if (on) { try { applyRoomRules(); } catch (e) {} }   /* vừa thành host -> tự chuyển sang thẻ game được phép */
     $("#g-room-badge").hidden = !on;
     paintSide();
@@ -3027,7 +3033,7 @@
     if (G.st.mode === "free" && +G.st.total) {
       var ps0 = players().filter(function (p) { return G.st.scores[p.id]; });
       var fin = ps0.length && ps0.every(function (p) { var x = G.st.scores[p.id]; return (x.c || 0) + (x.w || 0) + (x.m || 0) >= +G.st.total; });
-      if (!fin) G.allDoneAt = 0; else if (!G.allDoneAt) G.allDoneAt = now; else if (now - G.allDoneAt > (isDictQ(G.st.qtype) ? Math.min(dHoldMs(), 30000) + 1000 : G.st.calm ? DICT_HOLD + 1000 : 4000)) { G.allDoneAt = 0; return hostEnd(); }   /* nghe chép / Thong thả: cho xem đáp án câu cuối (audit) */
+      if (!fin) G.allDoneAt = 0; else if (!G.allDoneAt) G.allDoneAt = now; else if (now - G.allDoneAt > (ps0.some(function (p) { return G.st.scores[p.id].m > 0; }) ? 45000 : isDictQ(G.st.qtype) ? Math.min(dHoldMs(), 30000) + 1000 : G.st.calm ? DICT_HOLD + 1000 : 4000)) { G.allDoneAt = 0; return hostEnd(); }   /* nghe chép / Thong thả: cho xem đáp án câu cuối (audit) */
     }
     if (G.st.mode !== "kahoot" || !G.st.q) return;
     if (!G.st.q.revealed) {
@@ -3048,12 +3054,11 @@
       var items = Object.keys(q.got).map(function (pid) { return { pid: pid, text: String(q.got[pid].c || "") }; }).filter(function (x) { return x.text.trim(); });
       var gr = items.length ? await gradeWrites(q.term, items) : {};
       Object.keys(q.got).forEach(function (pid) {
-        var r = gr[pid] || { g: 0, u: 0, fix: "", note: "", errs: [] }, tot = r.g + r.u;
-        q.got[pid].ok = tot >= 60;
-        r.p = award(pid, tot, tot >= 60, tot >= 60 ? 1 : 0, tot >= 60 ? 0 : 1, q.got[pid].ms, q.limit * 1000);
+        var r = gr[pid] || { g: 0, u: 0, fix: "", note: "", errs: [] };
+        q.got[pid].ok = r.ng ? null : r.g + r.u >= 60;
+        applyWrite(pid, r, q.wid, q.term, q.got[pid].ms, q.limit * 1000);
         r.text = q.got[pid].c;
         q.res[pid] = r;
-        G.answers.push({ pid: pid, wid: q.wid, term: q.term, ok: tot >= 60, ms: q.got[pid].ms });
       });
       q.graded = true; q.grading = false;
       if (G.st.phase !== "play") return;   /* bấm Kết thúc lúc đang chấm -> không lộ/ra câu nữa */
@@ -3084,7 +3089,7 @@
         else { score(pid, false, limMs, limMs); G.answers.push({ pid: pid, wid: q.wid, term: q.type === "toeic" ? tKey(q) : q.term || q.ans, ok: false, ms: null }); }
       });
     }
-    q.revealed = true; G.revealUntil = Date.now() + (q.type === "toeic" ? 900 : q.type === "write" || q.type === "sheet" ? REVEAL_MS * 3 : isDict(q.type) || q.listen ? dHoldMs() : REVEAL_MS); G.qUntil = 0;
+    q.revealed = true; G.revealUntil = Date.now() + (q.type === "toeic" ? 900 : q.type === "write" && Object.keys(q.res).some(function (p) { return q.res[p].ng; }) ? 30000 : q.type === "write" || q.type === "sheet" ? REVEAL_MS * 3 : isDict(q.type) || q.listen ? dHoldMs() : REVEAL_MS); G.qUntil = 0;
     var best = null; Object.keys(q.got).forEach(function (pid) { var g = q.got[pid]; if (g.ok && (!best || g.ms < q.got[best].ms)) best = pid; });
     q.fast = best;   /* chỉ để khoe, không cộng điểm */
     Object.keys(G.st.scores).forEach(function (pid) { if (!q.got[pid]) G.st.scores[pid].st = 0; });   /* bỏ câu = mất chuỗi */
@@ -3175,6 +3180,15 @@
       return (d.matches || []).map(function (m) { return m.message; });
     } catch (e) { return null; }
   }
+  /* ✍️ ghi 1 kết quả chấm vào bảng điểm. ng = chưa chấm: không điểm, không đúng/sai, chỉ đếm vào "m" (chờ chấm lại); re = lượt chấm lại */
+  function applyWrite(pid, r, wid, term, ms, limMs, re) {
+    var s = G.st.scores[pid]; if (!s) return;
+    if (r.ng) { if (!re) s.m = (s.m || 0) + 1; return; }
+    if (re) s.m = Math.max(0, (s.m || 0) - 1);
+    var tot = r.g + r.u, ok = tot >= 60;
+    r.p = award(pid, tot, ok, ok ? 1 : 0, ok ? 0 : 1, ms, limMs);
+    G.answers.push({ pid: pid, wid: wid, term: term, ok: ok, ms: ms });
+  }
   async function gradeWrites(term, items) {   /* items: [{pid, text}] -> {pid: {g, u, fix, note, errs}} */
     var out = {};
     var lts = await Promise.all(items.map(function (it) { return ltErrors(it.text); }));
@@ -3186,21 +3200,29 @@
         headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.SUPABASE_ANON_KEY, "apikey": cfg.SUPABASE_ANON_KEY },
         body: JSON.stringify({ model: cfg.GEMINI_MODEL || "gemini-3.5-flash-lite", user_id: null, block_id: null,
           sys: "You are a kind but strict English teacher grading learners' sentences in a vocabulary game. Reply JSON only.",
-          user: "Target word/phrase: " + JSON.stringify(term) + ". For each sentence judge ONLY how correctly and naturally the target word is used (0-50; 0 if the target word is missing or used with the wrong meaning). Also give a corrected natural version of the whole sentence and a short note (max 12 words, simple English). Sentences: " +
-            JSON.stringify(items.map(function (it, i) { return { i: i, s: it.text }; })) + '. Return JSON array: [{"i":0,"use":0,"fix":"...","note":"..."}]' }) });
+          user: "Target word/phrase: " + JSON.stringify(term) + ". For each sentence judge ONLY how correctly and naturally the target word is used (0-50; 0 if the target word is missing or used with the wrong meaning) as \"use\", and the grammar and spelling of the sentence (0-50) as \"gram\". Also give a corrected natural version of the whole sentence and a short note (max 12 words, simple English). Sentences: " +
+            JSON.stringify(items.map(function (it, i) { return { i: i, s: it.text }; })) + '. Return JSON array: [{"i":0,"use":0,"gram":0,"fix":"...","note":"..."}]' }) });
       var d = await res.json();
       var raw = d.candidates && d.candidates[0] && d.candidates[0].content.parts[0].text;
       ai = JSON.parse(raw || "[]");
     } catch (e) { ai = []; }
     items.forEach(function (it, i) {
       var errs = lts[i], a = (Array.isArray(ai) ? ai : []).find(function (x) { return x && x.i === i; }) || {};
-      var has = normAns(it.text).indexOf(normAns(String(term).replace(/\([^)]*\)/g, " ")).split(" ")[0]) >= 0;
-      var g = errs == null ? (has ? 35 : 0) : Math.max(0, 50 - 12 * errs.length);   /* máy chấm ngữ pháp không trả lời: không cho điểm câu thiếu từ cần dùng (QA) */
-      var u = a.use != null ? Math.max(0, Math.min(50, Math.round(+a.use || 0))) : (has ? 30 : 0);
-      if (!has && a.use == null) u = 0;
+      var n50 = function (x) { return x == null || x === "" || !isFinite(+x) ? null : Math.max(0, Math.min(50, Math.round(+x))); };
+      var g = errs == null ? n50(a.gram) : Math.max(0, 50 - 12 * errs.length), u = n50(a.use);   /* LanguageTool không trả lời -> lấy điểm ngữ pháp AI chấm */
+      if (g == null || u == null) { out[it.pid] = { ng: 1, g: 0, u: 0, fix: "", note: "", errs: [], text: it.text }; return; }   /* WL-QA-09: thiếu điểm thật -> CHƯA CHẤM, không bịa điểm dự phòng */
       out[it.pid] = { g: g, u: u, fix: a.fix || "", note: a.note || "", errs: errs || [] };
     });
     return out;
+  }
+  async function hostRegrade(q, a) {   /* ↻ Chấm lại trong lúc đang xem đáp án (Cùng 1 câu) */
+    var pid = a.pid, r0 = q && q.qn === a.qn && q.revealed && q.res[pid]; if (!r0 || !r0.ng || r0.busy) return;
+    r0.busy = 1; G.revealUntil = Math.max(G.revealUntil, Date.now() + 35000);
+    var r = (await gradeWrites(q.term, [{ pid: pid, text: r0.text }]))[pid];
+    if (!G.st || G.st.phase !== "play" || G.st.q !== q) return;
+    r.text = r0.text; r.k2 = (r0.k2 || 0) + 1; applyWrite(pid, r, q.wid, q.term, q.got[pid].ms, q.limit * 1000, true);
+    if (!r.ng) q.got[pid].ok = r.g + r.u >= 60;
+    q.res[pid] = r; G.revealUntil = Date.now() + (Object.keys(q.res).some(function (p) { return q.res[p].ng; }) ? 30000 : REVEAL_MS * 3); push();
   }
   function hostOnAnswer(a) {
     if (!G.st || G.st.phase !== "play") return;
@@ -3212,8 +3234,10 @@
       a.batch.forEach(function (x) { score(a.pid, !!x.ok, 0, 1); G.answers.push({ pid: a.pid, wid: null, term: x.tk, ok: !!x.ok, ms: null, c: x.c }); });
       push(); return;
     }   /* câu chưa có đáp án: chỉ ghi vào phiếu, không chấm */
+    if (a.rg && !((G.st.scores[a.pid] || {}).m > 0)) return;   /* chấm lại: chỉ khi đúng là còn câu chưa chấm (không cộng 2 lần) */
     if (G.st.mode === "kahoot") {
       var q = G.st.q;
+      if (a.rg) return hostRegrade(q, a);
       if (!q || q.revealed || a.qn !== q.qn || (q.got[a.pid] && !isChoice(q))) return;
       if (a.alt && q.alt) {   /* trả lời câu phụ (học tiếng khác): chấm như Gõ từ theo tiếng của người đó */
         var aa = q.alt, qa2 = aa.tt && a.tl && aa.tt[a.tl] ? aa.tt[a.tl] : aa.ans;
@@ -3255,11 +3279,11 @@
         var dk = dictOk(a.t, a.r); award(a.pid, Math.round(dictPts(a.t, a.r) * hintMul(a.hn)), dk, dk ? 1 : 0, dk ? 0 : 1, a.ms, fl);
         G.answers.push({ pid: a.pid, wid: a.wid, term: a.term, ok: dk, ms: a.ms });
       } else if (a.t === "write") {
+        var mid0 = G.st.matchId;
         gradeWrites(a.term, [{ pid: a.pid, text: a.text }]).then(function (gr) {
-          var r = gr[a.pid], tot = r.g + r.u;
-          award(a.pid, tot, tot >= 60, tot >= 60 ? 1 : 0, tot >= 60 ? 0 : 1, a.ms, fl);
-          G.answers.push({ pid: a.pid, wid: a.wid, term: a.term, ok: tot >= 60, ms: a.ms });
-          G.ch.send({ type: "broadcast", event: "graded", payload: { pid: a.pid, r: r, p: G.st.scores[a.pid].g } });
+          var r = gr[a.pid]; if (!G.st || G.st.matchId !== mid0) return;
+          applyWrite(a.pid, r, a.wid, a.term, a.ms, fl, !!a.rg);
+          G.ch.send({ type: "broadcast", event: "graded", payload: { pid: a.pid, r: r, p: r.p, ms: a.ms } });
           push();
         });
         return;
@@ -3391,7 +3415,7 @@
      thường = 0; chỉ còn > 0 với dữ liệu ván cũ. */
   function missedOf(x, s) {
     if (!s || s.mode !== "kahoot" || !s.q) return 0;
-    var asked = s.q.revealed ? s.q.qn : s.q.qn - 1, n = (x.k != null ? x.k : (x.c || 0) + (x.w || 0));
+    var asked = s.q.revealed ? s.q.qn : s.q.qn - 1, n = (x.k != null ? x.k : (x.c || 0) + (x.w || 0)) + (x.m || 0);   /* m = câu chưa chấm: không phải bỏ lỡ */
     return Math.max(0, asked - n);
   }
   function statBits(x, s, icons) {   /* [{t: chữ, tip: chú thích}] — icons=true -> chip có icon (bảng xếp hạng) */
@@ -3514,7 +3538,9 @@
     if (!iPlay()) $("#p-msg").textContent = T("mc");
     if (s.mode === "free" && iPlay()) {
       /* host có thể đổi sang "Tự do" sau khi người chơi vào phòng -> lúc đó mới tải kho từ */
-      if (G.poolKey === scopeKey(s.scope) && G.pool.length) freeNext();
+      G.tQEnd = 0;
+      if (s.qtype === "toeic") freeNext();   /* tự chờ đúng đề (tWait) */
+      else if (G.poolKey === scopeKey(s.scope) && G.pool.length) freeNext();
       else { $("#p-vi").textContent = T("loading"); ensurePool(s.scope).then(freeNext); }
     }
   }
@@ -4956,7 +4982,7 @@
     }
     st.title = (st.exam ? "📝 " : "🎯 ") + tName(tt) + " · " + ({ full: "Full Test", lc: "Full Listening", rc: "Full Reading" }[sc] || "Part " + parts.join(", ")) + (tg ? " · " + tg : "") + (fr && to ? " · câu " + fr + "–" + to : "") + (st.title0bm ? " · 🔖 câu để dành" : st.test.only ? " · ❌ câu sai" : ""); delete st.title0bm;
     $("#t-info").textContent = "Đang tải đề…";
-    await ensureTest(st.test);
+    try { await ensureTest(st.test); } catch (er) { $("#t-info").textContent = "⚠ Chưa tải được đề (mạng chập chờn). Bấm Bắt đầu lại nhé."; return; }
     if (!(G.tItems || []).length) { $("#t-info").textContent = "Không có câu nào khớp đoạn câu / chủ điểm đã chọn."; return; }
     $("#t-info").textContent = (G.tItems || []).length + " câu sẵn sàng.";
     if (st.race) {   /* ⚡ Đua: tổng giờ theo đề thật (phút của Part × phần câu đã chọn), không giờ riêng từng câu */
@@ -5161,11 +5187,13 @@
       logQ(q, G.myChoice, okT); return;
     }
     paintPickers(q, s.roster || {}, ".g-opt");
-    if (G.revealedN === q.qn) return;
-    G.revealedN = q.qn;
+    var wk0 = q.type === "write" ? JSON.stringify(q.res || {}) : "", re0 = G.revealedN === q.qn;
+    if (re0 && (!wk0 || wk0 === G.wrKey)) return;
+    G.revealedN = q.qn; G.wrKey = wk0;   /* đặt câu: có người được chấm lại -> vẽ lại kết quả */
     if (q.type === "sheet" || isDict(q.type) || q.type === "write") {
       revealRich(q, s.roster || {}, "#p-msg", "#p-res", "#p-vi");
       var rr = G.me && q.res ? q.res[G.me.id] : null;
+      if (q.type === "write" && rr) { if (rr.ng || G.wrLog === G.st.matchId + ":" + q.qn) return; G.wrLog = G.st.matchId + ":" + q.qn; } else if (re0) return;   /* chưa chấm thì chưa ghi Xem lại; ghi đúng 1 lần */
       return logQ(q, G.myChoice, q.type === "write" ? rr && rr.g + rr.u >= 60 : isDict(q.type) && rr && rr.ok != null ? !!rr.ok : rr && rr.k === rr.n);
     }
     var ok = G.myChoice != null && (q.type === "recall" ? (q.oks && G.me ? q.oks.indexOf(G.me.id) >= 0 : typedOk(G.myChoice, ansOf(q))) : norm(G.myChoice) === norm(q.ans));   /* Gõ từ: tin kết quả host chấm (audit) */
@@ -5309,10 +5337,11 @@
       if (msgEl) { $(msgEl).classList.remove("ok", "bad"); if (me || iPlay()) $(msgEl).classList.add(dok ? "ok" : "bad"); if (me && !dok) $(msgEl).textContent = $(msgEl).textContent.replace(/^✓/, "✗"); }
       var tin = msgEl && $("#p-typein"); if (tin) { tin.classList.remove("ok", "bad"); if (me) { tin.value = me.text || ""; tin.classList.add(dok ? "ok" : "bad"); } }
       var mineBox = msgEl && me ? '<div class="g-dmine ' + (dok ? "ok" : "bad") + '">' + hlLines(me.text, q.ans, dok && me.k === me.n, "en") + "</div>" : "";
-    } else if (msgEl) $(msgEl).textContent = me ? T("r_write", { p: (me.g || 0) + (me.u || 0), g: me.g, u: me.u }) + gainTail(me.p) : T("timeout", { a: q.term });
+    } else if (msgEl) $(msgEl).textContent = me && me.ng ? T("w_ngmsg") : me ? T("r_write", { p: (me.g || 0) + (me.u || 0), g: me.g, u: me.u }) + gainTail(me.p) : T("timeout", { a: q.term });
     var rows = Object.keys(q.res || {}).filter(function (pid) { return !(isDict(q.type) && msgEl && me && G.me && pid === G.me.id); }).map(function (pid) { return { pid: pid, r: q.res[pid] }; }).sort(function (a, b) { return (b.r.p || 0) - (a.r.p || 0); });
     $(resEl).innerHTML = (typeof mineBox === "string" ? mineBox : "") + rows.map(function (x) {
       var p = roster[x.pid] || {}, r = x.r;
+      if (r.ng) return '<div class="g-resrow"><div class="g-rhead">' + avatar(p.avatar, "g-av-sm") + label(p) + "<b>" + esc(T("w_ng")) + '</b></div><div class="g-rtext">' + esc(r.text || "") + "</div>" + (msgEl && G.me && x.pid === G.me.id ? '<button type="button" class="g-btn" data-regrade="1">' + esc(T("w_retry")) + "</button>" : "") + "</div>";
       var badge = q.type === "write" ? (r.g || 0) + (r.u || 0) + "/100" : oneWord(q.type) ? (r.ok ? "✓" : "✗") + hintChip(r.hn) : (r.ok === false ? "✗" : "✓") + (r.k || 0) + "/" + Math.max(r.n || 0, String(r.text || "").trim().split(/\s+/).filter(Boolean).length);
       var head = '<div class="g-rhead">' + avatar(p.avatar, "g-av-sm") + label(p) + "<b>" + badge + "</b></div>";
       if (q.type === "sheet") return '<div class="g-resrow">' + head + "</div>";
@@ -5322,7 +5351,7 @@
     }).join("");
     if (G.me && q.res && q.res[G.me.id]) {
       if (q.type === "sheet") q.wids.forEach(function (wid, i) { var el = $(textEl + ' select[data-gi="' + i + '"]'); recordMyProgress(wid, el && norm(el.value) === norm(q.ans[i])); });
-      else { var mr = q.res[G.me.id]; recordMyProgress(q.wid, isDict(q.type) ? (mr.ok != null ? !!mr.ok : mr.k / mr.n >= 0.8) : (mr.p || 0) >= 60); }
+      else { var mr = q.res[G.me.id], pk0 = (G.st && G.st.matchId) + ":" + (q.qn || G.myQStart); if (isDict(q.type)) recordMyProgress(q.wid, mr.ok != null ? !!mr.ok : mr.k / mr.n >= 0.8); else if (!mr.ng && G.wrRec !== pk0) { G.wrRec = pk0; recordMyProgress(q.wid, (mr.g || 0) + (mr.u || 0) >= 60); } }
     }
   }
   /* tô đúng/sai + gắn ảnh những người đã chọn từng đáp án (dạng chọn 1 trong 4) */
@@ -5461,8 +5490,16 @@
   }
   /* host CHẤM LUÔN câu của chính mình (không đi vòng qua mạng): trước đây host gửi rồi tự nhận lại qua kênh —
      kênh rớt là host bấm không ăn ("Host ko chơi được", TJ 2026-09-30) */
+  document.addEventListener("click", function (e) {   /* ↻ Chấm lại câu của mình */
+    var b = e.target.closest && e.target.closest("[data-regrade]"), s = G.st; if (!b || b.disabled || !s || s.phase !== "play" || !G.me) return;
+    b.disabled = true; $("#p-msg").textContent = T("grading");
+    if (s.mode === "kahoot") { if (s.q) sendAns({ pid: G.me.id, qn: s.q.qn, rg: 1 }); return; }
+    var q = G.myQ, r = q && q.res && q.res[G.me.id]; if (!r || !r.ng) return;
+    clearTimeout(G.nextT); $("#p-next").hidden = true; G.waitGrade = true;
+    sendAns({ pid: G.me.id, t: "write", text: r.text, wid: q.wid, term: q.term, ms: r.ms0 || 0, rg: 1 });
+  });
   function sendAns(p) {
-    if (G.st && G.st.mode === "free" && !p.pend && !p.batch) G.freeAns = (G.freeAns || 0) + (p.t === "sheet" ? (+p.n || 1) : 1);   /* đếm câu đã làm (Tự do) */
+    if (G.st && G.st.mode === "free" && !p.pend && !p.batch && !p.rg) G.freeAns = (G.freeAns || 0) + (p.t === "sheet" ? (+p.n || 1) : 1);   /* đếm câu đã làm (Tự do) */
     if (G.isHost) return hostOnAnswer(p);
     p.aid = p.aid || (G.me.id + ":" + Date.now() + ":" + Math.random().toString(36).slice(2, 7));   /* host bỏ trùng khi gửi lại */
     /* host đang mất kết nối (Tự do / ⚡ Đua): giữ đáp án trên máy, host quay lại thì gửi bù — người chơi KHÔNG phải dừng chờ */
@@ -5887,8 +5924,24 @@
     if (q.pick != null) $$("#p-opts .g-opt").forEach(function (x) { x.classList.toggle("g-picked", norm(x.dataset.opt) === norm(q.pick)); });
     exNav(); exInfo();
   }
+  /* WL-QA-06: hàng ◀ ▶ Nộp bài luôn nằm TRÊN ô chat / khung chat đang mở / bàn phím (chạy theo nhịp 0,2 giây của ván) */
+  var exHold = 0;   /* đang chạm vào hàng nút: khung chat / bàn phím có tự đóng thì hàng nút vẫn đứng yên tới khi nhả tay */
+  document.addEventListener("pointerdown", function (e) { exHold = e.target.closest && e.target.closest(".g-exnav") ? Date.now() : 0; }, true);
+  ["pointercancel", "click"].forEach(function (n) { document.addEventListener(n, function () { exHold = 0; }, true); });
+  function exPos() {
+    if (exHold && Date.now() - exHold < 1500) return;
+    var nv = $(".g-exnav"), bs = nv && nv.querySelectorAll("button"); if (!bs || !bs.length) return;
+    var l = bs[0].getBoundingClientRect().left, r = bs[bs.length - 1].getBoundingClientRect().right, off = 0, vv = window.visualViewport;
+    ["cb-bar", "ch-panel"].forEach(function (id) {
+      var el = document.getElementById(id); if (!el || el.hidden || !el.getClientRects().length) return;
+      var b = { top: innerHeight - el.offsetHeight - (parseFloat(getComputedStyle(el).bottom) || 0), left: el.offsetLeft, right: el.offsetLeft + el.offsetWidth };   /* không đo getBoundingClientRect: khung chat đang trượt lên */
+      if (b.right > l && b.left < r) off = Math.max(off, innerHeight - b.top);
+    });
+    if (vv && vv.scale < 1.05) { var kb = innerHeight - vv.height - vv.offsetTop; if (kb > 60) off = Math.max(off, kb); }
+    var v = Math.round(off) + "px", de = document.documentElement; if (de.style.getPropertyValue("--exb") !== v) de.style.setProperty("--exb", v);
+  }
   function exInfo() {
-    var e = G.ex; if (!e || e.done) return;
+    var e = G.ex; if (!e || e.done) return; exPos();
     var left = Math.max(0, e.end - Date.now()), n = e.qs.filter(function (q) { return q.pick != null; }).length;
     $("#p-msg").textContent = "📝 " + T("ex_left", { t: fmt(left), n: n, m: e.qs.length });
   }
@@ -5990,6 +6043,14 @@
     if (!noSend) sendAns({ pid: G.me.id, ok: ok, wid: q.wid, term: q.ans, tk: tKey(q), ms: (q.pickAt || Date.now()) - G.myQStart, c: q.pick });   /* điểm tốc độ tính theo LÚC CHỌN đáp án cuối */   /* bỏ trống = sai như Kahoot */
   }
   /* kiểu tự do: mỗi máy tự sinh câu từ cùng kho, báo đúng/sai cho host chấm điểm */
+  /* WL-QA-07: chờ tải ĐÚNG đề của ván rồi mới ra câu / xét "đã làm hết"; lỗi mạng thì tự thử lại */
+  function tWait() {
+    var m = G.st.matchId, same = function () { return G.st && G.st.phase === "play" && G.st.matchId === m; };
+    $("#p-hint").textContent = ""; $("#p-vi").textContent = T("t_load"); $("#p-opts").innerHTML = ""; $("#p-res").innerHTML = ""; $("#p-msg").textContent = "";
+    if (G.tWaitM === m) return; G.tWaitM = m;
+    var again = function (ms) { setTimeout(function () { if (G.tWaitM === m) G.tWaitM = null; if (same()) freeNext(); }, ms); };
+    ensureTest(G.st.test).then(function () { again(testReady() ? 0 : 500); }, function () { if (same()) $("#p-msg").textContent = T("t_loaderr"); again(2500); });
+  }
   function freeNext() {
     clearTimeout(G.nextT);
     if (!G.st || G.st.phase !== "play" || G.st.mode !== "free" || !iPlay()) return;
@@ -5997,11 +6058,13 @@
       $("#p-next").hidden = true; $("#p-type").hidden = true; $("#p-hintrow").hidden = true; $("#p-saywrap").hidden = true; $("#p-opts").innerHTML = ""; $("#p-vi").textContent = "🏁"; $("#p-msg").textContent = T("t_alldone"); return;
     }
     $("#p-next").hidden = true;
+    if (G.st.qtype === "toeic" && G.st.test && !testReady()) return tWait();
     if (G.st.qtype === "toeic" && G.tMatch !== G.st.matchId) tPosLoad();   /* ván mới (hoặc tải lại giữa ván -> làm tiếp đúng câu) */
     var nx = G.st.qtype === "toeic" ? (G.tItems || [])[G.tIdx || 0] : null, multi = G.st.test && (G.st.test.parts || []).length > 1;
     G.tQEnd = G.st.qtype === "toeic" && !G.st.race ? Date.now() + ((multi && nx && T_SEC[nx.part]) || +G.st.qs || 20) * 1000 : 0;   /* đề thi: mỗi câu có giờ riêng (nhiều Part: theo từng Part) */
     if (G.st.exam && G.tMatch === G.st.matchId && nx && nx.part >= 5) { G.tQEnd = 0; return exStart(); }   /* 📝 Thi thật: tới Reading -> làm tự do cả phần, nộp bài */
     if (G.ex) return;
+    if (G.st.qtype === "toeic" && !(G.tItems || []).length) { $("#p-hint").textContent = ""; $("#p-opts").innerHTML = ""; $("#p-res").innerHTML = ""; $("#p-vi").textContent = "—"; $("#p-msg").textContent = T("t_loaderr"); G.tLoaded = null; clearTimeout(G.nextT); G.nextT = setTimeout(freeNext, 4000); return; }   /* đề rỗng: không báo "đã làm hết" */
     if (G.st.qtype === "toeic" && G.tMatch === G.st.matchId && (G.tIdx || 0) >= (G.tItems || []).length) {   /* làm hết đề -> chờ ván kết thúc */
       G.tQEnd = 0;
       $("#p-hint").textContent = ""; $("#p-vi").textContent = "🏁"; $("#p-opts").innerHTML = ""; $("#p-res").innerHTML = "";
@@ -6126,7 +6189,7 @@
         if (s.q.revealed) {
           G.qUntilLocal = 0;
           paintPickers(s.q, roster, "#sc-opts .g-opt");
-          if ((s.q.type === "sheet" || isDict(s.q.type) || s.q.type === "write") && G.scRev !== s.q.qn) { G.scRev = s.q.qn; revealRich(s.q, roster, null, "#sc-res", "#sc-q"); }
+          if ((s.q.type === "sheet" || isDict(s.q.type) || s.q.type === "write") && G.scRev !== (s.q.type === "write" ? s.q.qn + JSON.stringify(s.q.res) : s.q.qn)) { G.scRev = s.q.type === "write" ? s.q.qn + JSON.stringify(s.q.res) : s.q.qn; revealRich(s.q, roster, null, "#sc-res", "#sc-q"); }
           if (s.q.type === "recall") $("#sc-opts").innerHTML = '<div class="sc-waiting"><b class="sc-ans">' + esc(zhA(s.q.ans)) + "</b> · " + esc(T("n_right", { n: (s.q.oks || []).length })) + " " + (s.q.oks || []).map(function (pid) { return avatar((roster[pid] || {}).avatar); }).join("") + "</div>";
           var fast = s.q.fast ? roster[s.q.fast] : null;
           if (fast) $("#sc-status").textContent = T("fastest", { n: plain(fast) });

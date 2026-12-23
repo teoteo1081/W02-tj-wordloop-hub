@@ -590,7 +590,7 @@ body.embed .g-brand{display:none}
 .g-expal button.done{background:#1f8a4c55}.g-expal button.cur{outline:2px solid var(--accent,#7c5cff)}
 .g-exres{text-align:center}.g-exres p{margin:6px 0}.g-exsum{font-size:1.2em}
 .g-exnav{position:sticky;bottom:0;z-index:5;background:var(--card,#1c1c28);padding:6px 0;box-shadow:0 -6px 12px #0004}   /* QA v127: ◀ ▶ Nộp bài luôn thấy trên điện thoại */
-@media (max-width:700px){ body.g-exam .g-exnav{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom))} body.g-exam #s-play{padding-bottom:80px} }   /* QA v129 #6: điện thoại — ◀ ▶ Nộp bài luôn nằm đáy màn hình */
+@media (max-width:700px){ body.g-exam .g-exnav{position:fixed;left:0;right:0;margin:0;justify-content:center;padding:8px 12px;z-index:62} body.g-exam #s-play{padding-bottom:calc(80px + var(--exb,0px))} }   /* QA v129 #6: điện thoại — ◀ ▶ Nộp bài luôn nằm đáy màn hình */
 .g-tips details{border-bottom:1px solid var(--line,#3334);padding:6px 0}.g-tips summary{cursor:pointer;padding:4px 0}.g-tips ul{margin:6px 0 4px;padding-left:20px}.g-tips li{margin:6px 0;line-height:1.5}
 /* 🎧 nhóm 3 câu Part 3–4 */
 .g-tsub{margin:10px 0 4px;text-align:left}.g-tsub .g-tstem{margin-bottom:6px}
@@ -662,7 +662,8 @@ body.g-tahead #p-opts > .g-tsub,body.g-tahead #p-vi{display:none}
 .g-tdoc{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin:16px 0 6px;padding-top:12px;border-top:1px dashed var(--line)}
 .g-tpass > .g-tdoc:first-child{margin-top:0;padding-top:0;border:0}
 body.g-exam #p-board,body.g-exam #p-prog{display:none}       /* Thi thật: không bảng điểm/đúng-sai như game */
-body.g-exam .bd-dock{bottom:calc(68px + env(safe-area-inset-bottom,0px))}   /* nút Bảng không đè thanh Nộp bài */
+body.g-exam .g-exnav{bottom:var(--exb,env(safe-area-inset-bottom,0px))}   /* WL-QA-06: nằm trên ô chat / bàn phím — js/game.js exPos() */
+body.g-exam #bd-dock,body.g-exam #bd-open{bottom:calc(68px + var(--exb,0px))}   /* nút Bảng không đè thanh Nộp bài */
 body:has(.bd-dock:not([hidden])) #g-main{padding-bottom:76px}
 #p-msg:empty{min-height:0}
 .g-tnq small{opacity:1;color:var(--text-2);font-size:13px;line-height:1.4}
