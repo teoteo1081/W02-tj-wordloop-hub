@@ -1333,6 +1333,7 @@
     var paint = function () { if (!live()) return; document.querySelectorAll("#bd-doc .bd-vr").forEach(function (r) { var w = rows[+r.dataset.i], c = r.lastElementChild; if (w && c) c.innerHTML = vtCell(w); }); fitDocText(); };
     var miss = lack(); if (!miss.length) return;
     miss.forEach(function (w) { w._tr = 1; }); paint();
+    setTimeout(function () { var n = 0; miss.forEach(function (w) { if (w._tr) { delete w._tr; n++; } }); if (n) paint(); }, 12000);   /* mạng treo: không để kẹt chữ "đang dịch"; dịch xong trễ thì vẫn điền vào */
     Promise.resolve(api.words(d0.bid)).then(function (fresh) {
       var by = {}; (fresh || []).forEach(function (w) { by[w.id] = w; });
       miss.forEach(function (w) { var f = by[w.id]; if (f) { if (f.meaning_zh) w.meaning_zh = f.meaning_zh; if (f.meaning_es) w.meaning_es = f.meaning_es; } });
