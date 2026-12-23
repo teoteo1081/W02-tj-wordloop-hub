@@ -4,8 +4,8 @@
    iframe tạo 1 lần rồi GIỮ SỐNG (ẩn chứ không xoá) để chuyển qua lại không mất lượt đang chơi, và phòng TOEIC bên dưới vẫn chạy. */
 (function () {
   "use strict";
-  var PAGES = { ea: "learn/ea/index.html?v=34", dm: "learn/dm/index.html?v=32", sp: "learn/sw/index.html?v=105&kind=speaking", wr: "learn/sw/index.html?v=105&kind=writing", ielts: "learn/sw/index.html?v=105&kind=speaking&exam=ielts", ielw: "learn/sw/index.html?v=105&kind=writing&exam=ielts" };
-  var TITLES = { ea: "EA Quest", dm: "Marketing Quest", sp: "TOEIC Speaking", wr: "TOEIC Writing", ielts: "IELTS Speaking", ielw: "IELTS Writing" };
+  var PAGES = { ea: "learn/ea/index.html?v=34", dm: "learn/dm/index.html?v=32", sp: "learn/sw/index.html?v=105&kind=speaking", wr: "learn/sw/index.html?v=105&kind=writing", ielts: "learn/sw/index.html?v=105&kind=speaking&exam=ielts", ielw: "learn/sw/index.html?v=105&kind=writing&exam=ielts", ielr: "learn/ielts/room.html?v=1&kind=reading", iell: "learn/ielts/room.html?v=1&kind=listening" };
+  var TITLES = { ea: "EA Quest", dm: "Marketing Quest", sp: "TOEIC Speaking", wr: "TOEIC Writing", ielts: "IELTS Speaking", ielw: "IELTS Writing", ielr: "IELTS Reading", iell: "IELTS Listening" };
   var nav = document.getElementById("g-learn"), top = document.querySelector(".g-top");
   if (!nav || !top) return;
   var layer = document.createElement("div");
@@ -53,6 +53,7 @@
     }
     layer.hidden = !key; curKey = key;
     document.body.classList.toggle("learn-on", !!key);
+    document.body.classList.toggle("learn-lr", key === "ielr" || key === "iell");   /* css: cột Chủ đề + nút Bảng nổi không che bài IELTS */
     if (key) place();
     try { sessionStorage.setItem("tjwl_learn_tab", key); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent("tjwl-learn-shown", { detail: key })); } catch (e) {}   /* swclass.js: host rời thẻ Speaking/Writing -> đóng lớp cho cả phòng */
@@ -83,7 +84,7 @@
     if (b.dataset.learn === "barron") { toggleBarron(b); return; }   /* TJ 2026-10-25: thẻ Barron 600 = hộp 2 lựa chọn (Từ vựng / Words in Context), không đổi thẻ đang mở */
     closeBarron();
     var k = b.dataset.learn, before = curToken();
-    try { if (k === "sp" || k === "wr" || k === "ielts" || k === "ielw" || k === "dm" || k === "ea") sessionStorage.setItem("tjwl_sw_keep", k); else sessionStorage.removeItem("tjwl_sw_keep"); } catch (e) {}   /* chỉ host bấm thẻ (thanh thẻ chỉ có ở host) -> F5 quay lại đúng Speaking/Writing; người chơi bị lớp tự mở thì KHÔNG nhớ */
+    try { if (PAGES[k]) sessionStorage.setItem("tjwl_sw_keep", k); else sessionStorage.removeItem("tjwl_sw_keep"); } catch (e) {}   /* chỉ host bấm thẻ (thanh thẻ chỉ có ở host) -> F5 quay lại đúng Speaking/Writing; người chơi bị lớp tự mở thì KHÔNG nhớ */
     if (k === "" || k === "toeic" || k === "dict") { hub = k === "toeic" ? "test" : "vocab"; show(""); document.dispatchEvent(new CustomEvent("tjwl-sethub", { detail: k === "toeic" ? "test" : "vocab" })); if (k !== "toeic") { dictOn = k === "dict"; document.dispatchEvent(new CustomEvent("tjwl-dictmode", { detail: dictOn })); paintHub(); } }   /* cập nhật hub NGAY (nhãn thanh ngữ cảnh không chờ tín hiệu trễ từ game) */
     else show(k);
     if (!backing && k !== before) { hist.push(before); if (hist.length > 12) hist.shift(); }
@@ -114,12 +115,12 @@
     document.getElementById("cx-menu").addEventListener("click", function () { closePop(); var h = document.getElementById("g-tophandle"); if (h) h.click(); });   /* hiện menu đầy đủ (tạm) */
     document.getElementById("cx-pin").addEventListener("click", function () { closePop(); var p = document.getElementById("g-toppin"); if (p) p.click(); });   /* ghim menu */
   })();
-  document.addEventListener("tjwl-sw-open", function (e) { show(e.detail === "writing" ? "wr" : e.detail === "ielts" ? "ielts" : e.detail === "ielw" ? "ielw" : e.detail === "dm" ? "dm" : e.detail === "ea" ? "ea" : "sp"); });   /* swclass.js: host bắt đầu lớp -> mở đúng thẻ */
+  document.addEventListener("tjwl-sw-open", function (e) { show(e.detail === "writing" ? "wr" : e.detail === "ielts" ? "ielts" : e.detail === "ielw" ? "ielw" : e.detail === "dm" ? "dm" : e.detail === "ea" ? "ea" : e.detail === "ielr" || e.detail === "iell" ? e.detail : "sp"); });   /* swclass.js: host bắt đầu lớp -> mở đúng thẻ */
   document.addEventListener("tjwl-learn-home", function () { show(""); });   /* game.js: mở từ bài học -> bỏ lớp phủ EA/Marketing, về thẻ Phòng game */
   window.addEventListener("resize", function () { if (!layer.hidden) place(); });
   /* thanh trên (hàng thẻ Từ vựng/TOEIC/Speaking… xuống dòng, hiện muộn khi biết là host…) đổi chiều cao SAU khi lớp phủ đã đặt -> lớp phủ bị thanh trên che mất đầu trang (nút của host nằm ngay đầu). Theo dõi chiều cao để đặt lại. */
   try { if (window.ResizeObserver) new ResizeObserver(function () { if (!layer.hidden) place(); }).observe(top); } catch (e) {}
   setInterval(function () { if (!layer.hidden) place(); }, 1500);
-  try { var last = sessionStorage.getItem("tjwl_learn_tab"); if (last && ((last !== "sp" && last !== "wr" && last !== "ielts" && last !== "ielw" && last !== "dm" && last !== "ea") || sessionStorage.getItem("tjwl_sw_keep"))) show(last); } catch (e) {}   /* sp/wr chỉ mở khi host bắt đầu lớp (người chơi F5 không bị kẹt ở Speaking) */
+  try { var last = sessionStorage.getItem("tjwl_learn_tab"); if (last && (!PAGES[last] || sessionStorage.getItem("tjwl_sw_keep"))) show(last); } catch (e) {}   /* sp/wr chỉ mở khi host bắt đầu lớp (người chơi F5 không bị kẹt ở Speaking) */
   paintHub(); paintCur();
 })();

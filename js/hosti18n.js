@@ -84,6 +84,7 @@
     "TOEIC Speaking: đề + đồng hồ, nói trên HelloTalk": "TOEIC Speaking: prompts + timer, speak on HelloTalk",
     "TOEIC Writing: luyện viết, AI chấm điểm ước tính": "TOEIC Writing: writing practice, AI-estimated score",
     "IELTS Speaking: 70 chủ đề + đồng hồ, nói trên HelloTalk": "IELTS Speaking: 70 topics + timer, speak on HelloTalk",
+    "IELTS Reading: cả phòng cùng làm, nộp bài mới chấm": "IELTS Reading: the whole room works together, marked on submit", "IELTS Listening: cả phòng cùng làm, máy đọc kịch bản nghe": "IELTS Listening: the whole room works together, voices read the script",
     "IELTS Writing: 23 đề (Task 1 + Task 2), AI chấm band ước tính": "IELTS Writing: 23 prompts (Task 1 + Task 2), AI-estimated band",
     "Ghim thanh trên (luôn hiện)": "Pin the top bar (always visible)",
     "Vào Bảng (bài đọc, vẽ, chia sẻ màn hình) — ở ngoài này vẫn chat / nói chuyện được": "Open the Board (reading, drawing, screen sharing) — chat / voice still work out here",

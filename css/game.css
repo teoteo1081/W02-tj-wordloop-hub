@@ -3194,3 +3194,6 @@ body:has(#bd-lclose:not([hidden])) .bd-ubar{padding-right:132px}
   html:lang(zh) .bd-mebar .bd-audio [data-vt="readdef"]::after{content:" +释义"}
   html:lang(es) .bd-mebar .bd-audio [data-vt="readdef"]::after{content:" +def."}
 }
+/* IELTS Reading / Listening cả phòng (learn/ielts/room.html, TJ 2026-12-23): bài đọc cần cả bề ngang */
+body.learn-lr #g-side,body.learn-lr #h-sidetab,body.learn-lr #h-sidebd,body.learn-lr #bd-open{display:none !important}
+@media (min-width:1181px) and (max-width:1500px){ .g-learn{gap:4px} .g-learn button{padding:5px 6px;font-size:12.5px} }   /* thêm 2 thẻ IELTS: vẫn gọn 1 hàng */

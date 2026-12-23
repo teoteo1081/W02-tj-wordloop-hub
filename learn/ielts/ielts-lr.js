@@ -632,7 +632,7 @@
         <div style="margin-top: 24px; padding: 14px; background: var(--bg-card); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
           <div style="font-weight: 700; margin-bottom: 6px; font-size: 14px;">Chú thích từ vựng (Glossary):</div>
           <ul style="padding-left: 20px; font-size: 13.5px; color: var(--text-secondary);">
-            ${passage.glossary.map(g => `<li><strong>${escapeHtml(g.term)}</strong>: ${escapeHtml(g.definition)}</li>`).join('')}
+            ${passage.glossary.map(g => `<li><strong>${escapeHtml(g.term)}</strong>: ${escapeHtml(g.def || g.definition)}</li>`).join('')}
           </ul>
         </div>
       `;
@@ -1033,15 +1033,10 @@
     }
   }
 
-  // --- Auto-Grading Engine ---
-  function gradeTest() {
-    const test = state.tests[state.currentTestId];
-    if (!test) return;
-
-    let totalScore = 0;
-    state.gradeResults = {};
-
-    const parts = test.type === 'reading' ? test.passages : test.sections;
+  // --- Auto-Grading Engine --- (dùng chung với phòng game: room.js)
+  function gradeParts(parts, answers) {
+    let score = 0;
+    const results = {};
 
     parts.forEach(part => {
       const groups = part.questionGroups || [];
@@ -1050,18 +1045,18 @@
           // Handle mcq_multi: correctSet vs picked answers
           const qList = group.questions;
           const correctSet = group.correctSet || qList.map(q => q.answer);
-          const userPicked = qList.map(q => state.userAnswers[q.q]).filter(Boolean);
+          const userPicked = qList.map(q => answers[q.q]).filter(Boolean);
 
           qList.forEach(q => {
-            const userAns = state.userAnswers[q.q] || '';
+            const userAns = answers[q.q] || '';
             const isMatch = correctSet.includes(userAns) && (
               // Ensure uniqueness among user answers for the group
               userPicked.filter(u => u === userAns).length <= correctSet.filter(c => c === userAns).length
             );
 
             if (isMatch) {
-              totalScore++;
-              state.gradeResults[q.q] = {
+              score++;
+              results[q.q] = {
                 isCorrect: true,
                 userAns: userAns,
                 correctAns: correctSet.join(', '),
@@ -1069,7 +1064,7 @@
                 evidence: q.evidence
               };
             } else {
-              state.gradeResults[q.q] = {
+              results[q.q] = {
                 isCorrect: false,
                 userAns: userAns,
                 correctAns: correctSet.join(', '),
@@ -1080,7 +1075,7 @@
           });
         } else {
           group.questions.forEach(q => {
-            const userAns = state.userAnswers[q.q] || '';
+            const userAns = answers[q.q] || '';
             const normUser = normalizeIeltsText(userAns);
             let isCorrect = false;
 
@@ -1100,8 +1095,8 @@
             }
 
             if (isCorrect) {
-              totalScore++;
-              state.gradeResults[q.q] = {
+              score++;
+              results[q.q] = {
                 isCorrect: true,
                 userAns: userAns,
                 correctAns: q.answer,
@@ -1109,7 +1104,7 @@
                 evidence: q.evidence
               };
             } else {
-              state.gradeResults[q.q] = {
+              results[q.q] = {
                 isCorrect: false,
                 userAns: userAns,
                 correctAns: q.answer,
@@ -1121,6 +1116,17 @@
         }
       });
     });
+
+    return { score, results };
+  }
+
+  function gradeTest() {
+    const test = state.tests[state.currentTestId];
+    if (!test) return;
+
+    const graded = gradeParts(test.type === 'reading' ? test.passages : test.sections, state.userAnswers);
+    const totalScore = graded.score;
+    state.gradeResults = graded.results;
 
     state.isGraded = true;
     stopTimer();
@@ -1337,8 +1343,12 @@
     }
   };
 
-  // Run on DOM ready
-  if (document.readyState === 'loading') {
+  window.IeltsCore = { norm: normalizeIeltsText, getBand: getBand, gradeParts: gradeParts };
+
+  // Run on DOM ready (room.html chỉ mượn phần chấm, không chạy trang luyện một mình)
+  if (window.IELTS_ROOM) {
+    /* phòng game */
+  } else if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', window.IeltsRunner.init);
   } else {
     window.IeltsRunner.init();

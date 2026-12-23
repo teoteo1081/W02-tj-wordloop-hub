@@ -19,8 +19,18 @@
   }
   var openedQz = "";
   function qFwd(p) { frames().forEach(function (f) { if (f.src.indexOf("/learn/" + p.game + "/") >= 0) post(f.contentWindow, { type: "sw-qz", p: p }); }); }
+  /* IELTS Reading / Listening cả phòng (learn/ielts/room.js, TJ 2026-12-23): "lr" = trạng thái ván của host, "la" = tiến độ người chơi */
+  var openedLr = "", lrKind = "";
+  function lrSrc(k) { return k === "iell" ? "kind=listening" : "kind=reading"; }
+  function lrFwd(p) { frames().forEach(function (f) { if (f.src.indexOf(lrSrc(p.kind)) >= 0) post(f.contentWindow, { type: "sw-lr", p: p }); }); }
   function onMsg(p) {
     if (!p) return;
+    if (p.t === "lr" || p.t === "la") {
+      if (p.t === "lr" && ctx().isHost) return;   /* host tự chạy ván của mình */
+      if (p.t === "lr" && p.ph !== "close" && p.run !== openedLr) { openedLr = p.run; lrKind = p.kind; document.dispatchEvent(new CustomEvent("tjwl-sw-open", { detail: p.kind === "iell" ? "iell" : "ielr" })); }
+      lrFwd(p); if (p.t === "lr" && p.ph === "close" && p.run === openedLr) openedLr = "";
+      return;
+    }
     if (p.t === "qz" || p.t === "qa") {   /* lớp Kahoot EA / Marketing (learn/qclass.js) */
       if (p.t === "qz" && p.ph !== "close" && p.run !== openedQz) { openedQz = p.run; document.dispatchEvent(new CustomEvent("tjwl-sw-open", { detail: p.game })); setTimeout(function () { qFwd(p); }, 600); } else qFwd(p);
       if (p.t === "qz" && p.ph === "close" && p.run === openedQz) openedQz = "";
@@ -43,7 +53,7 @@
       var c = ctx(); if (!c.isHost || !c.inRoom) return;
       var p = { t: "start", kind: d.kind === "writing" ? "writing" : "speaking", exam: d.exam === "ielts" ? "ielts" : "", set: String(d.set || ""), group: String(d.group || "all"), from: +d.from || 0, to: +d.to || 0, run: Date.now() + "-" + Math.random().toString(36).slice(2, 6), by: c.me && c.me.id };
       send(p); onMsg(p);   /* broadcast không gửi lại cho chính mình -> host tự xử lý */
-    } else if (d.type === "sw-class-send" && d.p) send(d.p);
+    } else if (d.type === "sw-class-send" && d.p) { if (d.p.t === "lr") { openedLr = d.p.ph === "close" ? "" : d.p.run; lrKind = d.p.kind; } send(d.p); }
     else if (d.type === "sw-do") document.dispatchEvent(new CustomEvent("tjwl-sw-do", { detail: d.a }));
     else if (d.type === "sw-leave") document.dispatchEvent(new CustomEvent("tjwl-learn-home"));
     else if (d.type === "sw-focus") document.dispatchEvent(new CustomEvent("tjwl-sw-focus", { detail: !!d.on }));   /* lớp đang làm bài -> thu gọn thanh (js/game.js) */
@@ -52,10 +62,11 @@
   });
   /* host chuyển sang thẻ khác (Từ vựng / TOEIC / EA / Marketing / về trang game) khi lớp đang chạy -> báo cả phòng thoát lớp */
   document.addEventListener("tjwl-learn-shown", function (e) {
-    var k = e.detail; if (openedQz && ctx().isHost && k !== "dm" && k !== "ea") { send({ t: "qz", game: "dm", run: openedQz, ph: "close" }); send({ t: "qz", game: "ea", run: openedQz, ph: "close" }); openedQz = ""; }
+    var k = e.detail; if (openedLr && ctx().isHost && k !== lrKind) { openedLr = ""; frames().forEach(function (f) { if (f.src.indexOf(lrSrc(lrKind)) >= 0) post(f.contentWindow, { type: "sw-lr-close" }); }); }
+    if (openedQz && ctx().isHost && k !== "dm" && k !== "ea") { send({ t: "qz", game: "dm", run: openedQz, ph: "close" }); send({ t: "qz", game: "ea", run: openedQz, ph: "close" }); openedQz = ""; }
     if (!openedRun || !ctx().isHost || k === "sp" || k === "wr" || k === "ielts" || k === "ielw") return;
     send({ t: "live", run: openedRun, phase: "close" }); openedRun = "";
   });
-  function cmd(kind, c, v) { frames().forEach(function (f) { if (kind && f.src.indexOf(kind === "writing" ? "kind=writing" : kind === "dm" || kind === "ea" ? "/learn/" + kind + "/" : "kind=speaking") < 0) return; post(f.contentWindow, { type: "sw-cmd", cmd: c, v: v }); }); }
+  function cmd(kind, c, v) { frames().forEach(function (f) { if (kind && f.src.indexOf(kind === "writing" ? "kind=writing" : kind === "dm" || kind === "ea" ? "/learn/" + kind + "/" : kind === "ielr" || kind === "iell" ? lrSrc(kind) : "kind=speaking") < 0) return; post(f.contentWindow, { type: "sw-cmd", cmd: c, v: v }); }); }
   window.SWClass = { cmd: cmd, attach: function (a) { api = a; }, onMsg: onMsg };
 })();

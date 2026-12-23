@@ -324,6 +324,12 @@
         '<h3>Người chơi</h3><ol class="g-board ga-players">' + (d.players || []).map(function (p, k) { return '<li class="ga-swli"><span class="g-rank">' + (k + 1) + "</span>" + (p.avatar ? esc(p.avatar) + " " : "") + "<b>" + esc(p.name || "?") + '</b><span class="g-sub" style="margin-left:auto">✓' + (p.c || 0) + " ✗" + (p.w || 0) + " · " + (p.pts || 0) + "</span></li>"; }).join("") + "</ol>";
       box.hidden = false; return;
     }
+    if (SWA.kind === "ielr" || SWA.kind === "iell") {   /* IELTS Reading / Listening cả phòng (learn/ielts/room.js) */
+      var r = SWA, fin = r.phase === "end";
+      el.innerHTML = "<h3>IELTS " + (r.kind === "iell" ? "Listening" : "Reading") + '</h3><div class="g-sub">' + (fin ? "🏆" : "⏱ " + esc(r.left)) + '</div><div class="ga-row"><button type="button" class="g-btn g-btn-sm" data-sw="end">' + (fin ? "✕ " + bpT("Đóng ván", "Close") : "■ " + bpT("Kết thúc", "End")) + "</button></div>" +
+        '<ol class="g-board ga-players">' + (r.players || []).map(function (p, k) { return '<li class="ga-swli"><span class="g-rank">' + (k + 1) + "</span>" + avatar(p.avatar) + '<span class="g-pname">' + esc(p.name || "?") + '</span><span class="g-sub" style="margin-left:auto">' + (p.score != null ? p.score + "/" + r.tot : p.sub ? "✓" : p.n + "/" + r.tot) + "</span></li>"; }).join("") + "</ol>";
+      box.hidden = false; return;
+    }
     var a = SWA, ph = { ready: "3-2-1", prep: "Chuẩn bị chung", resp: a.kind === "writing" ? "Đang viết" : "Đang nói", idle: a.pd || a.kind === "writing" ? "Chờ chọn người" : "Chưa bắt đầu", show: "Chưa bắt đầu" }[a.phase] || a.phase, n = 0;
     el.innerHTML = '<h3>Ván · ' + (a.kind === "writing" ? "Writing" : "Speaking") + '</h3><div class="g-sub">Câu ' + (a.i + 1) + "/" + a.n + " · " + esc(ph) + "</div>" +
       '<div class="ga-row"><button type="button" class="g-btn g-btn-sm" data-sw="end">■ Kết thúc</button><button type="button" class="g-btn g-btn-soft g-btn-sm" data-sw="next">⏭ Sang câu kế</button><button type="button" class="g-btn g-btn-soft g-btn-sm" data-sw="stop">⏹ Dừng lượt</button></div>' +
