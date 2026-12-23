@@ -196,8 +196,10 @@ body {
   gap: 12px;
 }
 
-.test-select-group > .select-test { flex: 1 1 0; width: 0; }
+.test-select-group > .select-test { flex: 1 1 220px; width: 0; }   /* nền 220px: trước là 0 nên ô co lại chỉ còn mũi tên */
+#partNavContainer { flex-wrap: wrap; }   /* màn 320px: 4 nút Section xuống hàng, không tràn ngang */
 .test-select-group {
+  flex: 1 1 560px;
   overflow: hidden;   /* Safari tính cả chiều rộng tên đề dài trong select */
   min-width: 0;
   max-width: 100%;
