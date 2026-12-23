@@ -89,7 +89,8 @@
   }
   function endNow() { if (H && H.ph === "play") { H.endAt = Date.now(); beat(); } }   /* mọi máy thấy còn 0 giây -> tự nộp -> 4 giây sau có bảng điểm */
   function closeRun() {
-    if (!H) return; H.ph = "close"; beat(); H = null; try { sessionStorage.removeItem("tjwl_ielts_host_" + KIND); } catch (e) {} admin();
+    if (!H) return; H.ph = "close"; beat(); var bye = { t: "lr", run: H.run, ph: "close" }; if (CTX.inRoom) [1500, 5000].forEach(function (ms) { setTimeout(function () { send(Object.assign({}, bye)); }, ms); });   /* máy vừa mở khoá lỡ tin đầu */
+    H = null; try { sessionStorage.removeItem("tjwl_ielts_host_" + KIND); } catch (e) {} admin();
   }
 
   /* ---------- nhận trạng thái ván ---------- */
@@ -103,6 +104,7 @@
       Z = { run: p.run, ph: p.ph, set: p.set, parts: p.parts, tEnd: 0, ans: sv.ans || {}, sub: 0, res: null, cur: 0, vq: false, board: p.board || [] };
       Z.play = !(CTX.isHost && !p.hp); Z.tEnd = Date.now() + p.left * 1000;
       if (sv.sub) grade();
+      if (p.ph === "end") { Z.view = "board"; if (!Z.sub) Z.play = false; }   /* vào phòng khi ván đã xong: chỉ xem bảng điểm */
       askSub = askQuit = 0; toParent({ type: "sw-focus", on: p.ph === "play" });
     }
     var tE = Date.now() + p.left * 1000; if (Math.abs(tE - Z.tEnd) > 1500) Z.tEnd = tE;
@@ -116,7 +118,7 @@
     var m = CTX.me || { id: "me", name: "Bạn", avatar: "🐣" }, p = { t: "la", run: Z.run, pid: m.id, name: m.name, avatar: m.avatar, n: done(), tot: total(), sub: Z.sub ? 1 : 0, score: Z.res ? Z.res.score : null };
     if (H) onAns(p); else send(p);
   }
-  function onAns(p) { if (H && p.run === H.run && p.pid) { H.P[p.pid] = { name: p.name, avatar: p.avatar, n: p.n, sub: p.sub, score: p.score }; } }
+  function onAns(p) { if (H && H.ph === "play" && p.run === H.run && p.pid) { H.P[p.pid] = { name: p.name, avatar: p.avatar, n: p.n, sub: p.sub, score: p.score }; } }
   function grade() { Z.res = CORE.gradeParts(parts(), Z.ans); Z.sub = 1; }
   function submit(quiet) { if (!Z || Z.sub) return; grade(); save(); AU.stop(); report(true); if (!quiet) { Z.view = "rev"; paint(); } }
 
@@ -134,7 +136,7 @@
     if (multi) {
       var pk = g.questions.map(function (q) { return Z.ans[q.q]; }).filter(Boolean), cs = g.correctSet || g.questions.map(function (q) { return q.answer; });
       h += g.questions.map(function (q) { return '<span id="q' + q.q + '" class="no">' + q.q + "</span>"; }).join("") + so.map(function (o) { var on = pk.indexOf(o.key) >= 0, c = rev ? (cs.indexOf(o.key) >= 0 ? " ok" : on ? " no2" : "") : on ? " on" : ""; return '<button type="button" class="o' + c + '" aria-pressed="' + on + '" data-m="' + esc(g.groupId) + '" data-k="' + esc(o.key) + '"' + dis + "><b>" + esc(o.key) + "</b><span>" + esc(o.text) + "</span></button>"; }).join("") +
-        (rev ? g.questions.map(function (q) { var r = Z.res.results[q.q]; return resBox(q, r.isCorrect, q.answer); }).join("") : "");
+        (rev ? g.questions.map(function (q) { var r = Z.res.results[q.q]; return resBox(q, r.isCorrect, cs.join(", ")); }).join("") : "");
       return h + "</div>";
     }
     var letters = so && so.every(function (o) { return /^(Location|Paragraph) /.test(o.text); });
@@ -190,12 +192,13 @@
     var end = Z.ph === "end", tot = total();
     app.innerHTML = '<div class="top' + (CTX.isHost && CTX.inRoom ? " hst" : "") + '"><button class="x" data-a="quit" aria-label="✕">✕</button><span class="tm" role="timer"></span><b>' + (end ? "🏆 " + L("Kết quả", "Results", "Resultados", "结果") : L("Cả phòng đang làm bài", "Everyone is working", "Todos trabajan", "全房间正在作答")) + "</b></div>" + (LIS && !end ? '<div class="aud"></div>' : "") + '<div class="scroll"><div class="w">' +
       (Z.res && Z.play ? '<div class="card"><div class="sub">' + L("Điểm của bạn", "Your score", "Tu puntuación", "你的成绩") + '</div><div class="big2">' + Z.res.score + "/" + tot + "</div>" + (band(Z.res.score, tot) ? "<b>Band ~" + band(Z.res.score, tot) + '</b> <span class="sub">' + L("(ước tính)", "(estimate)", "(estimado)", "（估算）") + "</span>" : "") + '<div class="row" style="margin-top:10px"><button class="b" data-a="rev">📖 ' + L("Xem lại bài + lời giải", "Review answers", "Revisar respuestas", "查看解析") + "</button></div></div>" : "") +
-      '<div class="card" data-bd>' + (end ? rows() : prog()) + "</div>" + (!end && Z.play ? '<p class="sub">' + L("Chờ mọi người nộp bài hoặc hết giờ để xem điểm cả phòng.", "Scores appear when everyone submits or time runs out.", "La clasificación sale cuando todos entreguen o acabe el tiempo.", "所有人交卷或时间结束后显示全房间成绩。") + "</p>" : "") +
+      '<div class="card" data-bd>' + (end ? rows() : prog()) + "</div>" + (!end && Z.play ? '<p class="sub wait">' + L("Chờ mọi người nộp bài hoặc hết giờ để xem điểm cả phòng.", "Scores appear when everyone submits or time runs out.", "La clasificación sale cuando todos entreguen o acabe el tiempo.", "所有人交卷或时间结束后显示全房间成绩。") + "</p>" : "") +
       (H ? '<div class="row">' + (end ? '<button class="b big" data-a="close">' + (CTX.inRoom ? L("Xong, về chọn đề", "Done, pick another test", "Listo, elegir otro", "完成，返回选题") : L("Làm đề khác", "Another test", "Otro examen", "换一套题")) + "</button>" : '<button class="b bad" data-a="end">■ ' + L("Kết thúc cả phòng", "End for everyone", "Terminar para todos", "结束全场") + "</button>") + "</div>" : "") + "</div></div>";
     paintAud(); tick();
   }
   function tick() {
-    if (!Z) return; var left = (Z.tEnd - Date.now()) / 1000, e = $(".tm");
+    if (!Z) return;
+    if (!H && CTX.inRoom && Z.ph === "play" && Date.now() - Z.seen > 15000) { var wt = $(".wait"); if (wt) wt.textContent = "⚠ " + L("Mất kết nối với host. Điểm của bạn vẫn được tính trên máy này; bấm ✕ để về phòng.", "Lost connection to the host. Your own score is kept on this device; tap ✕ to go back to the room.", "Sin conexión con el anfitrión. Tu puntuación sigue en este dispositivo; pulsa ✕ para volver.", "与主持人的连接已断开。你的成绩保留在本机，点 ✕ 返回房间。"); } var left = (Z.tEnd - Date.now()) / 1000, e = $(".tm");
     if (e) { e.textContent = Z.ph === "end" ? "" : fmt(left); e.classList.toggle("low", left < 60); }
     if (Z.ph === "play" && left <= 0 && Z.play && !Z.sub) { submit(true); Z.view = "board"; paint(); }
     if (askSub && Date.now() > askSub) { askSub = 0; paintSub(); } if (askQuit && Date.now() > askQuit) { askQuit = 0; var x = $(".x"); if (x) x.textContent = "✕"; }
@@ -211,17 +214,21 @@
       for (var i = 0; i < pref.length; i++) { var m = vs.filter(function (v) { return v.lang.replace("_", "-").toLowerCase() === pref[i].toLowerCase(); }); if (m.length) return m.filter(function (v) { return f ? /female|zira|hazel|susan|samantha|karen|libby|sonia|aria|jenny|natasha|kate|serena|moira/i.test(v.name) : /\bmale|david|mark|george|daniel|ryan|guy|william|oliver|alex|james/i.test(v.name); })[0] || m[0]; }
       return vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
     },
-    play: function (pi) { if (!AU.ok()) return; AU.stop(); AU.pi = pi; AU.ti = AU.at[pi] || 0; AU.on = true; AU.tok++; AU.say(AU.tok); paintAud(); },
+    play: function (pi) { if (!AU.ok()) return; AU.stop(); AU.pi = pi; AU.ti = AU.at[pi] || 0; AU.si = 0; AU.on = true; AU.tok++; AU.say(AU.tok); paintAud(); },
     say: function (tok) {
       if (!Z || tok !== AU.tok || !AU.on) return; var p = parts()[AU.pi], t = p && p.turns[AU.ti]; AU.at[AU.pi] = AU.ti;
       if (!t) { AU.at[AU.pi] = 0; AU.on = false; paintAud(); return; }
-      var sp = p.speakers.filter(function (s) { return s.speakerId === t.speakerId; })[0] || {}, u = new SpeechSynthesisUtterance(t.text), v = AU.voice(sp), gone = false;
+      var sp = p.speakers.filter(function (s) { return s.speakerId === t.speakerId; })[0] || {}, bits = AU.cut(t.text), u = new SpeechSynthesisUtterance(bits[AU.si]), v = AU.voice(sp), gone = false;
       if (v) u.voice = v; u.lang = v ? v.lang : "en-GB"; u.rate = AU.rate * (sp.rateMultiplier || 1); u.pitch = sp.pitch || 1; AU.u = u;   /* giữ tham chiếu: Chrome dọn mất utterance thì onend không tới */
-      function next() { if (gone || tok !== AU.tok) return; gone = true; AU.ti++; setTimeout(function () { AU.say(tok); }, Math.min(3000, t.pauseAfterMs || 400)); }
+      function next() { if (gone || tok !== AU.tok) return; gone = true; clearTimeout(AU.wd); if (AU.si < bits.length - 1) { AU.si++; setTimeout(function () { AU.say(tok); }, 120); return; } AU.si = 0; AU.ti++; setTimeout(function () { AU.say(tok); }, Math.min(3000, t.pauseAfterMs || 400)); }
       u.onend = next; u.onerror = function (e) { if (tok !== AU.tok) return; if (e.error === "not-allowed") { AU.stop(); paintAud(); } else next(); };
+      clearTimeout(AU.wd); AU.wd = setTimeout(function () { if (tok === AU.tok && !gone) { speechSynthesis.cancel(); next(); } }, 8000 + bits[AU.si].length * 160 / u.rate);   /* Chrome đôi khi không báo onend: quá lâu thì sang câu kế */
       speechSynthesis.speak(u); paintAud();
     },
-    stop: function () { var was = AU.on; AU.on = false; AU.tok++; if (was && AU.ok()) speechSynthesis.cancel(); }   /* chỉ huỷ khi CHÍNH mình đang đọc */
+    /* Chrome hay đứng tiếng ở câu dài >~15 giây: cắt lượt nói thành từng câu, câu quá dài cắt tiếp ở dấu phẩy */
+    cut: function (x) { var o = []; (x.match(/[^.!?]+[.!?]+["'’”)]*\s*|[^.!?]+$/g) || [x]).forEach(function (a) { var l = o.length - 1; if (l >= 0 && (/\b(Mr|Mrs|Ms|Dr|St|vs|e\.g|i\.e)\.\s*$/.test(o[l]) || /\d\.$/.test(o[l]) && /^\d/.test(a))) o[l] += a; else o.push(a); });
+      return [].concat.apply([], o.map(function (a) { if (a.length < 200) return [a]; var r = [""]; a.replace(/([,;:])\s/g, "$1\u0001").split("\u0001").forEach(function (b) { if (r[r.length - 1].length + b.length > 180 && r[r.length - 1]) r.push(b); else r[r.length - 1] += (r[r.length - 1] ? " " : "") + b; }); return r; })).filter(function (a) { return /\w/.test(a); }); },
+    stop: function () { clearTimeout(AU.wd); var was = AU.on; AU.on = false; AU.tok++; if (was && AU.ok()) speechSynthesis.cancel(); }   /* chỉ huỷ khi CHÍNH mình đang đọc */
   };
   function paintAud() {
     var e = $(".aud"); if (!e || !Z) return; var mine = Z.aud === "all" ? Z.play : Z.aud === "host" && CTX.isHost, h, pi = Z.cur, pt = parts()[pi];

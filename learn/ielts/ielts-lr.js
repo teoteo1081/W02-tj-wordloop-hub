@@ -57,7 +57,7 @@
     s = s.replace(/[\u2013\u2014]/g, '-');
     s = s.trim().replace(/\s+/g, ' ');
     // Remove trailing period/comma unless part of decimal
-    s = s.replace(/(?<!\d)[,;:.](?!\d)$/g, '');
+    s = s.replace(/(^|\D)[,;:.]$/, '$1');   // không dùng lookbehind: Safari cũ hỏng cả file
     return s.toLowerCase();
   }
 
