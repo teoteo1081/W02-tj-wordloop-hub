@@ -3168,3 +3168,29 @@ body:has(#bd-lclose:not([hidden])) .bd-ubar{padding-right:132px}
   body.g-host .g-learn{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 }
 
+
+/* ===== 2026-12-23: lượt ngôn ngữ (WL-QA-04, 05) ===== */
+.bd-fb{font:700 11px/1.4 inherit;font-family:inherit;font-style:normal;padding:1px 5px;border-radius:5px;background:rgba(227,179,65,.22);color:inherit;margin-right:2px}
+.bd-fbw{opacity:.7}
+.bd-mebar .bd-audio.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.bd-mebar .bd-audio.less{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px);mask-image:linear-gradient(90deg,transparent,#000 34px)}
+.bd-mebar .bd-audio.more.less{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}
+/* điện thoại: nút hay dùng đứng trước (tiếng, đọc, dừng, tiếng nghĩa); giọng / tốc độ / âm lượng vuốt sang */
+@media (max-width:700px){.bd-mebar .bd-audio [data-snd]{order:-6}.bd-mebar .bd-audio [data-vt="readall"],.bd-mebar .bd-audio [data-ra]{order:-5}.bd-mebar .bd-audio [data-vt="readdef"]{order:-4}.bd-mebar .bd-audio [data-vt="stop"]{order:-3}.bd-mebar .bd-audio #bd-ml{order:-2}.bd-mebar .bd-audio #bd-vtrate{order:-1}}
+/* chữ rút gọn trên nút đọc theo tiếng giao diện */
+@container (max-width: 1100px){
+  html:lang(en) .bd-mebar .bd-audio [data-vt="readall"]::after{content:" Words"}
+  html:lang(en) .bd-mebar .bd-audio [data-vt="readdef"]::after{content:" Words+def"}
+  html:lang(en) .bd-mebar .bd-audio [data-wlread]::after{content:" Text"}
+  html:lang(zh) .bd-mebar .bd-audio [data-vt="readall"]::after{content:" 单词"}
+  html:lang(zh) .bd-mebar .bd-audio [data-vt="readdef"]::after{content:" 单词+释义"}
+  html:lang(zh) .bd-mebar .bd-audio [data-wlread]::after{content:" 课文"}
+  html:lang(es) .bd-mebar .bd-audio [data-vt="readall"]::after{content:" Palabras"}
+  html:lang(es) .bd-mebar .bd-audio [data-vt="readdef"]::after{content:" Palabras+def."}
+  html:lang(es) .bd-mebar .bd-audio [data-wlread]::after{content:" Texto"}
+}
+@container (max-width: 400px){
+  html:lang(en) .bd-mebar .bd-audio [data-vt="readdef"]::after{content:" +def"}
+  html:lang(zh) .bd-mebar .bd-audio [data-vt="readdef"]::after{content:" +释义"}
+  html:lang(es) .bd-mebar .bd-audio [data-vt="readdef"]::after{content:" +def."}
+}

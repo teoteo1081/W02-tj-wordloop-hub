@@ -52,6 +52,7 @@
     });
   }
   function relabel() {
+    [["readall", L("Đọc tất cả từ", "Read all words", "朗读全部单词", "Leer todas las palabras")], ["readdef", L("Đọc + định nghĩa", "Read + definitions", "朗读单词和释义", "Leer + definición")], ["stop", L("Dừng", "Stop", "停止", "Parar")]].forEach(function (x) { var b = document.querySelector('#bd-vtbar [data-vt="' + x[0] + '"]'), sp = b && b.querySelector("span"); if (b) b.title = x[1]; if (sp && x[0] !== "stop") sp.textContent = x[1]; });
     document.querySelectorAll("[data-bt]").forEach(function (e) { var tx = t(e.dataset.bt); if (e.dataset.ico) { e.title = tx; tx = String(tx).split(" ")[0]; } e.textContent = tx; });
     document.querySelectorAll("[data-btt]").forEach(function (e) { e.title = t(e.dataset.btt); });
   }
@@ -1022,7 +1023,7 @@
       var vtHead = '<div class="bd-vh"><span></span><span>Vocabulary</span><span>Level</span><span>Word form</span><span>Phonetic</span><span>English definition</span><span>' + ({ en: "Meaning", zh: "中文意思", es: "Significado" }[ml()] || "Vietnamese meaning") + "</span></div>";
       var vtInner = function (pp) { var part = rows.slice((pp - 1) * VR, pp * VR); return '<h3>📘 ' + esc(L("1. Danh sách từ vựng cần học", "1. Words to learn", "1. 要学的单词", "1. Palabras para aprender")) + (d.name ? ' <small>· ' + esc(d.name) + "</small>" : "") + "</h3>" + '<div class="bd-vtph"></div>' + vtHead + (part.length ? part.map(function (w, i) {
         var idx = (pp - 1) * VR + i;
-        return '<div class="bd-vr" data-i="' + idx + '"><span class="bd-vsay" data-say="' + esc(w.term) + '">🔊</span><span class="bd-vtm"><b class="bd-vterm">' + esc(w.term) + '</b><span class="bd-vstar" data-star="' + esc(w.id || "") + '">☆</span></span><span class="bd-vl">' + esc(w.level || "") + '</span><span class="bd-vf">' + (w.pos ? "<i>" + esc(w.pos) + "</i>" : "") + '</span><span class="bd-vph">' + (w.ipa ? esc(w.ipa) : "—") + '</span><span class="bd-ve">' + esc(w.def_en || "") + '</span><span class="bd-vd">' + esc(vtMeaning(w)) + "</span></div>";
+        return '<div class="bd-vr" data-i="' + idx + '"><span class="bd-vsay" data-say="' + esc(w.term) + '">🔊</span><span class="bd-vtm"><b class="bd-vterm">' + esc(w.term) + '</b><span class="bd-vstar" data-star="' + esc(w.id || "") + '">☆</span></span><span class="bd-vl">' + esc(w.level || "") + '</span><span class="bd-vf">' + (w.pos ? "<i>" + esc(w.pos) + "</i>" : "") + '</span><span class="bd-vph">' + (w.ipa ? esc(w.ipa) : "—") + '</span><span class="bd-ve">' + esc(w.def_en || "") + '</span><span class="bd-vd">' + vtCell(w) + "</span></div>";
       }).join("") : '<div class="bd-docmsg">—</div>'); };
     return '<div class="bd-vt">' + vtInner(1) + "</div>";
   }
@@ -1137,6 +1138,9 @@
     var id = el.dataset.star; if (!id || !api.toggleStar) return;
     var on = await api.toggleStar(id, !starMap[id]); starMap[id] = !!on; el.textContent = on ? "★" : "☆"; el.classList.toggle("on", !!on);
   }
+  /* WL-QA-05: thanh âm thanh dài hơn màn điện thoại -> mờ dần ở mép còn nút khuất */
+  function barMore() { var v = $("#bd-vtbar"); if (!v || v.hidden) return; v.classList.toggle("more", v.scrollLeft + v.clientWidth < v.scrollWidth - 6); v.classList.toggle("less", v.scrollLeft > 6); }
+  document.addEventListener("scroll", function (e) { if (e.target && e.target.id === "bd-vtbar") barMore(); }, true); window.addEventListener("resize", barMore); setInterval(barMore, 700);
   function placeVtBar() {}   /* v206: thanh âm thanh nằm ở thanh trên cùng (ngoài bảng), không còn bám vào bảng từ */
   /* ====== 🔊 ĐỌC ĐỒNG BỘ + KARAOKE (TJ 2026-10-06) ======
      Máy nào bấm đọc thì máy đó phát tiếng; "đang đọc tới đâu" (câu + TỪNG TỪ / dòng từ vựng) gửi cho CẢ PHÒNG -> mọi máy tô sáng + tự cuộn y hệt nhau.
@@ -1195,7 +1199,7 @@
     if (vr && api.volume && document.activeElement !== vr) { var vv = Math.round(api.volume() * 100); if (+vr.value !== vv) vr.value = vv; }
     var on = api.soundOn(), k = on ? "1" : "0"; if (vr) vr.disabled = !on;
     if (b.dataset.on === k) return; b.dataset.on = k;
-    b.innerHTML = (on ? "🔊" : "🔇") + ' <span>' + (on ? "Có tiếng" : "Tắt tiếng") + "</span>"; b.classList.toggle("off", !on);
+    b.innerHTML = (on ? "🔊" : "🔇") + ' <span>' + (on ? L("Có tiếng", "Sound on", "有声", "Con sonido") : L("Tắt tiếng", "Muted", "静音", "Sin sonido")) + "</span>"; b.classList.toggle("off", !on);
     b.title = on ? "Đang BẬT tiếng trên máy này (đeo tai nghe thì cứ bật) — bấm để tắt" : "Đang TẮT tiếng trên máy này — bấm để bật";
   }
   /* máy KHÔNG bấm đọc nhưng đang BẬT tiếng: tự đọc theo đúng câu / từ máy đọc đang tới (nghe riêng bằng tai nghe); hết câu thì chờ tin của câu kế */
@@ -1300,11 +1304,25 @@
   }
   /* 📋 bảng từ vựng của Block: 6 dòng/trang; nghĩa theo tiếng giao diện của TỪNG người xem */
   
-  function fillMl(rows) {   /* thiếu nghĩa tiếng Trung / Tây -> dịch rồi điền ngay vào ô, không dựng lại bảng */
-    var l = ml(); if ((l !== "zh" && l !== "es") || !api.trWords || !rows.some(function (w) { return !(l === "zh" ? w.meaning_zh : w.meaning_es); })) return;
-    api.trWords(rows, l).then(function (n) {
-      if (!n || ml() !== l) return; var d = curDoc(); if (!d || vtCache[d.bid] !== rows) return;
-      document.querySelectorAll("#bd-doc .bd-vr").forEach(function (r) { var w = rows[+r.dataset.i], c = r.lastElementChild; if (w && c) c.textContent = vtMeaning(w); }); fitDocText();
+  /* WL-QA-04: thiếu nghĩa Trung / Tây thì (1) đọc lại kho (máy mở sẵn từ trước khi kho được dịch), (2) nhờ dịch, (3) vẫn thiếu thì hiện nghĩa tiếng Anh CÓ NHÃN; 65 giây sau thử lại, tối đa 3 lần */
+  function mlOf(w, l) { return l === "zh" ? w.meaning_zh : l === "es" ? w.meaning_es : l === "vi" ? w.meaning_vi : w.def_en; }
+  function vtCell(w) {
+    var l = ml(); if ((l !== "zh" && l !== "es") || mlOf(w, l)) return esc(vtMeaning(w));
+    if (w._tr) return '<i class="bd-fbw">⏳ ' + (l === "zh" ? "正在翻译…" : "Traduciendo…") + "</i>";
+    return '<em class="bd-fb" title="' + (l === "zh" ? "暂无中文释义，显示英文" : "Sin traducción todavía: se muestra en inglés") + '">EN</em> ' + esc(w.def_en || "—");
+  }
+  function fillMl(rows, tries) {   /* điền ngay vào ô, không dựng lại bảng */
+    var l = ml(), d0 = curDoc(); if ((l !== "zh" && l !== "es") || !d0) return;
+    var lack = function () { return rows.filter(function (w) { return !mlOf(w, l); }); }, live = function () { var d = curDoc(); return ml() === l && d && vtCache[d.bid] === rows; };
+    var paint = function () { if (!live()) return; document.querySelectorAll("#bd-doc .bd-vr").forEach(function (r) { var w = rows[+r.dataset.i], c = r.lastElementChild; if (w && c) c.innerHTML = vtCell(w); }); fitDocText(); };
+    var miss = lack(); if (!miss.length) return;
+    miss.forEach(function (w) { w._tr = 1; }); paint();
+    Promise.resolve(api.words(d0.bid)).then(function (fresh) {
+      var by = {}; (fresh || []).forEach(function (w) { by[w.id] = w; });
+      miss.forEach(function (w) { var f = by[w.id]; if (f) { if (f.meaning_zh) w.meaning_zh = f.meaning_zh; if (f.meaning_es) w.meaning_es = f.meaning_es; } });
+    }).catch(function () {}).then(function () { return lack().length && api.trWords ? api.trWords(rows, l) : 0; }).catch(function () {}).then(function () {
+      miss.forEach(function (w) { delete w._tr; }); paint();
+      if (lack().length && (tries || 0) < 2) setTimeout(function () { if (live()) fillMl(rows, (tries || 0) + 1); }, 65000);
     });
   }
   function vtMeaning(w) {
@@ -1321,7 +1339,7 @@
       var vtHead = '<div class="bd-vh"><span></span><span>Vocabulary</span><span>Level</span><span>Word form</span><span>Phonetic</span><span>English definition</span><span>' + ({ en: "Meaning", zh: "中文意思", es: "Significado" }[ml()] || "Vietnamese meaning") + "</span></div>";
       var vtInner = function (pp) { var part = rows.slice((pp - 1) * VR, pp * VR); return '<h3>📘 ' + esc(L("1. Danh sách từ vựng cần học", "1. Words to learn", "1. 要学的单词", "1. Palabras para aprender")) + (d.name ? ' <small>· ' + esc(d.name) + "</small>" : "") + "</h3>" + '<div class="bd-vtph"></div>' + vtHead + (part.length ? part.map(function (w, i) {
         var idx = (pp - 1) * VR + i;
-        return '<div class="bd-vr" data-i="' + idx + '"><span class="bd-vsay" data-say="' + esc(w.term) + '">🔊</span><span class="bd-vtm"><b class="bd-vterm">' + esc(w.term) + '</b><span class="bd-vstar" data-star="' + esc(w.id || "") + '">☆</span></span><span class="bd-vl">' + esc(w.level || "") + '</span><span class="bd-vf">' + (w.pos ? "<i>" + esc(w.pos) + "</i>" : "") + '</span><span class="bd-vph">' + (w.ipa ? esc(w.ipa) : "—") + '</span><span class="bd-ve">' + esc(w.def_en || "") + '</span><span class="bd-vd">' + esc(vtMeaning(w)) + "</span></div>";
+        return '<div class="bd-vr" data-i="' + idx + '"><span class="bd-vsay" data-say="' + esc(w.term) + '">🔊</span><span class="bd-vtm"><b class="bd-vterm">' + esc(w.term) + '</b><span class="bd-vstar" data-star="' + esc(w.id || "") + '">☆</span></span><span class="bd-vl">' + esc(w.level || "") + '</span><span class="bd-vf">' + (w.pos ? "<i>" + esc(w.pos) + "</i>" : "") + '</span><span class="bd-vph">' + (w.ipa ? esc(w.ipa) : "—") + '</span><span class="bd-ve">' + esc(w.def_en || "") + '</span><span class="bd-vd">' + vtCell(w) + "</span></div>";
       }).join("") : '<div class="bd-docmsg">—</div>'); };
       box.innerHTML = '<div class="bd-vt bd-scroll">' + vtInner(1) + "</div>";
       paintStars(rows); afterTxt(d); fillMl(rows);
@@ -2159,7 +2177,7 @@
 
   window.Board = {
     attach: function (a) { api = a; build(); },
-    openLocal: openLocal, closeLocal: closeLocal, isLocalOpen: function () { return localOpen; },
+    relabel: function () { if (api) { relabel(); } }, openLocal: openLocal, closeLocal: closeLocal, isLocalOpen: function () { return localOpen; },
     broadcast: function (m) { send(m); }, myName: function () { var x = me(); return x && x.name ? x.name : ""; }, onMsg: onMsg, onState: onState, onRtc: onRtc, _showVideo: showVideo,   /* _showVideo: chỉ để kiểm thử giao diện chia sẻ bằng hình giả */
     resync: function () { if (open) setTimeout(function () { send({ t: "hello" }); }, 400); },
     isOpen: function () { return open; },
