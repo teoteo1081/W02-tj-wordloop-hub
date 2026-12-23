@@ -58,7 +58,7 @@
     "#qc .tbl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 12px;margin:8px 0}#qc .tr{display:grid;grid-template-columns:26px minmax(110px,170px) 40px 1fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}#qc .tr:last-child{border:0}#qc .tr .n{color:var(--muted);font-size:13px}#qc .tr .te{font-size:16px}#qc .tr .tv{font-size:15px;color:var(--ink)}" +
     "@media (max-width:520px){#qc .tr{grid-template-columns:22px 1fr 40px}#qc .tr .tv{grid-column:2/-1}}" +
     "#qfab{position:fixed;right:14px;bottom:78px;z-index:8000;padding:11px 18px;border-radius:99px;border:0;background:#d97757;color:#fff;font:700 16px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}";
-  css.textContent += "#qc[hidden],#qfab[hidden]{display:none!important}";
+  css.textContent += "#qc[hidden],#qfab[hidden]{display:none!important}body:has(#qfab:not([hidden])){padding-bottom:140px}";
   document.head.appendChild(css);
   var ov = document.createElement("div"); ov.id = "qc"; ov.hidden = true; document.body.appendChild(ov);
   var fab = document.createElement("button"); fab.id = "qfab"; fab.type = "button"; fab.hidden = true; fab.textContent = "👥 Chơi cả phòng"; document.body.appendChild(fab);

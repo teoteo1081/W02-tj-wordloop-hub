@@ -4,7 +4,7 @@
    iframe tạo 1 lần rồi GIỮ SỐNG (ẩn chứ không xoá) để chuyển qua lại không mất lượt đang chơi, và phòng TOEIC bên dưới vẫn chạy. */
 (function () {
   "use strict";
-  var PAGES = { ea: "learn/ea/index.html?v=33", dm: "learn/dm/index.html?v=31", sp: "learn/sw/index.html?v=103&kind=speaking", wr: "learn/sw/index.html?v=103&kind=writing", ielts: "learn/sw/index.html?v=103&kind=speaking&exam=ielts", ielw: "learn/sw/index.html?v=103&kind=writing&exam=ielts" };
+  var PAGES = { ea: "learn/ea/index.html?v=34", dm: "learn/dm/index.html?v=32", sp: "learn/sw/index.html?v=105&kind=speaking", wr: "learn/sw/index.html?v=105&kind=writing", ielts: "learn/sw/index.html?v=105&kind=speaking&exam=ielts", ielw: "learn/sw/index.html?v=105&kind=writing&exam=ielts" };
   var TITLES = { ea: "EA Quest", dm: "Marketing Quest", sp: "TOEIC Speaking", wr: "TOEIC Writing", ielts: "IELTS Speaking", ielw: "IELTS Writing" };
   var nav = document.getElementById("g-learn"), top = document.querySelector(".g-top");
   if (!nav || !top) return;
@@ -67,7 +67,7 @@
     bpop = document.createElement("div"); bpop.className = "g-barron";
     bpop.innerHTML = '<button type="button" data-bw="vocab">🔤 Từ vựng<small>600 từ · 50 Lesson</small></button><button type="button" data-bw="wic">📝 Words in Context<small>50 bài · 600 câu</small></button>';
     var r = btn.getBoundingClientRect(); bpop.style.top = Math.max(document.body.classList.contains("g-tidy") ? 52 : 8, Math.round(r.bottom + 6)) + "px"; bpop.style.left = Math.max(8, Math.round(r.left)) + "px";
-    document.body.appendChild(bpop);
+    document.body.appendChild(bpop); bpop.style.left = Math.max(8, Math.min(Math.round(r.left), document.documentElement.clientWidth - bpop.offsetWidth - 8)) + "px";   /* điện thoại: không tràn mép phải */
     bpop.addEventListener("click", function (e) {
       var o = e.target.closest("[data-bw]"); if (!o) return; var w = o.dataset.bw; closeBarron();
       hub = w === "wic" ? "test" : "vocab"; show(""); try { sessionStorage.removeItem("tjwl_sw_keep"); } catch (x) {}

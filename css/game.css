@@ -3119,10 +3119,51 @@ body.g-tjroom #l-langgrp .g-settings{grid-template-columns:repeat(2,minmax(0,1fr
 /* 📓 Notebook · 📄 Pages cạnh "Chủ đề ván này": chỉ điện thoại (máy tính đã có 2 cột) */
 .g-nbrow{display:none}
 @media (max-width:860px){ body.embed .g-nbrow{display:flex;gap:8px;margin:0 0 8px} body.embed .g-nbrow .g-btn{flex:1 1 0;min-height:44px} }
-/* ô chọn trên iPhone (Safari): nền gốc của máy trắng, chữ của app màu nhạt -> không đọc được; tự vẽ ô + mũi tên */
-@media (max-width:860px){
+/* ô chọn trên iPhone (Safari): nền gốc của máy trắng, chữ của app màu nhạt -> không đọc được; tự vẽ ô + mũi tên. 2026-12-23: mọi bề rộng (iPad, Mac cũng bị) */
+@media all{
   select:not([multiple]){-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b5b1a6' stroke-width='1.6'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 8px center !important;padding-right:22px !important}
   select:not([multiple]) option{color:#222;background:#fff}
 }
 /* đầu game trên điện thoại host: 2 hàng thay vì 3 (mã phòng đã có to ngay bên dưới) */
 @media (max-width:440px){ body.embed.g-tidyok #g-room-badge{display:none} body.embed .g-top .g-langlbl{flex:0 1 auto;min-width:0} body.embed .g-top .g-langlbl select{min-width:0;max-width:100%;text-overflow:ellipsis} #g-me{min-width:0;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} }
+
+/* ===== Rà giao diện 2026-12-23 ===== */
+.g-btn:disabled{opacity:.45;cursor:default}
+/* 👥 Quản lý người chơi trên điện thoại: mỗi người 1 khối, nút xuống hàng riêng (trước: nút nằm ngoài màn, không cuộn tới được) */
+@media (max-width:640px){
+  .g-utable,.g-utable tbody{display:block}
+  .g-utable thead{display:none}
+  .g-utable tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .g-utable td{border:0;padding:0}
+  .g-utable td.num::before{content:"🎮 "}
+  .g-utable .acts{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;white-space:normal;text-align:left}
+  .g-utable .acts button{margin:0;min-height:44px}
+  .rm-new .g-row > input,.rm-new .g-row > select{flex:1 1 100%;min-width:0}
+}
+/* dải thống kê trong ván: màn vừa (601–1179px) bị cắt mất nửa số ô -> trọn 1 hàng */
+@media (min-width:601px) and (max-width:1179px){
+  body.g-playing .g-play > .g-statbar{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible}
+  body.g-playing .g-play .g-stat{min-width:0;text-align:center}
+}
+/* tên dài ở góc trên: có "…" thay vì cắt giữa chữ */
+.g-me .g-menm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:has(#bd-lclose:not([hidden])) .bd-ubar{padding-right:132px}
+.bd-ubar b{min-width:0}
+@media (min-width:761px){ .g-side .g-tree{padding-bottom:84px} }   /* nút nổi 🖤 Bảng không che mấy dòng cuối */
+/* Bảng trên điện thoại xoay ngang: "Từ vừa tra" sang cột phải, ẩn hàng người -> bảng được trọn chiều cao (khớp lowScreen() trong board.js) */
+@media (max-height:500px) and (min-width:560px){
+  .bd.bd-big .bd-people,.bd.bd-big .bd-path,.bd.bd-big .bd-ubar{display:none}
+  .bd.bd-big .bd-sw{align-items:stretch;justify-content:stretch}
+  .bd.bd-big .bd-fx,body.embed .bd.bd-big .bd-fx{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,27vw,260px);grid-auto-rows:auto;grid-template-rows:auto minmax(0,1fr);column-gap:8px;width:100%;height:100%;max-width:none}
+  .bd.bd-big .bd-fx > *{grid-column:1}
+  .bd.bd-big .bd-mebar{grid-row:1;grid-column:1/-1;padding:0 6px 3px}
+  .bd.bd-big .bd-sfx,body.embed .bd.bd-big .bd-sfx{grid-row:2;grid-column:1;min-height:0;height:auto;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  html body .bd.bd-big[class] .bd-feed{grid-row:2 / span 9;grid-column:2;height:100% !important;max-height:none !important;overflow-y:auto !important;min-height:0;margin:0}
+  .bd.bd-big .bd-feed .bd-fsz{display:none}
+  .bd.bd-big .bd-feed .bd-fh{flex-wrap:wrap}
+  .bd.bd-big .bd-feed .bd-fq{flex:1 1 100%;margin:0}
+  .bd.bd-big .bd-feed .bd-fq input{width:100%;min-width:0}
+  /* host: 10 thẻ game về 1 hàng vuốt ngang */
+  body.g-host .g-learn{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+}
+

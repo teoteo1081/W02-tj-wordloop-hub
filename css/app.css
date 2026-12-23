@@ -2596,3 +2596,6 @@ body.hub-rail .topbar-right{margin-left:auto;}
 /* đang tải Notebook khác: không cho thấy / bấm Pages của notebook cũ */
 body.nb-loading #page-list>*,body.nb-loading #section-list>*,body.nb-loading #gl-secs>*{visibility:hidden;pointer-events:none}
 body.nb-loading #page-list::before{content:"⏳";display:block;text-align:center;padding:1.2rem 0;font-size:1.4rem}
+
+/* điện thoại xoay ngang đang ở Game / Bảng: ẩn thanh đáy (thanh trên vẫn còn đủ nút) để có chỗ học */
+@media(max-height:500px) and (max-width:960px){ body.game-on .mobile-nav{display:none !important} body.game-on .game-layer,body.game-on .game-layer.board-fit{bottom:0 !important} }

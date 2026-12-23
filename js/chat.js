@@ -10,7 +10,20 @@
   if (/[?&]usersonly=1/.test(location.search)) return;   /* pop-up Quản lý người chơi: không cần chat */
   var api = null, sig = "", log = [], unread = 0, isOpen = false, lastSend = 0, asked = false, lastSync = 0, built = false;
   var MAXLOG = 30, MAXLEN = 200, GAP = 2000;
-  var QUICK = ["❓ Chưa hiểu", "✅ Hiểu rồi", "⏳ Chờ mình chút", "🔁 Đọc lại giúp mình", "👏", "😂"];   /* trả lời nhanh 1 chạm — tiện cho lớp học, khỏi gõ chữ */
+  /* chữ khung chat theo tiếng giao diện của TỪNG máy (vi / en / zh / es) */
+  var TX = {
+    vi: { q: ["❓ Chưa hiểu", "✅ Hiểu rồi", "⏳ Chờ mình chút", "🔁 Đọc lại giúp mình", "👏", "😂"], t: "Chat phòng", n: "chỉ lưu tạm", e: "Chưa có tin nhắn nào.", hi: "Nói xin chào cả lớp nhé 👋", ph: "Nhập tin nhắn…", off: "Host đã tạm tắt chat", mu: "Bạn đang bị tắt chat", x: "Hạ xuống" },
+    en: { q: ["❓ I don't get it", "✅ Got it", "⏳ Wait a moment", "🔁 Read it again, please", "👏", "😂"], t: "Room chat", n: "not saved", e: "No messages yet.", hi: "Say hello to the class 👋", ph: "Type a message…", off: "The host has paused the chat", mu: "Your chat is muted", x: "Close" },
+    zh: { q: ["❓ 没听懂", "✅ 明白了", "⏳ 等我一下", "🔁 请再读一遍", "👏", "😂"], t: "房间聊天", n: "仅临时保存", e: "还没有消息。", hi: "跟大家打个招呼吧 👋", ph: "输入消息…", off: "主持人已暂停聊天", mu: "你已被禁言", x: "收起" },
+    es: { q: ["❓ No lo entiendo", "✅ Entendido", "⏳ Un momento", "🔁 Léelo otra vez, por favor", "👏", "😂"], t: "Chat de la sala", n: "no se guarda", e: "Aún no hay mensajes.", hi: "Saluda a la clase 👋", ph: "Escribe un mensaje…", off: "El anfitrión pausó el chat", mu: "Tu chat está silenciado", x: "Cerrar" }
+  };
+  function tx() { return TX[(api && api.lang && api.lang()) || "vi"] || TX.en; }
+  var QUICK = TX.vi.q, txOn = "";
+  function paintLang() {   /* đổi tiếng giao diện -> đổi nút trả lời nhanh + tiêu đề */
+    var L = tx(), k = L.ph; if (txOn === k || !$("#ch-quick")) return; txOn = k;
+    $("#ch-quick").innerHTML = L.q.map(function (q) { return '<button type="button" data-q="' + esc(q) + '">' + esc(q) + "</button>"; }).join("");
+    $("#ch-headbar b").textContent = L.t; $("#ch-headbar .ch-note").textContent = L.n; $("#ch-btn").title = L.t; $("#ch-close").title = L.x; $("#ch-close").setAttribute("aria-label", L.x); paint();
+  }   /* trả lời nhanh 1 chạm — tiện cho lớp học, khỏi gõ chữ */
   var $ = function (s) { return document.querySelector(s); };
   /* THANH DƯỚI ĐÁY kiểu HelloTalk (TJ 2026-10-08): [ ô gõ chat ][🎤][CC][💬]. Ai gọi trước (chat / voice / cc) thì tạo; mỗi nút tự xếp chỗ bằng CSS order. */
   function bar() {
@@ -89,7 +102,7 @@
     });
   }
   function place() {}   /* (cũ: nút nổi tự né bảng — nay nút nằm trong thanh đáy) */
-  setInterval(function () { place(); dock(); }, 700);
+  setInterval(function () { place(); dock(); if (built) paintLang(); }, 700);
   /* TJ 2026-10-08: khung chat CAO BẰNG khung "Từ vừa tra" và nằm đúng chỗ đó (không phủ bảng); luôn cùng cỡ dù có gõ bàn phím hay không, không giật. Tin cũ cuộn lên xem.
      Màn không có khung "Từ vừa tra" (phòng chờ…): khung nổi cùng chiều cao mặc định, dính đáy. */
   function dock() {
@@ -131,9 +144,9 @@
       return '<div class="ch-m' + (mine ? " me" : "") + (same ? " same" : "") + '"><span class="ch-av">' + (same ? "" : avatarHtml(m.a)) + '</span><div class="ch-b">' +
         (same ? "" : '<span class="ch-n' + (h && !mine ? " ch-clk" : "") + (muted(m.id) ? " ch-muted" : "") + '" data-chid="' + esc(m.id) + '">' + (crown ? "👑 " : "") + esc(m.n || "?") + "</span>") +
         '<span class="ch-t">' + esc(m.x) + '</span><span class="ch-ts">' + hhmm(m.ts) + "</span></div></div>";
-    }).join("") : '<div class="ch-empty"><div class="ch-big">💬</div>Chưa có tin nhắn nào.<br>Nói xin chào cả lớp nhé 👋</div>';
+    }).join("") : '<div class="ch-empty"><div class="ch-big">💬</div>' + esc(tx().e) + '<br>' + esc(tx().hi) + '</div>';
     var inp = $("#cb-in"), sd = null, blocked = (off() && !h) || (mm && muted(mm.id) && !h);
-    if (inp) { inp.disabled = !!blocked; inp.placeholder = off() && !h ? "Host đã tạm tắt chat" : (mm && muted(mm.id) && !h ? "Bạn đang bị tắt chat" : "Nhập tin nhắn…"); }
+    if (inp) { inp.disabled = !!blocked; inp.placeholder = off() && !h ? tx().off : (mm && muted(mm.id) && !h ? tx().mu : tx().ph); }
     if (sd) sd.disabled = !!blocked;
     var qk = $("#ch-quick"); if (qk) qk.hidden = !!blocked;
     var mn = $("#ch-menu"); if (mn) mn.hidden = !h;

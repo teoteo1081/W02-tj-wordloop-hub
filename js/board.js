@@ -377,6 +377,7 @@
     if (show) { applyView(); fit(); paintTools(); paintPerm(); }
     document.body.style.paddingTop = show && !big ? el.offsetHeight + "px" : "";   /* bảng nhỏ nằm trên cùng, game đẩy xuống dưới; bảng to phủ cả màn hình */
   }
+  function lowScreen() { return big && window.matchMedia("(max-height:500px) and (min-width:560px)").matches; }   /* khớp @media cuối css/game.css */
   /* khung bảng: tỉ lệ theo tài liệu; chế độ to = lớn nhất vừa phần còn lại của màn hình */
   function layoutStage() {
     if (!wrap) return;
@@ -384,7 +385,8 @@
     var pin = sideOn && sidePinned() && big && window.innerWidth >= 900; $("#bd").classList.toggle("bd-sidepin", pin);
     if (!big) { wrap.style.width = ""; wrap.style.height = ""; return; }
     var sw = $("#bd-sw"), aw = sw.clientWidth - 12 - ($("#bd-sfx") && $("#bd-sfx").classList.contains("bd-hasrail") ? 56 : 0), ah = sw.clientHeight - 12 - ((function () { var t = $("#bd-card"), f = $("#bd-feed"); var mb = $("#bd-mebar"), pp = $("#bd-people"), ibr = $("#bd-iconbar"), pth = $("#bd-path"), nvr = $("#bd-navrow"), ubr = $("#bd-ubar"); return (pth && !pth.hidden ? pth.offsetHeight : 0) + (ubr && !ubr.hidden ? ubr.offsetHeight + 4 : 0) + (nvr && !nvr.hidden ? nvr.offsetHeight + 4 : 0) + (ibr && !ibr.hidden ? ibr.offsetHeight + 6 : 0) + (t && !t.hidden ? t.offsetHeight + 8 : 0) + (f && !f.hidden ? f.offsetHeight + 8 : 0) + (mb && !mb.hidden ? mb.offsetHeight + 6 : 0) + 0; })());
-    if (aw < 60 || ah < 60) return;
+    if (lowScreen()) { var sx = $("#bd-sfx"); aw = sx.clientWidth - (sx.classList.contains("bd-hasrail") ? 56 : 0) - 4; ah = sx.clientHeight - 4; }   /* điện thoại xoay ngang: khung "Từ vừa tra" nằm bên phải (css), bảng lấy trọn chiều cao còn lại */
+    aw = Math.max(60, aw); ah = Math.max(60, ah);   /* luôn đặt lại cỡ: giữ cỡ cũ khi xoay máy làm bảng tràn đè lên các nút */
     /* TJ 2026-10-05: "đừng cố định nữa" — bảng to lấp KÍN chỗ trống (điện thoại dọc, cột Learning hẹp), không ép 4:3 nữa.
        Nét vẽ tính theo bề ngang (k = cv.width / W) nên đổi tỉ lệ không méo; trang bài đọc vẫn chia chung, chỉ cỡ chữ mỗi máy tự phóng cho đầy khung. */
     setAR(aw / ah); wrap.style.width = Math.floor(aw) + "px"; wrap.style.height = Math.floor(ah) + "px";

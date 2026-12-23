@@ -348,7 +348,8 @@
     else if (a === "board") { var bb = $("#g-boardbtn"); if (bb && !bb.hidden) bb.click(); admShow(false); }
     else if (a === "users") { admShow(false); renderUsers(); }
   }
-  function show(id) { if (id === "s-play") G.soundPh = "play"; if (id !== "s-lobby") document.body.classList.remove("g-duel"); $$(".g-screen").forEach(function (s) { s.hidden = s.id !== id; }); document.body.classList.toggle("big", id === "s-screen"); paintSide(); syncTestFocus(); }
+  function show(id) { if (id === "s-play") { if (G.soundPh !== "play") { var sb0 = $("#t-statsbox"); if (sb0) sb0.hidden = true; }   /* vào ván: hộp Điểm TOEIC đang mở thì tự đóng, không che câu hỏi */
+    G.soundPh = "play"; } if (id !== "s-lobby") document.body.classList.remove("g-duel"); $$(".g-screen").forEach(function (s) { s.hidden = s.id !== id; }); document.body.classList.toggle("big", id === "s-screen"); paintSide(); syncTestFocus(); }
   function norm(t) { return String(t || "").toLowerCase().replace(/\s+/g, " ").trim(); }
   /* chấm câu GÕ TAY giống WordLoop (w.normalizeAnswer): bỏ dấu câu/ngoặc, thường hoá, gộp khoảng trắng */
   function normAns(s) { return String(s || "").normalize("NFC").toLowerCase().trim().replace(/[.,!?;:"'`()\[\]。，！？；：、¿¡“”‘’（）「」]/g, "").replace(/\s*\/\s*/g, " / ").replace(/\s+/g, " ").trim(); }
@@ -778,7 +779,7 @@
   function paintMe() {
     paintTrial();
     var b = $("#g-me"); b.hidden = !G.me;
-    if (G.me) b.innerHTML = avatar(G.me.avatar) + " " + label({ name: G.me.name, no: G.me.name_no });
+    if (G.me) b.innerHTML = avatar(G.me.avatar) + ' <span class="g-menm">' + label({ name: G.me.name, no: G.me.name_no }) + "</span>";
   }
   $("#g-trial").addEventListener("click", function () { writeLS("tjwl_game_trial_v1", trial() ? null : true); paintTrial(); });
   setInterval(paintTrial, 3000);   /* hồ sơ đăng nhập xong thì nút mới hiện */
@@ -2718,7 +2719,7 @@
   if (window.Voice) Voice.attach({ ch: function () { return G.ch; }, me: function () { return G.me; }, isHost: function () { return !!G.isHost; } });
   if (window.Chat) Chat.attach({
     ch: function () { return G.ch; }, me: function () { return G.me; }, st: function () { return G.st; }, isHost: function () { return !!G.isHost; },
-    room: function () { return G.room && G.room.code; },
+    room: function () { return G.room && G.room.code; }, lang: function () { return uiLang(); },
     setChat: function (o) {   /* host: tắt/bật chat cả phòng, tắt/bật chat 1 người */
       if (!G.isHost || !G.st || !o) return;
       if (o.off != null) G.st.chatOff = !!o.off;
@@ -3525,7 +3526,7 @@
     var done = me ? (me.c || 0) + (me.w || 0) : 0;
     var qi = s.mode === "kahoot" && s.q ? s.q.qn : done + 1;   /* số thứ tự câu đang làm */
     var tile = function (v, lbl, tip, cls) { return '<div class="g-stat' + (cls ? " " + cls : "") + '"' + (tip ? ' title="' + esc(tip) + '"' : "") + "><b>" + esc(v) + "</b><span>" + esc(lbl) + "</span></div>"; };
-    var used = s.qtype === "toeic" ? done : s.mode === "kahoot" && s.q ? (s.q.revealed ? s.q.qn : s.q.qn - 1) : done;   /* đề thi: nhóm 3 câu = 3 câu, không phải 1 (QA) */   /* Kahoot: theo câu của phòng; Tự do: câu mình đã làm */
+    var used = s.qtype === "toeic" || s.qtype === "sheet" ? done : s.mode === "kahoot" && s.q ? (s.q.revealed ? s.q.qn : s.q.qn - 1) : done;   /* đề thi: nhóm 3 câu = 3 câu, không phải 1 (QA) */   /* Kahoot: theo câu của phòng; Tự do: câu mình đã làm */
     if (me && iPlay()) {
       var n = done, acc = n ? Math.round(100 * (me.c || 0) / n) + "%" : "—", el2 = elapsedMs(s);
       html = tile(me.c || 0, T("st_right"), "", "ok") + tile(me.w || 0, T("st_wrong"), "", "bad") +
