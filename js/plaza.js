@@ -292,8 +292,8 @@
     toeic: { i: "🎯", c: "#ff4b4b", g: "t", vi: "TOEIC", en: "TOEIC", dv: "Luyện đề Listening và Reading theo từng Part", de: "Listening and Reading practice by Part", code: "TOEIC", acc: "member" },
     sp: { i: "🗣", c: "#ff9600", g: "t", vi: "TOEIC Speaking", en: "TOEIC Speaking", dv: "Đề + đồng hồ, nói trên HelloTalk", de: "Prompts + timer, speak on HelloTalk", code: "TOEICSP", acc: "member" },
     wr: { i: "✍️", c: "#ce82ff", g: "t", vi: "TOEIC Writing", en: "TOEIC Writing", dv: "Luyện viết, AI chấm điểm ước tính", de: "Writing practice, AI-estimated score", code: "TOEICWR", acc: "member", ai: 1 },
-    ielts: { i: "🎓", c: "#2fa3b5", g: "i", vi: "IELTS Speaking", en: "IELTS Speaking", dv: "50 chủ đề + đồng hồ, nói trên HelloTalk", de: "50 topics + timer, speak on HelloTalk", code: "IELTSSP", acc: "member" },
-    ielw: { i: "📝", c: "#d65a7e", g: "i", vi: "IELTS Writing", en: "IELTS Writing", dv: "13 đề Task 1 và Task 2, AI chấm band ước tính", de: "13 prompts, Task 1 and Task 2, AI-estimated band", code: "IELTSWR", acc: "member", ai: 1 },
+    ielts: { i: "🎓", c: "#2fa3b5", g: "i", vi: "IELTS Speaking", en: "IELTS Speaking", dv: "70 chủ đề + đồng hồ, nói trên HelloTalk", de: "70 topics + timer, speak on HelloTalk", code: "IELTSSP", acc: "member" },
+    ielw: { i: "📝", c: "#d65a7e", g: "i", vi: "IELTS Writing", en: "IELTS Writing", dv: "23 đề Task 1 và Task 2, AI chấm band ước tính", de: "23 prompts, Task 1 and Task 2, AI-estimated band", code: "IELTSWR", acc: "member", ai: 1 },
     ea: { i: "🧾", c: "#d9a441", g: "p", vi: "EA", en: "EA", dv: "Ôn luyện EA cùng mọi người", de: "Practise EA together", code: "EAPREP", acc: "open" },
     dm: { i: "📣", c: "#3d9970", g: "p", vi: "Digital Marketing", en: "Digital Marketing", dv: "Ôn kiến thức Digital Marketing", de: "Brush up on Digital Marketing", code: "DMKT", acc: "open" }
   };

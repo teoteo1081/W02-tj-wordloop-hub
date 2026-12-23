@@ -392,8 +392,8 @@ function validateAll() {
 
   // Print Summary
   console.log(`\n=== VALIDATION SUMMARY ===`);
-  console.log(`Total Reading Questions: ${totalReadingQuestions} (Target: 80 across 2 tests)`);
-  console.log(`Total Listening Questions: ${totalListeningQuestions} (Target: 80 across 2 tests)`);
+  console.log(`Total Reading Questions: ${totalReadingQuestions} (40 câu mỗi đề)`);
+  console.log(`Total Listening Questions: ${totalListeningQuestions} (40 câu mỗi đề)`);
   console.log(`Observed Question Types: ${Array.from(observedTypes).join(', ')}`);
 
   if (warnings.length > 0) {

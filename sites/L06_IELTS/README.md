@@ -11,8 +11,8 @@ sites/L06_IELTS/
 ├── tools/
 │   └── build_site.js   # Script build và sync dữ liệu từ learn/ielts/data
 └── data/
-    ├── listening.js    # 2 đề thi Listening hoàn chỉnh (80 câu hỏi)
-    ├── reading.js      # 2 đề thi Reading hoàn chỉnh (80 câu hỏi)
+    ├── listening.js    # 4 đề thi Listening hoàn chỉnh (160 câu hỏi)
+    ├── reading.js      # 4 đề thi Reading hoàn chỉnh (160 câu hỏi)
     └── ielts-lr.json   # Dữ liệu gốc kèm bảng quy đổi official anchors
 ```
 

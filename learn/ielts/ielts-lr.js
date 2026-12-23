@@ -1236,7 +1236,10 @@
   window.IeltsRunner = {
     init: function () {
       initTheme();
+      const wanted = new URLSearchParams(location.search).get('test');
+      if (wanted && /^ie-ac-(rd|ls)-\d+$/.test(wanted)) state.currentTestId = wanted;   // nút "Vào Test N" ở L06 mở đúng đề
       initData();
+      if (!state.tests[state.currentTestId] && state.tests['ie-ac-rd-01']) { state.currentTestId = 'ie-ac-rd-01'; populateTestDropdown(); }
       loadTest(state.currentTestId);
 
       // DOM event bindings

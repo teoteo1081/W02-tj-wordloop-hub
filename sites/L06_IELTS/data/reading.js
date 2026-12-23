@@ -2446,6 +2446,2381 @@
         ]
       }
     ]
+  },
+  {
+    "id": "ie-ac-rd-03",
+    "title": "Academic Reading Test 3 — Lighthouse Lenses · Buried Rivers · In Defence of Boredom",
+    "fmt": 3,
+    "module": "academic",
+    "timeLimitSec": 3600,
+    "totalQuestions": 40,
+    "passages": [
+      {
+        "id": "ie-ac-rd-03-p1",
+        "passageIndex": 1,
+        "qRange": [
+          1,
+          13
+        ],
+        "title": "The Lens That Lit the Sea",
+        "subtitle": "How a French engineer in poor health transformed the lighthouse",
+        "topic": "History of Technology & Optics",
+        "targetBand": "5.5–6.5",
+        "style": "descriptive_narrative",
+        "wordCount": 752,
+        "paragraphs": [
+          {
+            "id": "A",
+            "text": "For most of recorded history, a ship approaching land after dark had very little to guide it. The towers that marked dangerous coasts were crowned by open fires of wood or coal, which consumed enormous quantities of fuel, smoked heavily and were easily hidden by rain. Candles were cleaner but feeble. When John Smeaton completed his celebrated stone tower on the Eddystone rocks off south-west England in 1759, its entire light came from twenty-four candles, and on a hazy night sailors could be dangerously close before they noticed it. Engineers had learned to build towers that could survive the fiercest storms; what they had not learned was how to make the light at the top worth the trouble of building them."
+          },
+          {
+            "id": "B",
+            "text": "The first real improvement arrived in the 1780s, when the Swiss inventor Aimé Argand designed an oil lamp with a hollow circular wick and a glass chimney. Air could reach the flame from both inside and outside, so the lamp burned brightly and produced little smoke. Lighthouse authorities placed such lamps in front of curved metal mirrors, which gathered some of the light and threw it out to sea. The arrangement was a clear advance, yet it was wasteful. Even a well-made mirror absorbed roughly half of the light that struck it, and the silvered surface was gradually worn away by the constant polishing needed to keep it free of soot."
+          },
+          {
+            "id": "C",
+            "text": "The solution came from an unlikely source. Augustin Fresnel was a French road engineer who studied the behaviour of light in his spare time and suffered from poor health throughout his short life. Asked in 1819 to assist the national commission on lighthouses, he proposed replacing mirrors with lenses. The obvious objection was that a glass lens large enough for a lighthouse would be extremely thick, and therefore heavy, expensive and inclined to absorb the very light it was meant to project. Fresnel recognised, however, that light is bent only at the surfaces of a lens and not within the glass between them. Most of the interior could therefore be removed, leaving a thin central disc surrounded by a series of stepped rings. A similar idea had been put forward in the previous century by the naturalist Buffon, who imagined carving such a lens from a single block. Fresnel, who had not heard of this proposal, chose instead to assemble his from many separate prisms, which made it possible to manufacture."
+          },
+          {
+            "id": "D",
+            "text": "His first full-sized lens was lit in July 1823 at Cordouan, an old and ornate tower at the mouth of the Gironde estuary. Sailors reported seeing it from more than thirty kilometres away. Later versions added further prisms above and below the central panels, so that light which would have escaped towards the sky or the ground was also directed to the horizon. To distinguish one lighthouse from another, the whole apparatus could be rotated so that ships saw a particular pattern of flashes. The rotation was driven by clockwork, powered by a falling weight that keepers had to wind up by hand several times a night. Towards the end of the century, lenses were floated in a circular bath of mercury, which reduced friction so effectively that several tonnes of glass could be set in motion with the push of a finger."
+          },
+          {
+            "id": "E",
+            "text": "Not every country was equally quick to follow the French example. Scotland adopted the new lenses in the 1830s, but in the United States the official responsible for lighthouses was a Treasury accountant who took pride in spending as little as possible, and he remained loyal to a cheap domestic system of lamps and reflectors. Captains complained for years that American lights were the worst in the developed world. Only after an official inquiry in 1851 confirmed their view was control passed to a board of engineers and scientists, and within about a decade almost every American lighthouse had been given a Fresnel lens."
+          },
+          {
+            "id": "F",
+            "text": "Satellite navigation has since robbed the lighthouse of much of its importance, and many of the great lenses have been taken down, partly because mercury is poisonous and partly because modern lamps need far less help. A good number are now displayed in museums, where visitors tend to admire them as sculpture. The principle behind them, however, is more widely used than ever. Flat, ridged lenses of the same kind, usually moulded from plastic, are found in car headlights, theatre spotlights and solar cookers, and they do exactly what Fresnel intended: the work of a thick piece of glass without the weight."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "wick",
+            "def": "the string or band in a lamp or candle that draws up fuel and burns"
+          },
+          {
+            "term": "prism",
+            "def": "a solid piece of glass with flat sides that bends light"
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-rd-03-g1",
+            "type": "tfng",
+            "instructionEn": "Questions 1–6: Do the following statements agree with the information given in Reading Passage 1? Write TRUE, FALSE or NOT GIVEN.",
+            "instructionVi": "Chọn TRUE nếu khớp thông tin trong bài, FALSE nếu trái với bài, NOT GIVEN nếu bài không nói tới.",
+            "qRange": [
+              1,
+              6
+            ],
+            "questions": [
+              {
+                "q": 1,
+                "type": "tfng",
+                "stem": "The light on Smeaton’s Eddystone tower could be difficult to see in poor conditions.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "TRUE",
+                "accept": [
+                  "TRUE"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "on a hazy night sailors could be dangerously close before they noticed it"
+                },
+                "explanationVi": "Đoạn A: đêm mù sương, thuỷ thủ tới rất gần mới thấy đèn, tức là đèn khó thấy khi thời tiết xấu -> TRUE."
+              },
+              {
+                "q": 2,
+                "type": "tfng",
+                "stem": "Argand’s lamp was originally designed for use in lighthouses.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NOT GIVEN",
+                "accept": [
+                  "NOT GIVEN"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "the Swiss inventor Aimé Argand designed an oil lamp with a hollow circular wick and a glass chimney"
+                },
+                "explanationVi": "Đoạn B chỉ nói Argand thiết kế đèn và sau đó hải đăng dùng nó, không nói mục đích ban đầu của đèn là gì -> NOT GIVEN."
+              },
+              {
+                "q": 3,
+                "type": "tfng",
+                "stem": "Fresnel’s main occupation was the study of light.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "FALSE",
+                "accept": [
+                  "FALSE"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "Augustin Fresnel was a French road engineer who studied the behaviour of light in his spare time"
+                },
+                "explanationVi": "Đoạn C: nghề chính của Fresnel là kỹ sư cầu đường, ông nghiên cứu ánh sáng lúc rảnh (in his spare time) -> FALSE."
+              },
+              {
+                "q": 4,
+                "type": "tfng",
+                "stem": "Fresnel developed his design after reading about Buffon’s proposal.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "FALSE",
+                "accept": [
+                  "FALSE"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "Fresnel, who had not heard of this proposal, chose instead to assemble his from many separate prisms"
+                },
+                "explanationVi": "Đoạn C nói rõ Fresnel chưa từng nghe về đề xuất của Buffon (had not heard of this proposal) -> FALSE."
+              },
+              {
+                "q": 5,
+                "type": "tfng",
+                "stem": "The lens at Cordouan was more expensive than the mirrors it replaced.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NOT GIVEN",
+                "accept": [
+                  "NOT GIVEN"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "His first full-sized lens was lit in July 1823 at Cordouan"
+                },
+                "explanationVi": "Đoạn D nói thời điểm thắp đèn và tầm nhìn xa, không so sánh chi phí của thấu kính với gương cũ -> NOT GIVEN."
+              },
+              {
+                "q": 6,
+                "type": "tfng",
+                "stem": "An official inquiry supported the complaints of ships’ captains about American lighthouses.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "TRUE",
+                "accept": [
+                  "TRUE"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "Only after an official inquiry in 1851 confirmed their view was control passed to a board of engineers and scientists"
+                },
+                "explanationVi": "Đoạn E: cuộc điều tra năm 1851 xác nhận ý kiến của các thuyền trưởng (confirmed their view) -> TRUE."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-03-g2",
+            "type": "gap_fill",
+            "subType": "table_completion",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 7–10: Complete the table below. Choose ONE WORD ONLY for each answer.",
+            "instructionVi": "Hoàn thành bảng các giai đoạn phát triển đèn hải đăng bằng từ trong bài đọc. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "contextTitle": "Stages in the development of lighthouse lighting",
+            "qRange": [
+              7,
+              10
+            ],
+            "questions": [
+              {
+                "q": 7,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Oil lamps with mirrors: light was reflected, but the silvered surface was damaged by regular {{gap}}.",
+                "answer": "polishing",
+                "accept": [
+                  "polishing"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "the silvered surface was gradually worn away by the constant polishing needed to keep it free of soot"
+                },
+                "explanationVi": "Đoạn B: lớp bạc bị mòn dần do phải đánh bóng liên tục (constant polishing) -> polishing."
+              },
+              {
+                "q": 8,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Fresnel lens: a thin disc in the centre with stepped {{gap}} around it.",
+                "answer": "rings",
+                "accept": [
+                  "rings"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "leaving a thin central disc surrounded by a series of stepped rings"
+                },
+                "explanationVi": "Đoạn C: đĩa mỏng ở giữa, bao quanh là các vòng dạng bậc (stepped rings) -> rings."
+              },
+              {
+                "q": 9,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Rotating lens: turned by a {{gap}} mechanism so that each lighthouse had its own pattern of flashes.",
+                "answer": "clockwork",
+                "accept": [
+                  "clockwork"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "The rotation was driven by clockwork, powered by a falling weight"
+                },
+                "explanationVi": "Đoạn D: bộ phận quay chạy bằng cơ cấu đồng hồ (driven by clockwork) -> clockwork."
+              },
+              {
+                "q": 10,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Floating lens: supported by {{gap}}, which allowed heavy glass to move easily.",
+                "answer": "mercury",
+                "accept": [
+                  "mercury"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "lenses were floated in a circular bath of mercury, which reduced friction so effectively"
+                },
+                "explanationVi": "Đoạn D: thấu kính nổi trong bể thuỷ ngân (bath of mercury) nên ma sát rất nhỏ -> mercury."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-03-g3",
+            "type": "gap_fill",
+            "subType": "short_answer",
+            "wordLimit": "TWO_WORDS_ONLY",
+            "wordLimitLabel": "NO MORE THAN TWO WORDS",
+            "instructionEn": "Questions 11–13: Answer the questions below. Choose NO MORE THAN TWO WORDS for each answer.",
+            "instructionVi": "Trả lời câu hỏi bằng từ lấy trong bài đọc. Dùng KHÔNG QUÁ HAI TỪ cho mỗi câu.",
+            "qRange": [
+              11,
+              13
+            ],
+            "questions": [
+              {
+                "q": 11,
+                "type": "gap_fill",
+                "wordLimit": "TWO_WORDS_ONLY",
+                "stem": "What object, wound up by keepers, supplied the power for turning early lenses? {{gap}}",
+                "answer": "weight",
+                "accept": [
+                  "weight",
+                  "falling weight",
+                  "a weight"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "powered by a falling weight that keepers had to wind up by hand several times a night"
+                },
+                "explanationVi": "Đoạn D: cơ cấu quay lấy lực từ một quả nặng rơi (falling weight) mà người gác đèn phải lên dây bằng tay -> weight."
+              },
+              {
+                "q": 12,
+                "type": "gap_fill",
+                "wordLimit": "TWO_WORDS_ONLY",
+                "stem": "Where can many of the old lighthouse lenses be seen today? {{gap}}",
+                "answer": "museums",
+                "accept": [
+                  "museums",
+                  "in museums"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "A good number are now displayed in museums"
+                },
+                "explanationVi": "Đoạn F: nhiều thấu kính cũ nay được trưng bày trong bảo tàng (displayed in museums) -> museums."
+              },
+              {
+                "q": 13,
+                "type": "gap_fill",
+                "wordLimit": "TWO_WORDS_ONLY",
+                "stem": "What material are modern lenses of this type usually made from? {{gap}}",
+                "answer": "plastic",
+                "accept": [
+                  "plastic"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "Flat, ridged lenses of the same kind, usually moulded from plastic"
+                },
+                "explanationVi": "Đoạn F: thấu kính phẳng có gờ ngày nay thường đúc bằng nhựa (moulded from plastic) -> plastic."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-rd-03-p2",
+        "passageIndex": 2,
+        "qRange": [
+          14,
+          26
+        ],
+        "title": "Bringing Buried Rivers Back to Light",
+        "subtitle": "Why some cities are digging up streams they once worked hard to hide",
+        "topic": "Urban Planning & Environment",
+        "targetBand": "6.0–7.0",
+        "style": "analytical",
+        "wordCount": 799,
+        "paragraphs": [
+          {
+            "id": "A",
+            "text": "Beneath the streets of almost every old city run rivers that few residents could name. During the nineteenth and twentieth centuries, streams that had once supplied drinking water and turned mill wheels became open drains, foul-smelling and frequently blamed for disease. Covering them was a rational response. It removed a danger to health, created level ground for roads and housing, and allowed the water to be led away in pipes that nobody had to look at. Within two or three generations the rivers had disappeared not only from view but from memory, surviving mainly in the names of streets such as Brook Lane or Mill Bank."
+          },
+          {
+            "id": "B",
+            "text": "Pipes, however, have a fixed size, and rainfall does not. A natural channel can spread over its banks and soak into the surrounding soil, whereas a buried one can only fill up. As cities have been paved more completely and storms have become more intense, underground channels built by nineteenth-century engineers have proved unable to cope, sending water back up through drains and into basements. Repairing them is awkward, since the structures often lie beneath buildings and their exact condition is unknown until something collapses. It is this practical difficulty, rather than any love of nature, that first persuades many councils to consider the technique known as daylighting: removing the cover from a buried stream and returning it to the surface."
+          },
+          {
+            "id": "C",
+            "text": "The best-known example is in the South Korean capital, Seoul, where the Cheonggyecheon stream had been covered by a road and, later, by an elevated highway carrying well over a hundred thousand vehicles a day. When the ageing highway was declared unsafe, the city chose not to repair it but to pull it down, and by 2005 a landscaped watercourse almost six kilometres long had taken its place. Predictions of traffic chaos were not fulfilled, partly because bus services were improved at the same time. Summer temperatures beside the water have been measured at several degrees below those on a parallel road a few blocks away. Critics nevertheless point out that the stream is hardly natural: for most of the year its water has to be pumped from the Han River, at considerable expense."
+          },
+          {
+            "id": "D",
+            "text": "Zurich has followed a quieter path. Since the late 1980s the Swiss city has reopened more than twenty kilometres of small streams, usually a few hundred metres at a time and often when a street was due to be dug up anyway. The motive was largely financial. Clean water from the surrounding hills had been flowing into the sewers, where it mixed with waste and had to be treated at great cost before being released. Giving the streams their own channels on the surface kept the clean water clean. The British city of Sheffield, badly flooded in 2007, had a different priority. There, a short section of the Porter Brook was uncovered on the site of a former car park and shaped so that it can safely fill with water in a storm, while serving as a small park for the rest of the year. In Yonkers, a city just north of New York, the reopening of the Saw Mill River was intended above all to draw shoppers and investors back to a declining centre, although the project also included pools designed to help migrating eels."
+          },
+          {
+            "id": "E",
+            "text": "What happens to wildlife afterwards depends greatly on the details. Insects and plants generally return within a year or two, and fish may follow if they can reach the new section from elsewhere. That condition is often not met. A restored stretch of a hundred metres with pipes at both ends is, from the point of view of a trout, an island. Ecologists therefore argue that several modest projects along the same river are worth more than one spectacular scheme, and that a channel with a rough bed, uneven banks and shade will support far more life than an elegant one lined with polished stone. They also complain that monitoring is commonly the first item to be cut from the budget, so that claims of success may rest on little more than a few photographs taken on opening day."
+          },
+          {
+            "id": "F",
+            "text": "There are also social questions that enthusiasts are sometimes slow to raise. Attractive waterside land is valuable land, and rents around reopened streams tend to climb. The small workshops and street traders who occupied the area around the Cheonggyecheon were largely displaced, and many never recovered their former income. None of this means that rivers should remain underground. It does suggest that the decision to uncover one should be treated as a piece of city-making, with winners and losers, rather than as a simple act of environmental repair. The residents who will live beside the water, as well as the engineers who will manage it, need to be involved before the digging begins."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "sewer",
+            "def": "an underground pipe that carries away waste water"
+          },
+          {
+            "term": "daylighting",
+            "def": "uncovering a buried stream so that it flows on the surface again"
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-rd-03-g4",
+            "type": "matching_info",
+            "reuseAllowed": true,
+            "instructionEn": "Questions 14–18: Reading Passage 2 has six paragraphs, A–F. Which paragraph contains the following information? NB You may use any letter more than once.",
+            "instructionVi": "Đoạn nào (A–F) chứa thông tin sau? Một chữ cái có thể dùng nhiều lần.",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "Paragraph A"
+              },
+              {
+                "key": "B",
+                "text": "Paragraph B"
+              },
+              {
+                "key": "C",
+                "text": "Paragraph C"
+              },
+              {
+                "key": "D",
+                "text": "Paragraph D"
+              },
+              {
+                "key": "E",
+                "text": "Paragraph E"
+              },
+              {
+                "key": "F",
+                "text": "Paragraph F"
+              }
+            ],
+            "qRange": [
+              14,
+              18
+            ],
+            "questions": [
+              {
+                "q": 14,
+                "type": "matching_info",
+                "stem": "a reason why the results of restoration projects may be overstated",
+                "answer": "E",
+                "accept": [
+                  "E"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "claims of success may rest on little more than a few photographs taken on opening day"
+                },
+                "explanationVi": "Đoạn E: ngân sách theo dõi bị cắt nên lời khen thành công có khi chỉ dựa trên vài tấm ảnh ngày khánh thành -> E."
+              },
+              {
+                "q": 15,
+                "type": "matching_info",
+                "stem": "a reference to people losing earnings as a result of a project",
+                "answer": "F",
+                "accept": [
+                  "F"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "were largely displaced, and many never recovered their former income"
+                },
+                "explanationVi": "Đoạn F: thợ và người bán hàng rong bị dời đi, nhiều người không lấy lại được thu nhập cũ -> F."
+              },
+              {
+                "q": 16,
+                "type": "matching_info",
+                "stem": "the benefits that were originally gained by covering rivers",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "It removed a danger to health, created level ground for roads and housing"
+                },
+                "explanationVi": "Đoạn A liệt kê lợi ích ban đầu của việc lấp sông: bớt nguy cơ bệnh, có đất bằng làm đường và nhà -> A."
+              },
+              {
+                "q": 17,
+                "type": "matching_info",
+                "stem": "a contrast between the way natural and artificial channels respond to heavy rain",
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "A natural channel can spread over its banks and soak into the surrounding soil, whereas a buried one can only fill up"
+                },
+                "explanationVi": "Đoạn B so sánh dòng tự nhiên có thể tràn bờ và thấm đất, còn dòng bị chôn chỉ có thể đầy lên -> B."
+              },
+              {
+                "q": 18,
+                "type": "matching_info",
+                "stem": "evidence that everyday clues to hidden rivers still exist",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "surviving mainly in the names of streets such as Brook Lane or Mill Bank"
+                },
+                "explanationVi": "Đoạn A: dấu vết con sông còn lại trong tên đường như Brook Lane, Mill Bank -> A."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-03-g5",
+            "type": "matching_features",
+            "reuseAllowed": true,
+            "instructionEn": "Questions 19–23: Look at the following statements and the list of cities below. Match each statement with the correct city, A–D. NB You may use any letter more than once.",
+            "instructionVi": "Ghép mỗi nhận định với đúng thành phố (A–D). Một chữ cái có thể dùng nhiều lần.",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "Seoul"
+              },
+              {
+                "key": "B",
+                "text": "Zurich"
+              },
+              {
+                "key": "C",
+                "text": "Sheffield"
+              },
+              {
+                "key": "D",
+                "text": "Yonkers"
+              }
+            ],
+            "qRange": [
+              19,
+              23
+            ],
+            "questions": [
+              {
+                "q": 19,
+                "type": "matching_features",
+                "stem": "The main aim was to improve the local economy.",
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "was intended above all to draw shoppers and investors back to a declining centre"
+                },
+                "explanationVi": "Yonkers mở lại sông Saw Mill trước hết để kéo khách mua sắm và nhà đầu tư về trung tâm -> D."
+              },
+              {
+                "q": 20,
+                "type": "matching_features",
+                "stem": "The work was frequently combined with other construction.",
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "often when a street was due to be dug up anyway"
+                },
+                "explanationVi": "Zurich thường mở suối đúng lúc con đường đằng nào cũng phải đào lên -> B."
+              },
+              {
+                "q": 21,
+                "type": "matching_features",
+                "stem": "Water has to be brought in artificially to keep the stream flowing.",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "for most of the year its water has to be pumped from the Han River"
+                },
+                "explanationVi": "Suối ở Seoul gần như quanh năm phải bơm nước từ sông Hàn vào -> A."
+              },
+              {
+                "q": 22,
+                "type": "matching_features",
+                "stem": "The new space is designed to hold floodwater when necessary.",
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "shaped so that it can safely fill with water in a storm"
+                },
+                "explanationVi": "Đoạn suối Porter Brook ở Sheffield được tạo hình để chứa nước khi có bão -> C."
+              },
+              {
+                "q": 23,
+                "type": "matching_features",
+                "stem": "The scheme reduced the cost of dealing with waste water.",
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "where it mixed with waste and had to be treated at great cost before being released"
+                },
+                "explanationVi": "Zurich tách nước sạch khỏi cống để khỏi phải xử lý tốn kém; động cơ chủ yếu là tài chính -> B."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-03-g6",
+            "type": "gap_fill",
+            "subType": "summary_text",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 24–26: Complete the summary below. Choose ONE WORD ONLY for each answer.",
+            "instructionVi": "Hoàn thành đoạn tóm tắt bằng từ trong bài đọc. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "contextTitle": "Wildlife in reopened streams",
+            "qRange": [
+              24,
+              26
+            ],
+            "questions": [
+              {
+                "q": 24,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Plants and insects usually come back quickly, but a short restored section with pipes at each end is like an {{gap}} for fish.",
+                "answer": "island",
+                "accept": [
+                  "island"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "A restored stretch of a hundred metres with pipes at both ends is, from the point of view of a trout, an island"
+                },
+                "explanationVi": "Đoạn E ví đoạn suối ngắn có ống ở hai đầu như một hòn đảo đối với cá hồi -> island."
+              },
+              {
+                "q": 25,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Experts recommend a rough bed, irregular banks and {{gap}} to support more species.",
+                "answer": "shade",
+                "accept": [
+                  "shade"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "a channel with a rough bed, uneven banks and shade will support far more life"
+                },
+                "explanationVi": "Đoạn E: lòng suối gồ ghề, bờ không đều và bóng râm (shade) nuôi được nhiều loài hơn -> shade."
+              },
+              {
+                "q": 26,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Unfortunately, {{gap}} is often left out when money is limited.",
+                "answer": "monitoring",
+                "accept": [
+                  "monitoring"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "monitoring is commonly the first item to be cut from the budget"
+                },
+                "explanationVi": "Đoạn E: việc theo dõi (monitoring) thường là khoản bị cắt đầu tiên khi thiếu tiền -> monitoring."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-rd-03-p3",
+        "passageIndex": 3,
+        "qRange": [
+          27,
+          40
+        ],
+        "title": "In Defence of the Empty Moment",
+        "subtitle": "Is boredom a problem to be solved, or a signal worth hearing?",
+        "topic": "Psychology & Society",
+        "targetBand": "7.0–8.0",
+        "style": "argumentative",
+        "wordCount": 782,
+        "paragraphs": [
+          {
+            "id": "A",
+            "text": "Few experiences have a worse reputation than boredom. Parents apologise for it, employers fear it, and an entire industry now exists to make sure that nobody waiting for a bus need endure it for longer than the time it takes to unlock a telephone. The assumption behind all this activity is seldom stated because it seems too obvious to need stating: an unfilled moment is a wasted one. I want to suggest that this assumption is mistaken, and that in our hurry to abolish boredom we have misunderstood what it is for."
+          },
+          {
+            "id": "B",
+            "text": "It helps to begin with a distinction. Psychologists generally describe boredom not as the absence of things to do but as the uncomfortable feeling of wanting to be engaged and failing to be so. A person dozing contentedly in a garden is idle but not bored; a person in a compulsory meeting may be busy taking notes and yet be bored almost to tears. Seen in this way, boredom resembles hunger or physical pain. It is unpleasant precisely because it carries information, namely that what we are doing no longer seems worth our attention. Nobody would claim that hunger is enjoyable, but neither would anyone sensible wish to lose the capacity to feel it."
+          },
+          {
+            "id": "C",
+            "text": "What, then, do people do with the signal when they receive it? The laboratory evidence is mixed. In one British study, volunteers who had first been given the dreary task of copying numbers from a telephone directory went on to suggest more uses for a pair of plastic cups than volunteers who had not. The finding has been repeated so often in newspapers that it has acquired the status of a proverb: boredom makes you creative. The study was a small one, however, and thinking of uses for a cup is some distance from writing a symphony. In a less comforting American experiment, participants were left alone in an empty room for up to fifteen minutes with nothing but a button that gave them a mild electric shock. A quarter of the women and two-thirds of the men chose to press it. Boredom, it appears, does not lead us anywhere in particular. It merely makes us want to be somewhere else."
+          },
+          {
+            "id": "D",
+            "text": "This, I believe, is the point that both its enemies and its new admirers have missed. The value of boredom lies not in any guaranteed product but in the search that it sets off. A child who complains of having nothing to do, and who is not immediately rescued, will usually be driven to look around, reject several possibilities and eventually settle on one. What has been exercised in that uncomfortable quarter of an hour is not imagination so much as the ability to decide for oneself what is worth doing. It is a skill like any other, and it is acquired by practice."
+          },
+          {
+            "id": "E",
+            "text": "The difficulty with the devices in our pockets is not, as is often alleged, that they are worthless. Much of what they offer is excellent. The difficulty is that they answer the question before we have finished asking it. The discomfort that ought to send us in search of something meaningful is relieved within seconds by something merely available, rather as a sweet will silence hunger without providing a meal. There is some evidence that the relief does not even last: people who switch rapidly between short videos in order to escape boredom tend to report feeling more bored afterwards, not less, than those who stay with a single one."
+          },
+          {
+            "id": "F",
+            "text": "I should not like to be misread as recommending boredom as a kind of medicine. There is nothing noble about the tedium of a badly designed job, and those who praise empty hours are usually people whose hours are comfortably full. Research has linked frequent, long-lasting boredom with overeating, gambling and poor performance at school, and it would be heartless to tell a prisoner or an isolated pensioner that their condition is good for them. The boredom I am defending is of the brief and ordinary kind, and it is only useful to people who are free to act on it."
+          },
+          {
+            "id": "G",
+            "text": "For those of us who are free, though, a modest experiment may be worthwhile. It requires no course, no app and no expert. The next time a queue moves slowly or a train is delayed, leave the telephone where it is and see what happens. For the first few minutes the answer will probably be nothing, and the experience will be mildly disagreeable. That is not a sign that the experiment has failed. It is the sound of a question being asked, and we might at least do ourselves the courtesy of waiting to hear how we would answer it."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "tedium",
+            "def": "the quality of being long, slow and dull"
+          },
+          {
+            "term": "proverb",
+            "def": "a short, well-known saying that is believed to contain a general truth"
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-rd-03-g7",
+            "type": "ynng",
+            "instructionEn": "Questions 27–31: Do the following statements agree with the views of the writer in Reading Passage 3? Write YES, NO or NOT GIVEN.",
+            "instructionVi": "Chọn YES nếu đúng ý tác giả, NO nếu trái ý tác giả, NOT GIVEN nếu không thể biết tác giả nghĩ gì.",
+            "qRange": [
+              27,
+              31
+            ],
+            "questions": [
+              {
+                "q": 27,
+                "type": "ynng",
+                "stem": "The belief that unfilled time is wasted is rarely expressed openly.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "YES",
+                "accept": [
+                  "YES"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "The assumption behind all this activity is seldom stated because it seems too obvious to need stating"
+                },
+                "explanationVi": "Đoạn A: giả định này hiếm khi được nói ra (seldom stated) vì nó có vẻ quá hiển nhiên -> YES."
+              },
+              {
+                "q": 28,
+                "type": "ynng",
+                "stem": "A person who is occupied with a task cannot be bored.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NO",
+                "accept": [
+                  "NO"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "a person in a compulsory meeting may be busy taking notes and yet be bored almost to tears"
+                },
+                "explanationVi": "Đoạn B: người bận ghi chép trong cuộc họp vẫn có thể chán phát khóc, trái với nhận định -> NO."
+              },
+              {
+                "q": 29,
+                "type": "ynng",
+                "stem": "Newspapers have reported the British study more accurately than the American one.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NOT GIVEN",
+                "accept": [
+                  "NOT GIVEN"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "The finding has been repeated so often in newspapers that it has acquired the status of a proverb"
+                },
+                "explanationVi": "Đoạn C nói báo chí nhắc nghiên cứu Anh rất nhiều nhưng không so độ chính xác khi đưa tin hai nghiên cứu -> NOT GIVEN."
+              },
+              {
+                "q": 30,
+                "type": "ynng",
+                "stem": "Much of the content available on mobile devices is of high quality.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "YES",
+                "accept": [
+                  "YES"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "Much of what they offer is excellent"
+                },
+                "explanationVi": "Đoạn E: tác giả thừa nhận phần lớn những gì thiết bị mang lại là rất tốt (excellent) -> YES."
+              },
+              {
+                "q": 31,
+                "type": "ynng",
+                "stem": "Boredom is beneficial to people whatever their circumstances.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NO",
+                "accept": [
+                  "NO"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "it is only useful to people who are free to act on it"
+                },
+                "explanationVi": "Đoạn F: sự chán chỉ có ích với người được tự do hành động theo nó, không phải với mọi người -> NO."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-03-g8",
+            "type": "mcq_single",
+            "instructionEn": "Questions 32–35: Choose the correct letter, A, B, C or D.",
+            "instructionVi": "Chọn chữ cái đúng A, B, C hoặc D.",
+            "qRange": [
+              32,
+              35
+            ],
+            "questions": [
+              {
+                "q": 32,
+                "type": "mcq_single",
+                "stem": "The writer mentions hunger and physical pain in Paragraph B in order to",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "show that boredom can damage people’s health."
+                  },
+                  {
+                    "key": "B",
+                    "text": "argue that boredom is stronger than other feelings."
+                  },
+                  {
+                    "key": "C",
+                    "text": "explain why people often eat when they are bored."
+                  },
+                  {
+                    "key": "D",
+                    "text": "illustrate that an unpleasant feeling can be useful."
+                  }
+                ],
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "It is unpleasant precisely because it carries information"
+                },
+                "explanationVi": "Tác giả so sự chán với cơn đói, cơn đau để cho thấy cảm giác khó chịu mang thông tin có ích -> D."
+              },
+              {
+                "q": 33,
+                "type": "mcq_single",
+                "stem": "What does the writer suggest about the study involving plastic cups?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "Its conclusions have been given too much weight."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It should have used a more interesting first task."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Its results were contradicted by a larger study."
+                  },
+                  {
+                    "key": "D",
+                    "text": "It was designed to attract media attention."
+                  }
+                ],
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "The study was a small one, however, and thinking of uses for a cup is some distance from writing a symphony"
+                },
+                "explanationVi": "Tác giả nhắc nghiên cứu nhỏ và nghĩ công dụng cái cốc khác xa viết giao hưởng, tức kết luận bị thổi phồng -> A."
+              },
+              {
+                "q": 34,
+                "type": "mcq_single",
+                "stem": "According to the writer, a child who is left to deal with boredom mainly develops",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "a more powerful imagination."
+                  },
+                  {
+                    "key": "B",
+                    "text": "patience when waiting for others."
+                  },
+                  {
+                    "key": "C",
+                    "text": "the ability to make choices independently."
+                  },
+                  {
+                    "key": "D",
+                    "text": "an interest in a wider range of activities."
+                  }
+                ],
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "is not imagination so much as the ability to decide for oneself what is worth doing"
+                },
+                "explanationVi": "Đoạn D: điều được rèn không hẳn là trí tưởng tượng mà là khả năng tự quyết điều gì đáng làm -> C."
+              },
+              {
+                "q": 35,
+                "type": "mcq_single",
+                "stem": "The writer compares digital entertainment to a sweet because it",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "is especially attractive to children."
+                  },
+                  {
+                    "key": "B",
+                    "text": "removes a feeling without meeting the real need."
+                  },
+                  {
+                    "key": "C",
+                    "text": "is harmful when consumed in large amounts."
+                  },
+                  {
+                    "key": "D",
+                    "text": "becomes less enjoyable each time it is used."
+                  }
+                ],
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "rather as a sweet will silence hunger without providing a meal"
+                },
+                "explanationVi": "Đoạn E: viên kẹo làm hết đói mà không phải bữa ăn, giống thiết bị xoá cảm giác chán mà không đáp ứng nhu cầu thật -> B."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-03-g9",
+            "type": "gap_fill",
+            "subType": "summary_wordbank",
+            "instructionEn": "Questions 36–40: Complete the summary using the list of words, A–I, below.",
+            "instructionVi": "Hoàn thành đoạn tóm tắt bằng cách chọn chữ cái A–I từ danh sách từ.",
+            "contextTitle": "The writer’s conclusions about boredom",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "short"
+              },
+              {
+                "key": "B",
+                "text": "freedom"
+              },
+              {
+                "key": "C",
+                "text": "discomfort"
+              },
+              {
+                "key": "D",
+                "text": "training"
+              },
+              {
+                "key": "E",
+                "text": "failure"
+              },
+              {
+                "key": "F",
+                "text": "creativity"
+              },
+              {
+                "key": "G",
+                "text": "attention"
+              },
+              {
+                "key": "H",
+                "text": "persistent"
+              },
+              {
+                "key": "I",
+                "text": "success"
+              }
+            ],
+            "qRange": [
+              36,
+              40
+            ],
+            "questions": [
+              {
+                "q": 36,
+                "type": "gap_fill",
+                "stem": "The writer does not praise all boredom, and accepts that when it is {{gap}} it is connected with a number of problems.",
+                "answer": "H",
+                "accept": [
+                  "H"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "Research has linked frequent, long-lasting boredom with overeating, gambling and poor performance at school"
+                },
+                "explanationVi": "Đoạn F: chán thường xuyên, kéo dài gắn với nhiều vấn đề, frequent, long-lasting = persistent -> H."
+              },
+              {
+                "q": 37,
+                "type": "gap_fill",
+                "stem": "What is being defended is boredom that is {{gap}} and part of normal life.",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "The boredom I am defending is of the brief and ordinary kind"
+                },
+                "explanationVi": "Đoạn F: tác giả bảo vệ sự chán ngắn và bình thường (brief and ordinary); brief = short -> A."
+              },
+              {
+                "q": 38,
+                "type": "gap_fill",
+                "stem": "Readers are invited to try an experiment that needs no special {{gap}}.",
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "G",
+                  "quote": "It requires no course, no app and no expert"
+                },
+                "explanationVi": "Đoạn G: không cần khoá học, ứng dụng hay chuyên gia, tức không cần đào tạo (training) -> D."
+              },
+              {
+                "q": 39,
+                "type": "gap_fill",
+                "stem": "At first they are likely to feel a certain amount of {{gap}}.",
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "G",
+                  "quote": "the experience will be mildly disagreeable"
+                },
+                "explanationVi": "Đoạn G: trải nghiệm sẽ hơi khó chịu (mildly disagreeable) = discomfort -> C."
+              },
+              {
+                "q": 40,
+                "type": "gap_fill",
+                "stem": "However, this should not be regarded as evidence of {{gap}}.",
+                "answer": "E",
+                "accept": [
+                  "E"
+                ],
+                "evidence": {
+                  "ref": "G",
+                  "quote": "That is not a sign that the experiment has failed"
+                },
+                "explanationVi": "Đoạn G: đó không phải dấu hiệu thí nghiệm đã thất bại (has failed) = failure -> E."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ie-ac-rd-04",
+    "title": "Academic Reading Test 4 — The Ice Trade · Seed Banks · When Measures Become Goals",
+    "fmt": 3,
+    "module": "academic",
+    "timeLimitSec": 3600,
+    "totalQuestions": 40,
+    "passages": [
+      {
+        "id": "ie-ac-rd-04-p1",
+        "passageIndex": 1,
+        "qRange": [
+          1,
+          13
+        ],
+        "title": "The Frozen Cargo",
+        "subtitle": "How New England sold its winters to the tropics",
+        "topic": "Economic History",
+        "targetBand": "5.5–6.5",
+        "style": "narrative",
+        "wordCount": 777,
+        "paragraphs": [
+          {
+            "id": "A",
+            "text": "In February 1806 a ship called the Favorite left Boston for the Caribbean island of Martinique with a cargo so odd that a local newspaper felt obliged to assure its readers that the story was not a joke. In its hold were more than a hundred tons of ice, cut from a pond in Massachusetts. The owner, Frederic Tudor, was twenty-two years old and had been unable to find a captain willing to carry the ice, since they all feared that it would melt and flood the ship, so he had bought a vessel of his own. Much of the ice did in fact survive the three-week voyage. What Tudor had failed to consider was what would happen next. Martinique had no building in which ice could be stored, and its inhabitants had no idea what to do with it. The cargo melted away within weeks, and so did several thousand dollars of his money."
+          },
+          {
+            "id": "B",
+            "text": "Tudor spent much of the following decade in debt, and was more than once sent to prison because of it, but he used the time to study the two problems on which his business depended. The first was insulation. He experimented with straw, wood shavings and even blankets before settling on sawdust, which the timber mills of Maine were glad to give away. Packed tightly around the blocks, it kept out warm air remarkably well. The second problem was storage on arrival. Tudor designed ice houses with double walls and good drainage, having observed that ice melts far more quickly when it is standing in its own water. With these improvements, losses in his Havana ice house fell dramatically."
+          },
+          {
+            "id": "C",
+            "text": "Cutting the ice remained slow and dangerous until 1825, when one of his suppliers, Nathaniel Wyeth, invented a horse-drawn cutter with two parallel blades. The process that developed from it was almost industrial. Once the ice on a pond was thick enough to bear the weight of men and animals, any snow was scraped from the surface, because snow slowed down freezing and the ice still had to thicken further. The cutter was then drawn across the ice in one direction and afterwards at right angles, marking out a grid like a giant chessboard. Workers with long saws and iron bars separated the blocks, which were floated along a channel of open water to the shore. There they were lifted by a steam-powered chain into a storehouse and packed in sawdust until spring. Because the blocks were now identical in size, they could be stacked with hardly any gaps between them, and this alone greatly reduced melting at sea."
+          },
+          {
+            "id": "D",
+            "text": "Supply was useless without demand, and here Tudor showed a talent that a modern marketing department might envy. He offered bartenders free ice for a year, calculating that customers who had grown used to cold drinks would refuse to go back to warm ones. He taught café owners to make ice cream and encouraged hospitals to use ice in the treatment of fever. In 1833 he sent a ship to Calcutta, a journey of four months that crossed the equator twice. About a hundred of the original hundred and eighty tons arrived intact, and the city’s British residents were so delighted that they paid for the construction of an ice house by public subscription."
+          },
+          {
+            "id": "E",
+            "text": "By the middle of the century ice was among the leading exports of the United States by weight, and it had changed habits at home as well. Wooden iceboxes stood in ordinary kitchens, and railway wagons cooled with ice carried fresh meat and fruit between distant cities. In London, a shop in the Strand displayed a large block from Wenham Lake in Massachusetts in its window, so clear that passers-by could read a newspaper through it. The name became such a guarantee of quality that a Norwegian exporter later renamed one of his own lakes after it."
+          },
+          {
+            "id": "F",
+            "text": "The trade that Tudor had created did not long outlive the century. Machines capable of making ice had existed since the 1850s, but they were expensive and had a tendency to explode, and for decades natural ice remained cheaper. What finally turned customers against it was not price but dirt. As towns grew, the rivers and ponds that supplied the ice became polluted, and outbreaks of illness were traced to it. A series of unusually warm winters added to the uncertainty of supply. By the time of the First World War factories were producing most of the ice consumed in America, and the electric refrigerator was soon to make even that unnecessary. The great wooden storehouses, still full of dry sawdust, had an unfortunate habit of catching fire, and hardly any survive today."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "hold",
+            "def": "the part of a ship where goods are carried"
+          },
+          {
+            "term": "subscription",
+            "def": "here, money given by many people to pay for a shared project"
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-rd-04-g1",
+            "type": "tfng",
+            "instructionEn": "Questions 1–4: Do the following statements agree with the information given in Reading Passage 1? Write TRUE, FALSE or NOT GIVEN.",
+            "instructionVi": "Chọn TRUE nếu khớp thông tin trong bài, FALSE nếu trái với bài, NOT GIVEN nếu bài không nói tới.",
+            "qRange": [
+              1,
+              4
+            ],
+            "questions": [
+              {
+                "q": 1,
+                "type": "tfng",
+                "stem": "Tudor bought a ship because other captains considered his cargo a risk.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "TRUE",
+                "accept": [
+                  "TRUE"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "since they all feared that it would melt and flood the ship, so he had bought a vessel of his own"
+                },
+                "explanationVi": "Đoạn A: các thuyền trưởng sợ băng tan làm ngập tàu nên Tudor phải tự mua tàu -> TRUE."
+              },
+              {
+                "q": 2,
+                "type": "tfng",
+                "stem": "Nearly all the ice on the Favorite melted before it reached Martinique.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "FALSE",
+                "accept": [
+                  "FALSE"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "Much of the ice did in fact survive the three-week voyage"
+                },
+                "explanationVi": "Đoạn A: phần lớn băng vẫn còn sau chuyến đi ba tuần (did in fact survive), nó chỉ tan sau khi tới nơi -> FALSE."
+              },
+              {
+                "q": 3,
+                "type": "tfng",
+                "stem": "Tudor had to pay a high price for the sawdust he used.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "FALSE",
+                "accept": [
+                  "FALSE"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "before settling on sawdust, which the timber mills of Maine were glad to give away"
+                },
+                "explanationVi": "Đoạn B: các xưởng gỗ sẵn lòng cho không mùn cưa (glad to give away) -> FALSE."
+              },
+              {
+                "q": 4,
+                "type": "tfng",
+                "stem": "Tudor’s ice house in Havana was larger than those he built elsewhere.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NOT GIVEN",
+                "accept": [
+                  "NOT GIVEN"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "losses in his Havana ice house fell dramatically"
+                },
+                "explanationVi": "Đoạn B chỉ nói lượng hao hụt ở kho Havana giảm mạnh, không so kích thước với các kho khác -> NOT GIVEN."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-04-g2",
+            "type": "gap_fill",
+            "subType": "flowchart_completion",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 5–8: Complete the flow chart below. Choose ONE WORD ONLY for each answer.",
+            "instructionVi": "Hoàn thành lưu đồ quy trình khai thác băng bằng từ trong bài đọc. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "contextTitle": "Harvesting ice after 1825",
+            "qRange": [
+              5,
+              8
+            ],
+            "questions": [
+              {
+                "q": 5,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Step 1: Workers remove {{gap}} from the frozen pond, since it delays freezing.",
+                "answer": "snow",
+                "accept": [
+                  "snow"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "any snow was scraped from the surface, because snow slowed down freezing"
+                },
+                "explanationVi": "Đoạn C: tuyết bị cạo khỏi mặt băng vì nó làm nước đóng băng chậm lại -> snow."
+              },
+              {
+                "q": 6,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Step 2: A horse-drawn cutter is used in two directions to mark a {{gap}} on the ice.",
+                "answer": "grid",
+                "accept": [
+                  "grid"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "marking out a grid like a giant chessboard"
+                },
+                "explanationVi": "Đoạn C: máy cắt kéo theo hai hướng vuông góc tạo thành lưới ô vuông (grid) như bàn cờ -> grid."
+              },
+              {
+                "q": 7,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Step 3: Blocks are separated and floated to the shore along a {{gap}}.",
+                "answer": "channel",
+                "accept": [
+                  "channel"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "which were floated along a channel of open water to the shore"
+                },
+                "explanationVi": "Đoạn C: các khối băng được thả trôi theo một luồng nước (channel) vào bờ -> channel."
+              },
+              {
+                "q": 8,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Step 4: A {{gap}} driven by steam raises the blocks into a storehouse.",
+                "answer": "chain",
+                "accept": [
+                  "chain"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "they were lifted by a steam-powered chain into a storehouse"
+                },
+                "explanationVi": "Đoạn C: khối băng được nâng lên kho bằng dây xích chạy hơi nước (steam-powered chain) -> chain."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-04-g3",
+            "type": "gap_fill",
+            "subType": "sentence_completion",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 9–13: Complete the sentences below. Choose ONE WORD ONLY for each answer.",
+            "instructionVi": "Hoàn thành câu bằng từ trong bài đọc. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "qRange": [
+              9,
+              13
+            ],
+            "questions": [
+              {
+                "q": 9,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Tudor gave free ice to {{gap}} because he expected their customers to become used to cold drinks.",
+                "answer": "bartenders",
+                "accept": [
+                  "bartenders"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "He offered bartenders free ice for a year"
+                },
+                "explanationVi": "Đoạn D: Tudor tặng băng miễn phí một năm cho người pha rượu (bartenders) -> bartenders."
+              },
+              {
+                "q": 10,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Tudor suggested that ice could help patients suffering from {{gap}}.",
+                "answer": "fever",
+                "accept": [
+                  "fever"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "encouraged hospitals to use ice in the treatment of fever"
+                },
+                "explanationVi": "Đoạn D: ông khuyến khích bệnh viện dùng băng chữa sốt (treatment of fever) -> fever."
+              },
+              {
+                "q": 11,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "The transparency of Wenham Lake ice was shown by the fact that a {{gap}} could be read through it.",
+                "answer": "newspaper",
+                "accept": [
+                  "newspaper"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "so clear that passers-by could read a newspaper through it"
+                },
+                "explanationVi": "Đoạn E: khối băng trong tới mức đọc được báo xuyên qua nó -> newspaper."
+              },
+              {
+                "q": 12,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Natural ice lost its popularity mainly because its sources had become {{gap}}.",
+                "answer": "polluted",
+                "accept": [
+                  "polluted"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "the rivers and ponds that supplied the ice became polluted"
+                },
+                "explanationVi": "Đoạn F: khách bỏ băng tự nhiên không vì giá mà vì bẩn; sông hồ cấp băng bị ô nhiễm (polluted) -> polluted."
+              },
+              {
+                "q": 13,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Few of the old storehouses remain because many were destroyed by {{gap}}.",
+                "answer": "fire",
+                "accept": [
+                  "fire"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "had an unfortunate habit of catching fire, and hardly any survive today"
+                },
+                "explanationVi": "Đoạn F: các nhà kho gỗ đầy mùn cưa khô hay bị cháy nên gần như không còn cái nào -> fire."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-rd-04-p2",
+        "passageIndex": 2,
+        "qRange": [
+          14,
+          26
+        ],
+        "title": "Insurance in a Packet",
+        "subtitle": "What seed banks can preserve, and what they cannot",
+        "topic": "Biology & Food Security",
+        "targetBand": "6.0–7.0",
+        "style": "analytical",
+        "wordCount": 778,
+        "paragraphs": [
+          {
+            "id": "A",
+            "text": "During the siege of Leningrad in the Second World War, when hundreds of thousands of the city’s people died of hunger, a group of botanists shut themselves in an institute filled with rice, wheat, maize and beans. They were guarding one of the largest collections of crop seeds in the world, assembled over two decades by the geneticist Nikolai Vavilov and his colleagues. Several of the staff starved to death at their posts rather than eat it. The episode is often told as a tale of extraordinary devotion, which it is, but it also raises a question: what could possibly be so valuable about a packet of seeds that a person would die to protect it?"
+          },
+          {
+            "id": "B",
+            "text": "The answer lies in the way we now farm. A field of modern wheat may contain millions of plants that are genetically almost identical, all bred to ripen on the same day and to give the same generous yield. Uniformity is efficient, but it is also dangerous, since a disease that can kill one plant can kill them all. The older varieties that farmers once grew, and the wild relatives from which crops descend, are far less productive, yet somewhere among them there may be a gene that offers resistance to a new fungus or tolerance of salty soil. As those varieties have vanished from the fields, the packets in the world’s seed banks have in many cases become the only place where such genes still exist."
+          },
+          {
+            "id": "C",
+            "text": "In principle, looking after them is simple. Seeds are cleaned, dried until they contain very little moisture, sealed in airtight containers and kept at around minus eighteen degrees Celsius. Treated in this way, those of many cereals should remain alive for many decades and possibly for centuries. In practice the work never ends. A sample has to be removed at regular intervals and tested to see how many seeds will still sprout. When the proportion falls too low, the remaining seeds must be planted, grown to maturity and harvested to provide a fresh supply, and care must be taken that they are not fertilised by pollen from a neighbouring plot. For a collection of a hundred thousand varieties this is an immense task, and it is generally the first to suffer when money is short."
+          },
+          {
+            "id": "D",
+            "text": "Even well-run collections can be lost to war, flood or a faulty freezer, and for that reason duplicates are kept elsewhere. The most famous store of duplicates is the vault opened in 2008 on the Norwegian island of Spitsbergen, deep inside a frozen mountain about 1,300 kilometres from the North Pole. It works like a set of boxes in a bank: the institutions that send seeds remain their owners, and nobody else may open the containers. The value of this arrangement was demonstrated sooner than anyone had expected. In 2015 researchers who had been forced by the conflict in Syria to abandon their gene bank near Aleppo asked for some of their boxes back, used the contents to re-establish the collection in Lebanon and Morocco, and afterwards returned new seeds to the mountain."
+          },
+          {
+            "id": "E",
+            "text": "There are, however, plants for which no freezer is of any use. The seeds of cocoa, mango, avocado and many rainforest trees die if they are dried, and those of the oak are hardly easier to handle. Others, such as the banana varieties we eat, produce no seeds at all. These species have traditionally been conserved as living plants in orchards and field collections, which occupy a great deal of land and are exposed to storms and pests. A more recent method is to remove a tiny piece of growing tissue and plunge it into liquid nitrogen at minus 196 degrees. The technique is effective, but it has to be adapted separately to almost every species, and it demands skilled staff and equipment that many tropical countries, where most of these plants grow, find hard to afford."
+          },
+          {
+            "id": "F",
+            "text": "Some critics have a more basic objection. A seed in a freezer, they say, is a photograph of evolution rather than evolution itself. While it sleeps, the climate, the insects and the diseases outside continue to change, and a variety woken after fifty years may find itself a stranger in its own valley. They would prefer to see more support for farmers who still plant traditional varieties, whose crops adapt a little with every harvest. Most seed bank managers do not disagree. They point out that the two approaches answer different needs, one keeping diversity in motion and the other making sure that nothing is lost when a farmer retires or a valley is flooded, and that it is only the shortage of funds that makes them look like rivals."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "siege",
+            "def": "a military operation in which a city is surrounded and its supplies cut off"
+          },
+          {
+            "term": "tissue",
+            "def": "a group of similar cells that form part of a plant or animal"
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-rd-04-g4",
+            "type": "matching_headings",
+            "reuseAllowed": false,
+            "instructionEn": "Questions 14–19: Reading Passage 2 has six paragraphs, A–F. Choose the correct heading for each paragraph from the list of headings below.",
+            "instructionVi": "Chọn tiêu đề phù hợp nhất cho từng đoạn A–F. Có tiêu đề thừa.",
+            "sharedOptions": [
+              {
+                "key": "i",
+                "text": "Species that need a different solution"
+              },
+              {
+                "key": "ii",
+                "text": "The rising price of modern seeds"
+              },
+              {
+                "key": "iii",
+                "text": "Protection against the loss of a whole collection"
+              },
+              {
+                "key": "iv",
+                "text": "A sacrifice that prompts a question"
+              },
+              {
+                "key": "v",
+                "text": "Should diversity be stored or grown?"
+              },
+              {
+                "key": "vi",
+                "text": "The hidden weakness of uniform crops"
+              },
+              {
+                "key": "vii",
+                "text": "An easy method with endless demands"
+              },
+              {
+                "key": "viii",
+                "text": "Why farmers reject older varieties"
+              }
+            ],
+            "qRange": [
+              14,
+              19
+            ],
+            "questions": [
+              {
+                "q": 14,
+                "type": "matching_headings",
+                "targetParagraph": "A",
+                "stem": "Paragraph A",
+                "answer": "iv",
+                "accept": [
+                  "iv"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "Several of the staff starved to death at their posts rather than eat it"
+                },
+                "explanationVi": "Đoạn A kể các nhà khoa học chết đói để giữ hạt giống rồi đặt câu hỏi vì sao hạt giống quý đến vậy -> iv."
+              },
+              {
+                "q": 15,
+                "type": "matching_headings",
+                "targetParagraph": "B",
+                "stem": "Paragraph B",
+                "answer": "vi",
+                "accept": [
+                  "vi"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "Uniformity is efficient, but it is also dangerous, since a disease that can kill one plant can kill them all"
+                },
+                "explanationVi": "Đoạn B nói cây trồng đồng nhất có điểm yếu: một bệnh có thể giết tất cả -> vi."
+              },
+              {
+                "q": 16,
+                "type": "matching_headings",
+                "targetParagraph": "C",
+                "stem": "Paragraph C",
+                "answer": "vii",
+                "accept": [
+                  "vii"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "In principle, looking after them is simple"
+                },
+                "explanationVi": "Đoạn C: nguyên tắc bảo quản đơn giản nhưng thực tế công việc không bao giờ hết (the work never ends) -> vii."
+              },
+              {
+                "q": 17,
+                "type": "matching_headings",
+                "targetParagraph": "D",
+                "stem": "Paragraph D",
+                "answer": "iii",
+                "accept": [
+                  "iii"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "Even well-run collections can be lost to war, flood or a faulty freezer, and for that reason duplicates are kept elsewhere"
+                },
+                "explanationVi": "Đoạn D nói về bản sao dự phòng để không mất cả bộ sưu tập, ví dụ hầm hạt giống ở Na Uy -> iii."
+              },
+              {
+                "q": 18,
+                "type": "matching_headings",
+                "targetParagraph": "E",
+                "stem": "Paragraph E",
+                "answer": "i",
+                "accept": [
+                  "i"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "There are, however, plants for which no freezer is of any use"
+                },
+                "explanationVi": "Đoạn E nói về các loài không đông lạnh hạt được nên cần cách bảo tồn khác -> i."
+              },
+              {
+                "q": 19,
+                "type": "matching_headings",
+                "targetParagraph": "F",
+                "stem": "Paragraph F",
+                "answer": "v",
+                "accept": [
+                  "v"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "one keeping diversity in motion and the other making sure that nothing is lost"
+                },
+                "explanationVi": "Đoạn F bàn hai cách: trồng tiếp ngoài đồng hay cất trong kho lạnh -> v."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-04-g5",
+            "type": "mcq_multi",
+            "pickCount": 2,
+            "correctSet": [
+              "A",
+              "D"
+            ],
+            "instructionEn": "Questions 20–21: Choose TWO letters, A–E. Which TWO of the following are mentioned as problems with the routine work of a seed bank?",
+            "instructionVi": "Chọn HAI chữ cái A–E: hai khó khăn trong công việc thường ngày của ngân hàng hạt giống.",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "Seeds have to be checked repeatedly to see if they are alive."
+              },
+              {
+                "key": "B",
+                "text": "Containers often fail to keep out moisture."
+              },
+              {
+                "key": "C",
+                "text": "Cereals survive for a shorter time than other plants."
+              },
+              {
+                "key": "D",
+                "text": "New plants must be protected from unwanted pollen."
+              },
+              {
+                "key": "E",
+                "text": "Staff are rarely trained in modern farming."
+              }
+            ],
+            "qRange": [
+              20,
+              21
+            ],
+            "questions": [
+              {
+                "q": 20,
+                "type": "mcq_multi",
+                "stem": "Problem with routine seed bank work (first answer)",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "A sample has to be removed at regular intervals and tested to see how many seeds will still sprout"
+                },
+                "explanationVi": "Đoạn C: phải lấy mẫu định kỳ để kiểm tra hạt còn nảy mầm không -> A."
+              },
+              {
+                "q": 21,
+                "type": "mcq_multi",
+                "stem": "Problem with routine seed bank work (second answer)",
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "care must be taken that they are not fertilised by pollen from a neighbouring plot"
+                },
+                "explanationVi": "Đoạn C: phải giữ cây khỏi bị thụ phấn bởi phấn hoa từ ruộng bên cạnh -> D."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-04-g6",
+            "type": "mcq_multi",
+            "pickCount": 2,
+            "correctSet": [
+              "C",
+              "E"
+            ],
+            "instructionEn": "Questions 22–23: Choose TWO letters, A–E. Which TWO statements are made about the vault on Spitsbergen?",
+            "instructionVi": "Chọn HAI chữ cái A–E: hai điều bài đọc nói về hầm hạt giống ở Spitsbergen.",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "It was built in response to the war in Syria."
+              },
+              {
+                "key": "B",
+                "text": "It charges institutions for the space they use."
+              },
+              {
+                "key": "C",
+                "text": "Its contents still belong to the institutions that sent them."
+              },
+              {
+                "key": "D",
+                "text": "It carries out its own research on frozen seeds."
+              },
+              {
+                "key": "E",
+                "text": "It has already helped to replace a collection."
+              }
+            ],
+            "qRange": [
+              22,
+              23
+            ],
+            "questions": [
+              {
+                "q": 22,
+                "type": "mcq_multi",
+                "stem": "Statement about the vault on Spitsbergen (first answer)",
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "the institutions that send seeds remain their owners, and nobody else may open the containers"
+                },
+                "explanationVi": "Đoạn D: nơi gửi hạt vẫn là chủ sở hữu (remain their owners) -> C."
+              },
+              {
+                "q": 23,
+                "type": "mcq_multi",
+                "stem": "Statement about the vault on Spitsbergen (second answer)",
+                "answer": "E",
+                "accept": [
+                  "E"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "used the contents to re-establish the collection in Lebanon and Morocco"
+                },
+                "explanationVi": "Đoạn D: hạt lấy từ hầm đã dùng để dựng lại bộ sưu tập ở Lebanon và Morocco -> E."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-04-g7",
+            "type": "gap_fill",
+            "subType": "summary_text",
+            "wordLimit": "TWO_WORDS_ONLY",
+            "wordLimitLabel": "NO MORE THAN TWO WORDS",
+            "instructionEn": "Questions 24–26: Complete the summary below. Choose NO MORE THAN TWO WORDS for each answer.",
+            "instructionVi": "Hoàn thành đoạn tóm tắt bằng từ trong bài đọc. Dùng KHÔNG QUÁ HAI TỪ cho mỗi câu.",
+            "contextTitle": "Plants that cannot be frozen as seeds",
+            "qRange": [
+              24,
+              26
+            ],
+            "questions": [
+              {
+                "q": 24,
+                "type": "gap_fill",
+                "wordLimit": "TWO_WORDS_ONLY",
+                "stem": "Some seeds cannot survive being dried, while the {{gap}} we eat have no seeds at all.",
+                "answer": "banana varieties",
+                "accept": [
+                  "banana varieties",
+                  "bananas"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "Others, such as the banana varieties we eat, produce no seeds at all"
+                },
+                "explanationVi": "Đoạn E: các giống chuối ta ăn không có hạt (produce no seeds at all) -> banana varieties."
+              },
+              {
+                "q": 25,
+                "type": "gap_fill",
+                "wordLimit": "TWO_WORDS_ONLY",
+                "stem": "They have usually been kept as living plants, which need plenty of {{gap}} and may be damaged by pests or bad weather.",
+                "answer": "land",
+                "accept": [
+                  "land"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "which occupy a great deal of land and are exposed to storms and pests"
+                },
+                "explanationVi": "Đoạn E: trồng cây sống chiếm rất nhiều đất (a great deal of land) và dễ gặp bão, sâu bệnh -> land."
+              },
+              {
+                "q": 26,
+                "type": "gap_fill",
+                "wordLimit": "TWO_WORDS_ONLY",
+                "stem": "It is now possible to preserve small pieces of the plant in {{gap}}, although this is costly.",
+                "answer": "liquid nitrogen",
+                "accept": [
+                  "liquid nitrogen"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "remove a tiny piece of growing tissue and plunge it into liquid nitrogen"
+                },
+                "explanationVi": "Đoạn E: lấy mẩu mô nhỏ nhúng vào nitơ lỏng (liquid nitrogen) để bảo quản -> liquid nitrogen."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-rd-04-p3",
+        "passageIndex": 3,
+        "qRange": [
+          27,
+          40
+        ],
+        "title": "When the Measure Becomes the Goal",
+        "subtitle": "The unexpected cost of trying to count everything that matters",
+        "topic": "Economics & Public Policy",
+        "targetBand": "7.0–8.0",
+        "style": "argumentative",
+        "wordCount": 766,
+        "paragraphs": [
+          {
+            "id": "A",
+            "text": "There is a story, told in almost every introductory economics course, about a colonial governor of Delhi who wished to rid the city of cobras. He offered a reward for each dead snake, and for a while the scheme appeared to be a triumph. Then it was discovered that enterprising citizens were breeding cobras in order to kill them and collect the money. When the reward was withdrawn, the breeders released their worthless stock, and the city ended up with more snakes than before. Historians have found little evidence that any of this actually happened. That the tale should be repeated so eagerly in spite of this is itself revealing. We recognise it because we have all worked somewhere like it."
+          },
+          {
+            "id": "B",
+            "text": "The principle at stake is usually named after the British economist Charles Goodhart, and its popular version runs as follows: when a measure becomes a target, it ceases to be a good measure. A measure is useful because it stands in for something we care about but cannot observe directly. Examination results stand in for learning, and waiting times for the quality of a hospital. As long as nobody is paying much attention to the number, it rises and falls with the thing it represents. Attach a reward or a punishment to it, however, and people will naturally look for the least costly way of moving the number, which is seldom the same as improving the reality behind it."
+          },
+          {
+            "id": "C",
+            "text": "Examples are not hard to find. When English hospitals were told that patients must be dealt with within four hours of entering the emergency department, average waits fell sharply, and there is good reason to think that many patients were better off. But there were also reports of ambulances queuing outside with patients still on board, since the clock did not start until they came through the door, and records showed a suspicious rush of decisions in the final minutes before the limit expired. None of the staff involved were wicked. They were conscientious people who had been given two jobs, caring for the sick and satisfying the target, and who discovered that the second was inspected far more often than the first."
+          },
+          {
+            "id": "D",
+            "text": "It would be easy to conclude from such cases that measurement itself is the enemy, and there is a fashionable kind of essay that does precisely that. I cannot agree. Before outcomes were published, some surgeons lost many more patients than their colleagues and nobody outside the operating theatre knew. Schools that failed their poorest pupils were able to do so quietly for generations. Those who say that professionals should simply be trusted tend to be professionals. Numbers, for all their faults, allow outsiders to ask awkward questions, and a society that gave them up would not become wiser; it would merely become easier to deceive."
+          },
+          {
+            "id": "E",
+            "text": "The sensible course is to change not whether we measure but how we use the results. A single figure is easily manipulated, whereas several that pull in different directions are not: a hospital judged on speed, on survival and on the opinions of its patients cannot easily improve one by sacrificing the others without being noticed. It also helps if some of the checks are unpredictable. A teacher who does not know which topics will be examined has little choice but to teach them all. Above all, figures should be treated as the beginning of a conversation. A sudden change in a number tells us where to look; it does not tell us what we shall find when we get there."
+          },
+          {
+            "id": "F",
+            "text": "This last point is the one most often forgotten, because it is the most expensive. To find out why a figure has moved, somebody with experience has to go and look, to talk to those who do the work and to exercise judgement. Judgement is slow, it cannot be displayed on a screen, and it may be wrong. Managers are therefore tempted to let the number speak for itself, and to describe this as objectivity. Yet the decision to count one thing and not another was a judgement in the first place. All that has happened is that it was made earlier, by someone else, and is no longer open to discussion."
+          },
+          {
+            "id": "G",
+            "text": "The lesson of the cobras, then, is not that the governor should have closed his eyes to the snakes. It is that he should have left his office from time to time. Had he taken an occasional walk through the back streets, he would have noticed some unusually well-stocked cages, and no table of figures, however carefully prepared, would have told him as much."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "manipulate",
+            "def": "to control something cleverly, often dishonestly"
+          },
+          {
+            "term": "conscientious",
+            "def": "careful to do one’s work well and thoroughly"
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-rd-04-g8",
+            "type": "mcq_single",
+            "instructionEn": "Questions 27–30: Choose the correct letter, A, B, C or D.",
+            "instructionVi": "Chọn chữ cái đúng A, B, C hoặc D.",
+            "qRange": [
+              27,
+              30
+            ],
+            "questions": [
+              {
+                "q": 27,
+                "type": "mcq_single",
+                "stem": "What does the writer find significant about the story of the cobras?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "It was invented by an economist."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It is popular although it may not be true."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It shows how colonial governments worked."
+                  },
+                  {
+                    "key": "D",
+                    "text": "It is misunderstood by most students."
+                  }
+                ],
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "That the tale should be repeated so eagerly in spite of this is itself revealing"
+                },
+                "explanationVi": "Đoạn A: ít bằng chứng chuyện có thật, vậy mà ai cũng thích kể lại, chính điều đó đáng chú ý -> B."
+              },
+              {
+                "q": 28,
+                "type": "mcq_single",
+                "stem": "According to Paragraph B, a measure stops being reliable when",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "people have a reason to influence it."
+                  },
+                  {
+                    "key": "B",
+                    "text": "it is used for too many purposes."
+                  },
+                  {
+                    "key": "C",
+                    "text": "the public loses interest in it."
+                  },
+                  {
+                    "key": "D",
+                    "text": "it represents something that cannot be observed."
+                  }
+                ],
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "Attach a reward or a punishment to it, however, and people will naturally look for the least costly way of moving the number"
+                },
+                "explanationVi": "Đoạn B: khi gắn thưởng phạt vào con số, người ta tìm cách rẻ nhất để đẩy con số, nên nó hết đáng tin -> A."
+              },
+              {
+                "q": 29,
+                "type": "mcq_single",
+                "stem": "What is the writer’s attitude to the hospital staff in Paragraph C?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "They should have refused to accept the target."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They were mainly interested in their own careers."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They were too busy to keep accurate records."
+                  },
+                  {
+                    "key": "D",
+                    "text": "They were reacting understandably to pressure."
+                  }
+                ],
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "They were conscientious people who had been given two jobs"
+                },
+                "explanationVi": "Đoạn C: nhân viên không xấu, họ tận tâm nhưng bị giao hai việc và việc chạy chỉ tiêu bị kiểm tra nhiều hơn -> D."
+              },
+              {
+                "q": 30,
+                "type": "mcq_single",
+                "stem": "The writer mentions surgeons and schools in Paragraph D in order to",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "suggest that some professions are harder to measure."
+                  },
+                  {
+                    "key": "B",
+                    "text": "criticise the way in which results are published."
+                  },
+                  {
+                    "key": "C",
+                    "text": "show what can happen when results are not known."
+                  },
+                  {
+                    "key": "D",
+                    "text": "compare the health service with education."
+                  }
+                ],
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "some surgeons lost many more patients than their colleagues and nobody outside the operating theatre knew"
+                },
+                "explanationVi": "Đoạn D nêu ví dụ yếu kém bị che giấu khi kết quả không được công bố -> C."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-04-g9",
+            "type": "ynng",
+            "instructionEn": "Questions 31–35: Do the following statements agree with the claims of the writer in Reading Passage 3? Write YES, NO or NOT GIVEN.",
+            "instructionVi": "Chọn YES nếu đúng ý tác giả, NO nếu trái ý tác giả, NOT GIVEN nếu không thể biết tác giả nghĩ gì.",
+            "qRange": [
+              31,
+              35
+            ],
+            "questions": [
+              {
+                "q": 31,
+                "type": "ynng",
+                "stem": "The four-hour target probably brought benefits to many patients.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "YES",
+                "accept": [
+                  "YES"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "there is good reason to think that many patients were better off"
+                },
+                "explanationVi": "Đoạn C: có lý do chính đáng để tin nhiều bệnh nhân được lợi (better off) -> YES."
+              },
+              {
+                "q": 32,
+                "type": "ynng",
+                "stem": "Professionals should simply be trusted, without their results being published.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NO",
+                "accept": [
+                  "NO"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "Those who say that professionals should simply be trusted tend to be professionals"
+                },
+                "explanationVi": "Đoạn D: tác giả mỉa mai rằng người nói nên tin giới chuyên môn thường chính là giới chuyên môn, và ủng hộ người ngoài đặt câu hỏi -> NO."
+              },
+              {
+                "q": 33,
+                "type": "ynng",
+                "stem": "Hospitals are generally better than schools at using several measures at once.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NOT GIVEN",
+                "accept": [
+                  "NOT GIVEN"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "a hospital judged on speed, on survival and on the opinions of its patients"
+                },
+                "explanationVi": "Đoạn E lấy bệnh viện và giáo viên làm ví dụ, không hề so bên nào dùng nhiều thước đo tốt hơn -> NOT GIVEN."
+              },
+              {
+                "q": 34,
+                "type": "ynng",
+                "stem": "It is useful if people cannot predict exactly what will be checked.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "YES",
+                "accept": [
+                  "YES"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "It also helps if some of the checks are unpredictable"
+                },
+                "explanationVi": "Đoạn E: sẽ có ích nếu một phần việc kiểm tra không đoán trước được (unpredictable) -> YES."
+              },
+              {
+                "q": 35,
+                "type": "ynng",
+                "stem": "Relying on numbers alone removes personal judgement from decisions.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NO",
+                "accept": [
+                  "NO"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "Yet the decision to count one thing and not another was a judgement in the first place"
+                },
+                "explanationVi": "Đoạn F: chọn đếm cái gì đã là một phán đoán, nên phán đoán không mất đi mà chỉ diễn ra sớm hơn -> NO."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-04-g10",
+            "type": "matching_endings",
+            "instructionEn": "Questions 36–40: Complete each sentence with the correct ending, A–H, below.",
+            "instructionVi": "Ghép nửa đầu câu với phần kết đúng (A–H). Có phần kết thừa.",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "is less likely to be manipulated than a single figure."
+              },
+              {
+                "key": "B",
+                "text": "requires time and may lead to mistakes."
+              },
+              {
+                "key": "C",
+                "text": "should be hidden from the people being judged."
+              },
+              {
+                "key": "D",
+                "text": "would make it harder to discover the truth."
+              },
+              {
+                "key": "E",
+                "text": "shows where further investigation is needed."
+              },
+              {
+                "key": "F",
+                "text": "proves that a policy has been successful."
+              },
+              {
+                "key": "G",
+                "text": "might have revealed what was really happening."
+              },
+              {
+                "key": "H",
+                "text": "has always been unpopular with managers."
+              }
+            ],
+            "qRange": [
+              36,
+              40
+            ],
+            "questions": [
+              {
+                "q": 36,
+                "type": "matching_endings",
+                "stem": "A society that abandoned measurement {{gap}}",
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "it would merely become easier to deceive"
+                },
+                "explanationVi": "Đoạn D: xã hội bỏ đo lường chỉ trở nên dễ bị lừa hơn, tức khó thấy sự thật hơn -> D."
+              },
+              {
+                "q": 37,
+                "type": "matching_endings",
+                "stem": "A combination of different measures {{gap}}",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "A single figure is easily manipulated, whereas several that pull in different directions are not"
+                },
+                "explanationVi": "Đoạn E: một con số dễ bị thao túng, nhiều con số kéo theo hướng khác nhau thì không -> A."
+              },
+              {
+                "q": 38,
+                "type": "matching_endings",
+                "stem": "An unexpected change in a figure {{gap}}",
+                "answer": "E",
+                "accept": [
+                  "E"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "A sudden change in a number tells us where to look"
+                },
+                "explanationVi": "Đoạn E: con số đổi đột ngột cho ta biết cần nhìn vào đâu (where to look) -> E."
+              },
+              {
+                "q": 39,
+                "type": "matching_endings",
+                "stem": "The use of human judgement {{gap}}",
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "Judgement is slow, it cannot be displayed on a screen, and it may be wrong"
+                },
+                "explanationVi": "Đoạn F: phán đoán thì chậm và có thể sai (slow… may be wrong) -> B."
+              },
+              {
+                "q": 40,
+                "type": "matching_endings",
+                "stem": "Direct observation by the governor {{gap}}",
+                "answer": "G",
+                "accept": [
+                  "G"
+                ],
+                "evidence": {
+                  "ref": "G",
+                  "quote": "he would have noticed some unusually well-stocked cages"
+                },
+                "explanationVi": "Đoạn G: nếu chịu đi bộ quanh phố, thống đốc đã thấy những chuồng rắn đầy bất thường -> G."
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];
 })();

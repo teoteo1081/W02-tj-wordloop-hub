@@ -28,6 +28,13 @@ Các trang liên quan khác của prepedu (cấu trúc đề, thang điểm, t�
 - Cấu trúc đã xác nhận (study4): Listening 4 phần×10 câu/30 phút; Reading 3 bài/40 câu/60 phút; Writing 60 phút (Task 1 150 từ ≈ 20 phút chiếm 1/3 điểm, Task 2 250 từ ≈ 40 phút chiếm 2/3); Speaking 11–14 phút (Part 1 phỏng vấn, Part 2 thuyết trình theo thẻ gợi ý, Part 3 thảo luận). Academic và General khác ở Reading và Writing Task 1.
 - Prepedu IELTS: bài blog Speaking Part 3 theo chủ đề có câu hỏi + trả lời mẫu (lấy được bằng Python); mục `test-practice` chỉ hé lộ **tên chủ đề/dạng bài** (rất hợp làm *ngân hàng chủ đề* cho AI sinh đề: Task 1 = loại biểu đồ, Task 2 = advantages/causes–solutions/discussion…, Speaking Part 2 = chủ đề thẻ gợi ý).
 
+### 4b. Đợt soạn thêm 2026-12-23 (Speaking 51-70, Writing 14-23, Reading 3-4, Listening 3-4)
+- Chủ đề Speaking (danh sách do thí sinh kể lại, KHÔNG chính thức): https://ielts9.io/blog/ielts-speaking-cue-cards-september-december-2026 · https://resources.cathoven.com/ielts-speaking/topics-2026 · https://www.ieltsworldly.com/september-to-december-speaking-cue-cards-topics-questions/
+- Chủ đề/dạng Writing (cũng do thí sinh kể lại): https://ieltswritingpractice.app/recent-ielts-writing-questions/ · https://www.ieltsworldly.com/recent-ielts-questions-topics/ · https://allthingsielts.com/recent-exam-questions.php
+- Cấu trúc Reading/Listening: trang chính thức https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading (và `…-format-listening`)
+- Chỉ lấy chủ đề và dạng bài; bài đọc, kịch bản nghe, câu hỏi, số liệu, hình đều tự soạn. Reading/Listening 3-4 đã cho một agent làm thử không xem đáp án.
+- Bản đầy đủ nằm ở bảng Supabase `ielts_sets` (`tools/sw/ielts_sets.sql`, đối chiếu: `node tools/sw/ielts_push.js check`). App hiện vẫn đọc file trong repo.
+
 ## 5. Bản quyền và quy tắc dùng
 - `prepedu.com/robots.txt` ghi `Content-Signal: search=yes, ai-input=yes, ai-train=no` → **không dùng nội dung để huấn luyện mô hình**; chỉ đọc/tham khảo cho cá nhân. Không cào nhiều trang, không đăng lại.
 - Quy tắc cho dự án: không commit nội dung tải về; nếu cần lưu đề mẫu cho game, để ở Supabase bảng riêng tư; nguồn chính của đề S&W/IELTS trong game là **đề AI sinh** + đề tự soạn.
