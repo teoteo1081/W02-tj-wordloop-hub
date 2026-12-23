@@ -4230,7 +4230,7 @@
         body: JSON.stringify({ model: cfg.GEMINI_MODEL || "gemini-3.5-flash-lite", user_id: null, block_id: null, sys: "You are a concise bilingual dictionary for TOEIC learners. Reply JSON only.",
           user: "Word/phrase: " + JSON.stringify(t) + ". Sentence: " + JSON.stringify(ctx) + ". Give its meaning IN THIS SENTENCE. Return JSON {\"pos\":\"n|v|adj|adv|phr|…\",\"en\":\"short English definition\"" + langs.filter(function (l) { return l !== "en"; }).map(function (l) { return ",\"" + l + "\":\"short meaning in " + LANG_NAME[l] + "\""; }).join("") + "}" }) });
       var d = await res.json(), raw = d.candidates && d.candidates[0] && d.candidates[0].content.parts[0].text;
-      var v = JSON.parse(String(raw || "").replace(/^```(json)?|```$/g, "").trim()); v.t = t; tvCache[k] = v; return v;
+      var v = JSON.parse(String(raw || "").replace(/^```(json)?|```$/g, "").trim()); v.t = t; trFix(v, t); tvCache[k] = v; return v;
     } catch (e) { return null; }
   }
   /* 🔍 tra nghĩa ngay trên bảng (chạm từ trong bài đọc / gõ vào ô tra): Gemini qua gemini-proxy trước, lỗi (quá tải/mất mạng/rỗng) thì tự rơi qua OpenAI qua
@@ -4238,11 +4238,28 @@
      là tra "hết ra nghĩa" luôn, không có đường lui. Giờ dùng CHUNG Context._callProvider (js/context.js, đã có fallback này cho tính năng tạo bài đọc) thay vì
      code tay riêng. quotaCtx=null: tra từ KHÔNG tính vào hạn mức 3 Block AI/ngày (hạn mức đó chỉ áp dụng tạo bài đọc mới, giữ nguyên như code cũ). */
   /* 🌐 từ chưa có nghĩa Trung / Tây trong kho (khoảng 12%): dịch 1 lần cho cả Block bằng Gemini (miễn phí, không rơi qua OpenAI trả tiền), nhớ theo máy, KHÔNG ghi vào kho */
+  /* TJ 2026-12-23 (Aaron chọn 中文 mà cột nghĩa chỉ lặp lại chữ tiếng Anh "harness engineering", "scaffoldings"): Gemini thỉnh thoảng trả về CHÍNH từ tiếng Anh
+     thay vì nghĩa, và bản sai đó bị nhớ mãi trên máy. Giờ mọi bản dịch (mới hoặc đã nhớ) phải qua trOk: tiếng Trung phải có chữ Hán, không được chỉ là từ gốc;
+     bỏ phần "từ gốc：" AI hay chèn ở đầu. Bản không đạt thì bỏ, không nhớ -> ô hiện định nghĩa tiếng Anh, lần sau dịch lại. */
+  function trClean(term, v) {
+    v = String(v || "").trim(); var t = String(term || "").trim();
+    if (t && v.toLowerCase().indexOf(t.toLowerCase()) === 0) { var rest = v.slice(t.length).replace(/^\s*[:：\-–—=]\s*/, ""); if (rest && rest !== v.slice(t.length)) v = rest.trim(); }
+    return v.slice(0, 120);
+  }
+  function trOk(l, term, v) {
+    v = String(v || "").trim(); if (!v) return false;
+    var bare = function (x) { return String(x || "").toLowerCase().replace(/[^a-z0-9\u00c0-\u024f]+/g, ""); }, b = bare(v), t = bare(term);
+    if (t && (b === t || b === t + "s" || b === t + "es")) return false;   /* chỉ lặp lại từ tiếng Anh (kể cả thêm số nhiều) */
+    if (l === "zh") return /[\u3400-\u9fff]/.test(v);   /* nghĩa tiếng Trung phải có chữ Hán */
+    return true;
+  }
+  function trFix(v, term) { if (v) ["zh", "es"].forEach(function (l) { if (v[l] != null) { var x = trClean(term, v[l]); if (trOk(l, term, x)) v[l] = x; else delete v[l]; } }); return v; }   /* tra từ: nghĩa Trung/Tây hỏng thì bỏ, khỏi hiện/lưu nghĩa giả */
   var LS_TRW = "tjwl_trw_v1", trwBusy = {};
   async function trWords(rows, l) {
     var col = l === "zh" ? "meaning_zh" : l === "es" ? "meaning_es" : "", c = readLS(LS_TRW) || {}; if (!col || !rows) return 0;
-    var key = function (w) { return l + "|" + w.term + "|" + String(w.def_en || "").slice(0, 40); }, n = 0;
-    rows.forEach(function (w) { if (!w[col] && c[key(w)]) { w[col] = c[key(w)]; n++; } });
+    var key = function (w) { return l + "|" + w.term + "|" + String(w.def_en || "").slice(0, 40); }, n = 0, bad = 0;
+    rows.forEach(function (w) { var k = key(w); if (!w[col] && c[k]) { if (trOk(l, w.term, c[k])) { w[col] = c[k]; n++; } else { delete c[k]; bad++; } } });
+    if (bad) writeLS(LS_TRW, c);   /* dọn bản dịch hỏng đã nhớ từ trước */
     var miss = rows.filter(function (w) { return !w[col] && w.term; }).slice(0, 40), bk = l + "|" + miss.map(function (w) { return w.term; }).join();
     if (!miss.length || trwBusy[bk] || !cfg.SUPABASE_URL) return n;
     trwBusy[bk] = 1;
@@ -4250,11 +4267,12 @@
       var res = await fetch(cfg.SUPABASE_URL.replace(/\/$/, "") + "/functions/v1/gemini-proxy", {
         method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.SUPABASE_ANON_KEY, "apikey": cfg.SUPABASE_ANON_KEY },
         body: JSON.stringify({ model: cfg.GEMINI_MODEL || "gemini-3.5-flash-lite", user_id: null, block_id: null, sys: "You are a concise bilingual dictionary for English learners. Reply JSON only.",
-          user: "Give the short meaning in " + (l === "zh" ? "Simplified Chinese" : "Spanish") + " of each English term, matching its definition. Return JSON {\"m\":[\"…\"]} with exactly " + miss.length + " strings in the same order.\n" + JSON.stringify(miss.map(function (w) { return { term: w.term, def: String(w.def_en || w.meaning_vi || "").slice(0, 160) }; })) }) });
+          user: "Give the short meaning in " + (l === "zh" ? "Simplified Chinese" : "Spanish") + " of each English term, matching its definition. Write ONLY the " + (l === "zh" ? "Chinese" : "Spanish") + " meaning: do not repeat the English term, no prefix like \"term:\"." + (l === "zh" ? " Every answer must be written in Chinese characters." : "") + " Return JSON {\"m\":[\"…\"]} with exactly " + miss.length + " strings in the same order.\n" + JSON.stringify(miss.map(function (w) { return { term: w.term, def: String(w.def_en || w.meaning_vi || "").slice(0, 160) }; })) }) });
       var d = await res.json(), raw = d.candidates && d.candidates[0] && d.candidates[0].content.parts[0].text;
       var m = JSON.parse(String(raw || "").replace(/^```(json)?|```$/g, "").trim()).m;
       if (!Array.isArray(m) || m.length !== miss.length) throw new Error("count");   /* lệch số dòng = có thể lệch nghĩa -> bỏ, không hiện nghĩa sai */
-      miss.forEach(function (w, i) { var v = String(m[i] || "").trim().slice(0, 120); if (v) { w[col] = v; c[key(w)] = v; n++; } });
+      miss.forEach(function (w, i) { var v = trClean(w.term, m[i]); if (trOk(l, w.term, v)) { w[col] = v; c[key(w)] = v; n++; } else bad++; });
+      if (bad) setTimeout(function () { delete trwBusy[bk]; }, 60000);   /* có dòng AI dịch hỏng: 1 phút sau cho thử lại các dòng đó */
       var ks = Object.keys(c); if (ks.length > 1500) ks.slice(0, ks.length - 1500).forEach(function (k) { delete c[k]; });
       writeLS(LS_TRW, c);
     } catch (e) { setTimeout(function () { delete trwBusy[bk]; }, 60000); }   /* lỗi mạng / quá tải: 1 phút sau mới thử lại */
@@ -4270,7 +4288,7 @@
     try {
       await ensureContext();
       var raw = await Context._callProvider(cfg, sys, user, null);   /* Gemini trước, OpenAI dự phòng nếu lỗi (trừ quota_user); đã có thử lại + timeout 25s bên trong (js/context.js) */
-      var v = JSON.parse(String(raw || "").replace(/^```(json)?|```$/g, "").trim()); blCache[k] = v; boardLookup.err = ""; return v;
+      var v = JSON.parse(String(raw || "").replace(/^```(json)?|```$/g, "").trim()); trFix(v, t); blCache[k] = v; boardLookup.err = ""; return v;
     } catch (e) {
       boardLookup.err = e && e.kind === "quota_user" ? (e.message || "Đã dùng hết lượt AI hôm nay")
         : e && e.kind === "timeout" ? "AI trả lời quá chậm"
