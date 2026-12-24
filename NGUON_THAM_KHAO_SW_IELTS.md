@@ -35,6 +35,11 @@ Các trang liên quan khác của prepedu (cấu trúc đề, thang điểm, t�
 - Chỉ lấy chủ đề và dạng bài; bài đọc, kịch bản nghe, câu hỏi, số liệu, hình đều tự soạn. Reading/Listening 3-4 đã cho một agent làm thử không xem đáp án.
 - Bản đầy đủ nằm ở bảng Supabase `ielts_sets` (`tools/sw/ielts_sets.sql`, đối chiếu: `node tools/sw/ielts_push.js check`). App hiện vẫn đọc file trong repo.
 
+### 4c. Chủ đề đã ra thi + đề mẫu chính thức (2026-12-24, bảng Supabase `ielts_topics`)
+- IELTS **không công bố đề thật** các năm trước. Bảng có 201 dòng: 177 chủ đề thí sinh kể lại trong năm 2026 (Speaking 81, Writing 64, Reading 21, Listening 11) và 24 link đề mẫu chính thức trên ielts.org.
+- Chỉ ghi chủ đề tóm bằng lời mình (Anh + Việt), dạng câu, khoảng ngày, nguồn. KHÔNG chép câu hỏi, bài đọc, audio. Các dòng SimplyIELTS tháng 5 và quý 1 độ tin cậy thấp (ghi ở cột `note`).
+- File: `tools/sw/ielts_topics.sql`, `tools/sw/ielts_topics.json`; đối chiếu: `node tools/sw/ielts_topics_check.js`. App CHƯA đọc bảng này; dùng làm nguồn chủ đề khi soạn đề mới.
+
 ## 5. Bản quyền và quy tắc dùng
 - `prepedu.com/robots.txt` ghi `Content-Signal: search=yes, ai-input=yes, ai-train=no` → **không dùng nội dung để huấn luyện mô hình**; chỉ đọc/tham khảo cho cá nhân. Không cào nhiều trang, không đăng lại.
 - Quy tắc cho dự án: không commit nội dung tải về; nếu cần lưu đề mẫu cho game, để ở Supabase bảng riêng tư; nguồn chính của đề S&W/IELTS trong game là **đề AI sinh** + đề tự soạn.
