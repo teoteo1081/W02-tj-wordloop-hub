@@ -3197,3 +3197,19 @@ body:has(#bd-lclose:not([hidden])) .bd-ubar{padding-right:132px}
 /* IELTS Reading / Listening cả phòng (learn/ielts/room.html, TJ 2026-12-23): bài đọc cần cả bề ngang */
 body.learn-lr #g-side,body.learn-lr #h-sidetab,body.learn-lr #h-sidebd,body.learn-lr #bd-open{display:none !important}
 @media (min-width:1181px) and (max-width:1500px){ .g-learn{gap:4px} .g-learn button{padding:5px 6px;font-size:12.5px} }   /* thêm 2 thẻ IELTS: vẫn gọn 1 hàng */
+/* 🌐 ô đổi tiếng của nghĩa trong ván (TJ 2026-12-24) */
+.g-pml{height:30px;padding:0 6px;border-radius:999px;border:1px solid var(--line);background:var(--raise);color:inherit;font-size:13px;flex:none}
+.g-pml option{background:#222;color:#eee}
+.g-pml:disabled{opacity:.5}
+.g-pml[hidden]{display:none}
+@media (pointer:coarse){.g-pml{height:36px;font-size:16px}}
+/* điện thoại: ô tiếng nằm cùng dòng nhỏ với chế độ chơi, hàng đồng hồ giữ nguyên; máy tính: thanh âm lượng ngắn lại để hàng thống kê không bị cắt */
+@media (max-width:420px){
+  body.g-playing .g-clock .g-pml{order:10;height:32px;margin-top:-2px}
+  body.g-playing .g-clock:has(.g-pml:not([hidden])) #p-mode{flex:1 0 calc(100% - 84px)}
+}
+@media (min-width:700px){
+  body.g-playing .g-clock .g-pml{width:54px;padding:0 2px 0 6px}
+  body.g-playing .g-clock:has(.g-pml:not([hidden])) .g-vol{width:48px}
+  body.g-playing .g-clock:has(.g-pml:not([hidden])) .g-qtools{gap:4px}
+}

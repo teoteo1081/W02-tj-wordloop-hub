@@ -473,7 +473,7 @@
      nghĩa theo hàng "Nghĩa hiển thị bằng (tiếng mẹ đẻ)" (G.myLang). Chưa chọn giao diện riêng -> theo tiếng mẹ đẻ như cũ */
   var LS_UI = "tjwl_game_ui_v1";
   G.uiL = (function () { var v = readLS(LS_UI); return /^(en|zh|es|vi)$/.test(v) ? v : null; })();
-  function uiLang() { return G.view === "screen" ? roomLang(G.st) : G.uiL ? G.uiL : G.myLang && G.myLang !== "room" ? G.myLang : "vi"; }
+  function uiLang() { return G.view === "screen" ? roomLang(G.st) : G.uiL ? G.uiL : G.uiHold ? G.uiHold : G.myLang && G.myLang !== "room" ? G.myLang : "vi"; }
   function guessLang() { var l = (navigator.language || "").slice(0, 2).toLowerCase(); return { vi: "vi", es: "es", zh: "zh", en: "en" }[l] || "vi"; }
   /* 🔒 "Ép cả phòng" CHỈ áp cho câu dạng NGHĨA (TJ 2026-09-30) — Điền chỗ trống là câu tiếng Anh, Gõ từ vẫn
      theo tiếng riêng từng người; trộn cả 3 thì chỉ câu Nghĩa bị ép. qtype = dạng của CÂU đang hỏi. */
@@ -714,7 +714,7 @@
   }); });
   $("#n-langs").addEventListener("click", function (e) {
     var b = e.target.closest("[data-ml]"); if (!b || b.disabled) return;
-    G.myLang = b.dataset.ml; G.langSet = true; writeLS(LS_LANG, G.myLang); $("#g-mylang").value = uiLang(); applyUI();
+    G.uiHold = null; writeLS("tjwl_ui_hold_v1", null); G.myLang = b.dataset.ml; G.langSet = true; writeLS(LS_LANG, G.myLang); $("#g-mylang").value = uiLang(); applyUI();
   });
   $("#n-avatars").addEventListener("click", function (e) {
     var b = e.target.closest("[data-av]"); if (!b) return;
@@ -3526,9 +3526,10 @@
     G.lastN = -1; G.revealedN = -1; G.scRev = -1; G.myChoice = null;   /* ván mới đánh số câu lại từ 1 */
     show("s-play");
     $("#p-mode").textContent = modeLine(s);
-    $("#p-stop").hidden = !G.isHost;
+    $("#p-stop").hidden = !G.isHost; paintPml();
     clearInterval(G.tick);
     G.tick = setInterval(function () {
+      paintPml();
       $("#p-left").textContent = untimed(G.st) ? "∞" : fmt(G.endAt - Date.now());
       autoSubmit();
       var bar = $("#p-qbar");
@@ -5345,7 +5346,7 @@
       });
       if (msgEl) $(msgEl).textContent = me ? T("r_sheet", { k: me.k, n: me.n }) + gainTail(me.p) : T("timeout", { a: "" });
     } else if (isDict(q.type)) {
-      $(textEl).innerHTML = q.type === "dict" ? "🎧 <b>" + esc(q.ans) + "</b>" : '<span class="g-qword">🎧 <b>' + esc(q.term) + "</b>" + sayBtn(q.term, "en") + ipaTag(q.ip) + lvBadge(q.lv) + "</span>" + '<span class="g-qmean">' + esc(q.def || "") + "</span>" + (function () { var mt = q.texts ? myText(q) : ""; return mt && mt !== q.def ? '<span class="g-qmean g-mymean">' + FLAG[myTextLang(q)] + " " + esc(mt) + "</span>" : ""; })();
+      $(textEl).innerHTML = q.type === "dict" ? "🎧 <b>" + esc(q.ans) + "</b>" : '<span class="g-qword">🎧 <b>' + esc(q.term) + "</b>" + sayBtn(q.term, "en") + ipaTag(q.ip) + lvBadge(q.lv) + "</span>" + '<span class="g-qmean">' + esc(q.def || "") + "</span>" + (function () { var mt = q.texts ? myText(q) : ""; return mt ? '<span class="g-qmean g-mymean"' + (mt === q.def ? ' style="display:none"' : "") + '>' + FLAG[myTextLang(q)] + " " + esc(mt) + "</span>" : ""; })();
       if (msgEl) $(msgEl).textContent = me ? (oneWord(q.type) ? (me.ok ? T("right") : T("wrong", { a: q.ans })) : T("r_dict", { k: me.k, n: me.n })) + gainTail(me.p) : T("timeout", { a: q.ans });
       var dok = me ? (me.ok != null ? !!me.ok : me.k / me.n >= 0.8) : false;
       if (msgEl) { $(msgEl).classList.remove("ok", "bad"); if (me || iPlay()) $(msgEl).classList.add(dok ? "ok" : "bad"); if (me && !dok) $(msgEl).textContent = $(msgEl).textContent.replace(/^✓/, "✗"); }
@@ -6952,7 +6953,30 @@
     if (G.uiL && !G.isHost && !isTJ()) { setMyLang(G.uiL); return; }
     applyUI(); if (window.Board && Board.relang) Board.relang();
   });
-  function setMyLang(v) {   /* hàng "Nghĩa hiển thị bằng (tiếng mẹ đẻ)" */
+  /* 🌐 ô nhỏ trên hàng đồng hồ TRONG VÁN Từ vựng / Dictation (TJ 2026-12-24): mỗi người đổi tiếng của NGHĨA ngay giữa ván — câu đang hỏi, chữ đang gõ, điểm, giờ giữ nguyên,
+     chữ giao diện giữ nguyên (G.uiHold), máy khác không đổi. Host 🔒 ép tiếng thì ô khoá. Ẩn ở đề TOEIC và các dạng không hiện nghĩa. */
+  function paintPml() {
+    var el = $("#p-ml"), st = G.st; if (!el || !st) return;
+    var hide = G.view === "screen" || toeicRoom() || /^(dict|gap|sheet)$/.test(st.qtype || ""), t = tgt(), lock = forcedFor(st, t), v = effLang(G.myLang, st, "meaning"), k = [hide, t, lock, v, uiLang()].join();
+    if (el._k === k && el.value === v) return;
+    el._k = k; el.hidden = hide; el.disabled = lock; el.value = v;
+    [].forEach.call(el.options, function (o) { o.disabled = o.value === t && t !== "en"; });
+    el.title = lock ? T("force_tt", { l: LANG_NAME[v] }) : T("mother_tt"); el.setAttribute("aria-label", el.title);
+  }
+  $("#p-ml").addEventListener("change", function () {
+    var typing = !$("#p-type").hidden && !$("#p-typein").disabled && iPlay();
+    if (forcedFor(G.st, tgt())) { this._k = null; paintPml(); return; }
+    setMyLang(this.value, true); this.blur(); if (typing) $("#p-typein").focus();
+  });
+  function relangQ(q) {   /* đổi tiếng nghĩa giữa câu: chỉ thay phần NGHĨA đang hiện */
+    if (!q) return;
+    if (q.type === "order") { var ol = $("#p-vi .g-gapline"); if (ol) ol.textContent = myText(q); }
+    else if (q.type === "chunk" || q.type === "polite") { var qm = $("#p-vi .g-qmean"); if (qm) qm.textContent = myText(q) + (q.type === "polite" && q.ctx ? " · ☀ " + q.ctx : ""); }
+    else if (q.type === "write") { var bd = $("#p-vi .g-lv"); $("#p-vi").textContent = "✍️ " + q.term + "  —  " + myText(q); if (bd) $("#p-vi").appendChild(bd); }
+    $$("#p-vi .g-mymean, #p-res .g-mymean").forEach(function (x) { var mt = myText(q); x.textContent = mt ? FLAG[myTextLang(q)] + " " + mt : ""; x.style.display = !mt || (isDict(q.type) && mt === q.def) ? "none" : ""; });
+  }
+  function setMyLang(v, inPlay) {   /* hàng "Nghĩa hiển thị bằng (tiếng mẹ đẻ)" */
+    G.uiHold = inPlay && !G.uiL ? uiLang() : null; writeLS("tjwl_ui_hold_v1", G.uiHold);
     bdPick(null);
     G.myLang = v; G.langSet = true; writeLS(LS_LANG, G.myLang);
     applyUI(); if (window.Board && Board.relang) Board.relang();
@@ -6963,12 +6987,13 @@
       var q = curQ();
       /* đổi tiếng mẹ đẻ giữa câu: GIỮ từ đang hỏi, chỉ dịch lại phần NGHĨA (QA 2026-10-03: đổi giữa câu Từ→Nghĩa từng
          thay chữ Hán bằng nghĩa = lộ đáp án) */
-      if (q && q.type === "en2m") {
+      if (q && (q.type === "en2m" || q.type === "listen")) {
         var ml2 = effLang(G.myLang, G.st, "en2m");
         $$("#p-opts .g-opt").forEach(function (b) { var m = (q.optTexts || {})[b.dataset.opt] || {}, t = b.querySelector(".g-otext"); if (t) t.textContent = m[ml2] || m.en || m.vi || b.dataset.opt; });
       } else if (q && (q.type === "meaning" || q.type === "recall") && q.lmode !== "dictn" && q.lmode !== "dictv") {   /* 2 dạng không hiện nghĩa: giữ nguyên (audit) */
         var badge = $("#p-vi .g-lv"); $("#p-vi").textContent = (q.listen ? "🎧 " : "") + myText(q) + (q.type === "recall" && q.len ? "  (" + (q.tt && each() ? String(ansOf(q)).length : q.len) + ")" : ""); if (badge) $("#p-vi").appendChild(badge);
       }
+      relangQ(q); paintPml();
       if (q) $("#p-hint").textContent = T(q && q.listen ? "q_" + (q.lmode || "dictm") : QHINT[q.type] || "q_meaning");
     }
   }
@@ -7049,7 +7074,7 @@
     G.view = param("view");
     G.embed = param("embed") === "1" || inFrame();   /* mở trong thẻ 🎮 Game của WordLoop (iframe, js/gamelayer.js) */
     document.body.classList.toggle("embed", G.embed);
-    G.myLang = readLS(LS_LANG);
+    G.myLang = readLS(LS_LANG); G.uiHold = readLS("tjwl_ui_hold_v1") || null;
     G.langSet = !!(G.myLang && G.myLang !== "room");   /* đã TỰ chọn ngôn ngữ chưa (chưa -> theo tiếng chung của phòng) */
     if (!G.langSet) G.myLang = guessLang();   /* TJ 2026-12-07: tiếng mẹ đẻ LUÔN có — mặc định theo ngôn ngữ máy, không lấy tiếng của phòng */
     $("#g-mylang").value = uiLang();
