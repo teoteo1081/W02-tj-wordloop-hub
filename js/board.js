@@ -1533,8 +1533,8 @@
   }
   /* ô 💬 chọn tiếng mẹ đẻ ngay trên Bảng + nhãn khung tra từ theo tiếng của máy này */
   function paintMl() {
-    var s = $("#bd-ml"), v = ml(), fo = !!(api.forced && api.forced());
-    if (s) { if (s.value !== v) s.value = v; s.disabled = fo; s.title = fo ? L("🔒 Host đang ép cả phòng xem nghĩa bằng tiếng này", "🔒 The host set this language for the whole room", "🔒 房主为全房间设定了此语言", "🔒 El anfitrión fijó este idioma para toda la sala") : L("Nghĩa hiện bằng tiếng mẹ đẻ (riêng máy này)", "Language of the meanings (this device only)", "释义语言（仅本机）", "Idioma de los significados (solo este dispositivo)"); }
+    var s = $("#bd-ml"), v = ml();
+    if (s) { if (s.value !== v) s.value = v; s.title = L("Nghĩa hiện bằng tiếng mẹ đẻ (riêng máy này)", "Language of the meanings (this device only)", "释义语言（仅本机）", "Idioma de los significados (solo este dispositivo)"); }
     var a = $("#bd-ftt"), i = $("#bd-lkin"), g = $("#bd-lkgo");
     if (a) a.textContent = L("Từ vừa tra", "Looked up", "查过的词", "Consultadas");
     if (i) i.placeholder = L("Gõ từ / cụm từ cần tra…", "Type a word…", "输入单词…", "Escribe una palabra…");
