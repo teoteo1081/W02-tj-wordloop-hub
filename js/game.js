@@ -480,10 +480,11 @@
   /* 🔒 ép tiếng nghĩa có áp cho người học ptg không: chỉ khi CẢ PHÒNG học tiếng Anh và người đó cũng học tiếng Anh (Dictation có thể tự chọn tiếng khác) — 1 chỗ duy nhất cho mọi nơi (audit agy #3, #5) */
   /* TJ 2026-12-19 "tiếng chung ép có vẻ sai": tick 🔒 là ép THẬT, kể cả khi học tiếng khác English (trước: ô vẫn tick mà người chơi vẫn thấy tiếng mẹ đẻ).
      Ngoại lệ duy nhất: tiếng ép trùng tiếng người đó đang học (nghĩa = đáp án) -> theo tiếng mẹ đẻ. Đổi phòng sang học tiếng khác thì ô 🔒 tự bỏ tick (#l-target), muốn ép thì tick lại. */
-  /* 🔒 trên BẢNG chỉ là tiếng hiện LÚC ĐẦU: ai (host lẫn người chơi) tự chọn tiếng khác thì theo người đó, nhớ theo máy; host đổi tiếng ép thì áp lại từ đầu (TJ 2026-12-24 "không click đổi ngôn ngữ được", "người chơi vẫn đổi được nha"). Trong VÁN game 🔒 vẫn ép thật. */
-  function bdKey() { return (G.room ? G.room.code : "") + ":" + roomLang(G.st); }
-  function bdPicked() { return readLS("tjwl_bd_ml_v1") === bdKey(); }
-  function bdForced() { return forcedFor(G.st, "en") && !bdPicked(); }
+  /* Tiếng nghĩa trên BẢNG chọn RIÊNG cho Bảng (TJ 2026-12-24: "ở cái bảng thôi, lúc chơi game từ vựng và dictation thì lựa ở ngoài"): host lẫn người chơi đều đổi được, nhớ theo máy, KHÔNG đụng G.myLang của game.
+     Chưa chọn -> theo 🔒 của host, không có 🔒 thì theo tiếng mẹ đẻ. Host bật / đổi 🔒, hoặc mình đổi tiếng mẹ đẻ ở ngoài -> Bảng theo lại từ đầu. */
+  function bdKey() { return (G.room ? G.room.code : "") + ":" + (forcedFor(G.st, "en") ? roomLang(G.st) : "-"); }
+  function bdPick(l) { writeLS("tjwl_bd_ml_v1", l ? { k: bdKey(), l: l } : null); }
+  function bdLang() { var p = readLS("tjwl_bd_ml_v1"); return p && p.k === bdKey() && /^(vi|en|zh|es)$/.test(p.l) ? p.l : forcedFor(G.st, "en") ? roomLang(G.st) : G.myLang && G.myLang !== "room" ? G.myLang : roomLang(G.st); }
   function forcedFor(st, ptg) { var p = ptg || roomTgt(), l = roomLang(st); return !!(st && st.force && (l !== p || p === "en")); }
   function effLang(pref, st, qtype, ptg) {
     var pt = ptg || tgt(), forced = forcedFor(st, pt);   /* TJ 2026-12-07 (mô hình 2 tiếng + 2 ô khoá): host 🔒 ép tiếng nghĩa thì ép MỌI chỗ hiện nghĩa */
@@ -2779,14 +2780,12 @@
     room: function () { return G.room && G.room.code; },   /* thư mục file tạm _tmp/<mã phòng> + dọn kho */
     ch: function () { return G.ch; }, me: function () { return G.me; }, st: function () { return G.st || G.bst || null; },
     lang: function () { return uiLang(); },
-    setMlang: function (v) {   /* ô 💬 trên Bảng: đổi tiếng mẹ đẻ của máy này */
+    setMlang: function (v) {   /* ô chọn tiếng trên Bảng: CHỈ đổi Bảng của máy này */
       if (!/^(vi|en|zh|es)$/.test(v)) return;
-      if (!G.isHost && !isTJ() && G.uiL) { G.uiL = v; writeLS(LS_UI, v); var s = $("#g-mylang"); if (s) s.value = v; }   /* người chơi: chữ trên màn hình cũng theo */
-      writeLS("tjwl_bd_ml_v1", bdKey());
-      setMyLang(v);
+      bdPick(v); if (window.Board && Board.relang) Board.relang();
     },
     trWords: trWords,
-    mlang: function () { return bdForced() ? roomLang(G.st) : G.myLang && G.myLang !== "room" ? G.myLang : roomLang(G.st); },   /* tiếng của NGHĨA trên bảng = tiếng mẹ đẻ, không theo chữ giao diện (TJ 2026-12-15: giao diện English -> cột nghĩa thành tiếng Anh) */
+    mlang: bdLang,   /* tiếng của NGHĨA trên bảng = tiếng mẹ đẻ, không theo chữ giao diện (TJ 2026-12-15: giao diện English -> cột nghĩa thành tiếng Anh) */
     isHost: function () { return !!G.isHost; }, players: function () { return players(); },
     online: function () { return G.online || []; }, where: whereIs,
     hostHere: function () { return !!G.isHost || hostOnline(); },   /* host (kể cả máy host khác) đang có mặt trong phòng */   /* v201: dải avatar mọi người trong phòng dưới bảng (kể cả host làm MC) */
@@ -6951,10 +6950,11 @@
   $("#g-mylang").addEventListener("change", function () {   /* 🌐 Language trên cùng = chữ giao diện */
     G.uiL = /^(en|zh|es|vi)$/.test(this.value) ? this.value : null; writeLS(LS_UI, G.uiL || "");
     /* người chơi: điện thoại chỉ thấy đúng ô này, chọn tiếng ở đây là chọn luôn tiếng mẹ đẻ -> nghĩa đổi theo (TJ 2026-12-19). Host giữ như cũ: chỉ đổi chữ giao diện (TJ 2026-12-15) */
-    if (G.uiL && !G.isHost && !isTJ()) { writeLS("tjwl_bd_ml_v1", bdKey()); setMyLang(G.uiL); return; }
+    if (G.uiL && !G.isHost && !isTJ()) { bdPick(G.uiL); setMyLang(G.uiL, true); return; }
     applyUI(); if (window.Board && Board.relang) Board.relang();
   });
-  function setMyLang(v) {   /* hàng "Nghĩa hiển thị bằng (tiếng mẹ đẻ)" */
+  function setMyLang(v, keepBd) {   /* hàng "Nghĩa hiển thị bằng (tiếng mẹ đẻ)" */
+    if (!keepBd) bdPick(null);
     G.myLang = v; G.langSet = true; writeLS(LS_LANG, G.myLang);
     applyUI(); if (window.Board && Board.relang) Board.relang();
     if (G.ch && G.me && G.view !== "screen") track();

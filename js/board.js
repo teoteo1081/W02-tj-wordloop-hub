@@ -1534,7 +1534,7 @@
   /* ô 💬 chọn tiếng mẹ đẻ ngay trên Bảng + nhãn khung tra từ theo tiếng của máy này */
   function paintMl() {
     var s = $("#bd-ml"), v = ml();
-    if (s) { if (s.value !== v) s.value = v; s.title = L("Nghĩa hiện bằng tiếng mẹ đẻ (riêng máy này)", "Language of the meanings (this device only)", "释义语言（仅本机）", "Idioma de los significados (solo este dispositivo)"); }
+    if (s) { if (s.value !== v) s.value = v; s.title = L("Tiếng của nghĩa trên Bảng (riêng máy này)", "Meaning language on the Board (this device only)", "白板释义语言（仅本机）", "Idioma de los significados en la pizarra (solo este dispositivo)"); }
     var a = $("#bd-ftt"), i = $("#bd-lkin"), g = $("#bd-lkgo");
     if (a) a.textContent = L("Từ vừa tra", "Looked up", "查过的词", "Consultadas");
     if (i) i.placeholder = L("Gõ từ / cụm từ cần tra…", "Type a word…", "输入单词…", "Escribe una palabra…");
