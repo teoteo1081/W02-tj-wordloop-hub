@@ -4821,6 +4821,2335 @@
         ]
       }
     ]
+  },
+  {
+    "id": "ie-ac-rd-05",
+    "title": "Academic Reading Test 5 — Tinned Food · Wildlife Fences · Mother Tongue at School",
+    "fmt": 3,
+    "module": "academic",
+    "timeLimitSec": 3600,
+    "totalQuestions": 40,
+    "passages": [
+      {
+        "id": "ie-ac-rd-05-p1",
+        "passageIndex": 1,
+        "qRange": [
+          1,
+          13
+        ],
+        "title": "Dinner in a Tin",
+        "subtitle": "How an army’s hunger changed the kitchen cupboard",
+        "topic": "History of Technology",
+        "targetBand": "5.5–6.5",
+        "style": "narrative",
+        "wordCount": 774,
+        "paragraphs": [
+          {
+            "id": "A",
+            "text": "Before the nineteenth century, food for long journeys was dried, smoked, pickled or heavily salted. It kept for months, but it was dull, and sailors who lived on it often fell ill. In 1795 the French government, whose armies were spread across Europe and badly fed, offered a prize of twelve thousand francs to anyone who could find a better method. The man who eventually won it was neither a scientist nor a soldier. Nicolas Appert had spent his working life as a chef and a maker of sweets, and he arrived at his answer through some fourteen years of patient trial and error in his own workshop."
+          },
+          {
+            "id": "B",
+            "text": "Appert’s method was simple. He filled thick glass jars with soup, vegetables or fruit, closed them with corks held in place by wire and wax, and then stood them in boiling water for several hours. Food treated in this way was still good months later, although Appert could not say why. He believed that the heat had somehow dealt with the air inside the jar. When he received the prize in 1810 it was on condition that he made his discovery public, and his book on the subject was soon being read in several languages. He used the money to expand his factory outside Paris, but the building was wrecked by foreign troops in 1814 and he never became rich."
+          },
+          {
+            "id": "C",
+            "text": "Glass was heavy and easily broken, which made it a poor companion for an army on the move. In the same year that Appert’s book appeared, a merchant called Peter Durand took out a patent in London for preserving food in containers of various materials, including iron coated with tin. He did not manufacture anything himself, but sold the rights to Bryan Donkin, an engineer with an interest in an ironworks. By 1813 Donkin’s company was supplying tins of beef to the British army and navy, having first taken the sensible precaution of sending samples to the royal family, whose approval it was then able to advertise. Each tin was cut and sealed by hand, and a skilled man could finish only about six in an hour, so for decades tinned meat remained a luxury for officers, explorers and the rich."
+          },
+          {
+            "id": "D",
+            "text": "Remarkably, nobody had given much thought to how the tins were to be opened. Early examples were made of iron so thick that the empty container could weigh more than the food in it, and printed instructions advised customers to use a hammer and chisel. Soldiers attacked them with knives, bayonets and even rifle fire. Only when thinner steel came into use, in the middle of the century, was a special tool practical. The first can openers were patented in the 1850s, more than forty years after the first tins, and even then they looked so dangerous that many people preferred to have a tin opened by the grocer before they carried it home."
+          },
+          {
+            "id": "E",
+            "text": "Confidence in the new food was badly shaken in 1852, when inspectors at a British naval base opened several hundred tins of meat and found that most of the contents were rotten. The supplier, who had won his contract by offering a very low price, had been using larger and larger tins without increasing the cooking time, so that the heat never reached the middle. Newspapers described the scene in disgusting detail, and sales to the public collapsed. The explanation had to wait for the work of Louis Pasteur in the following decade, which showed that food is spoiled by living organisms too small to be seen. Appert had not been removing air at all; he had been killing microbes. In the 1890s two researchers in Boston went further, and worked out the exact temperature and time required for each kind of food."
+          },
+          {
+            "id": "F",
+            "text": "By then the tin was becoming an everyday object. Machines had taken over the cutting and sealing, wars had introduced millions of young men to tinned meat, and factories built beside orchards and fishing harbours could turn a short season into a supply that lasted all year. The final improvement came around 1900, when a method was found of folding the lid and the body of the can together. Until then the lid had been fixed on with a metal containing lead, small amounts of which could pass into the food. The same kind of joint is still in use today. How long a tin can last was shown in the late 1930s, when scientists opened a tin of roast veal that had been carried to the Arctic in 1824 and brought back untouched. They fed it to a cat, which enjoyed it and came to no harm."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "chisel",
+            "def": "a metal tool with a sharp end, hit with a hammer to cut hard material"
+          },
+          {
+            "term": "bayonet",
+            "def": "a long knife fixed to the end of a gun"
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-rd-05-g1",
+            "type": "tfng",
+            "instructionEn": "Questions 1–6: Do the following statements agree with the information given in Reading Passage 1? Write TRUE, FALSE or NOT GIVEN.",
+            "instructionVi": "Chọn TRUE nếu khớp thông tin trong bài, FALSE nếu trái với bài, NOT GIVEN nếu bài không nói tới.",
+            "qRange": [
+              1,
+              6
+            ],
+            "questions": [
+              {
+                "q": 1,
+                "type": "tfng",
+                "stem": "Appert was a scientist by profession.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "FALSE",
+                "accept": [
+                  "FALSE"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "The man who eventually won it was neither a scientist nor a soldier"
+                },
+                "explanationVi": "Đoạn A: Appert không phải nhà khoa học mà là đầu bếp, thợ làm kẹo -> FALSE."
+              },
+              {
+                "q": 2,
+                "type": "tfng",
+                "stem": "Appert was obliged to share details of his method in order to receive the prize.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "TRUE",
+                "accept": [
+                  "TRUE"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "it was on condition that he made his discovery public"
+                },
+                "explanationVi": "Đoạn B: ông nhận giải với điều kiện phải công bố phát minh (on condition that) -> TRUE."
+              },
+              {
+                "q": 3,
+                "type": "tfng",
+                "stem": "Durand’s patent covered only containers made of metal.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "FALSE",
+                "accept": [
+                  "FALSE"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "containers of various materials, including iron coated with tin"
+                },
+                "explanationVi": "Đoạn C: bằng sáng chế gồm nhiều loại vật liệu, sắt tráng thiếc chỉ là một trong số đó -> FALSE."
+              },
+              {
+                "q": 4,
+                "type": "tfng",
+                "stem": "Donkin made use of the royal family’s opinion in promoting his product.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "TRUE",
+                "accept": [
+                  "TRUE"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "whose approval it was then able to advertise"
+                },
+                "explanationVi": "Đoạn C: công ty gửi mẫu cho hoàng gia rồi quảng cáo sự khen ngợi đó -> TRUE."
+              },
+              {
+                "q": 5,
+                "type": "tfng",
+                "stem": "Tinned meat was more popular in Britain than in France.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NOT GIVEN",
+                "accept": [
+                  "NOT GIVEN"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "tinned meat remained a luxury for officers, explorers and the rich"
+                },
+                "explanationVi": "Đoạn C chỉ nói thịt hộp là món xa xỉ, không so sánh Anh với Pháp -> NOT GIVEN."
+              },
+              {
+                "q": 6,
+                "type": "tfng",
+                "stem": "Some customers avoided using the first can openers themselves.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "TRUE",
+                "accept": [
+                  "TRUE"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "many people preferred to have a tin opened by the grocer"
+                },
+                "explanationVi": "Đoạn D: dụng cụ trông nguy hiểm nên nhiều người nhờ người bán mở giúp -> TRUE."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-05-g2",
+            "type": "gap_fill",
+            "subType": "note_completion",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 7–10: Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+            "instructionVi": "Hoàn thành ghi chú bằng từ trong bài đọc. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "contextTitle": "Problems with early tinned food and their solutions",
+            "qRange": [
+              7,
+              10
+            ],
+            "questions": [
+              {
+                "q": 7,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Containers were hard to open: a special tool became practical once {{gap}} replaced thick iron.",
+                "answer": "steel",
+                "accept": [
+                  "steel"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "Only when thinner steel came into use"
+                },
+                "explanationVi": "Đoạn D: chỉ khi có thép (steel) mỏng hơn thì dụng cụ mở hộp mới dùng được -> steel."
+              },
+              {
+                "q": 8,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Navy meat was rotten in 1852: the heat had not reached the {{gap}} of the large tins.",
+                "answer": "middle",
+                "accept": [
+                  "middle"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "so that the heat never reached the middle"
+                },
+                "explanationVi": "Đoạn E: hộp to hơn mà không nấu lâu hơn nên nhiệt không tới giữa (middle) hộp -> middle."
+              },
+              {
+                "q": 9,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Nobody understood the process: Pasteur’s work showed that heating kills {{gap}}.",
+                "answer": "microbes",
+                "accept": [
+                  "microbes",
+                  "organisms"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "he had been killing microbes"
+                },
+                "explanationVi": "Đoạn E: thật ra Appert đã giết vi sinh vật (microbes) chứ không loại bỏ không khí -> microbes."
+              },
+              {
+                "q": 10,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "The joint of the lid contained a harmful substance, {{gap}}, until a new way of folding it was found.",
+                "answer": "lead",
+                "accept": [
+                  "lead"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "the lid had been fixed on with a metal containing lead"
+                },
+                "explanationVi": "Đoạn F: trước đó nắp hộp được hàn bằng kim loại có chì (lead) -> lead."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-05-g3",
+            "type": "gap_fill",
+            "subType": "short_answer",
+            "wordLimit": "TWO_WORDS_ONLY",
+            "wordLimitLabel": "NO MORE THAN TWO WORDS",
+            "instructionEn": "Questions 11–13: Answer the questions below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+            "instructionVi": "Trả lời câu hỏi bằng từ lấy trong bài đọc. Dùng KHÔNG QUÁ HAI TỪ cho mỗi câu.",
+            "qRange": [
+              11,
+              13
+            ],
+            "questions": [
+              {
+                "q": 11,
+                "type": "gap_fill",
+                "wordLimit": "TWO_WORDS_ONLY",
+                "stem": "What did Appert use, together with wire, to keep the corks in place? {{gap}}",
+                "answer": "wax",
+                "accept": [
+                  "wax"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "closed them with corks held in place by wire and wax"
+                },
+                "explanationVi": "Đoạn B: nút bần được giữ bằng dây thép và sáp (wax) -> wax."
+              },
+              {
+                "q": 12,
+                "type": "gap_fill",
+                "wordLimit": "TWO_WORDS_ONLY",
+                "stem": "Apart from fishing harbours, where were canning factories built? {{gap}}",
+                "answer": "orchards",
+                "accept": [
+                  "orchards",
+                  "beside orchards",
+                  "near orchards"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "factories built beside orchards and fishing harbours"
+                },
+                "explanationVi": "Đoạn F: nhà máy đặt cạnh vườn cây ăn quả (orchards) và cảng cá -> orchards."
+              },
+              {
+                "q": 13,
+                "type": "gap_fill",
+                "wordLimit": "TWO_WORDS_ONLY",
+                "stem": "What food was in the tin that was opened by scientists in the 1930s? {{gap}}",
+                "answer": "roast veal",
+                "accept": [
+                  "roast veal",
+                  "veal"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "scientists opened a tin of roast veal"
+                },
+                "explanationVi": "Đoạn F: cuối thập niên 1930 người ta mở một hộp thịt bê nướng (roast veal) -> roast veal."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-rd-05-p2",
+        "passageIndex": 2,
+        "qRange": [
+          14,
+          26
+        ],
+        "title": "Good Fences",
+        "subtitle": "Can wild animals be saved by shutting them in, or shutting others out?",
+        "topic": "Conservation Biology",
+        "targetBand": "6.0–7.0",
+        "style": "descriptive",
+        "wordCount": 729,
+        "paragraphs": [
+          {
+            "id": "A",
+            "text": "For most of history a fence was a farmer’s tool, and wild animals were what it was meant to keep away. The longest in the world, which runs for more than five thousand kilometres across Australia, was built to protect sheep from wild dogs. In recent decades, however, a new kind of barrier has appeared. It is put up by conservationists rather than by farmers, and the creatures it protects are not livestock but some of the rarest animals on Earth. Its purpose is to recreate, behind a wall of wire, a world from which certain hunters are missing."
+          },
+          {
+            "id": "B",
+            "text": "The need is greatest in places where mammals such as cats, rats and foxes arrived only with human settlers. In New Zealand, whose birds had evolved for millions of years without such enemies, many species had given up flying altogether and nested on the ground. They were helpless. Between a third and a half of the country’s bird species have disappeared since people first landed there, and for a long time the survivors could be protected only by moving them to small islands offshore. A fenced reserve is, in effect, an island on dry land, and unlike a real one it can be built next to a city, where schoolchildren may visit it by bus. It is also far cheaper to supply and to watch over than a rock in the middle of a stormy sea."
+          },
+          {
+            "id": "C",
+            "text": "The best-known mainland fence is in Wellington, the capital, where a valley of 225 hectares was enclosed in 1999. The engineering had to be exact. A rat can squeeze through a hole the width of a thumb, so the mesh is extremely fine; cats can climb, so the fence is topped with a smooth curved hood of steel; and because rabbits and weasels dig, a skirt of wire extends outwards beneath the soil. Once the barrier was complete, every predator inside had to be removed. The results have been spectacular. Parrots that had not nested in the area for a century now breed there in such numbers that they have spread into neighbouring suburbs, where residents have begun to complain about damage to their fruit trees."
+          },
+          {
+            "id": "D",
+            "text": "Success, though, brings difficulties of its own. At a large reserve in the desert of South Australia, small kangaroo-like animals called bettongs multiplied so quickly in the absence of foxes and cats that they stripped the plants on which other species depended. In a natural landscape the surplus would have moved elsewhere or been eaten. Behind wire, managers must do the work that nature once did, either by carrying animals to other sites or by opening one-way gates that let some of them leave. A fence, in other words, is not something that can be built and forgotten, and a single fallen tree may undo the work of years."
+          },
+          {
+            "id": "E",
+            "text": "A subtler problem is that animals raised in safety forget what danger is. Within a few generations, species kept apart from predators become less watchful, and when they are finally released they are quickly killed. Some scientists at the same Australian reserve have therefore tried something that sounds perverse: they have allowed a small number of cats into one section on purpose. The hope is that the animals which survive will be the more cautious ones, and that their young will inherit or learn that caution. Early findings suggest that after a few years they do behave more warily, though it is not yet certain that this will be enough."
+          },
+          {
+            "id": "F",
+            "text": "There are also places where fences have done great harm. In Botswana, barriers erected to prevent wild buffalo from passing diseases to cattle cut across the routes by which wildebeest travelled to water, and during the drought of the early 1980s tens of thousands died against the wire. Partly because of such disasters, some conservationists now favour barriers that discourage animals rather than stop them. In Kenya, farmers have hung beehives at intervals along a rope around their fields. Elephants, which are afraid of bees, turn away when the rope is disturbed and the insects come out, and the farmers have honey to sell as well. It is a fence, of a kind, but one that leaves the landscape open. The lesson seems to be that the first question to ask about any barrier is not how high it should be, but what else will need to cross it."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "mesh",
+            "def": "a sheet of crossed wires with small holes"
+          },
+          {
+            "term": "perverse",
+            "def": "strange and the opposite of what seems reasonable"
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-rd-05-g4",
+            "type": "matching_headings",
+            "instructionEn": "Questions 14–19: Reading Passage 2 has six paragraphs, A–F. Choose the correct heading for each paragraph from the list of headings below.",
+            "instructionVi": "Chọn tiêu đề phù hợp nhất cho từng đoạn A–F. Có tiêu đề thừa.",
+            "sharedOptions": [
+              {
+                "key": "i",
+                "text": "Deliberately introducing a threat"
+              },
+              {
+                "key": "ii",
+                "text": "Birds that learned to fly again"
+              },
+              {
+                "key": "iii",
+                "text": "A traditional structure with a new aim"
+              },
+              {
+                "key": "iv",
+                "text": "Damage caused by barriers, and a gentler alternative"
+              },
+              {
+                "key": "v",
+                "text": "The continuing work that enclosure requires"
+              },
+              {
+                "key": "vi",
+                "text": "Why some native animals had no defence"
+              },
+              {
+                "key": "vii",
+                "text": "Public opposition to the cost of fencing"
+              },
+              {
+                "key": "viii",
+                "text": "A design that keeps out climbers and diggers"
+              }
+            ],
+            "qRange": [
+              14,
+              19
+            ],
+            "questions": [
+              {
+                "q": 14,
+                "type": "matching_headings",
+                "targetParagraph": "A",
+                "stem": "Paragraph A",
+                "answer": "iii",
+                "accept": [
+                  "iii"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "In recent decades, however, a new kind of barrier has appeared"
+                },
+                "explanationVi": "Đoạn A: hàng rào vốn của nông dân nay có mục đích mới là bảo tồn -> iii."
+              },
+              {
+                "q": 15,
+                "type": "matching_headings",
+                "targetParagraph": "B",
+                "stem": "Paragraph B",
+                "answer": "vi",
+                "accept": [
+                  "vi"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "whose birds had evolved for millions of years without such enemies"
+                },
+                "explanationVi": "Đoạn B: chim New Zealand tiến hoá không có kẻ thù nên không biết tự vệ -> vi."
+              },
+              {
+                "q": 16,
+                "type": "matching_headings",
+                "targetParagraph": "C",
+                "stem": "Paragraph C",
+                "answer": "viii",
+                "accept": [
+                  "viii"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "cats can climb, so the fence is topped with a smooth curved hood of steel"
+                },
+                "explanationVi": "Đoạn C: tả thiết kế chống leo (mái thép cong) và chống đào (lưới ngầm) -> viii."
+              },
+              {
+                "q": 17,
+                "type": "matching_headings",
+                "targetParagraph": "D",
+                "stem": "Paragraph D",
+                "answer": "v",
+                "accept": [
+                  "v"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "A fence, in other words, is not something that can be built and forgotten"
+                },
+                "explanationVi": "Đoạn D: rào xong vẫn phải quản lý liên tục, không thể xây rồi bỏ đó -> v."
+              },
+              {
+                "q": 18,
+                "type": "matching_headings",
+                "targetParagraph": "E",
+                "stem": "Paragraph E",
+                "answer": "i",
+                "accept": [
+                  "i"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "they have allowed a small number of cats into one section on purpose"
+                },
+                "explanationVi": "Đoạn E: cố ý thả vài con mèo vào để thú học cảnh giác -> i."
+              },
+              {
+                "q": 19,
+                "type": "matching_headings",
+                "targetParagraph": "F",
+                "stem": "Paragraph F",
+                "answer": "iv",
+                "accept": [
+                  "iv"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "There are also places where fences have done great harm"
+                },
+                "explanationVi": "Đoạn F: hàng rào gây hại ở Botswana, và cách nhẹ nhàng hơn bằng tổ ong ở Kenya -> iv."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-05-g5",
+            "type": "matching_features",
+            "instructionEn": "Questions 20–23: Look at the following statements and the list of places below. Match each statement with the correct place, A–D.",
+            "instructionVi": "Ghép mỗi nhận định với đúng nơi (A–D).",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "Wellington"
+              },
+              {
+                "key": "B",
+                "text": "South Australia"
+              },
+              {
+                "key": "C",
+                "text": "Botswana"
+              },
+              {
+                "key": "D",
+                "text": "Kenya"
+              }
+            ],
+            "qRange": [
+              20,
+              23
+            ],
+            "questions": [
+              {
+                "q": 20,
+                "type": "matching_features",
+                "stem": "A protected species has become a nuisance to people living nearby.",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "residents have begun to complain about damage to their fruit trees"
+                },
+                "explanationVi": "Đoạn C: vẹt ở Wellington lan ra khu dân cư và phá cây ăn quả -> A."
+              },
+              {
+                "q": 21,
+                "type": "matching_features",
+                "stem": "One species harmed others by eating too much of the vegetation.",
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "they stripped the plants on which other species depended"
+                },
+                "explanationVi": "Đoạn D: loài bettong ở Nam Úc ăn trụi cây mà loài khác cần -> B."
+              },
+              {
+                "q": 22,
+                "type": "matching_features",
+                "stem": "Animals were prevented from reaching something essential.",
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "cut across the routes by which wildebeest travelled to water"
+                },
+                "explanationVi": "Đoạn F: rào ở Botswana chặn đường tới nguồn nước của linh dương -> C."
+              },
+              {
+                "q": 23,
+                "type": "matching_features",
+                "stem": "The barrier provides local people with an additional product.",
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "the farmers have honey to sell as well"
+                },
+                "explanationVi": "Đoạn F: nông dân Kenya có thêm mật ong để bán -> D."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-05-g6",
+            "type": "gap_fill",
+            "subType": "summary_text",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 24–26: Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+            "instructionVi": "Hoàn thành đoạn tóm tắt bằng từ trong bài đọc. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "contextTitle": "Preparing animals for release",
+            "qRange": [
+              24,
+              26
+            ],
+            "questions": [
+              {
+                "q": 24,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Species that are kept away from predators for several {{gap}} gradually lose their fear.",
+                "answer": "generations",
+                "accept": [
+                  "generations"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "Within a few generations, species kept apart from predators become less watchful"
+                },
+                "explanationVi": "Đoạn E: chỉ sau vài thế hệ (generations) thú đã bớt cảnh giác -> generations."
+              },
+              {
+                "q": 25,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Researchers have allowed a small number of {{gap}} into one group’s section in the hope that the most careful individuals will survive.",
+                "answer": "cats",
+                "accept": [
+                  "cats"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "they have allowed a small number of cats into one section on purpose"
+                },
+                "explanationVi": "Đoạn E: nhà khoa học thả một số ít mèo (cats) vào một khu -> cats."
+              },
+              {
+                "q": 26,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "It is hoped that these survivors will pass on their {{gap}} to their young.",
+                "answer": "caution",
+                "accept": [
+                  "caution"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "their young will inherit or learn that caution"
+                },
+                "explanationVi": "Đoạn E: mong con non thừa hưởng hoặc học được sự thận trọng (caution) -> caution."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-rd-05-p3",
+        "passageIndex": 3,
+        "qRange": [
+          27,
+          40
+        ],
+        "title": "The Language of the First Lesson",
+        "subtitle": "Why children should begin school in words they already know",
+        "topic": "Education and Language Policy",
+        "targetBand": "7.0–8.0",
+        "style": "argumentative",
+        "wordCount": 725,
+        "paragraphs": [
+          {
+            "id": "A",
+            "text": "Imagine that on your first day at school the teacher smiles, opens her mouth and produces a stream of sounds of which you understand nothing. She points to a book and seems to be asking a question. Other children stare at the floor. For a great many of the world’s six-year-olds this is not an exercise in imagination. According to an estimate often repeated by UNESCO, about four in ten people have no access to education in a language that they speak or understand. We have become used to discussing what is wrong with schools in terms of buildings, books and salaries. These things matter, and nobody would wish them ignored. We discuss far less often whether the pupils can follow what is being said to them."
+          },
+          {
+            "id": "B",
+            "text": "The case for beginning in the mother tongue is not sentimental, although its supporters sometimes make it sound so. It rests on a simple point about reading. A child who learns to read is learning to connect marks on a page with words that are already in her head. If the words are not there, she can still learn to pronounce the marks, and visitors to classrooms are frequently impressed by rows of children chanting a text in perfect chorus. Ask them what it means, and the silence is instructive. What they have acquired is a performance of reading, and it is a performance that can deceive inspectors for years."
+          },
+          {
+            "id": "C",
+            "text": "Parents, it must be admitted, are often the strongest opponents of the policy, and it would be arrogant to dismiss them as ignorant. They have observed, quite correctly, that well-paid work goes to those who command English, French or another powerful language, and they conclude that the earlier their children start, the better. The first half of this reasoning cannot be faulted. The mistake lies in the second. The question is not whether children should learn the powerful language but whether they learn it best by being taught everything else through it. A person who wishes to swim must certainly get into the water, but it does not follow that he should be thrown in while he is also being taught arithmetic."
+          },
+          {
+            "id": "D",
+            "text": "Evidence from countries that have tried different arrangements is reasonably consistent, if less tidy than campaigners would like. Children who are taught in their own language for six years or more, while studying the second language as a subject, tend eventually to do at least as well in that second language as those who were immersed in it from the start, and noticeably better in mathematics and science. Programmes that switch after only two or three years show much smaller benefits, and sometimes none. This is awkward for governments, since the short version is the one they generally choose. It is cheaper, it sounds like a compromise, and when it fails the failure can be blamed on the mother tongue."
+          },
+          {
+            "id": "E",
+            "text": "The practical objections deserve a serious answer. In a district where a dozen languages are spoken, which is to be used? Who will write the textbooks, and who will train the teachers? These are real costs, and in some city classrooms, where every child may come from a different background, I doubt whether the policy can work at all. But the difficulty is commonly exaggerated. Most rural schools serve communities in which one language is shared by nearly everyone, teacher included, and in which that language is already used, unofficially and rather guiltily, whenever the pupils look lost. To allow openly what is now done in secret would cost very little, and a teacher who no longer felt that she was breaking a rule might do it rather better."
+          },
+          {
+            "id": "F",
+            "text": "Nor should we count only one side of the account. Children who understand nothing repeat years and leave early, and every repeated year must be paid for. There is another cost which appears in no budget. A child who is told, by the mere fact of what is never spoken in the classroom, that the language of her grandmother has no place among serious things will draw conclusions about her grandmother, and about herself. Some of those children do succeed, and their success is held up as proof that the system works. I am more inclined to ask about the others, who sat politely through several years of noise and went home believing that they were stupid."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "chorus",
+            "def": "many people speaking together"
+          },
+          {
+            "term": "immersed",
+            "def": "here, taught completely in another language"
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-rd-05-g7",
+            "type": "ynng",
+            "instructionEn": "Questions 27–31: Do the following statements agree with the claims of the writer in Reading Passage 3? Write YES, NO or NOT GIVEN.",
+            "instructionVi": "Chọn YES nếu đúng ý tác giả, NO nếu trái ý tác giả, NOT GIVEN nếu không thể biết tác giả nghĩ gì.",
+            "qRange": [
+              27,
+              31
+            ],
+            "questions": [
+              {
+                "q": 27,
+                "type": "ynng",
+                "stem": "Too little attention is paid to whether pupils understand the language of their lessons.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "YES",
+                "accept": [
+                  "YES"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "We discuss far less often whether the pupils can follow what is being said to them"
+                },
+                "explanationVi": "Đoạn A: ta ít bàn tới việc học sinh có hiểu lời giảng hay không -> YES."
+              },
+              {
+                "q": 28,
+                "type": "ynng",
+                "stem": "Teachers who make pupils chant texts are aware that the pupils do not understand them.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NOT GIVEN",
+                "accept": [
+                  "NOT GIVEN"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "visitors to classrooms are frequently impressed by rows of children chanting a text"
+                },
+                "explanationVi": "Đoạn B chỉ nói khách tham quan bị ấn tượng, không nói giáo viên có biết học sinh không hiểu hay không -> NOT GIVEN."
+              },
+              {
+                "q": 29,
+                "type": "ynng",
+                "stem": "Parents are wrong to connect powerful languages with good jobs.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NO",
+                "accept": [
+                  "NO"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "The first half of this reasoning cannot be faulted"
+                },
+                "explanationVi": "Đoạn C: tác giả cho rằng phụ huynh nhận xét đúng về việc làm (quite correctly), chỉ sai ở kết luận sau -> NO."
+              },
+              {
+                "q": 30,
+                "type": "ynng",
+                "stem": "Teaching in the mother tongue for two or three years is usually sufficient.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NO",
+                "accept": [
+                  "NO"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "Programmes that switch after only two or three years show much smaller benefits, and sometimes none"
+                },
+                "explanationVi": "Đoạn D: chuyển sau hai ba năm thì lợi ích rất nhỏ hoặc không có -> NO."
+              },
+              {
+                "q": 31,
+                "type": "ynng",
+                "stem": "Mother-tongue teaching may be impossible in certain urban schools.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "YES",
+                "accept": [
+                  "YES"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "I doubt whether the policy can work at all"
+                },
+                "explanationVi": "Đoạn E: ở vài lớp học thành phố nhiều thứ tiếng, tác giả nghi chính sách không thực hiện được -> YES."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-05-g8",
+            "type": "mcq_single",
+            "instructionEn": "Questions 32–35: Choose the correct letter, A, B, C or D.",
+            "instructionVi": "Chọn chữ cái đúng A, B, C hoặc D.",
+            "qRange": [
+              32,
+              35
+            ],
+            "questions": [
+              {
+                "q": 32,
+                "type": "mcq_single",
+                "stem": "In the second paragraph, the writer describes children chanting in order to show that",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "reading aloud improves pronunciation."
+                  },
+                  {
+                    "key": "B",
+                    "text": "group activities help shy pupils."
+                  },
+                  {
+                    "key": "C",
+                    "text": "inspectors visit schools too rarely."
+                  },
+                  {
+                    "key": "D",
+                    "text": "apparent reading ability may be misleading."
+                  }
+                ],
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "What they have acquired is a performance of reading"
+                },
+                "explanationVi": "Đoạn B: các em chỉ “biểu diễn” việc đọc, bề ngoài đánh lừa người xem -> D."
+              },
+              {
+                "q": 33,
+                "type": "mcq_single",
+                "stem": "The writer mentions swimming in order to",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "criticise a way of introducing a second language."
+                  },
+                  {
+                    "key": "B",
+                    "text": "recommend practical subjects for young children."
+                  },
+                  {
+                    "key": "C",
+                    "text": "show that children learn faster than adults."
+                  },
+                  {
+                    "key": "D",
+                    "text": "argue that fear prevents learning."
+                  }
+                ],
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "it does not follow that he should be thrown in while he is also being taught arithmetic"
+                },
+                "explanationVi": "Đoạn C: ví dụ bơi để phê phán việc dạy mọi môn qua thứ tiếng chưa biết -> A."
+              },
+              {
+                "q": 34,
+                "type": "mcq_single",
+                "stem": "According to the writer, governments prefer short programmes partly because",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "parents demand them."
+                  },
+                  {
+                    "key": "B",
+                    "text": "they produce quick results."
+                  },
+                  {
+                    "key": "C",
+                    "text": "they are less expensive."
+                  },
+                  {
+                    "key": "D",
+                    "text": "they are easier for teachers."
+                  }
+                ],
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "It is cheaper, it sounds like a compromise"
+                },
+                "explanationVi": "Đoạn D: chính phủ chọn bản ngắn vì rẻ hơn (cheaper) -> C."
+              },
+              {
+                "q": 35,
+                "type": "mcq_single",
+                "stem": "What does the writer say about rural schools?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "They have fewer pupils than city schools."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Many already use the local language unofficially."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Their teachers rarely speak the local language."
+                  },
+                  {
+                    "key": "D",
+                    "text": "They need better textbooks than city schools."
+                  }
+                ],
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "that language is already used, unofficially and rather guiltily, whenever the pupils look lost"
+                },
+                "explanationVi": "Đoạn E: ở trường quê, tiếng địa phương vốn đã được dùng lén khi học sinh không hiểu -> B."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-05-g9",
+            "type": "gap_fill",
+            "subType": "summary_wordbank",
+            "instructionEn": "Questions 36–40: Complete the summary using the list of words, A–I, below.",
+            "instructionVi": "Hoàn thành đoạn tóm tắt bằng cách chọn chữ cái A–I từ danh sách từ.",
+            "contextTitle": "The hidden costs of the present system",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "exceptions"
+              },
+              {
+                "key": "B",
+                "text": "repetition"
+              },
+              {
+                "key": "C",
+                "text": "respect"
+              },
+              {
+                "key": "D",
+                "text": "evidence"
+              },
+              {
+                "key": "E",
+                "text": "examinations"
+              },
+              {
+                "key": "F",
+                "text": "intelligence"
+              },
+              {
+                "key": "G",
+                "text": "savings"
+              },
+              {
+                "key": "H",
+                "text": "travel"
+              },
+              {
+                "key": "I",
+                "text": "silence"
+              }
+            ],
+            "qRange": [
+              36,
+              40
+            ],
+            "questions": [
+              {
+                "q": 36,
+                "type": "gap_fill",
+                "stem": "The writer argues that the existing system is itself expensive, because the {{gap}} of school years has to be paid for.",
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "every repeated year must be paid for"
+                },
+                "explanationVi": "Đoạn F: mỗi năm học lại đều tốn tiền (repeated year) = repetition -> B."
+              },
+              {
+                "q": 37,
+                "type": "gap_fill",
+                "stem": "There is also an emotional cost: children lose {{gap}} for their families when the home language is ignored.",
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "will draw conclusions about her grandmother, and about herself"
+                },
+                "explanationVi": "Đoạn F: trẻ rút ra kết luận xấu về bà và về chính mình, tức mất sự tôn trọng (respect) -> C."
+              },
+              {
+                "q": 38,
+                "type": "gap_fill",
+                "stem": "Pupils who do well are used as {{gap}} that the system is effective.",
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "their success is held up as proof that the system works"
+                },
+                "explanationVi": "Đoạn F: thành công của số ít được đưa ra làm bằng chứng, proof = evidence -> D."
+              },
+              {
+                "q": 39,
+                "type": "gap_fill",
+                "stem": "The writer, however, is more concerned about those who are not such {{gap}}.",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "I am more inclined to ask about the others"
+                },
+                "explanationVi": "Đoạn F: tác giả quan tâm những em còn lại, không phải số ít ngoại lệ (exceptions) thành công -> A."
+              },
+              {
+                "q": 40,
+                "type": "gap_fill",
+                "stem": "They leave school with doubts about their own {{gap}}.",
+                "answer": "F",
+                "accept": [
+                  "F"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "went home believing that they were stupid"
+                },
+                "explanationVi": "Đoạn F: các em về nhà tin rằng mình ngu dốt, tức nghi ngờ trí thông minh (intelligence) -> F."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ie-ac-rd-06",
+    "title": "Academic Reading Test 6 — Shadow Puppets · Whale Culture · Nature Indoors",
+    "fmt": 3,
+    "module": "academic",
+    "timeLimitSec": 3600,
+    "totalQuestions": 40,
+    "passages": [
+      {
+        "id": "ie-ac-rd-06-p1",
+        "passageIndex": 1,
+        "qRange": [
+          1,
+          13
+        ],
+        "title": "Stories on a White Cloth",
+        "subtitle": "The long life of the shadow puppet",
+        "topic": "Performing Arts",
+        "targetBand": "5.5–6.5",
+        "style": "narrative",
+        "wordCount": 749,
+        "paragraphs": [
+          {
+            "id": "A",
+            "text": "According to a Chinese legend, an emperor who lived about two thousand years ago was so overcome with sadness at the death of a woman he loved that he stopped attending to the business of government. One of his officials noticed children playing in the sun with their dolls, and saw how lifelike the shadows on the ground appeared. He made a figure of the lost woman, lit it from behind and showed the emperor its moving outline on a curtain. The story cannot be proved, and written descriptions of real performances appear only about a thousand years later. Nevertheless, it explains something that every audience since has felt: that a shadow can seem more alive than the object that throws it."
+          },
+          {
+            "id": "B",
+            "text": "Nowhere has the art been taken more seriously than on the Indonesian island of Java. There the puppets are cut from buffalo hide, which is scraped, dried and pierced with thousands of tiny holes so that light shines through in delicate patterns. A single figure may take several weeks to complete. The performer, known as the dalang, sits cross-legged behind the screen from evening until dawn without a break. He moves every puppet himself, speaks in dozens of different voices, sings, and directs the musicians behind him by tapping on a wooden box with a small hammer held between his toes. The stories come mostly from ancient Indian poems, but a good dalang will slip in jokes about local politicians and the price of rice."
+          },
+          {
+            "id": "C",
+            "text": "Traditionally the light came from an oil lamp, whose flame trembled and made the figures appear to breathe. Many performers now use an electric bulb, which is brighter and safer, although older members of the audience complain that something has been lost. Another feature of these performances surprises visitors: people are free to sit on either side of the screen. On one side they see only shadows, and on the other the performer at work and the painted puppets themselves. It may seem odd to colour figures that are intended to be seen as shadows, but the paint is a matter of respect for the characters."
+          },
+          {
+            "id": "D",
+            "text": "In Turkey the shadow theatre took a very different form. Its puppets were made of camel skin, treated with oil until it was almost transparent and then stained with dyes, so that they threw coloured images on to the cloth. The plays were comedies built around two neighbours: Karagöz, who is uneducated, hungry and quick to anger, and Hacivat, who uses long words and thinks himself superior. They were performed in coffee houses, above all during the evenings of the month of Ramadan, and because the words were largely invented on the spot, they could make fun of officials in ways that would have been dangerous in print. Similar plays spread to Greece, where they are still performed."
+          },
+          {
+            "id": "E",
+            "text": "Travellers brought the idea to western Europe, where it became known as “Chinese shadows”. In the 1770s a showman called Séraphin opened a shadow theatre at Versailles, using simple shapes of black card. He later moved it to Paris, where his family kept it going for almost a century. A more ambitious version was created in the 1880s at a Paris café named the Black Cat. There a team of artists used figures cut from zinc, placed at various distances from the screen to give an impression of depth, and moved coloured glass in front of a powerful lamp to suggest sunset or storm. Audiences of writers and painters crowded in to watch, only a few years before the first public showing of moving pictures in the same city."
+          },
+          {
+            "id": "F",
+            "text": "The connection with cinema is closer than it might appear. In 1923 a young German artist, Lotte Reiniger, who had cut paper silhouettes since childhood, was offered the money to make a full-length film with them. Working in a room above a garage, she and a small team laid jointed figures of card and thin lead on a sheet of glass lit from below, moved them by tiny amounts, and photographed each position. The work took three years. The Adventures of Prince Achmed, first shown in 1926, is the oldest animated feature film that still survives, and it was made more than ten years before Walt Disney’s first. Today, when most images are produced by computers, a number of theatre companies are returning to the lamp and the white cloth, and are finding that audiences brought up on screens are quite as willing as any emperor to be deceived."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "hide",
+            "def": "the skin of a large animal"
+          },
+          {
+            "term": "silhouette",
+            "def": "a dark shape seen against a light background"
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-rd-06-g1",
+            "type": "tfng",
+            "instructionEn": "Questions 1–5: Do the following statements agree with the information given in Reading Passage 1? Write TRUE, FALSE or NOT GIVEN.",
+            "instructionVi": "Chọn TRUE nếu khớp thông tin trong bài, FALSE nếu trái với bài, NOT GIVEN nếu bài không nói tới.",
+            "qRange": [
+              1,
+              5
+            ],
+            "questions": [
+              {
+                "q": 1,
+                "type": "tfng",
+                "stem": "There are written accounts of shadow performances from the time of the emperor in the legend.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "FALSE",
+                "accept": [
+                  "FALSE"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "written descriptions of real performances appear only about a thousand years later"
+                },
+                "explanationVi": "Đoạn A: ghi chép thật chỉ xuất hiện khoảng một nghìn năm sau vị hoàng đế -> FALSE."
+              },
+              {
+                "q": 2,
+                "type": "tfng",
+                "stem": "A Javanese performer has an assistant who helps to move the puppets.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "FALSE",
+                "accept": [
+                  "FALSE"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "He moves every puppet himself"
+                },
+                "explanationVi": "Đoạn B: dalang tự điều khiển mọi con rối -> FALSE."
+              },
+              {
+                "q": 3,
+                "type": "tfng",
+                "stem": "Some people in Java regret the use of electric light.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "TRUE",
+                "accept": [
+                  "TRUE"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "older members of the audience complain that something has been lost"
+                },
+                "explanationVi": "Đoạn C: khán giả lớn tuổi than rằng đèn điện làm mất đi điều gì đó -> TRUE."
+              },
+              {
+                "q": 4,
+                "type": "tfng",
+                "stem": "Seats on the performer’s side of the screen cost more in Java.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NOT GIVEN",
+                "accept": [
+                  "NOT GIVEN"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "people are free to sit on either side of the screen"
+                },
+                "explanationVi": "Đoạn C chỉ nói được ngồi bên nào cũng được, không nói giá chỗ ngồi -> NOT GIVEN."
+              },
+              {
+                "q": 5,
+                "type": "tfng",
+                "stem": "The words of Turkish shadow plays were mostly not written in advance.",
+                "options": [
+                  {
+                    "key": "TRUE",
+                    "text": "TRUE"
+                  },
+                  {
+                    "key": "FALSE",
+                    "text": "FALSE"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "TRUE",
+                "accept": [
+                  "TRUE"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "the words were largely invented on the spot"
+                },
+                "explanationVi": "Đoạn D: lời thoại phần lớn được nghĩ ra ngay tại chỗ -> TRUE."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-06-g2",
+            "type": "gap_fill",
+            "subType": "table_completion",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 6–9: Complete the table below. Choose ONE WORD ONLY from the passage for each answer.",
+            "instructionVi": "Hoàn thành bảng bằng từ trong bài đọc. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "contextTitle": "Shadow puppets in different places",
+            "qRange": [
+              6,
+              9
+            ],
+            "questions": [
+              {
+                "q": 6,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Java — material: buffalo hide. Musicians directed by tapping with a small {{gap}}",
+                "answer": "hammer",
+                "accept": [
+                  "hammer"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "tapping on a wooden box with a small hammer held between his toes"
+                },
+                "explanationVi": "Đoạn B: dalang gõ hộp gỗ bằng chiếc búa nhỏ (hammer) kẹp ở ngón chân -> hammer."
+              },
+              {
+                "q": 7,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Turkey — material: camel skin made transparent with {{gap}}. Performed in coffee houses",
+                "answer": "oil",
+                "accept": [
+                  "oil"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "treated with oil until it was almost transparent"
+                },
+                "explanationVi": "Đoạn D: da lạc đà được xử lý bằng dầu (oil) cho tới khi gần trong suốt -> oil."
+              },
+              {
+                "q": 8,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Séraphin’s theatre — material: black {{gap}}. Theatre run by one family for nearly a century",
+                "answer": "card",
+                "accept": [
+                  "card"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "using simple shapes of black card"
+                },
+                "explanationVi": "Đoạn E: nhà hát của Séraphin dùng hình bằng bìa cứng (card) đen -> card."
+              },
+              {
+                "q": 9,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "The Black Cat, Paris — material: {{gap}}. Figures at different distances gave a sense of depth",
+                "answer": "zinc",
+                "accept": [
+                  "zinc"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "a team of artists used figures cut from zinc"
+                },
+                "explanationVi": "Đoạn E: ở quán Mèo Đen, hình được cắt từ kẽm (zinc) -> zinc."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-06-g3",
+            "type": "gap_fill",
+            "subType": "sentence_completion",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 10–13: Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+            "instructionVi": "Hoàn thành câu bằng từ trong bài đọc. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "qRange": [
+              10,
+              13
+            ],
+            "questions": [
+              {
+                "q": 10,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "At the Black Cat, effects such as sunset were produced with coloured {{gap}}.",
+                "answer": "glass",
+                "accept": [
+                  "glass"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "moved coloured glass in front of a powerful lamp to suggest sunset or storm"
+                },
+                "explanationVi": "Đoạn E: di chuyển kính màu (coloured glass) trước đèn để tạo cảnh hoàng hôn, giông bão -> glass."
+              },
+              {
+                "q": 11,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Reiniger’s film was made in a room over a {{gap}}.",
+                "answer": "garage",
+                "accept": [
+                  "garage"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "Working in a room above a garage"
+                },
+                "explanationVi": "Đoạn F: nhóm làm phim trong căn phòng phía trên nhà để xe (garage) -> garage."
+              },
+              {
+                "q": 12,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Reiniger’s figures were made of card and {{gap}}.",
+                "answer": "lead",
+                "accept": [
+                  "lead"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "laid jointed figures of card and thin lead on a sheet of glass"
+                },
+                "explanationVi": "Đoạn F: hình có khớp làm từ bìa và chì (lead) mỏng -> lead."
+              },
+              {
+                "q": 13,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "The writer says that modern audiences are as ready to be deceived as an {{gap}}.",
+                "answer": "emperor",
+                "accept": [
+                  "emperor"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "are quite as willing as any emperor to be deceived"
+                },
+                "explanationVi": "Đoạn F: khán giả ngày nay cũng sẵn lòng bị đánh lừa như vị hoàng đế (emperor) -> emperor."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-rd-06-p2",
+        "passageIndex": 2,
+        "qRange": [
+          14,
+          26
+        ],
+        "title": "What Whales Teach One Another",
+        "subtitle": "Evidence that culture is not ours alone",
+        "topic": "Animal Behaviour",
+        "targetBand": "6.0–7.0",
+        "style": "descriptive",
+        "wordCount": 745,
+        "paragraphs": [
+          {
+            "id": "A",
+            "text": "Ask a biologist to define culture and the answer will probably not mention opera. In the study of animals the word has a plainer meaning: behaviour that is shared by a group and learned from others, rather than inherited through the genes. By that definition many creatures have a little of it. Some populations of chimpanzees crack nuts with stones while others, with the same nuts and the same stones, do not. But it is in the sea, among whales, that some of the most striking examples have been found, and they have been found slowly, since the animals spend most of their lives where nobody can watch them."
+          },
+          {
+            "id": "B",
+            "text": "The clearest case is the song of the humpback. Only males sing, and in any one breeding area they all sing more or less the same song, a sequence of sounds which may last for twenty minutes and which changes little by little during the season. Recordings made across the South Pacific over eleven years revealed something further. New songs repeatedly appeared off the east coast of Australia and then travelled eastwards from one population to the next, reaching French Polynesia, some six thousand kilometres away, about two years later. Each time, the whales dropped their old song and took up the new one entirely. No genetic change could spread at such a speed. The likeliest explanation is that males hear each other on shared feeding grounds or migration routes, and that novelty is attractive."
+          },
+          {
+            "id": "C",
+            "text": "Feeding methods can be passed on as well. Humpbacks often catch fish by swimming around them while releasing a ring of bubbles, which acts as a net. In 1980 a single whale off the coast of New England was seen to strike the surface with its tail before it did so. The trick appeared at about the time when herring, the usual prey, had become scarce and the whales were turning to a different fish. By examining tens of thousands of sightings of known individuals, researchers were able to show that the habit had spread to more than a third of the population within three decades, and that whales were far more likely to adopt it if they spent time with others which already used it."
+          },
+          {
+            "id": "D",
+            "text": "Killer whales, or orcas, carry matters further still. Along the Pacific coast of North America two kinds live side by side. One eats fish, chiefly salmon; the other hunts seals and other mammals. They could easily meet, yet they avoid each other, make different calls and do not interbreed. A captured whale of the second kind is reported to have refused fish for more than two months, apparently not regarding it as food. Orcas are also subject to what can only be called fashions. In the summer of 1987 a female in one group began to carry a dead salmon on her head. Within weeks, members of two other groups were doing the same, and by the following year the craze was over."
+          },
+          {
+            "id": "E",
+            "text": "Sperm whales, which are among the deepest divers of all, live in groups of females and young which communicate in patterns of clicks. Groups that share the same patterns belong to a larger unit called a clan, which may contain thousands of animals spread over an ocean. Clans may use the same waters but do not mix. Records left by whaling ships of the nineteenth century hint at what such networks can do. When hunters entered a new region of the North Pacific, their rate of success fell by more than half within a few years, much too soon for the change to be due to the loss of the least careful animals. It seems that whales which had escaped were in some way showing others how to behave."
+          },
+          {
+            "id": "F",
+            "text": "Not everyone is persuaded. Critics point out that experiments, which would settle the question, are impossible with an animal the size of a bus, and that differences between groups may sometimes reflect differences in their surroundings. Most now accept, however, that learning plays a large part, and this has practical consequences. Southern right whales learn the way to feeding grounds from their mothers. Where hunting destroyed all the whales that used a particular area, the knowledge died with them, and in some places the area has remained empty for many decades, although the species as a whole is recovering. If that is so, conservation cannot simply be a matter of counting animals. To lose a group is also to lose what it knew."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "prey",
+            "def": "an animal that is hunted and eaten by another"
+          },
+          {
+            "term": "clan",
+            "def": "a large group of related families"
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-rd-06-g4",
+            "type": "matching_info",
+            "instructionEn": "Questions 14–18: Reading Passage 2 has six paragraphs, A–F. Which paragraph contains the following information? NB You may use any letter more than once.",
+            "instructionVi": "Đoạn nào (A–F) chứa thông tin sau? Một chữ cái có thể dùng nhiều lần.",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "Paragraph A"
+              },
+              {
+                "key": "B",
+                "text": "Paragraph B"
+              },
+              {
+                "key": "C",
+                "text": "Paragraph C"
+              },
+              {
+                "key": "D",
+                "text": "Paragraph D"
+              },
+              {
+                "key": "E",
+                "text": "Paragraph E"
+              },
+              {
+                "key": "F",
+                "text": "Paragraph F"
+              }
+            ],
+            "qRange": [
+              14,
+              18
+            ],
+            "questions": [
+              {
+                "q": 14,
+                "type": "matching_info",
+                "stem": "a reason why certain regions have not been occupied again",
+                "answer": "F",
+                "accept": [
+                  "F"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "the knowledge died with them, and in some places the area has remained empty"
+                },
+                "explanationVi": "Đoạn F: kiến thức về nơi kiếm ăn mất theo đàn nên vùng đó vẫn trống -> F."
+              },
+              {
+                "q": 15,
+                "type": "matching_info",
+                "stem": "an example of a land animal with different habits in different places",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "Some populations of chimpanzees crack nuts with stones while others"
+                },
+                "explanationVi": "Đoạn A: có đàn tinh tinh biết đập hạt bằng đá, đàn khác thì không -> A."
+              },
+              {
+                "q": 16,
+                "type": "matching_info",
+                "stem": "a behaviour that was popular for only a short time",
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "by the following year the craze was over"
+                },
+                "explanationVi": "Đoạn D: mốt đội cá hồi lên đầu chỉ kéo dài tới năm sau -> D."
+              },
+              {
+                "q": 17,
+                "type": "matching_info",
+                "stem": "the use of documents made by people who killed whales",
+                "answer": "E",
+                "accept": [
+                  "E"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "Records left by whaling ships of the nineteenth century"
+                },
+                "explanationVi": "Đoạn E: dùng ghi chép của tàu săn cá voi thế kỷ 19 -> E."
+              },
+              {
+                "q": 18,
+                "type": "matching_info",
+                "stem": "a change in food supply that happened at the same time as a new technique",
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "The trick appeared at about the time when herring, the usual prey, had become scarce"
+                },
+                "explanationVi": "Đoạn C: mẹo quẫy đuôi xuất hiện đúng lúc cá trích khan hiếm -> C."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-06-g5",
+            "type": "matching_features",
+            "instructionEn": "Questions 19–23: Look at the following statements and the list of whales below. Match each statement with the correct whale, A–D. NB You may use any letter more than once.",
+            "instructionVi": "Ghép mỗi nhận định với đúng loài cá voi (A–D). Một chữ cái có thể dùng nhiều lần.",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "humpback whales"
+              },
+              {
+                "key": "B",
+                "text": "killer whales"
+              },
+              {
+                "key": "C",
+                "text": "sperm whales"
+              },
+              {
+                "key": "D",
+                "text": "southern right whales"
+              }
+            ],
+            "qRange": [
+              19,
+              23
+            ],
+            "questions": [
+              {
+                "q": 19,
+                "type": "matching_features",
+                "stem": "Two types living in the same region have different diets.",
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "One eats fish, chiefly salmon; the other hunts seals and other mammals"
+                },
+                "explanationVi": "Đoạn D: hai nhóm orca cùng vùng, một nhóm ăn cá, một nhóm ăn thú biển -> B."
+              },
+              {
+                "q": 20,
+                "type": "matching_features",
+                "stem": "They replace one shared sound pattern with a completely new one.",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "the whales dropped their old song and took up the new one entirely"
+                },
+                "explanationVi": "Đoạn B: cá voi lưng gù bỏ hẳn bài hát cũ để hát bài mới -> A."
+              },
+              {
+                "q": 21,
+                "type": "matching_features",
+                "stem": "Knowledge of where to eat passes from parent to young.",
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "Southern right whales learn the way to feeding grounds from their mothers"
+                },
+                "explanationVi": "Đoạn F: cá voi đầu bò phương nam học đường tới nơi kiếm ăn từ mẹ -> D."
+              },
+              {
+                "q": 22,
+                "type": "matching_features",
+                "stem": "They seem to have learned quickly how to avoid being caught.",
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "their rate of success fell by more than half within a few years"
+                },
+                "explanationVi": "Đoạn E: tỉ lệ săn được cá nhà táng giảm hơn nửa chỉ trong vài năm -> C."
+              },
+              {
+                "q": 23,
+                "type": "matching_features",
+                "stem": "They trap fish with the help of bubbles.",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "releasing a ring of bubbles, which acts as a net"
+                },
+                "explanationVi": "Đoạn C: cá voi lưng gù thả vòng bong bóng làm lưới bắt cá -> A."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-06-g6",
+            "type": "gap_fill",
+            "subType": "summary_text",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 24–26: Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+            "instructionVi": "Hoàn thành đoạn tóm tắt bằng từ trong bài đọc. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "contextTitle": "Doubts about whale culture",
+            "qRange": [
+              24,
+              26
+            ],
+            "questions": [
+              {
+                "q": 24,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Some scientists remain unconvinced because it is not possible to carry out {{gap}} with whales.",
+                "answer": "experiments",
+                "accept": [
+                  "experiments"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "Critics point out that experiments, which would settle the question, are impossible"
+                },
+                "explanationVi": "Đoạn F: không thể làm thí nghiệm (experiments) với con vật to như xe buýt -> experiments."
+              },
+              {
+                "q": 25,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "They also suggest that groups may behave differently because of their {{gap}}.",
+                "answer": "surroundings",
+                "accept": [
+                  "surroundings"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "differences between groups may sometimes reflect differences in their surroundings"
+                },
+                "explanationVi": "Đoạn F: khác biệt giữa các đàn có thể do môi trường sống (surroundings) -> surroundings."
+              },
+              {
+                "q": 26,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Nevertheless, it is generally agreed that {{gap}} is important, and that protecting whales involves more than numbers.",
+                "answer": "learning",
+                "accept": [
+                  "learning"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "Most now accept, however, that learning plays a large part"
+                },
+                "explanationVi": "Đoạn F: đa số thừa nhận việc học (learning) đóng vai trò lớn -> learning."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-rd-06-p3",
+        "passageIndex": 3,
+        "qRange": [
+          27,
+          40
+        ],
+        "title": "Leaves on the Office Wall",
+        "subtitle": "Does bringing nature indoors do us good, or merely look good?",
+        "topic": "Architecture and Psychology",
+        "targetBand": "7.0–8.0",
+        "style": "argumentative",
+        "wordCount": 708,
+        "paragraphs": [
+          {
+            "id": "A",
+            "text": "There is a certain kind of office lobby which will be familiar to anyone who has visited a prosperous city in recent years. One wall is covered from floor to ceiling with living ferns. Water runs down a sheet of slate. The reception desk is a slice of ancient tree. The style has a name, biophilic design, from a Greek term meaning the love of living things, and it has a theory: that because our species spent nearly all its history outdoors, we are calmer, healthier and more productive when our buildings remind us of forests and streams. I should like this to be true. I have spent enough of my life under strip lights to be an easy convert, and that is precisely why I think the claims deserve a careful look."
+          },
+          {
+            "id": "B",
+            "text": "The best known piece of evidence is also one of the oldest. In 1984 Roger Ulrich published a study of patients recovering from the same operation in a hospital in Pennsylvania. Some had been given beds beside a window that looked on to trees; the window of the others faced a brick wall. Those with the trees went home sooner on average, and asked for fewer strong painkillers. It was an elegant piece of work, and it deserves its fame. It was also small, comparing only twenty-three pairs of patients, and what it compared was a view of trees with a view of almost nothing. Whether a plastic fern in a waiting room will have the same effect is a question on which it is silent, though one would not guess so from the brochures in which it is quoted."
+          },
+          {
+            "id": "C",
+            "text": "Later research has been plentiful and uneven. Daylight comes out of it well: people who work near windows generally sleep better, and the reasons are understood. Contact with real countryside also appears to restore attention and lift the mood. When it comes to pictures of landscapes, wooden surfaces and leaf-patterned carpets, results are weaker and less consistent, and many of the studies last less than an hour. To ask students how they feel after ten minutes in a room with plants tells us something, but it does not tell us how they would feel after ten months, by which time they might have ceased to notice the plants at all."
+          },
+          {
+            "id": "D",
+            "text": "A deeper difficulty is that nature seldom arrives alone. The company which installs a garden on its roof is likely to be one that also provides comfortable chairs, reasonable hours and managers who have been taught to listen. If its employees are contented, which of these should have the credit? The sellers of green walls have no doubt. An honest researcher would have to say that she did not know, and might add that in a badly run firm the finest indoor garden will be resented, as an expensive thing that somebody chose to water while the staff were asking for a pay rise."
+          },
+          {
+            "id": "E",
+            "text": "There is, moreover, a cost that lies uneasily beside the message. Living walls need pumps, artificial light and regular replacement of the plants that fail, which are often a good many. A display intended to express harmony with the natural world may thus consume a surprising amount of energy and water in order to keep tropical species alive in a northern lobby. Some architects have begun to say openly that a building which wastes little, is made to last and lets in the sun and the wind does more for nature than one which wears it as a decoration. I find it hard to disagree."
+          },
+          {
+            "id": "F",
+            "text": "None of this is a reason to go back to the windowless box. If the enthusiasm for ferns persuades a developer to put in larger windows, to plant a courtyard, or to leave standing the trees that were there before he came, then the theory will have done good whether or not every part of it is sound. My complaint is with the shortcut. The benefits that are best supported by evidence, daylight, fresh air and somewhere green to walk at lunchtime, must be planned from the beginning and cannot be fixed to a wall afterwards. What can be fixed to a wall is easier to photograph. We should be careful not to confuse the two."
+          }
+        ],
+        "glossary": [
+          {
+            "term": "slate",
+            "def": "a dark grey stone that splits into thin sheets"
+          },
+          {
+            "term": "convert",
+            "def": "a person who has been persuaded to believe something"
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-rd-06-g7",
+            "type": "mcq_single",
+            "instructionEn": "Questions 27–30: Choose the correct letter, A, B, C or D.",
+            "instructionVi": "Chọn chữ cái đúng A, B, C hoặc D.",
+            "qRange": [
+              27,
+              30
+            ],
+            "questions": [
+              {
+                "q": 27,
+                "type": "mcq_single",
+                "stem": "In the first paragraph, the writer suggests that he",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "dislikes modern office buildings."
+                  },
+                  {
+                    "key": "B",
+                    "text": "has worked as an architect."
+                  },
+                  {
+                    "key": "C",
+                    "text": "would like to believe the theory."
+                  },
+                  {
+                    "key": "D",
+                    "text": "considers the style old-fashioned."
+                  }
+                ],
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "A",
+                  "quote": "I should like this to be true"
+                },
+                "explanationVi": "Đoạn A: tác giả nói mong điều này là thật, nên càng phải xem xét kỹ -> C."
+              },
+              {
+                "q": 28,
+                "type": "mcq_single",
+                "stem": "What is the writer’s main point about Ulrich’s study?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "Its results have been applied too widely."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Its methods were careless."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Its author has been treated unfairly."
+                  },
+                  {
+                    "key": "D",
+                    "text": "Its findings have since been disproved."
+                  }
+                ],
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "Whether a plastic fern in a waiting room will have the same effect is a question on which it is silent"
+                },
+                "explanationVi": "Đoạn B: nghiên cứu tốt nhưng bị quảng cáo trích dẫn cho cả những thứ nó không hề xét tới -> A."
+              },
+              {
+                "q": 29,
+                "type": "mcq_single",
+                "stem": "What does the writer say about more recent studies of indoor plants?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "They have been paid for by plant suppliers."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They concentrate on the wrong age group."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They contradict one another completely."
+                  },
+                  {
+                    "key": "D",
+                    "text": "They may not show what happens over time."
+                  }
+                ],
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "it does not tell us how they would feel after ten months"
+                },
+                "explanationVi": "Đoạn C: nghiên cứu mười phút không cho biết cảm giác sau mười tháng -> D."
+              },
+              {
+                "q": 30,
+                "type": "mcq_single",
+                "stem": "The writer refers to a pay rise in order to show that",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "green offices attract better staff."
+                  },
+                  {
+                    "key": "B",
+                    "text": "indoor gardens cannot make up for poor management."
+                  },
+                  {
+                    "key": "C",
+                    "text": "plants are cheaper than higher salaries."
+                  },
+                  {
+                    "key": "D",
+                    "text": "employees rarely say what they want."
+                  }
+                ],
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "in a badly run firm the finest indoor garden will be resented"
+                },
+                "explanationVi": "Đoạn D: công ty quản lý tồi thì vườn đẹp mấy cũng làm nhân viên bực -> B."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-06-g8",
+            "type": "ynng",
+            "instructionEn": "Questions 31–35: Do the following statements agree with the views of the writer in Reading Passage 3? Write YES, NO or NOT GIVEN.",
+            "instructionVi": "Chọn YES nếu đúng ý tác giả, NO nếu trái ý tác giả, NOT GIVEN nếu không thể biết tác giả nghĩ gì.",
+            "qRange": [
+              31,
+              35
+            ],
+            "questions": [
+              {
+                "q": 31,
+                "type": "ynng",
+                "stem": "Ulrich’s study does not deserve to be so well known.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NO",
+                "accept": [
+                  "NO"
+                ],
+                "evidence": {
+                  "ref": "B",
+                  "quote": "It was an elegant piece of work, and it deserves its fame"
+                },
+                "explanationVi": "Đoạn B: tác giả nói nghiên cứu xứng đáng nổi tiếng (deserves its fame) -> NO."
+              },
+              {
+                "q": 32,
+                "type": "ynng",
+                "stem": "The benefits of daylight are supported by research.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "YES",
+                "accept": [
+                  "YES"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "Daylight comes out of it well"
+                },
+                "explanationVi": "Đoạn C: ánh sáng ban ngày có kết quả nghiên cứu tốt và hiểu được lý do -> YES."
+              },
+              {
+                "q": 33,
+                "type": "ynng",
+                "stem": "Pictures of the sea are more effective than pictures of forests.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NOT GIVEN",
+                "accept": [
+                  "NOT GIVEN"
+                ],
+                "evidence": {
+                  "ref": "C",
+                  "quote": "When it comes to pictures of landscapes, wooden surfaces and leaf-patterned carpets"
+                },
+                "explanationVi": "Đoạn C chỉ nói chung về tranh phong cảnh, không so sánh biển với rừng -> NOT GIVEN."
+              },
+              {
+                "q": 34,
+                "type": "ynng",
+                "stem": "It is easy to identify why employees of green companies are content.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "NO",
+                "accept": [
+                  "NO"
+                ],
+                "evidence": {
+                  "ref": "D",
+                  "quote": "An honest researcher would have to say that she did not know"
+                },
+                "explanationVi": "Đoạn D: công ty đó còn nhiều điểm tốt khác nên không biết nhờ yếu tố nào -> NO."
+              },
+              {
+                "q": 35,
+                "type": "ynng",
+                "stem": "Living walls can be a wasteful way of celebrating nature.",
+                "options": [
+                  {
+                    "key": "YES",
+                    "text": "YES"
+                  },
+                  {
+                    "key": "NO",
+                    "text": "NO"
+                  },
+                  {
+                    "key": "NOT GIVEN",
+                    "text": "NOT GIVEN"
+                  }
+                ],
+                "answer": "YES",
+                "accept": [
+                  "YES"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "may thus consume a surprising amount of energy and water"
+                },
+                "explanationVi": "Đoạn E: tường cây ngốn nhiều điện và nước, mâu thuẫn với thông điệp của nó -> YES."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-rd-06-g9",
+            "type": "matching_endings",
+            "instructionEn": "Questions 36–40: Complete each sentence with the correct ending, A–H, below.",
+            "instructionVi": "Ghép nửa đầu câu với phần kết đúng (A–H). Có phần kết thừa.",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "have to be considered at the design stage."
+              },
+              {
+                "key": "B",
+                "text": "may still lead to better buildings."
+              },
+              {
+                "key": "C",
+                "text": "should be removed from public spaces."
+              },
+              {
+                "key": "D",
+                "text": "do more for nature than buildings decorated with plants."
+              },
+              {
+                "key": "E",
+                "text": "are too expensive for most companies."
+              },
+              {
+                "key": "F",
+                "text": "often have to be replaced."
+              },
+              {
+                "key": "G",
+                "text": "can only be measured in hospitals."
+              },
+              {
+                "key": "H",
+                "text": "are easy to photograph."
+              }
+            ],
+            "qRange": [
+              36,
+              40
+            ],
+            "questions": [
+              {
+                "q": 36,
+                "type": "matching_endings",
+                "stem": "Plants used in living walls {{gap}}",
+                "answer": "F",
+                "accept": [
+                  "F"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "regular replacement of the plants that fail, which are often a good many"
+                },
+                "explanationVi": "Đoạn E: cây chết nhiều nên phải thay thường xuyên -> F."
+              },
+              {
+                "q": 37,
+                "type": "matching_endings",
+                "stem": "Buildings that are long-lasting and efficient {{gap}}",
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "E",
+                  "quote": "does more for nature than one which wears it as a decoration"
+                },
+                "explanationVi": "Đoạn E: toà nhà bền, ít lãng phí có ích cho thiên nhiên hơn toà nhà chỉ trang trí cây -> D."
+              },
+              {
+                "q": 38,
+                "type": "matching_endings",
+                "stem": "Theories that are not entirely correct {{gap}}",
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "then the theory will have done good whether or not every part of it is sound"
+                },
+                "explanationVi": "Đoạn F: dù lý thuyết chưa đúng hết, nó vẫn có thể giúp xây nhà tốt hơn -> B."
+              },
+              {
+                "q": 39,
+                "type": "matching_endings",
+                "stem": "The features with the strongest evidence behind them {{gap}}",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "must be planned from the beginning"
+                },
+                "explanationVi": "Đoạn F: ánh sáng, không khí, mảng xanh phải được tính từ đầu -> A."
+              },
+              {
+                "q": 40,
+                "type": "matching_endings",
+                "stem": "Features that are added to a wall later {{gap}}",
+                "answer": "H",
+                "accept": [
+                  "H"
+                ],
+                "evidence": {
+                  "ref": "F",
+                  "quote": "What can be fixed to a wall is easier to photograph"
+                },
+                "explanationVi": "Đoạn F: thứ gắn lên tường thì dễ chụp ảnh đẹp hơn -> H."
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];
 })();

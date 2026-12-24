@@ -297,7 +297,7 @@
     else if (d.type === "sw-lr-close") { if (H) closeRun(); }
   });
   function hello() { if (window.parent !== window) toParent({ type: "sw-hello", kind: KIND }); }
-  var s = document.createElement("script"); s.src = "data/" + (LIS ? "listening" : "reading") + ".js?v=2";
+  var s = document.createElement("script"); s.src = "data/" + (LIS ? "listening" : "reading") + ".js?v=3";
   s.onload = function () { TESTS = (LIS ? window.IELTS_LISTENING : window.IELTS_READING) || []; if (window.parent === window) CTX.isHost = true; setup(); hello(); };
   s.onerror = function () { app.innerHTML = '<div class="w">⚠ ' + L("Không tải được đề, kiểm tra mạng rồi tải lại trang.", "Could not load the tests. Check the network and reload.", "No se pudo cargar. Recarga la página.", "无法加载试题，请刷新页面。") + "</div>"; };
   document.head.appendChild(s); if (AU.ok()) speechSynthesis.getVoices();

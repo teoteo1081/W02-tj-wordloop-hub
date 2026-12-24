@@ -7,9 +7,12 @@ const sw = JSON.parse(fs.readFileSync('learn/sw/ielts.json', 'utf8')), lr = JSON
 const NEW = { speaking: ['https://ielts9.io/blog/ielts-speaking-cue-cards-september-december-2026', 'https://resources.cathoven.com/ielts-speaking/topics-2026', 'https://www.ieltsworldly.com/september-to-december-speaking-cue-cards-topics-questions/'],
   writing: ['https://ieltswritingpractice.app/recent-ielts-writing-questions/', 'https://www.ieltsworldly.com/recent-ielts-questions-topics/', 'https://allthingsielts.com/recent-exam-questions.php'],
   reading: ['https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading'], listening: ['https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening'] };
+// Đề Đọc/Nghe 5-6: chủ đề lấy từ bảng ielts_topics
+const TOPIC = {"reading":["https://simplyielts.com/recent-ielts-exam-questions-september-2026/","https://simplyielts.com/recent-ielts-academic-reading-passages-may-2026-topics-and-question-types/","https://simplyielts.com/recent-ielts-academic-reading-passages-q1-2026-quarterly-topic-review/","https://allthingsielts.com/recent-exam-questions.php"],"listening":["https://simplyielts.com/recent-ielts-exam-questions-september-2026/","https://allthingsielts.com/recent-exam-questions.php"]};
+const srcOf = (skill, n) => n < first[skill] ? [] : NEW[skill].concat(n >= 5 && TOPIC[skill] ? TOPIC[skill] : []);
 const first = { speaking: 51, writing: 14, reading: 3, listening: 3 }, rows = [];
 for (const [skill, arr] of Object.entries({ speaking: sw.speaking, writing: sw.writing, reading: lr.reading, listening: lr.listening }))
-  for (const s of arr) rows.push({ id: s.id, skill, title: s.title, data: s, sources: +s.id.match(/(\d+)$/)[1] >= first[skill] ? NEW[skill] : [] });
+  for (const s of arr) rows.push({ id: s.id, skill, title: s.title, data: s, sources: srcOf(skill, +s.id.match(/(\d+)$/)[1]) });
 (async () => {
   if (process.argv[2] === 'push') for (let i = 0; i < rows.length; i += 20) {
     const r = await fetch(U + '/rest/v1/rpc/_ielts_import', { method: 'POST', headers: H, body: JSON.stringify({ tok: process.env.IELTS_TOKEN, rows: rows.slice(i, i + 20) }) });

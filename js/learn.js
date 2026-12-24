@@ -4,7 +4,7 @@
    iframe tạo 1 lần rồi GIỮ SỐNG (ẩn chứ không xoá) để chuyển qua lại không mất lượt đang chơi, và phòng TOEIC bên dưới vẫn chạy. */
 (function () {
   "use strict";
-  var PAGES = { ea: "learn/ea/index.html?v=34", dm: "learn/dm/index.html?v=32", sp: "learn/sw/index.html?v=105&kind=speaking", wr: "learn/sw/index.html?v=105&kind=writing", ielts: "learn/sw/index.html?v=105&kind=speaking&exam=ielts", ielw: "learn/sw/index.html?v=105&kind=writing&exam=ielts", ielr: "learn/ielts/room.html?v=2&kind=reading", iell: "learn/ielts/room.html?v=2&kind=listening" };
+  var PAGES = { ea: "learn/ea/index.html?v=34", dm: "learn/dm/index.html?v=32", sp: "learn/sw/index.html?v=105&kind=speaking", wr: "learn/sw/index.html?v=105&kind=writing", ielts: "learn/sw/index.html?v=105&kind=speaking&exam=ielts", ielw: "learn/sw/index.html?v=105&kind=writing&exam=ielts", ielr: "learn/ielts/room.html?v=3&kind=reading", iell: "learn/ielts/room.html?v=3&kind=listening" };
   var TITLES = { ea: "EA Quest", dm: "Marketing Quest", sp: "TOEIC Speaking", wr: "TOEIC Writing", ielts: "IELTS Speaking", ielw: "IELTS Writing", ielr: "IELTS Reading", iell: "IELTS Listening" };
   var nav = document.getElementById("g-learn"), top = document.querySelector(".g-top");
   if (!nav || !top) return;

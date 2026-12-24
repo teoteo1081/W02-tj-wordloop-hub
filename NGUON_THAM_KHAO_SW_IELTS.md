@@ -40,6 +40,10 @@ Các trang liên quan khác của prepedu (cấu trúc đề, thang điểm, t�
 - Chỉ ghi chủ đề tóm bằng lời mình (Anh + Việt), dạng câu, khoảng ngày, nguồn. KHÔNG chép câu hỏi, bài đọc, audio. Các dòng SimplyIELTS tháng 5 và quý 1 độ tin cậy thấp (ghi ở cột `note`).
 - File: `tools/sw/ielts_topics.sql`, `tools/sw/ielts_topics.json`; đối chiếu: `node tools/sw/ielts_topics_check.js`. App CHƯA đọc bảng này; dùng làm nguồn chủ đề khi soạn đề mới.
 
+### 4d. Đề Đọc 5-6 và Nghe 5-6 (2026-12-24)
+- Chủ đề/dạng câu lấy từ `ielts_topics` (4c): https://simplyielts.com/recent-ielts-exam-questions-september-2026/ · https://simplyielts.com/recent-ielts-academic-reading-passages-may-2026-topics-and-question-types/ · https://simplyielts.com/recent-ielts-academic-reading-passages-q1-2026-quarterly-topic-review/ · https://allthingsielts.com/recent-exam-questions.php
+- Bài đọc, kịch bản, câu hỏi, bản đồ tự soạn. Hai agent làm thử không xem đáp án: Nghe 80/80, Đọc 79/80 (câu lệch đã viết lại); các góp ý về câu mơ hồ và chi tiết thực tế đã sửa, số liệu thực tế soát bằng kiến thức của agent, chưa tra từng nguồn.
+
 ## 5. Bản quyền và quy tắc dùng
 - `prepedu.com/robots.txt` ghi `Content-Signal: search=yes, ai-input=yes, ai-train=no` → **không dùng nội dung để huấn luyện mô hình**; chỉ đọc/tham khảo cho cá nhân. Không cào nhiều trang, không đăng lại.
 - Quy tắc cho dự án: không commit nội dung tải về; nếu cần lưu đề mẫu cho game, để ở Supabase bảng riêng tư; nguồn chính của đề S&W/IELTS trong game là **đề AI sinh** + đề tự soạn.

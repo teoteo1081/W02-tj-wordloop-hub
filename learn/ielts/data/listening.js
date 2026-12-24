@@ -5728,6 +5728,2913 @@
         ]
       }
     ]
+  },
+  {
+    "id": "ie-ac-ls-05",
+    "title": "Academic Listening Test 5 — Museum Membership · Music Festival · Picture Books · Salt",
+    "fmt": 3,
+    "module": "academic",
+    "approxAudioSec": 1680,
+    "reviewTimeSec": 120,
+    "totalQuestions": 40,
+    "sections": [
+      {
+        "id": "ie-ac-ls-05-s1",
+        "sectionIndex": 1,
+        "qRange": [
+          1,
+          10
+        ],
+        "contextType": "social_dialogue",
+        "title": "Section 1 — Joining the City Museum",
+        "topic": "Enquiring about museum membership",
+        "targetBand": "5.0–5.5",
+        "audioUrl": null,
+        "preReadPauseMs": 4500,
+        "postCheckPauseMs": 3000,
+        "speakers": [
+          {
+            "speakerId": "spk_karen",
+            "label": "Karen (Museum Assistant)",
+            "gender": "female",
+            "accentPref": [
+              "en-GB",
+              "en-IE"
+            ],
+            "pitch": 1.04,
+            "rateMultiplier": 1
+          },
+          {
+            "speakerId": "spk_omar",
+            "label": "Omar (Visitor)",
+            "gender": "male",
+            "accentPref": [
+              "en-AU",
+              "en-NZ"
+            ],
+            "pitch": 0.96,
+            "rateMultiplier": 1
+          }
+        ],
+        "turns": [
+          {
+            "turnId": "L5-S1-T01",
+            "speakerId": "spk_karen",
+            "text": "Hello, City Museum, membership desk. This is Karen.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T02",
+            "speakerId": "spk_omar",
+            "text": "Oh, hi. I’m thinking about becoming a member, and I’ve got a few questions before I decide.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T03",
+            "speakerId": "spk_karen",
+            "text": "Of course. If you like, I can fill in the form while we talk, and then you can tell me yes or no at the end.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T04",
+            "speakerId": "spk_omar",
+            "text": "Good idea. My name’s Omar Haddon. That’s H-A-double D-O-N.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T05",
+            "speakerId": "spk_karen",
+            "text": "Thank you. And your address?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T06",
+            "speakerId": "spk_omar",
+            "text": "It’s 17 Bridge Street. No, sorry, that’s my old one. I’ve just moved. It’s 32 Castle Road.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T07",
+            "speakerId": "spk_karen",
+            "text": "Castle Road, lovely. That’s only ten minutes from us. And the postcode?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T08",
+            "speakerId": "spk_omar",
+            "text": "It’s LN4 7QB.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T09",
+            "speakerId": "spk_karen",
+            "text": "L-N-4, 7-Q-B. Got that. May I ask what you do? We like to know who our visitors are.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T10",
+            "speakerId": "spk_omar",
+            "text": "I used to be a journalist, but these days I’m a nurse, at the children’s hospital.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T11",
+            "speakerId": "spk_karen",
+            "text": "Oh, then you’ll be pleased to hear that hospital staff get ten per cent off. And how did you hear about the scheme? Was it our website?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T12",
+            "speakerId": "spk_omar",
+            "text": "No, actually it was a poster at the station. It had that picture of the elephant on it.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T13",
+            "speakerId": "spk_karen",
+            "text": "Everybody mentions that elephant! Now, let me tell you about the types of membership. The first is Individual. That’s thirty-eight pounds a year, and it gives you free entry to all the special exhibitions.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T14",
+            "speakerId": "spk_omar",
+            "text": "So I wouldn’t have to buy a ticket each time.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T15",
+            "speakerId": "spk_karen",
+            "text": "That’s right. And you also receive our magazine four times a year.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T16",
+            "speakerId": "spk_omar",
+            "text": "Nice. My sister and her children often come to stay, though. Could they use my card?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T17",
+            "speakerId": "spk_karen",
+            "text": "Not with Individual, I’m afraid. For them you’d want the Family one, which costs sixty-four pounds. It covers two adults and up to three children, and the children can join our Saturday club, where they make things out of clay.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T18",
+            "speakerId": "spk_omar",
+            "text": "They’d love that. Is there anything more expensive?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T19",
+            "speakerId": "spk_karen",
+            "text": "There’s one called Patron, at a hundred and fifty. With that you’re invited to a dinner with the director every spring.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T20",
+            "speakerId": "spk_omar",
+            "text": "I think that’s a bit grand for me. Let’s say Family. Do members get anything in the café?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T21",
+            "speakerId": "spk_karen",
+            "text": "You get free coffee on weekdays, but not at weekends, because it’s too busy.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T22",
+            "speakerId": "spk_omar",
+            "text": "Fair enough. And what are your opening hours?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T23",
+            "speakerId": "spk_karen",
+            "text": "We’re open from ten until five, but on Thursdays we stay open until nine, just for members. It’s very peaceful. The only day we’re closed is Monday.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T24",
+            "speakerId": "spk_omar",
+            "text": "That’s perfect. I’ll do it. What do I need to bring?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T25",
+            "speakerId": "spk_karen",
+            "text": "Just a photograph, for the card. We can take payment when you come in.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S1-T26",
+            "speakerId": "spk_omar",
+            "text": "Great. Thanks for your help, Karen.",
+            "pauseAfterMs": 500
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-ls-05-g1",
+            "type": "gap_fill",
+            "subType": "form_completion",
+            "wordLimit": "ONE_WORD_OR_NUMBER",
+            "wordLimitLabel": "ONE WORD AND/OR A NUMBER",
+            "instructionEn": "Questions 1–4: Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "instructionVi": "Điền mẫu đăng ký thành viên bảo tàng. Dùng MỘT TỪ VÀ/HOẶC MỘT CON SỐ cho mỗi câu.",
+            "contextTitle": "CITY MUSEUM — MEMBERSHIP FORM",
+            "qRange": [
+              1,
+              4
+            ],
+            "questions": [
+              {
+                "q": 1,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Name: Omar {{gap}}",
+                "answer": "Haddon",
+                "accept": [
+                  "Haddon"
+                ],
+                "evidence": {
+                  "ref": "L5-S1-T04",
+                  "quote": "That’s H-A-double D-O-N"
+                },
+                "explanationVi": "Omar đánh vần họ: H-A-D-D-O-N -> Haddon."
+              },
+              {
+                "q": 2,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Address: 32 {{gap}} Road",
+                "answer": "Castle",
+                "accept": [
+                  "Castle"
+                ],
+                "evidence": {
+                  "ref": "L5-S1-T06",
+                  "quote": "It’s 32 Castle Road"
+                },
+                "explanationVi": "Bridge Street là địa chỉ cũ; địa chỉ mới là 32 Castle Road -> Castle."
+              },
+              {
+                "q": 3,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Occupation: {{gap}}",
+                "answer": "nurse",
+                "accept": [
+                  "nurse"
+                ],
+                "evidence": {
+                  "ref": "L5-S1-T10",
+                  "quote": "these days I’m a nurse"
+                },
+                "explanationVi": "Trước là nhà báo, nay là y tá (nurse) -> nurse."
+              },
+              {
+                "q": 4,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Heard about us from: a {{gap}} at the station",
+                "answer": "poster",
+                "accept": [
+                  "poster"
+                ],
+                "evidence": {
+                  "ref": "L5-S1-T12",
+                  "quote": "it was a poster at the station"
+                },
+                "explanationVi": "Không phải từ trang web mà từ tấm áp phích (poster) ở nhà ga -> poster."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-ls-05-g2",
+            "type": "gap_fill",
+            "subType": "table_completion",
+            "wordLimit": "ONE_WORD_OR_NUMBER",
+            "wordLimitLabel": "ONE WORD AND/OR A NUMBER",
+            "instructionEn": "Questions 5–10: Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "instructionVi": "Hoàn thành bảng các loại thẻ và thông tin chung. Dùng MỘT TỪ VÀ/HOẶC MỘT CON SỐ cho mỗi câu.",
+            "contextTitle": "Types of membership and general information",
+            "qRange": [
+              5,
+              10
+            ],
+            "questions": [
+              {
+                "q": 5,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Individual (£{{gap}} a year): free entry to special exhibitions",
+                "answer": "38",
+                "accept": [
+                  "38",
+                  "£38",
+                  "thirty-eight"
+                ],
+                "evidence": {
+                  "ref": "L5-S1-T13",
+                  "quote": "That’s thirty-eight pounds a year"
+                },
+                "explanationVi": "Thẻ cá nhân ba mươi tám bảng một năm (thirty-eight) -> 38."
+              },
+              {
+                "q": 6,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Individual members also receive a {{gap}}",
+                "answer": "magazine",
+                "accept": [
+                  "magazine"
+                ],
+                "evidence": {
+                  "ref": "L5-S1-T15",
+                  "quote": "you also receive our magazine four times a year"
+                },
+                "explanationVi": "Thành viên nhận tạp chí (magazine) bốn lần mỗi năm -> magazine."
+              },
+              {
+                "q": 7,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Family (£64 a year): children’s club, making objects from {{gap}}",
+                "answer": "clay",
+                "accept": [
+                  "clay"
+                ],
+                "evidence": {
+                  "ref": "L5-S1-T17",
+                  "quote": "where they make things out of clay"
+                },
+                "explanationVi": "Câu lạc bộ thứ Bảy cho trẻ nặn đồ bằng đất sét (clay) -> clay."
+              },
+              {
+                "q": 8,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Patron (£150 a year): invitation to a {{gap}} with the director",
+                "answer": "dinner",
+                "accept": [
+                  "dinner"
+                ],
+                "evidence": {
+                  "ref": "L5-S1-T19",
+                  "quote": "you’re invited to a dinner with the director every spring"
+                },
+                "explanationVi": "Thẻ Patron được mời dự bữa tối (dinner) với giám đốc -> dinner."
+              },
+              {
+                "q": 9,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "All members: late opening every {{gap}}",
+                "answer": "Thursday",
+                "accept": [
+                  "Thursday",
+                  "Thursdays"
+                ],
+                "evidence": {
+                  "ref": "L5-S1-T23",
+                  "quote": "on Thursdays we stay open until nine, just for members"
+                },
+                "explanationVi": "Thứ Năm (Thursday) mở tới chín giờ tối, dành riêng cho thành viên -> Thursday."
+              },
+              {
+                "q": 10,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "To collect the card: bring a {{gap}}",
+                "answer": "photograph",
+                "accept": [
+                  "photograph",
+                  "photo"
+                ],
+                "evidence": {
+                  "ref": "L5-S1-T25",
+                  "quote": "Just a photograph, for the card"
+                },
+                "explanationVi": "Chỉ cần mang một tấm ảnh (photograph) để làm thẻ -> photograph."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-ls-05-s2",
+        "sectionIndex": 2,
+        "qRange": [
+          11,
+          20
+        ],
+        "contextType": "social_monologue",
+        "title": "Section 2 — Larkfield Music Festival",
+        "topic": "Information for people arriving at a music festival",
+        "targetBand": "5.5–6.0",
+        "audioUrl": null,
+        "preReadPauseMs": 4500,
+        "postCheckPauseMs": 3000,
+        "speakers": [
+          {
+            "speakerId": "spk_marcus",
+            "label": "Marcus (Festival Organiser)",
+            "gender": "male",
+            "accentPref": [
+              "en-GB",
+              "en-AU"
+            ],
+            "pitch": 0.97,
+            "rateMultiplier": 1
+          }
+        ],
+        "turns": [
+          {
+            "turnId": "L5-S2-T01",
+            "speakerId": "spk_marcus",
+            "text": "Good afternoon, and welcome to the Larkfield Music Festival. I’m Marcus, one of the organisers. While you’re waiting for the gates to open, I’ll give you some information that should make the weekend easier.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S2-T02",
+            "speakerId": "spk_marcus",
+            "text": "This is our tenth festival. The first one was held in a school hall, with about two hundred people. After that we spent several years in the city park, until the neighbours asked us very politely to go away. This is our third summer here on the farm, and we hope to stay for good.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S2-T03",
+            "speakerId": "spk_marcus",
+            "text": "Some of you have asked about the programme. We had hoped to give everybody a printed one, but we’ve decided to save the paper. There is an app, but the phone signal here is terrible. So we’ve painted the times of all the concerts on big boards, and you’ll find one next to every stage.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S2-T04",
+            "speakerId": "spk_marcus",
+            "text": "Now, about drinks. You may bring in your own water, but no glass, please, because of the animals that live here the rest of the year. Cans are fine. If you’ve got glass bottles with you, hand them in at the gate and we’ll pour the contents into a plastic one for you.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S2-T05",
+            "speakerId": "spk_marcus",
+            "text": "We’ve had a lot of rain this week. The ground’s dried out well and the campsite is fine, but I’m sorry to say that the lower car park is still under water. If you were planning to use it, please follow the yellow signs to the field behind the church instead. All the concerts will go ahead as planned.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S2-T06",
+            "speakerId": "spk_marcus",
+            "text": "Right, have a look at your map. The entrance is at the bottom, and the main path goes straight north to the Main Stage. Halfway along, another path crosses it, running from west to east, and on the east side it goes over the river by a little bridge.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S2-T07",
+            "speakerId": "spk_marcus",
+            "text": "I’ll start with the first aid tent. It’s very close to the entrance. As you come in, it’s on your right-hand side, before you reach the crossing.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S2-T08",
+            "speakerId": "spk_marcus",
+            "text": "When you get hungry, you’ll want the food stalls. Go up to where the paths cross, turn left, and carry on until you can’t go any further. You’ll smell them before you see them.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S2-T09",
+            "speakerId": "spk_marcus",
+            "text": "If you’ve come with small children, we’ve put up a family tent, well away from the noise. Look for the large oak tree in the north-west of the site. The tent’s just on the far side of it, to the west.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S2-T10",
+            "speakerId": "spk_marcus",
+            "text": "You can charge your phone, even if you can’t get a signal. The charging point is right beside the Main Stage. As you stand facing the stage, it’s on the right, between the stage and the river.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S2-T11",
+            "speakerId": "spk_marcus",
+            "text": "We’ve also got a second stage this year, for folk music. For that, turn right at the crossing and go over the bridge, and it’s the first thing you come to, on your left.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S2-T12",
+            "speakerId": "spk_marcus",
+            "text": "And lastly the campsite. That’s on the other side of the river too, but keep away from the folk stage and head down to the south-east corner. It’s the quietest part of the farm, so I hope you’ll sleep well. Have a wonderful weekend.",
+            "pauseAfterMs": 500
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-ls-05-g3",
+            "type": "mcq_single",
+            "instructionEn": "Questions 11–14: Choose the correct letter, A, B or C.",
+            "instructionVi": "Chọn chữ cái đúng A, B hoặc C.",
+            "qRange": [
+              11,
+              14
+            ],
+            "questions": [
+              {
+                "q": 11,
+                "type": "mcq_single",
+                "stem": "Where was the festival held last year?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "in a school"
+                  },
+                  {
+                    "key": "B",
+                    "text": "on a farm"
+                  },
+                  {
+                    "key": "C",
+                    "text": "in a park"
+                  }
+                ],
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "L5-S2-T02",
+                  "quote": "This is our third summer here on the farm"
+                },
+                "explanationVi": "Đây là mùa hè thứ ba ở nông trại nên năm ngoái cũng ở nông trại -> B."
+              },
+              {
+                "q": 12,
+                "type": "mcq_single",
+                "stem": "How can visitors find out the times of concerts?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "by reading notices near the stages"
+                  },
+                  {
+                    "key": "B",
+                    "text": "by buying a printed programme"
+                  },
+                  {
+                    "key": "C",
+                    "text": "by using a phone app"
+                  }
+                ],
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "L5-S2-T03",
+                  "quote": "we’ve painted the times of all the concerts on big boards"
+                },
+                "explanationVi": "Không in chương trình, sóng điện thoại yếu; giờ diễn ghi trên bảng lớn cạnh mỗi sân khấu -> A."
+              },
+              {
+                "q": 13,
+                "type": "mcq_single",
+                "stem": "What does Marcus say about drinks?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "They can only be bought on the site."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Cans are not allowed."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Glass containers must not be brought in."
+                  }
+                ],
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "L5-S2-T04",
+                  "quote": "You may bring in your own water, but no glass, please"
+                },
+                "explanationVi": "Được mang nước vào, lon cũng được, chỉ cấm đồ thuỷ tinh -> C."
+              },
+              {
+                "q": 14,
+                "type": "mcq_single",
+                "stem": "What has been affected by the recent rain?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "the campsite"
+                  },
+                  {
+                    "key": "B",
+                    "text": "one of the car parks"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the times of some concerts"
+                  }
+                ],
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "L5-S2-T05",
+                  "quote": "the lower car park is still under water"
+                },
+                "explanationVi": "Khu cắm trại ổn, các buổi diễn giữ nguyên; chỉ bãi đỗ xe phía dưới còn ngập -> B."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-ls-05-g4",
+            "type": "diagram_label",
+            "inputMode": "select_letter",
+            "instructionEn": "Questions 15–20: Label the map below. Choose the correct letter, A–H, for each location.",
+            "instructionVi": "Chọn chữ cái đúng (A–H) trên bản đồ cho mỗi địa điểm.",
+            "svgMarkup": "<svg viewBox=\"0 0 540 360\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;font-family:sans-serif;background:#f0fdf4;border-radius:8px;border:1px solid #86efac;\"><rect x=\"10\" y=\"10\" width=\"520\" height=\"310\" fill=\"#f7fee7\" stroke=\"#65a30d\" stroke-width=\"2\"/><rect x=\"380\" y=\"11\" width=\"26\" height=\"308\" fill=\"#93c5fd\"/><path d=\"M270 320 V85 M40 190 H510\" stroke=\"#d6b88a\" stroke-width=\"14\" fill=\"none\"/><rect x=\"374\" y=\"180\" width=\"38\" height=\"20\" fill=\"#a16207\"/><rect x=\"215\" y=\"22\" width=\"110\" height=\"50\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"270\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">Main Stage</text><text x=\"393\" y=\"60\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e3a8a\">River</text><text x=\"393\" y=\"218\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">Bridge</text><text x=\"270\" y=\"340\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">ENTRANCE</text><circle cx=\"140\" cy=\"70\" r=\"24\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><text x=\"140\" y=\"110\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">Oak tree</text><path d=\"M500 40 V20 M494 27 L500 18 L506 27\" stroke=\"#0f172a\" stroke-width=\"2\" fill=\"none\"/><text x=\"500\" y=\"54\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">N</text><rect x=\"200\" y=\"272\" width=\"30\" height=\"26\" rx=\"5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"215\" y=\"291\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0f172a\">E</text><rect x=\"310\" y=\"272\" width=\"30\" height=\"26\" rx=\"5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"325\" y=\"291\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0f172a\">G</text><rect x=\"35\" y=\"147\" width=\"30\" height=\"26\" rx=\"5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"50\" y=\"166\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0f172a\">D</text><rect x=\"70\" y=\"57\" width=\"30\" height=\"26\" rx=\"5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"85\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0f172a\">A</text><rect x=\"215\" y=\"137\" width=\"30\" height=\"26\" rx=\"5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"230\" y=\"156\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0f172a\">H</text><rect x=\"335\" y=\"35\" width=\"30\" height=\"26\" rx=\"5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"350\" y=\"54\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0f172a\">C</text><rect x=\"425\" y=\"142\" width=\"30\" height=\"26\" rx=\"5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"440\" y=\"161\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0f172a\">F</text><rect x=\"475\" y=\"277\" width=\"30\" height=\"26\" rx=\"5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"490\" y=\"296\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0f172a\">B</text></svg>",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "Location A"
+              },
+              {
+                "key": "B",
+                "text": "Location B"
+              },
+              {
+                "key": "C",
+                "text": "Location C"
+              },
+              {
+                "key": "D",
+                "text": "Location D"
+              },
+              {
+                "key": "E",
+                "text": "Location E"
+              },
+              {
+                "key": "F",
+                "text": "Location F"
+              },
+              {
+                "key": "G",
+                "text": "Location G"
+              },
+              {
+                "key": "H",
+                "text": "Location H"
+              }
+            ],
+            "qRange": [
+              15,
+              20
+            ],
+            "questions": [
+              {
+                "q": 15,
+                "type": "diagram_label",
+                "stem": "First aid tent",
+                "answer": "G",
+                "accept": [
+                  "G"
+                ],
+                "evidence": {
+                  "ref": "L5-S2-T07",
+                  "quote": "it’s on your right-hand side, before you reach the crossing"
+                },
+                "explanationVi": "Vào cổng, bên phải, trước chỗ hai đường cắt nhau -> G."
+              },
+              {
+                "q": 16,
+                "type": "diagram_label",
+                "stem": "Food stalls",
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "L5-S2-T08",
+                  "quote": "turn left, and carry on until you can’t go any further"
+                },
+                "explanationVi": "Tới giao lộ rẽ trái, đi hết đường phía tây -> D."
+              },
+              {
+                "q": 17,
+                "type": "diagram_label",
+                "stem": "Family tent",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "L5-S2-T09",
+                  "quote": "The tent’s just on the far side of it, to the west"
+                },
+                "explanationVi": "Lều gia đình ở phía tây cây sồi lớn, góc tây bắc -> A."
+              },
+              {
+                "q": 18,
+                "type": "diagram_label",
+                "stem": "Phone charging point",
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "L5-S2-T10",
+                  "quote": "it’s on the right, between the stage and the river"
+                },
+                "explanationVi": "Đứng đối diện sân khấu chính, điểm sạc ở bên phải, giữa sân khấu và sông -> C."
+              },
+              {
+                "q": 19,
+                "type": "diagram_label",
+                "stem": "Folk stage",
+                "answer": "F",
+                "accept": [
+                  "F"
+                ],
+                "evidence": {
+                  "ref": "L5-S2-T11",
+                  "quote": "it’s the first thing you come to, on your left"
+                },
+                "explanationVi": "Rẽ phải, qua cầu, thứ đầu tiên gặp ở bên trái -> F."
+              },
+              {
+                "q": 20,
+                "type": "diagram_label",
+                "stem": "Campsite",
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "L5-S2-T12",
+                  "quote": "head down to the south-east corner"
+                },
+                "explanationVi": "Khu cắm trại bên kia sông, góc đông nam -> B."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-ls-05-s3",
+        "sectionIndex": 3,
+        "qRange": [
+          21,
+          30
+        ],
+        "contextType": "educational_discussion",
+        "title": "Section 3 — How Young Children Learn New Words",
+        "topic": "A student discusses her research project with her tutor",
+        "targetBand": "6.0–6.5",
+        "audioUrl": null,
+        "preReadPauseMs": 4500,
+        "postCheckPauseMs": 3000,
+        "speakers": [
+          {
+            "speakerId": "spk_wells",
+            "label": "Dr Wells (Tutor)",
+            "gender": "male",
+            "accentPref": [
+              "en-GB",
+              "en-IE"
+            ],
+            "pitch": 0.93,
+            "rateMultiplier": 1
+          },
+          {
+            "speakerId": "spk_priya",
+            "label": "Priya (Student)",
+            "gender": "female",
+            "accentPref": [
+              "en-AU",
+              "en-GB"
+            ],
+            "pitch": 1.06,
+            "rateMultiplier": 1
+          }
+        ],
+        "turns": [
+          {
+            "turnId": "L5-S3-T01",
+            "speakerId": "spk_wells",
+            "text": "Come in, Priya. I’ve read the first draft of your project on picture books, and I’ve got some comments. Remind me how you came to choose the subject.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T02",
+            "speakerId": "spk_priya",
+            "text": "Well, I’d been to a lecture on it, which was interesting. But really it was because of my nephew. He’s three, and I noticed that he picked up words from one book and not at all from another, although we’d read both of them lots of times.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T03",
+            "speakerId": "spk_wells",
+            "text": "That’s a nice beginning. You should put that in your introduction. Now, you worked with a nursery school. How was that?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T04",
+            "speakerId": "spk_priya",
+            "text": "The staff were lovely, and the children were happy to join in. What I hadn’t expected was that it would take me five weeks to get permission from all the parents.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T05",
+            "speakerId": "spk_wells",
+            "text": "It always takes longer than you’d think. And what did you make of the earlier research?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T06",
+            "speakerId": "spk_priya",
+            "text": "There’s plenty of it, and I found it quite easy to follow. My worry is that nearly all of it was done with children who were being read to alone, by an adult. In real life they’re usually in a group.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T07",
+            "speakerId": "spk_wells",
+            "text": "A good point, and one you could make more strongly. Now, your main result. Tell me in your own words.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T08",
+            "speakerId": "spk_priya",
+            "text": "We had one book with a single picture on each page, and one with pictures everywhere. I’d thought that more pictures would give the children more help. In fact they learned about twice as many words from the simple one.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T09",
+            "speakerId": "spk_wells",
+            "text": "Were you disappointed to be wrong?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T10",
+            "speakerId": "spk_priya",
+            "text": "No, I was delighted, actually. It’s much more interesting that way. The only thing is, I’m not sure how far I can trust it, with just twenty-four children.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T11",
+            "speakerId": "spk_wells",
+            "text": "That’s sensible. But don’t apologise for it. Just say clearly that a larger study is needed. Now let’s go through the sections one by one. The introduction, first.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T12",
+            "speakerId": "spk_priya",
+            "text": "I thought that was the best part.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T13",
+            "speakerId": "spk_wells",
+            "text": "It is well written, but it’s four pages, and it should be two. You’ll have to cut it.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T14",
+            "speakerId": "spk_priya",
+            "text": "OK. And the part on method?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T15",
+            "speakerId": "spk_wells",
+            "text": "There I had the opposite feeling. I couldn’t tell how long each child spent with the book, or who was reading. Somebody else should be able to repeat what you did, so give me more detail.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T16",
+            "speakerId": "spk_priya",
+            "text": "Right. What about the results? I put in six tables.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T17",
+            "speakerId": "spk_wells",
+            "text": "The figures are all there, and they’re correct. But my eyes got tired. Two or three of those tables would be much clearer as graphs.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T18",
+            "speakerId": "spk_priya",
+            "text": "I can do that. And the discussion?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T19",
+            "speakerId": "spk_wells",
+            "text": "I enjoyed that. The trouble is that you explain the most important idea on the last page, almost as if you’d just thought of it. Bring it to the front, and let the rest follow.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T20",
+            "speakerId": "spk_priya",
+            "text": "Yes, I see. And did you look at the list of references?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T21",
+            "speakerId": "spk_wells",
+            "text": "I did. It’s complete, and it’s in the right order. Leave it exactly as it is.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T22",
+            "speakerId": "spk_priya",
+            "text": "Oh, good. That took me a whole evening. When would you like the next version?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S3-T23",
+            "speakerId": "spk_wells",
+            "text": "Shall we say the end of next week?",
+            "pauseAfterMs": 500
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-ls-05-g5",
+            "type": "mcq_single",
+            "instructionEn": "Questions 21–25: Choose the correct letter, A, B or C.",
+            "instructionVi": "Chọn chữ cái đúng A, B hoặc C.",
+            "qRange": [
+              21,
+              25
+            ],
+            "questions": [
+              {
+                "q": 21,
+                "type": "mcq_single",
+                "stem": "Why did Priya choose the subject of picture books?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "She had heard a lecture about it."
+                  },
+                  {
+                    "key": "B",
+                    "text": "She had observed a child in her family."
+                  },
+                  {
+                    "key": "C",
+                    "text": "She had worked in a nursery school."
+                  }
+                ],
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "L5-S3-T02",
+                  "quote": "But really it was because of my nephew"
+                },
+                "explanationVi": "Bài giảng chỉ thú vị; lý do thật là quan sát cháu trai (nephew) -> B."
+              },
+              {
+                "q": 22,
+                "type": "mcq_single",
+                "stem": "What surprised Priya about working with the nursery school?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "the time needed to get permission"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the attitude of the staff"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the behaviour of the children"
+                  }
+                ],
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "L5-S3-T04",
+                  "quote": "it would take me five weeks to get permission from all the parents"
+                },
+                "explanationVi": "Cô không ngờ mất năm tuần mới xin đủ phép của phụ huynh -> A."
+              },
+              {
+                "q": 23,
+                "type": "mcq_single",
+                "stem": "What does Priya think is wrong with the earlier research?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "It is difficult to understand."
+                  },
+                  {
+                    "key": "B",
+                    "text": "There is not enough of it."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It does not reflect normal conditions."
+                  }
+                ],
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "L5-S3-T06",
+                  "quote": "In real life they’re usually in a group"
+                },
+                "explanationVi": "Nghiên cứu cũ đọc cho từng trẻ, còn thực tế trẻ học theo nhóm -> C."
+              },
+              {
+                "q": 24,
+                "type": "mcq_single",
+                "stem": "The children learned more words from the book which",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "had fewer pictures."
+                  },
+                  {
+                    "key": "B",
+                    "text": "was read more often."
+                  },
+                  {
+                    "key": "C",
+                    "text": "had brighter colours."
+                  }
+                ],
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "L5-S3-T08",
+                  "quote": "they learned about twice as many words from the simple one"
+                },
+                "explanationVi": "Cuốn đơn giản, mỗi trang một hình, giúp học được gấp đôi số từ -> A."
+              },
+              {
+                "q": 25,
+                "type": "mcq_single",
+                "stem": "How does Priya feel about her main result?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "disappointed that it was not what she expected"
+                  },
+                  {
+                    "key": "B",
+                    "text": "certain that it is correct"
+                  },
+                  {
+                    "key": "C",
+                    "text": "uncertain because the study was small"
+                  }
+                ],
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "L5-S3-T10",
+                  "quote": "I’m not sure how far I can trust it, with just twenty-four children"
+                },
+                "explanationVi": "Cô vui nhưng chưa chắc tin được vì chỉ có 24 trẻ -> C."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-ls-05-g6",
+            "type": "matching_features",
+            "instructionEn": "Questions 26–30: What does Dr Wells say about each part of Priya’s project? Choose FIVE answers from the box and write the correct letter, A–G.",
+            "instructionVi": "Ghép nhận xét của thầy Wells (A–G) với từng phần của bài.",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "It should not be changed."
+              },
+              {
+                "key": "B",
+                "text": "It contains mistakes in the figures."
+              },
+              {
+                "key": "C",
+                "text": "It is too long."
+              },
+              {
+                "key": "D",
+                "text": "It needs more information."
+              },
+              {
+                "key": "E",
+                "text": "Its main point should come earlier."
+              },
+              {
+                "key": "F",
+                "text": "It should be presented in a more visual way."
+              },
+              {
+                "key": "G",
+                "text": "It should be left out."
+              }
+            ],
+            "qRange": [
+              26,
+              30
+            ],
+            "questions": [
+              {
+                "q": 26,
+                "type": "matching_features",
+                "stem": "introduction",
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "L5-S3-T13",
+                  "quote": "it’s four pages, and it should be two"
+                },
+                "explanationVi": "Phần mở đầu bốn trang, chỉ nên hai trang, tức quá dài -> C."
+              },
+              {
+                "q": 27,
+                "type": "matching_features",
+                "stem": "method",
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "L5-S3-T15",
+                  "quote": "so give me more detail"
+                },
+                "explanationVi": "Phần phương pháp thiếu chi tiết, cần thêm thông tin -> D."
+              },
+              {
+                "q": 28,
+                "type": "matching_features",
+                "stem": "results",
+                "answer": "F",
+                "accept": [
+                  "F"
+                ],
+                "evidence": {
+                  "ref": "L5-S3-T17",
+                  "quote": "Two or three of those tables would be much clearer as graphs"
+                },
+                "explanationVi": "Đổi vài bảng thành biểu đồ cho dễ nhìn (visual) -> F."
+              },
+              {
+                "q": 29,
+                "type": "matching_features",
+                "stem": "discussion",
+                "answer": "E",
+                "accept": [
+                  "E"
+                ],
+                "evidence": {
+                  "ref": "L5-S3-T19",
+                  "quote": "Bring it to the front, and let the rest follow"
+                },
+                "explanationVi": "Ý quan trọng nhất nằm ở trang cuối, cần đưa lên đầu -> E."
+              },
+              {
+                "q": 30,
+                "type": "matching_features",
+                "stem": "references",
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "L5-S3-T21",
+                  "quote": "Leave it exactly as it is"
+                },
+                "explanationVi": "Danh mục tài liệu đầy đủ, giữ nguyên -> A."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-ls-05-s4",
+        "sectionIndex": 4,
+        "qRange": [
+          31,
+          40
+        ],
+        "contextType": "academic_monologue",
+        "title": "Section 4 — Salt",
+        "topic": "Lecture on the history of salt and its effects on health",
+        "targetBand": "6.5–7.5",
+        "audioUrl": null,
+        "preReadPauseMs": 4500,
+        "postCheckPauseMs": 3000,
+        "speakers": [
+          {
+            "speakerId": "spk_prof",
+            "label": "Professor Lane (Lecturer)",
+            "gender": "female",
+            "accentPref": [
+              "en-GB",
+              "en-AU"
+            ],
+            "pitch": 1,
+            "rateMultiplier": 1
+          }
+        ],
+        "turns": [
+          {
+            "turnId": "L5-S4-T01",
+            "speakerId": "spk_prof",
+            "text": "Good morning. Last week we looked at sugar. Today I’d like to turn to something that’s even more common in our kitchens, and even harder to give up, and that’s salt. I’ll say a little about its history, and then we’ll consider what it does to our bodies.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S4-T02",
+            "speakerId": "spk_prof",
+            "text": "We can’t live without salt. It allows our nerves to carry messages and our muscles to work. People who lived by hunting got all they needed from meat. It was only when human beings settled down and began to live on grain, which contains very little salt, that they had to look for it elsewhere. So the search for salt is really a result of farming.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S4-T03",
+            "speakerId": "spk_prof",
+            "text": "Animals need it too, of course, and they often found it first. In many parts of the world, wild animals walked to places where salt lay on the surface, and over the centuries they made paths. People followed those paths, and in some cases they turned into roads, with towns growing up beside them.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S4-T04",
+            "speakerId": "spk_prof",
+            "text": "What made salt truly valuable was that it stops food from going bad. Before there were refrigerators, it was the best way to keep fish and meat through the winter. A country with salt could feed an army or send ships across an ocean. And because everybody had to have it, governments soon realised that it was the perfect thing to tax. In France the salt tax was so hated that it’s often listed among the causes of the revolution.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S4-T05",
+            "speakerId": "spk_prof",
+            "text": "Now to the present. The amount an adult actually needs is tiny, about a quarter of a teaspoon a day. Most of us eat many times that. And here’s something that surprises my students every year. You might think the answer is simply to take the salt off the table. But only a small part of what we eat is added at home. In wealthy countries around three quarters of it is already in the food when we buy it, and the biggest single source isn’t crisps or salted nuts. It’s bread, simply because we eat so much of it.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S4-T06",
+            "speakerId": "spk_prof",
+            "text": "Why does it matter? When there’s too much salt in the blood, the body holds on to water in order to weaken it. That means there’s more of it in the system, and so the pressure rises. Over many years, high blood pressure damages the heart and, although this is less well known, the kidneys as well.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S4-T07",
+            "speakerId": "spk_prof",
+            "text": "So what can be done? One approach is education, but on its own that has been disappointing. Finland had better results. In the nineteen seventies it had one of the highest rates of heart disease in the world. It began with education too, but later the government also made companies put a warning on the label of any food that was very salty. Companies didn’t like the look of that, so they changed their recipes, and over thirty years the amount of salt people ate fell by about a third.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S4-T08",
+            "speakerId": "spk_prof",
+            "text": "Britain tried something different. There the reduction was made gradually, and without drawing customers’ attention to it. If you cut the salt in a soup by half, customers complain at once. If you cut it by a few per cent every year, nobody notices, because our sense of taste adapts. After a few weeks on a low-salt diet, in fact, ordinary food begins to seem unpleasantly salty.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L5-S4-T09",
+            "speakerId": "spk_prof",
+            "text": "I should add that not everyone agrees on the details. Some researchers believe that very low levels may carry risks as well, particularly for people who do hard physical work in hot climates, since a good deal of salt is lost in sweat. But for most of us that isn’t the danger. We’ll look at some of the figures after the break.",
+            "pauseAfterMs": 500
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-ls-05-g7",
+            "type": "gap_fill",
+            "subType": "note_completion",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 31–40: Complete the notes below. Write ONE WORD ONLY for each answer.",
+            "instructionVi": "Hoàn thành ghi chú bài giảng. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "contextTitle": "Salt: history and health",
+            "qRange": [
+              31,
+              40
+            ],
+            "questions": [
+              {
+                "q": 31,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "People needed extra salt when they began to live mainly on {{gap}}.",
+                "answer": "grain",
+                "accept": [
+                  "grain"
+                ],
+                "evidence": {
+                  "ref": "L5-S4-T02",
+                  "quote": "began to live on grain, which contains very little salt"
+                },
+                "explanationVi": "Khi định cư và sống bằng ngũ cốc (grain) ít muối, con người phải tìm muối nơi khác -> grain."
+              },
+              {
+                "q": 32,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Paths made by animals looking for salt sometimes became {{gap}}.",
+                "answer": "roads",
+                "accept": [
+                  "roads"
+                ],
+                "evidence": {
+                  "ref": "L5-S4-T03",
+                  "quote": "in some cases they turned into roads"
+                },
+                "explanationVi": "Lối mòn của thú đi tìm muối dần thành đường (roads) -> roads."
+              },
+              {
+                "q": 33,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "In France the salt {{gap}} is often named as one of the causes of the revolution.",
+                "answer": "tax",
+                "accept": [
+                  "tax"
+                ],
+                "evidence": {
+                  "ref": "L5-S4-T04",
+                  "quote": "In France the salt tax was so hated"
+                },
+                "explanationVi": "Thuế (tax) muối ở Pháp bị căm ghét tới mức là một nguyên nhân cách mạng -> tax."
+              },
+              {
+                "q": 34,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "In wealthy countries the largest single source of salt is {{gap}}.",
+                "answer": "bread",
+                "accept": [
+                  "bread"
+                ],
+                "evidence": {
+                  "ref": "L5-S4-T05",
+                  "quote": "It’s bread, simply because we eat so much of it"
+                },
+                "explanationVi": "Nguồn muối lớn nhất không phải khoai chiên hay hạt mặn mà là bánh mì (bread) -> bread."
+              },
+              {
+                "q": 35,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Extra salt causes the body to keep more {{gap}}.",
+                "answer": "water",
+                "accept": [
+                  "water"
+                ],
+                "evidence": {
+                  "ref": "L5-S4-T06",
+                  "quote": "the body holds on to water in order to weaken it"
+                },
+                "explanationVi": "Cơ thể giữ nước (water) để làm loãng muối trong máu -> water."
+              },
+              {
+                "q": 36,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "High blood pressure harms the heart and also the {{gap}}.",
+                "answer": "kidneys",
+                "accept": [
+                  "kidneys"
+                ],
+                "evidence": {
+                  "ref": "L5-S4-T06",
+                  "quote": "although this is less well known, the kidneys as well"
+                },
+                "explanationVi": "Huyết áp cao hại tim và cả thận (kidneys) -> kidneys."
+              },
+              {
+                "q": 37,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Finland: very salty food had to carry a warning on its {{gap}}.",
+                "answer": "label",
+                "accept": [
+                  "label"
+                ],
+                "evidence": {
+                  "ref": "L5-S4-T07",
+                  "quote": "put a warning on the label of any food that was very salty"
+                },
+                "explanationVi": "Phần Lan bắt ghi cảnh báo trên nhãn (label) thực phẩm mặn -> label."
+              },
+              {
+                "q": 38,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Britain: salt was reduced {{gap}}, so customers did not complain.",
+                "answer": "gradually",
+                "accept": [
+                  "gradually"
+                ],
+                "evidence": {
+                  "ref": "L5-S4-T08",
+                  "quote": "There the reduction was made gradually, and without drawing customers’ attention to it"
+                },
+                "explanationVi": "Ở Anh, muối được giảm từ từ (gradually) nên không ai nhận ra -> gradually."
+              },
+              {
+                "q": 39,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "This works because our sense of {{gap}} is able to adapt.",
+                "answer": "taste",
+                "accept": [
+                  "taste"
+                ],
+                "evidence": {
+                  "ref": "L5-S4-T08",
+                  "quote": "because our sense of taste adapts"
+                },
+                "explanationVi": "Vị giác (sense of taste) của ta thích nghi được -> taste."
+              },
+              {
+                "q": 40,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Very low levels may be risky for some workers, who lose salt in {{gap}}.",
+                "answer": "sweat",
+                "accept": [
+                  "sweat"
+                ],
+                "evidence": {
+                  "ref": "L5-S4-T09",
+                  "quote": "a good deal of salt is lost in sweat"
+                },
+                "explanationVi": "Người lao động nặng ở xứ nóng mất nhiều muối qua mồ hôi (sweat) -> sweat."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ie-ac-ls-06",
+    "title": "Academic Listening Test 6 — Student Room · Community Garden · Vertical Farming · Ancient Teeth",
+    "fmt": 3,
+    "module": "academic",
+    "approxAudioSec": 1680,
+    "reviewTimeSec": 120,
+    "totalQuestions": 40,
+    "sections": [
+      {
+        "id": "ie-ac-ls-06-s1",
+        "sectionIndex": 1,
+        "qRange": [
+          1,
+          10
+        ],
+        "contextType": "social_dialogue",
+        "title": "Section 1 — A Room for Next Year",
+        "topic": "Booking student accommodation",
+        "targetBand": "5.0–5.5",
+        "audioUrl": null,
+        "preReadPauseMs": 4500,
+        "postCheckPauseMs": 3000,
+        "speakers": [
+          {
+            "speakerId": "spk_paul",
+            "label": "Paul (Accommodation Officer)",
+            "gender": "male",
+            "accentPref": [
+              "en-GB",
+              "en-IE"
+            ],
+            "pitch": 0.95,
+            "rateMultiplier": 1
+          },
+          {
+            "speakerId": "spk_lena",
+            "label": "Lena (Student)",
+            "gender": "female",
+            "accentPref": [
+              "en-NZ",
+              "en-AU"
+            ],
+            "pitch": 1.05,
+            "rateMultiplier": 1
+          }
+        ],
+        "turns": [
+          {
+            "turnId": "L6-S1-T01",
+            "speakerId": "spk_paul",
+            "text": "Student accommodation, Paul speaking. What can I do for you?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T02",
+            "speakerId": "spk_lena",
+            "text": "Hello. I’m starting a course in September and I’d like to book a room, please.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T03",
+            "speakerId": "spk_paul",
+            "text": "Right, let’s see what we’ve got. Can I have your name first?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T04",
+            "speakerId": "spk_lena",
+            "text": "It’s Lena Marlowe. Marlowe is M-A-R-L-O-W-E.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T05",
+            "speakerId": "spk_paul",
+            "text": "Thanks, Lena. And what are you going to study?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T06",
+            "speakerId": "spk_lena",
+            "text": "I applied for biology, but in the end I’ve been offered a place in geology.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T07",
+            "speakerId": "spk_paul",
+            "text": "Geology. So you’ll be in the science building, on the north side. When would you like to move in? Term starts on the twenty-first of September, but rooms are ready from the fourteenth.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T08",
+            "speakerId": "spk_lena",
+            "text": "I’ve got a summer job until the fifteenth, so could I come on the seventeenth?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T09",
+            "speakerId": "spk_paul",
+            "text": "The seventeenth is fine. Is there anything we should know about your health? Any allergies?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T10",
+            "speakerId": "spk_lena",
+            "text": "I’m not allowed nuts, but I’ll be cooking for myself. The thing that really affects me is dust, so I’d rather not have a carpet.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T11",
+            "speakerId": "spk_paul",
+            "text": "I’ll write that down: dust. Most of our rooms have wooden floors now, so that shouldn’t be difficult. And do you have any interests? We try to put people together who’ll get on.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T12",
+            "speakerId": "spk_lena",
+            "text": "I like most sports, but I suppose what I do most is climbing. I go nearly every weekend.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T13",
+            "speakerId": "spk_paul",
+            "text": "There’s a very good climbing club here. Now, I’ve got three places I could offer you. The first is Ashby Hall. It’s right on the campus, so you could get up five minutes before your lecture.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T14",
+            "speakerId": "spk_lena",
+            "text": "That sounds like me. How much is it?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T15",
+            "speakerId": "spk_paul",
+            "text": "It’s a hundred and forty-five pounds a week. The only disadvantage is that you’d share a bathroom with three other people.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T16",
+            "speakerId": "spk_lena",
+            "text": "Hmm. I’m not keen on that. What else is there?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T17",
+            "speakerId": "spk_paul",
+            "text": "There’s Weston House, near the river. That’s a hundred and sixty. Every room has its own shower, and there’s a big garden. But it’s on a main road, so I have to tell you that some students complain about the traffic.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T18",
+            "speakerId": "spk_lena",
+            "text": "And the third one?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T19",
+            "speakerId": "spk_paul",
+            "text": "That’s Milford Court. It’s the cheapest, at a hundred and twenty. It’s quite new, it’s very quiet, and there’s a gym in the basement which you can use for nothing. It’s two miles out, though, so you’d need a bicycle, or there’s a bus.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T20",
+            "speakerId": "spk_lena",
+            "text": "Two miles is nothing. I’ll take that one, please.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T21",
+            "speakerId": "spk_paul",
+            "text": "Good choice. To hold the room we need a deposit of two hundred pounds by the end of June.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T22",
+            "speakerId": "spk_lena",
+            "text": "That’s fine. Does the rent include everything?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T23",
+            "speakerId": "spk_paul",
+            "text": "It covers heating, water and the internet. What it doesn’t cover is the laundry. The machines take cards, and it’s about three pounds a time.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S1-T24",
+            "speakerId": "spk_lena",
+            "text": "OK. Thank you very much.",
+            "pauseAfterMs": 500
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-ls-06-g1",
+            "type": "gap_fill",
+            "subType": "form_completion",
+            "wordLimit": "ONE_WORD_OR_NUMBER",
+            "wordLimitLabel": "ONE WORD AND/OR A NUMBER",
+            "instructionEn": "Questions 1–5: Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "instructionVi": "Điền mẫu đăng ký chỗ ở. Dùng MỘT TỪ VÀ/HOẶC MỘT CON SỐ cho mỗi câu.",
+            "contextTitle": "ACCOMMODATION REQUEST",
+            "qRange": [
+              1,
+              5
+            ],
+            "questions": [
+              {
+                "q": 1,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Name: Lena {{gap}}",
+                "answer": "Marlowe",
+                "accept": [
+                  "Marlowe"
+                ],
+                "evidence": {
+                  "ref": "L6-S1-T04",
+                  "quote": "Marlowe is M-A-R-L-O-W-E"
+                },
+                "explanationVi": "Lena đánh vần họ: M-A-R-L-O-W-E -> Marlowe."
+              },
+              {
+                "q": 2,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Course: {{gap}}",
+                "answer": "geology",
+                "accept": [
+                  "geology"
+                ],
+                "evidence": {
+                  "ref": "L6-S1-T06",
+                  "quote": "I’ve been offered a place in geology"
+                },
+                "explanationVi": "Nộp đơn ngành sinh học nhưng được nhận vào địa chất (geology) -> geology."
+              },
+              {
+                "q": 3,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Date of arrival: {{gap}} September",
+                "answer": "17",
+                "accept": [
+                  "17",
+                  "17th",
+                  "seventeenth"
+                ],
+                "evidence": {
+                  "ref": "L6-S1-T08",
+                  "quote": "could I come on the seventeenth"
+                },
+                "explanationVi": "Phòng sẵn từ ngày 14, cô làm việc tới 15 nên đến ngày 17 -> 17."
+              },
+              {
+                "q": 4,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Health: problems with {{gap}}, so no carpet",
+                "answer": "dust",
+                "accept": [
+                  "dust"
+                ],
+                "evidence": {
+                  "ref": "L6-S1-T10",
+                  "quote": "The thing that really affects me is dust"
+                },
+                "explanationVi": "Điều thật sự ảnh hưởng tới cô là bụi (dust) -> dust."
+              },
+              {
+                "q": 5,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Main interest: {{gap}}",
+                "answer": "climbing",
+                "accept": [
+                  "climbing"
+                ],
+                "evidence": {
+                  "ref": "L6-S1-T12",
+                  "quote": "what I do most is climbing"
+                },
+                "explanationVi": "Cô thích nhiều môn nhưng hay chơi nhất là leo núi (climbing) -> climbing."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-ls-06-g2",
+            "type": "gap_fill",
+            "subType": "table_completion",
+            "wordLimit": "ONE_WORD_OR_NUMBER",
+            "wordLimitLabel": "ONE WORD AND/OR A NUMBER",
+            "instructionEn": "Questions 6–10: Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "instructionVi": "Hoàn thành bảng các phòng còn trống. Dùng MỘT TỪ VÀ/HOẶC MỘT CON SỐ cho mỗi câu.",
+            "contextTitle": "Rooms available",
+            "qRange": [
+              6,
+              10
+            ],
+            "questions": [
+              {
+                "q": 6,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Ashby Hall (£145): on campus, but students share a {{gap}}",
+                "answer": "bathroom",
+                "accept": [
+                  "bathroom"
+                ],
+                "evidence": {
+                  "ref": "L6-S1-T15",
+                  "quote": "you’d share a bathroom with three other people"
+                },
+                "explanationVi": "Ở Ashby Hall phải dùng chung phòng tắm (bathroom) với ba người -> bathroom."
+              },
+              {
+                "q": 7,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Weston House (£160): own shower and a garden, but there is noise from {{gap}}",
+                "answer": "traffic",
+                "accept": [
+                  "traffic"
+                ],
+                "evidence": {
+                  "ref": "L6-S1-T17",
+                  "quote": "some students complain about the traffic"
+                },
+                "explanationVi": "Weston House nằm trên đường lớn, sinh viên than tiếng xe cộ (traffic) -> traffic."
+              },
+              {
+                "q": 8,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Milford Court (£120): quiet, with free use of a {{gap}}",
+                "answer": "gym",
+                "accept": [
+                  "gym"
+                ],
+                "evidence": {
+                  "ref": "L6-S1-T19",
+                  "quote": "there’s a gym in the basement which you can use for nothing"
+                },
+                "explanationVi": "Milford Court có phòng tập (gym) miễn phí ở tầng hầm -> gym."
+              },
+              {
+                "q": 9,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Deposit: £{{gap}}, to be paid by the end of June",
+                "answer": "200",
+                "accept": [
+                  "200",
+                  "£200"
+                ],
+                "evidence": {
+                  "ref": "L6-S1-T21",
+                  "quote": "we need a deposit of two hundred pounds"
+                },
+                "explanationVi": "Tiền cọc hai trăm bảng (two hundred) -> 200."
+              },
+              {
+                "q": 10,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_OR_NUMBER",
+                "stem": "Not included in the rent: {{gap}}",
+                "answer": "laundry",
+                "accept": [
+                  "laundry"
+                ],
+                "evidence": {
+                  "ref": "L6-S1-T23",
+                  "quote": "What it doesn’t cover is the laundry"
+                },
+                "explanationVi": "Tiền thuê gồm sưởi, nước, internet; không gồm giặt đồ (laundry) -> laundry."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-ls-06-s2",
+        "sectionIndex": 2,
+        "qRange": [
+          11,
+          20
+        ],
+        "contextType": "social_monologue",
+        "title": "Section 2 — Fenner Street Community Garden",
+        "topic": "Talk to new members of a community garden",
+        "targetBand": "5.5–6.0",
+        "audioUrl": null,
+        "preReadPauseMs": 4500,
+        "postCheckPauseMs": 3000,
+        "speakers": [
+          {
+            "speakerId": "spk_joan",
+            "label": "Joan (Garden Secretary)",
+            "gender": "female",
+            "accentPref": [
+              "en-AU",
+              "en-NZ"
+            ],
+            "pitch": 0.99,
+            "rateMultiplier": 1
+          }
+        ],
+        "turns": [
+          {
+            "turnId": "L6-S2-T01",
+            "speakerId": "spk_joan",
+            "text": "Hello, everybody. I’m Joan, the secretary of the Fenner Street Community Garden, and it’s lovely to see so many new members. I’ll tell you a bit about how we work, and then I’ll hand out some gloves.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S2-T02",
+            "speakerId": "spk_joan",
+            "text": "It’s hard to believe it now, but nine years ago this was just an empty piece of ground covered with rubbish. There’d been a factory here once, and after it was pulled down there was a plan for a car park. The money ran out, so some of us asked the council if we could use the land, and to our surprise they said yes.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S2-T03",
+            "speakerId": "spk_joan",
+            "text": "We’re often asked who the vegetables belong to. In some gardens every member has a private piece of land. We tried that for a year, and people began to argue about whose tomatoes were bigger. So now we grow everything together, and on Sundays we share out whatever’s ready. If there’s anything left, it goes to the primary school.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S2-T04",
+            "speakerId": "spk_joan",
+            "text": "The garden’s open every day, but the time when we’d really like you to come is Wednesday evening. That’s when we decide what needs doing. Some people prefer Saturday afternoons, when it’s quiet, and there’s a good crowd on Sunday mornings, but by then the work’s been planned.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S2-T05",
+            "speakerId": "spk_joan",
+            "text": "There are two things we ask of everyone, and only two. We used to charge a yearly fee, but we’ve stopped, because some people couldn’t afford it. You don’t need to know anything about plants. But please do write your name in the book by the gate whenever you come in, so that we know who’s here. And please clean the tools before you put them back. You needn’t buy your own, we’ve got plenty.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S2-T06",
+            "speakerId": "spk_joan",
+            "text": "Now, let me tell you who’s who, because each part of the garden has somebody looking after it, and they’d all be glad of some help. The greenhouse is Victor’s. He grows all our young plants there from seed. It gets very hot by midday, so if you’d like to help him, you’ll have to be an early riser.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S2-T07",
+            "speakerId": "spk_joan",
+            "text": "The pond was dug by our younger members, and it’s full of frogs. Because the water’s deep in the middle, we have a rule that nobody works there alone. So bring a friend, or find one here.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S2-T08",
+            "speakerId": "spk_joan",
+            "text": "Over by the wall are the fruit trees. You might think there’s nothing to do until autumn, but the pruning, the cutting back, is done in winter. So that’s a job for people who don’t mind the cold.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S2-T09",
+            "speakerId": "spk_joan",
+            "text": "Then there are the beehives. Please don’t go near them without Amina. She’ll be running a training course in May, and you do have to complete it before you’re allowed to open a hive.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S2-T10",
+            "speakerId": "spk_joan",
+            "text": "And last of all, the compost, where all our waste is turned into good soil. I won’t pretend it’s attractive, and yes, it does smell. But it’s the most important corner of the garden, and at the moment nobody’s in charge of it. So if one of you would like to take that on, I’d be delighted.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S2-T11",
+            "speakerId": "spk_joan",
+            "text": "Well, that’s enough from me. Who’d like some gloves?",
+            "pauseAfterMs": 500
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-ls-06-g3",
+            "type": "mcq_single",
+            "instructionEn": "Questions 11–13: Choose the correct letter, A, B or C.",
+            "instructionVi": "Chọn chữ cái đúng A, B hoặc C.",
+            "qRange": [
+              11,
+              13
+            ],
+            "questions": [
+              {
+                "q": 11,
+                "type": "mcq_single",
+                "stem": "What was on the land just before the garden was made?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "a factory"
+                  },
+                  {
+                    "key": "B",
+                    "text": "nothing but waste"
+                  },
+                  {
+                    "key": "C",
+                    "text": "a car park"
+                  }
+                ],
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "L6-S2-T02",
+                  "quote": "this was just an empty piece of ground covered with rubbish"
+                },
+                "explanationVi": "Nhà máy đã bị phá trước đó, bãi xe chỉ là kế hoạch; lúc ấy chỉ có đất trống đầy rác -> B."
+              },
+              {
+                "q": 12,
+                "type": "mcq_single",
+                "stem": "What happens to most of the vegetables?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "They are divided among the members."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They are given to a school."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They are sold on Sundays."
+                  }
+                ],
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "L6-S2-T03",
+                  "quote": "on Sundays we share out whatever’s ready"
+                },
+                "explanationVi": "Chủ nhật chia nhau; chỉ phần dư mới đưa cho trường -> A."
+              },
+              {
+                "q": 13,
+                "type": "mcq_single",
+                "stem": "When does Joan particularly want members to come?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "on Sunday mornings"
+                  },
+                  {
+                    "key": "B",
+                    "text": "on Saturday afternoons"
+                  },
+                  {
+                    "key": "C",
+                    "text": "on Wednesday evenings"
+                  }
+                ],
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "L6-S2-T04",
+                  "quote": "the time when we’d really like you to come is Wednesday evening"
+                },
+                "explanationVi": "Tối thứ Tư là lúc bàn việc cần làm nên Joan mong mọi người đến -> C."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-ls-06-g4",
+            "type": "mcq_multi",
+            "pickCount": 2,
+            "correctSet": [
+              "B",
+              "E"
+            ],
+            "instructionEn": "Questions 14–15: Choose TWO letters, A–E. Which TWO things must all members do?",
+            "instructionVi": "Chọn HAI chữ cái A–E: hai việc mọi thành viên phải làm.",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "pay a fee every year"
+              },
+              {
+                "key": "B",
+                "text": "record their visits"
+              },
+              {
+                "key": "C",
+                "text": "bring their own tools"
+              },
+              {
+                "key": "D",
+                "text": "learn about plants"
+              },
+              {
+                "key": "E",
+                "text": "clean the equipment they use"
+              }
+            ],
+            "qRange": [
+              14,
+              15
+            ],
+            "questions": [
+              {
+                "q": 14,
+                "type": "mcq_multi",
+                "stem": "First thing members must do",
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "L6-S2-T05",
+                  "quote": "please do write your name in the book by the gate whenever you come in"
+                },
+                "explanationVi": "Mỗi lần đến phải ghi tên vào sổ ở cổng -> B."
+              },
+              {
+                "q": 15,
+                "type": "mcq_multi",
+                "stem": "Second thing members must do",
+                "answer": "E",
+                "accept": [
+                  "E"
+                ],
+                "evidence": {
+                  "ref": "L6-S2-T05",
+                  "quote": "please clean the tools before you put them back"
+                },
+                "explanationVi": "Phải rửa sạch dụng cụ trước khi cất -> E."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-ls-06-g5",
+            "type": "matching_features",
+            "instructionEn": "Questions 16–20: What does Joan say about helping in each part of the garden? Choose FIVE answers from the box and write the correct letter, A–G.",
+            "instructionVi": "Ghép điều Joan nói (A–G) với từng khu trong vườn.",
+            "sharedOptions": [
+              {
+                "key": "A",
+                "text": "It is suitable for children."
+              },
+              {
+                "key": "B",
+                "text": "You must finish a course first."
+              },
+              {
+                "key": "C",
+                "text": "It needs a new person to manage it."
+              },
+              {
+                "key": "D",
+                "text": "You should come early in the day."
+              },
+              {
+                "key": "E",
+                "text": "You must not work there by yourself."
+              },
+              {
+                "key": "F",
+                "text": "There is work to do in winter."
+              },
+              {
+                "key": "G",
+                "text": "It is closed at present."
+              }
+            ],
+            "qRange": [
+              16,
+              20
+            ],
+            "questions": [
+              {
+                "q": 16,
+                "type": "matching_features",
+                "stem": "greenhouse",
+                "answer": "D",
+                "accept": [
+                  "D"
+                ],
+                "evidence": {
+                  "ref": "L6-S2-T06",
+                  "quote": "you’ll have to be an early riser"
+                },
+                "explanationVi": "Nhà kính nóng vào giữa trưa nên phải đến sớm -> D."
+              },
+              {
+                "q": 17,
+                "type": "matching_features",
+                "stem": "pond",
+                "answer": "E",
+                "accept": [
+                  "E"
+                ],
+                "evidence": {
+                  "ref": "L6-S2-T07",
+                  "quote": "we have a rule that nobody works there alone"
+                },
+                "explanationVi": "Ao sâu nên có quy định không ai làm một mình -> E."
+              },
+              {
+                "q": 18,
+                "type": "matching_features",
+                "stem": "fruit trees",
+                "answer": "F",
+                "accept": [
+                  "F"
+                ],
+                "evidence": {
+                  "ref": "L6-S2-T08",
+                  "quote": "the pruning, the cutting back, is done in winter"
+                },
+                "explanationVi": "Việc tỉa cành cây ăn quả làm vào mùa đông -> F."
+              },
+              {
+                "q": 19,
+                "type": "matching_features",
+                "stem": "beehives",
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "L6-S2-T09",
+                  "quote": "you do have to complete it before you’re allowed to open a hive"
+                },
+                "explanationVi": "Phải học xong khoá tập huấn mới được mở tổ ong -> B."
+              },
+              {
+                "q": 20,
+                "type": "matching_features",
+                "stem": "compost",
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "L6-S2-T10",
+                  "quote": "at the moment nobody’s in charge of it"
+                },
+                "explanationVi": "Khu ủ phân hiện chưa có ai phụ trách -> C."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-ls-06-s3",
+        "sectionIndex": 3,
+        "qRange": [
+          21,
+          30
+        ],
+        "contextType": "educational_discussion",
+        "title": "Section 3 — A Presentation on Vertical Farming",
+        "topic": "Two students plan a presentation",
+        "targetBand": "6.0–6.5",
+        "audioUrl": null,
+        "preReadPauseMs": 4500,
+        "postCheckPauseMs": 3000,
+        "speakers": [
+          {
+            "speakerId": "spk_hannah",
+            "label": "Hannah (Student)",
+            "gender": "female",
+            "accentPref": [
+              "en-GB",
+              "en-IE"
+            ],
+            "pitch": 1.05,
+            "rateMultiplier": 1
+          },
+          {
+            "speakerId": "spk_leo",
+            "label": "Leo (Student)",
+            "gender": "male",
+            "accentPref": [
+              "en-AU",
+              "en-US"
+            ],
+            "pitch": 0.95,
+            "rateMultiplier": 1
+          }
+        ],
+        "turns": [
+          {
+            "turnId": "L6-S3-T01",
+            "speakerId": "spk_hannah",
+            "text": "Leo, have you got half an hour? We ought to plan our presentation on vertical farming.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T02",
+            "speakerId": "spk_leo",
+            "text": "Sure. I visited that farm on Friday, by the way, the one in the old warehouse by the docks.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T03",
+            "speakerId": "spk_hannah",
+            "text": "Oh, what was it like? I’ve seen photographs, with all those purple lights.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T04",
+            "speakerId": "spk_leo",
+            "text": "The lights are just as you’d imagine. What struck me was that there was hardly anybody there. A place that size, and I counted four people. Everything’s done by machines.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T05",
+            "speakerId": "spk_hannah",
+            "text": "Interesting. We should mention that. So what’s our main argument? A lot of articles say that this is how we’re going to feed the world.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T06",
+            "speakerId": "spk_leo",
+            "text": "I don’t believe that any more. They can grow salad and herbs, but nobody’s growing wheat or rice like that. It’d cost a fortune. I think we should say it’s useful, but only for certain crops.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T07",
+            "speakerId": "spk_hannah",
+            "text": "Yes, I agree with that. It’s more honest. And what do you think is the greatest advantage? For me it’s the water. They use about a tenth of what an ordinary farm uses.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T08",
+            "speakerId": "spk_leo",
+            "text": "That’s impressive, but we’re in a country where it never stops raining! I’d put the short distance to the shops first. The lettuces are on the shelf the same day, so far less gets thrown away.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T09",
+            "speakerId": "spk_hannah",
+            "text": "All right, you’ve persuaded me. We’ll begin with that and put water second. Now the problems. Electricity’s the obvious one.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T10",
+            "speakerId": "spk_leo",
+            "text": "Yes, the manager was very open about it. He told me that two other companies in the area had closed down last year, and it wasn’t because of a lack of customers. It was because their energy bills had doubled.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T11",
+            "speakerId": "spk_hannah",
+            "text": "That’s a good example. We can use that. What about Professor Dean? He’s bound to ask us something difficult.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T12",
+            "speakerId": "spk_leo",
+            "text": "He always wants to know where the figures come from. Last time he spent five minutes on one graph.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T13",
+            "speakerId": "spk_hannah",
+            "text": "Then let’s make sure there’s a source on every slide. OK, could you explain how the farm actually works? I’d like to have a diagram of the process.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T14",
+            "speakerId": "spk_leo",
+            "text": "Right. First they put the seeds on small squares of cloth. There’s no soil at all, which is what surprises people.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T15",
+            "speakerId": "spk_hannah",
+            "text": "Cloth. And then they water them?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T16",
+            "speakerId": "spk_leo",
+            "text": "Not yet. The trays go into a dark room for two or three days. They need to be warm, and they don’t need light until they’ve opened.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T17",
+            "speakerId": "spk_hannah",
+            "text": "I see. So darkness first. What’s next?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T18",
+            "speakerId": "spk_leo",
+            "text": "Next they’re moved to the main hall and put on the shelves, under the lamps. The roots hang down in the air, and every few minutes they’re sprayed with a fine mist that’s got everything the plant needs in it.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T19",
+            "speakerId": "spk_hannah",
+            "text": "A mist, not running water. That must be why they use so little. And how do they know if something’s wrong?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T20",
+            "speakerId": "spk_leo",
+            "text": "There are cameras above every shelf. They take pictures all day long, and the computer compares the colour of the leaves with what it ought to be.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T21",
+            "speakerId": "spk_hannah",
+            "text": "Clever. And how long before they’re ready?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T22",
+            "speakerId": "spk_leo",
+            "text": "About sixteen days. Then a machine cuts them, and they’re packed straight away, without being washed, because they’ve never touched any dirt.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T23",
+            "speakerId": "spk_hannah",
+            "text": "So no washing. That’s a nice point to finish on. Shall I draw the diagram, and you do the slides on costs?",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S3-T24",
+            "speakerId": "spk_leo",
+            "text": "Perfect.",
+            "pauseAfterMs": 500
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-ls-06-g6",
+            "type": "mcq_single",
+            "instructionEn": "Questions 21–25: Choose the correct letter, A, B or C.",
+            "instructionVi": "Chọn chữ cái đúng A, B hoặc C.",
+            "qRange": [
+              21,
+              25
+            ],
+            "questions": [
+              {
+                "q": 21,
+                "type": "mcq_single",
+                "stem": "What surprised Leo most when he visited the farm?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "the colour of the lights"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the size of the building"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the small number of workers"
+                  }
+                ],
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "L6-S3-T04",
+                  "quote": "What struck me was that there was hardly anybody there"
+                },
+                "explanationVi": "Đèn thì đúng như tưởng tượng; điều gây ấn tượng là gần như không có người -> C."
+              },
+              {
+                "q": 22,
+                "type": "mcq_single",
+                "stem": "What will be the students’ main argument about vertical farming?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "It is suitable only for some kinds of food."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It will solve the problem of world hunger."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It is too expensive to be useful."
+                  }
+                ],
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "L6-S3-T06",
+                  "quote": "I think we should say it’s useful, but only for certain crops"
+                },
+                "explanationVi": "Hai bạn thống nhất: có ích nhưng chỉ với vài loại cây -> A."
+              },
+              {
+                "q": 23,
+                "type": "mcq_single",
+                "stem": "Which advantage will they present first?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "It uses less water."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Food reaches the shops quickly."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Crops can be grown all year."
+                  }
+                ],
+                "answer": "B",
+                "accept": [
+                  "B"
+                ],
+                "evidence": {
+                  "ref": "L6-S3-T08",
+                  "quote": "I’d put the short distance to the shops first"
+                },
+                "explanationVi": "Leo thuyết phục Hannah đưa khoảng cách gần cửa hàng lên trước, nước xếp thứ hai -> B."
+              },
+              {
+                "q": 24,
+                "type": "mcq_single",
+                "stem": "According to the manager, two local companies closed because",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "their energy costs rose."
+                  },
+                  {
+                    "key": "B",
+                    "text": "they had too few customers."
+                  },
+                  {
+                    "key": "C",
+                    "text": "their equipment was old."
+                  }
+                ],
+                "answer": "A",
+                "accept": [
+                  "A"
+                ],
+                "evidence": {
+                  "ref": "L6-S3-T10",
+                  "quote": "It was because their energy bills had doubled"
+                },
+                "explanationVi": "Không phải thiếu khách mà vì hoá đơn điện tăng gấp đôi -> A."
+              },
+              {
+                "q": 25,
+                "type": "mcq_single",
+                "stem": "What do the students expect Professor Dean to ask about?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "the design of their slides"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the length of their talk"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the origin of their data"
+                  }
+                ],
+                "answer": "C",
+                "accept": [
+                  "C"
+                ],
+                "evidence": {
+                  "ref": "L6-S3-T12",
+                  "quote": "He always wants to know where the figures come from"
+                },
+                "explanationVi": "Thầy Dean lần nào cũng hỏi số liệu lấy từ đâu (where the figures come from) -> C."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-ls-06-g7",
+            "type": "gap_fill",
+            "subType": "flowchart_completion",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 26–30: Complete the flow chart below. Write ONE WORD ONLY for each answer.",
+            "instructionVi": "Hoàn thành lưu đồ quy trình của nông trại thẳng đứng. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "contextTitle": "How the vertical farm works",
+            "qRange": [
+              26,
+              30
+            ],
+            "questions": [
+              {
+                "q": 26,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Step 1: Seeds are placed on squares of {{gap}}.",
+                "answer": "cloth",
+                "accept": [
+                  "cloth"
+                ],
+                "evidence": {
+                  "ref": "L6-S3-T14",
+                  "quote": "First they put the seeds on small squares of cloth"
+                },
+                "explanationVi": "Hạt đặt trên miếng vải (cloth) nhỏ, không dùng đất -> cloth."
+              },
+              {
+                "q": 27,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Step 2: Trays are kept for a few days in a warm, {{gap}} room.",
+                "answer": "dark",
+                "accept": [
+                  "dark"
+                ],
+                "evidence": {
+                  "ref": "L6-S3-T16",
+                  "quote": "The trays go into a dark room for two or three days"
+                },
+                "explanationVi": "Khay để trong phòng tối (dark) hai ba ngày -> dark."
+              },
+              {
+                "q": 28,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Step 3: On the shelves, the roots are sprayed with a {{gap}} containing food for the plants.",
+                "answer": "mist",
+                "accept": [
+                  "mist"
+                ],
+                "evidence": {
+                  "ref": "L6-S3-T18",
+                  "quote": "they’re sprayed with a fine mist"
+                },
+                "explanationVi": "Rễ được phun sương (mist) mang đủ dưỡng chất -> mist."
+              },
+              {
+                "q": 29,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Step 4: Cameras check the {{gap}} of the leaves.",
+                "answer": "colour",
+                "accept": [
+                  "colour",
+                  "color"
+                ],
+                "evidence": {
+                  "ref": "L6-S3-T20",
+                  "quote": "the computer compares the colour of the leaves with what it ought to be"
+                },
+                "explanationVi": "Máy tính so màu (colour) lá với màu chuẩn -> colour."
+              },
+              {
+                "q": 30,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Step 5: Plants are cut and packed without {{gap}}.",
+                "answer": "washing",
+                "accept": [
+                  "washing"
+                ],
+                "evidence": {
+                  "ref": "L6-S3-T23",
+                  "quote": "So no washing"
+                },
+                "explanationVi": "Cắt xong đóng gói luôn, không rửa (no washing) -> washing."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ie-ac-ls-06-s4",
+        "sectionIndex": 4,
+        "qRange": [
+          31,
+          40
+        ],
+        "contextType": "academic_monologue",
+        "title": "Section 4 — What Ancient Teeth Can Tell Us",
+        "topic": "Archaeology lecture on the study of teeth",
+        "targetBand": "6.5–7.5",
+        "audioUrl": null,
+        "preReadPauseMs": 4500,
+        "postCheckPauseMs": 3000,
+        "speakers": [
+          {
+            "speakerId": "spk_prof",
+            "label": "Dr Fraser (Lecturer)",
+            "gender": "male",
+            "accentPref": [
+              "en-GB",
+              "en-IE"
+            ],
+            "pitch": 0.95,
+            "rateMultiplier": 1
+          }
+        ],
+        "turns": [
+          {
+            "turnId": "L6-S4-T01",
+            "speakerId": "spk_prof",
+            "text": "Good afternoon. In this course so far we’ve talked mostly about objects: pots, tools, buildings. Today I want to talk about people, and in particular about their teeth. If I could take only one thing from an ancient grave, I wouldn’t choose the gold. I’d choose a tooth, and I hope that by the end of this lecture you’ll see why.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S4-T02",
+            "speakerId": "spk_prof",
+            "text": "The first reason is simply that teeth last. The outer layer, the enamel, is the hardest substance in the human body. Bones are often destroyed when the soil is acid, but teeth can survive for hundreds of thousands of years. So in many places they’re all we have.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S4-T03",
+            "speakerId": "spk_prof",
+            "text": "The second reason is that teeth are formed in childhood and then hardly change. Bone is constantly being replaced, so it tells you about the last ten years or so of somebody’s life. A tooth is more like a diary that was closed when its owner was about twelve. It even has lines in it, rather like the rings of a tree, and if a child went through a period of serious illness or hunger, one of those lines will be darker than the others.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S4-T04",
+            "speakerId": "spk_prof",
+            "text": "So what can we read in this diary? Let’s start with diet. Under a microscope, the surface of a tooth is covered with tiny marks. Meat tends to leave long scratches, while hard foods such as nuts and seeds leave small round holes. And then there’s something that dentists spend their lives removing, and that we’re delighted to find: the hard yellow material that builds up when teeth aren’t cleaned. It traps tiny pieces of whatever was in the mouth, including plants. From this we know that Neanderthals, who used to be described as pure meat eaters, were also eating plants, and that some of them had been cooked.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S4-T05",
+            "speakerId": "spk_prof",
+            "text": "It isn’t only food that gets trapped. A few years ago, researchers in Germany were studying the teeth of a woman who’d been buried about nine hundred years ago, near a religious house. They found bright blue specks, which turned out to be a very expensive stone from Afghanistan, used at that time for decorating books. The best explanation is that she was a painter, and that she used to put the tip of her brush between her lips to give it a point. Until then, most historians had assumed that work of that quality was done by men.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S4-T06",
+            "speakerId": "spk_prof",
+            "text": "Now, movement. The water we drink as children carries a chemical signal that differs from region to region, and that signal is locked into our teeth. If the signal in the teeth doesn’t match the place where the person was buried, then we know that he or she had moved. A famous example is a man found not far from Stonehenge, in the south of England. He’d been buried with great care, with more than a hundred objects around him, including some of the earliest gold ever found in Britain. His teeth showed that he’d grown up in central Europe, probably near the Alps.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S4-T07",
+            "speakerId": "spk_prof",
+            "text": "When this method is used on a whole cemetery, patterns begin to appear. At several early farming sites, for instance, most of the men turn out to be local, whereas many of the women grew up somewhere else. That suggests that it was women who moved when they married.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S4-T08",
+            "speakerId": "spk_prof",
+            "text": "I should mention some limits. To take a sample we have to drill into the tooth, so a small part of it is lost for good. For that reason, museums are quite rightly careful about giving permission. And the chemical signal can only rule places out. It can tell us that someone didn’t come from here, but there may be several regions with the same signal where they could have been born.",
+            "pauseAfterMs": 500
+          },
+          {
+            "turnId": "L6-S4-T09",
+            "speakerId": "spk_prof",
+            "text": "Next week we’ll move on to ancient DNA, which, as it happens, is often best preserved inside a tooth as well. Please read chapter six before then.",
+            "pauseAfterMs": 500
+          }
+        ],
+        "questionGroups": [
+          {
+            "groupId": "ie-ac-ls-06-g8",
+            "type": "gap_fill",
+            "subType": "note_completion",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 31–36: Complete the notes below. Write ONE WORD ONLY for each answer.",
+            "instructionVi": "Hoàn thành ghi chú bài giảng. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "contextTitle": "Why archaeologists study teeth",
+            "qRange": [
+              31,
+              36
+            ],
+            "questions": [
+              {
+                "q": 31,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Teeth survive in places where {{gap}} are destroyed by acid soil.",
+                "answer": "bones",
+                "accept": [
+                  "bones"
+                ],
+                "evidence": {
+                  "ref": "L6-S4-T02",
+                  "quote": "Bones are often destroyed when the soil is acid"
+                },
+                "explanationVi": "Đất chua phá huỷ xương (bones) nhưng răng vẫn còn -> bones."
+              },
+              {
+                "q": 32,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "A tooth is like a {{gap}} that records a person’s childhood.",
+                "answer": "diary",
+                "accept": [
+                  "diary"
+                ],
+                "evidence": {
+                  "ref": "L6-S4-T03",
+                  "quote": "A tooth is more like a diary that was closed when its owner was about twelve"
+                },
+                "explanationVi": "Răng giống cuốn nhật ký (diary) khép lại lúc khoảng mười hai tuổi -> diary."
+              },
+              {
+                "q": 33,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "A dark line may be a sign of {{gap}} or lack of food.",
+                "answer": "illness",
+                "accept": [
+                  "illness"
+                ],
+                "evidence": {
+                  "ref": "L6-S4-T03",
+                  "quote": "if a child went through a period of serious illness or hunger"
+                },
+                "explanationVi": "Vạch sẫm cho thấy đứa trẻ từng bệnh nặng (illness) hoặc đói -> illness."
+              },
+              {
+                "q": 34,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Long scratches on the surface suggest that the person ate {{gap}}.",
+                "answer": "meat",
+                "accept": [
+                  "meat"
+                ],
+                "evidence": {
+                  "ref": "L6-S4-T04",
+                  "quote": "Meat tends to leave long scratches"
+                },
+                "explanationVi": "Ăn thịt (meat) để lại vết xước dài -> meat."
+              },
+              {
+                "q": 35,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Material on the teeth of Neanderthals shows that they also ate {{gap}}.",
+                "answer": "plants",
+                "accept": [
+                  "plants"
+                ],
+                "evidence": {
+                  "ref": "L6-S4-T04",
+                  "quote": "were also eating plants, and that some of them had been cooked"
+                },
+                "explanationVi": "Cao răng cho thấy người Neanderthal cũng ăn thực vật (plants) -> plants."
+              },
+              {
+                "q": 36,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Blue specks on the teeth of a woman in Germany suggest that she was a {{gap}}.",
+                "answer": "painter",
+                "accept": [
+                  "painter"
+                ],
+                "evidence": {
+                  "ref": "L6-S4-T05",
+                  "quote": "The best explanation is that she was a painter"
+                },
+                "explanationVi": "Hạt xanh là bột đá quý để vẽ sách, nên bà là hoạ sĩ (painter) -> painter."
+              }
+            ]
+          },
+          {
+            "groupId": "ie-ac-ls-06-g9",
+            "type": "gap_fill",
+            "subType": "sentence_completion",
+            "wordLimit": "ONE_WORD_ONLY",
+            "wordLimitLabel": "ONE WORD ONLY",
+            "instructionEn": "Questions 37–40: Complete the sentences below. Write ONE WORD ONLY for each answer.",
+            "instructionVi": "Hoàn thành câu theo bài giảng. Dùng DUY NHẤT MỘT TỪ cho mỗi câu.",
+            "qRange": [
+              37,
+              40
+            ],
+            "questions": [
+              {
+                "q": 37,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "The chemical signal in teeth comes from {{gap}} that is drunk in childhood.",
+                "answer": "water",
+                "accept": [
+                  "water"
+                ],
+                "evidence": {
+                  "ref": "L6-S4-T06",
+                  "quote": "The water we drink as children carries a chemical signal that differs from region to region"
+                },
+                "explanationVi": "Nước (water) uống lúc nhỏ mang dấu hoá học khác nhau theo từng vùng -> water."
+              },
+              {
+                "q": 38,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "The man buried near Stonehenge had many objects with him, some of them made of {{gap}}.",
+                "answer": "gold",
+                "accept": [
+                  "gold"
+                ],
+                "evidence": {
+                  "ref": "L6-S4-T06",
+                  "quote": "including some of the earliest gold ever found in Britain"
+                },
+                "explanationVi": "Trong mộ có hơn trăm đồ vật, gồm vàng (gold) thuộc loại sớm nhất ở Anh -> gold."
+              },
+              {
+                "q": 39,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "At some early farming sites, many of the {{gap}} had grown up in another area.",
+                "answer": "women",
+                "accept": [
+                  "women"
+                ],
+                "evidence": {
+                  "ref": "L6-S4-T07",
+                  "quote": "many of the women grew up somewhere else"
+                },
+                "explanationVi": "Đàn ông là người địa phương, còn nhiều phụ nữ (women) lớn lên ở nơi khác -> women."
+              },
+              {
+                "q": 40,
+                "type": "gap_fill",
+                "wordLimit": "ONE_WORD_ONLY",
+                "stem": "Because samples cause damage, {{gap}} are careful about allowing them to be taken.",
+                "answer": "museums",
+                "accept": [
+                  "museums"
+                ],
+                "evidence": {
+                  "ref": "L6-S4-T08",
+                  "quote": "museums are quite rightly careful about giving permission"
+                },
+                "explanationVi": "Phải khoan vào răng nên bảo tàng (museums) thận trọng khi cho phép -> museums."
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];
 })();
