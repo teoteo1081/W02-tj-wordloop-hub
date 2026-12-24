@@ -1,4 +1,4 @@
-/* Đẩy TOÀN BỘ đề IELTS (4 kỹ năng) lên bảng Supabase ielts_sets, hoặc chỉ đối chiếu.
+/* Đẩy các đề IELTS CHƯA CÓ (4 kỹ năng) lên bảng Supabase ielts_sets, hoặc chỉ đối chiếu.
    node tools/sw/ielts_push.js check                 -> đọc bằng khoá công khai, so từng đề với file trong repo + thử ghi (phải bị từ chối)
    IELTS_TOKEN=... node tools/sw/ielts_push.js push  -> ghi qua hàm TẠM public._ielts_import(token, rows) (tạo bằng SQL, xong phải drop) */
 const fs = require('fs'), assert = require('assert'), c = fs.readFileSync('js/config.js', 'utf8');
@@ -14,8 +14,10 @@ const first = { speaking: 51, writing: 14, reading: 3, listening: 3 }, rows = []
 for (const [skill, arr] of Object.entries({ speaking: sw.speaking, writing: sw.writing, reading: lr.reading, listening: lr.listening }))
   for (const s of arr) rows.push({ id: s.id, skill, title: s.title, data: s, sources: srcOf(skill, +s.id.match(/(\d+)$/)[1]) });
 (async () => {
-  if (process.argv[2] === 'push') for (let i = 0; i < rows.length; i += 20) {
-    const r = await fetch(U + '/rest/v1/rpc/_ielts_import', { method: 'POST', headers: H, body: JSON.stringify({ tok: process.env.IELTS_TOKEN, rows: rows.slice(i, i + 20) }) });
+  // chỉ gửi đề chưa có trên Supabase, không ghi lại dòng cũ
+  const have = new Set((await (await fetch(U + "/rest/v1/ielts_sets?select=id", { headers: H })).json()).map(x => x.id)), send = rows.filter(r => !have.has(r.id));
+  if (process.argv[2] === 'push') for (let i = 0; i < send.length; i += 20) {
+    const r = await fetch(U + '/rest/v1/rpc/_ielts_import', { method: 'POST', headers: H, body: JSON.stringify({ tok: process.env.IELTS_TOKEN, rows: send.slice(i, i + 20) }) });
     if (!r.ok) throw new Error(r.status + ' ' + await r.text());
   }
   const got = await (await fetch(U + '/rest/v1/ielts_sets?select=id,skill,title,data,sources&order=id', { headers: H })).json(), M = new Map(got.map(x => [x.id, x]));
