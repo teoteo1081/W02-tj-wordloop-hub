@@ -1,0 +1,1501 @@
+{
+ "id": "hai2",
+ "name": "Harness AI 2 · Học nhanh từng bước",
+ "hub_id": "hub_toeic_hub",
+ "sort": 9,
+ "sections": [
+  {
+   "id": "c1",
+   "name": "1 · Basic: harness là gì"
+  },
+  {
+   "id": "c2",
+   "name": "2 · Context & lời hướng dẫn"
+  },
+  {
+   "id": "c3",
+   "name": "3 · Skills, tools & quyền hạn"
+  },
+  {
+   "id": "c4",
+   "name": "4 · Điều phối & phục hồi"
+  },
+  {
+   "id": "c5",
+   "name": "5 · Đánh giá & bằng chứng"
+  }
+ ],
+ "nested": true,
+ "lessons": [
+  {
+   "id": "h2_01",
+   "section": "c1",
+   "title": "Agent = Model + Harness: fix the setup, not the brain",
+   "titleVi": "Agent = Mô hình + Harness: sửa khung làm việc, đừng đổ lỗi cho bộ não",
+   "sources": [
+    {
+     "title": "Agent Harness Engineering",
+     "publisher": "AddyOsmani.com",
+     "url": "https://addyosmani.com/blog/agent-harness-engineering/"
+    }
+   ],
+   "marked": "Imagine two students who use the same textbook. One studies at a quiet desk with a clear plan and a teacher who checks every exercise, while the other reads on a noisy bus with no feedback at all. They have the same book, yet their results will be very different. AI agents work in a similar way. In a blog post from April 2026, the software engineer and writer Addy Osmani shared a simple formula from Viv Trivedy: Agent equals Model plus Harness. The model is the brain that writes text and code. The harness is everything around it, such as the instructions, the tools, the memory files, the safety rules and the checks that run after each step.\n\nMost people try to improve an agent by waiting for a newer and smarter model. Osmani argues that a large share of the [leverage] actually sits in the harness, not in the choice of model. Osmani reports that one team moved a coding agent from around thirtieth place into the top five of a public benchmark by changing only the harness around the same model. So when an agent fails, the first question should not be whether the model is stupid. Osmani suggests that we [reframe] each failure as a setup problem that we can fix today. People in the community even joke that most failures are a skill issue of the person who built the setup, not of the model.\n\nThe author's favorite habit has a mechanical name. Osmani calls it a [ratchet], like the tool that turns in one direction and never slips back. Every time the agent makes a mistake, you add a rule, a test or a small tool so that the same error cannot [recur] in the future. Over weeks, these small fixes pile up into a strong harness. But the ratchet also works in reverse. When a better model arrives, some old rules become [redundant], so a good harness engineer deletes them as happily as they once added them.\n\nHow do you start, step by step? First, write down what done means before the agent begins, because a clear finish line stops the job from growing in random directions. Osmani says this one habit has stopped more [scope creep] than any clever prompt change. Second, keep the instruction file short. The post compares a good instruction file to a pilot's [checklist], not to a long style guide. Each line should come from a real past failure or from a hard [constraint] outside the code, such as a budget or a legal rule. Third, for rules that must never be skipped, use hooks, which are small scripts that [enforce] the rule automatically on every run. Finally, accept that the first version will be rough, then watch where it breaks and [iterate] from there.\n\nYou can already see this idea in a real project. In the WordLoop app, a script with a broken comment once reached the live website and froze a screen. The answer was not to hope the agent would be more careful next time. The answer was a written rule in the project notes plus a check that runs before every push. One painful mistake became a permanent guard, and that is the whole mindset in one story.\n\nThere is a limit, of course. A harness packed with hundreds of rules can confuse the agent and waste its attention, so every rule has to earn its place.",
+   "translation": "Hãy tưởng tượng hai bạn học sinh dùng cùng một cuốn sách. Một bạn học ở bàn yên tĩnh, có kế hoạch rõ ràng và có thầy chấm từng bài tập. Bạn còn lại đọc sách trên chiếc xe buýt ồn ào và chẳng có ai góp ý. Cùng một cuốn sách, nhưng kết quả sẽ rất khác nhau. AI agent cũng vậy. Trong một bài blog tháng 4 năm 2026, kỹ sư phần mềm kiêm tác giả Addy Osmani chia sẻ một công thức đơn giản của Viv Trivedy: Agent = Mô hình + Harness. Mô hình là bộ não viết chữ và viết code. Harness là mọi thứ bao quanh nó: lời hướng dẫn, công cụ, file ghi nhớ, luật an toàn và các bước kiểm tra chạy sau mỗi bước làm.\n\nPhần lớn mọi người cố làm agent giỏi hơn bằng cách chờ một mô hình mới hơn, thông minh hơn. Osmani cho rằng phần lớn đòn bẩy thật ra nằm ở harness, chứ không nằm ở việc chọn mô hình nào. Osmani kể có một nhóm đã đưa agent viết code của họ từ khoảng hạng 30 lên top 5 trên một bảng xếp hạng công khai, chỉ bằng cách đổi harness, vẫn giữ nguyên mô hình. Vì vậy khi agent làm sai, câu hỏi đầu tiên không phải là \"mô hình có ngốc không\". Osmani gợi ý chúng ta nhìn lại mỗi lỗi theo cách mới: đó là vấn đề của khung làm việc, và mình có thể sửa ngay hôm nay. Trong cộng đồng, người ta còn đùa rằng phần lớn lỗi là do người dựng khung chưa khéo, chứ không phải do mô hình.\n\nThói quen tác giả thích nhất có một cái tên rất \"cơ khí\": bánh cóc, giống dụng cụ chỉ xoay một chiều và không bao giờ trượt ngược lại. Mỗi lần agent làm sai, bạn thêm một luật, một bài kiểm tra hoặc một công cụ nhỏ để lỗi đó không thể tái diễn nữa. Sau vài tuần, những sửa chữa nhỏ này chồng lên nhau thành một harness vững chắc. Nhưng bánh cóc cũng chạy theo chiều ngược lại: khi có mô hình tốt hơn, vài luật cũ trở nên thừa, và một kỹ sư harness giỏi sẽ vui vẻ xoá chúng đi, cũng vui như lúc thêm vào.\n\nBắt đầu từng bước thế nào? Bước 1: viết ra thế nào là \"xong\" trước khi agent bắt đầu, vì một vạch đích rõ ràng giúp công việc không phình ra lung tung. Osmani nói riêng thói quen này đã chặn được việc phình phạm vi công việc nhiều hơn bất kỳ cách sửa prompt khéo léo nào. Bước 2: giữ file hướng dẫn thật ngắn. Bài viết so sánh một file hướng dẫn tốt với danh sách kiểm tra của phi công, chứ không phải một cuốn sổ tay văn phong dài dòng. Mỗi dòng nên đến từ một lỗi thật đã xảy ra, hoặc từ một ràng buộc cứng bên ngoài code, như ngân sách hay luật pháp. Bước 3: với những luật tuyệt đối không được bỏ qua, hãy dùng hook, tức là các đoạn script nhỏ tự động bắt buộc thực thi luật đó ở mọi lần chạy. Cuối cùng, chấp nhận rằng bản đầu tiên sẽ còn thô, rồi quan sát chỗ nào hỏng và lặp lại để cải tiến từ đó.\n\nBạn có thể thấy ý này ngay trong một dự án thật. Trong app WordLoop, từng có một file script bị lỗi dấu chú thích mà vẫn lên được web thật, làm treo một màn hình. Cách giải quyết không phải là mong lần sau agent cẩn thận hơn. Cách giải quyết là một luật ghi trong ghi chú dự án, cộng thêm một bước kiểm tra chạy trước mỗi lần đẩy code. Một lỗi đau đớn đã trở thành một hàng rào vĩnh viễn, và đó chính là toàn bộ cách nghĩ gói trong một câu chuyện.\n\nDĩ nhiên có giới hạn. Một harness nhồi hàng trăm luật có thể làm agent rối và tốn sự chú ý của nó, nên mỗi luật đều phải xứng đáng với chỗ của mình.",
+   "vi": {
+    "leverage": "Osmani cho rằng phần lớn đòn bẩy thật ra nằm ở harness, chứ không nằm ở việc chọn mô hình nào.",
+    "reframe": "Osmani gợi ý chúng ta nhìn lại mỗi lỗi theo cách mới: đó là vấn đề của khung làm việc mà mình có thể sửa ngay hôm nay.",
+    "ratchet": "Osmani gọi nó là bánh cóc, giống dụng cụ chỉ xoay một chiều và không bao giờ trượt ngược lại.",
+    "recur": "Mỗi lần agent làm sai, bạn thêm một luật, một bài kiểm tra hoặc một công cụ nhỏ để lỗi đó không thể tái diễn trong tương lai.",
+    "redundant": "Khi có mô hình tốt hơn, vài luật cũ trở nên thừa, nên một kỹ sư harness giỏi sẽ vui vẻ xoá chúng, cũng vui như lúc thêm vào.",
+    "scope creep": "Osmani nói riêng thói quen này đã chặn được việc phình phạm vi công việc nhiều hơn bất kỳ cách sửa prompt khéo léo nào.",
+    "checklist": "Bài viết so sánh một file hướng dẫn tốt với danh sách kiểm tra của phi công, chứ không phải một cuốn sổ tay văn phong dài dòng.",
+    "constraint": "Mỗi dòng nên đến từ một lỗi thật đã xảy ra, hoặc từ một ràng buộc cứng bên ngoài code, như ngân sách hay luật pháp.",
+    "enforce": "Với những luật tuyệt đối không được bỏ qua, hãy dùng hook, tức là các đoạn script nhỏ tự động bắt buộc thực thi luật đó ở mọi lần chạy.",
+    "iterate": "Cuối cùng, chấp nhận rằng bản đầu tiên sẽ còn thô, rồi quan sát chỗ nào hỏng và lặp lại để cải tiến từ đó."
+   },
+   "facts": [
+    {
+     "claim": "Addy Osmani đăng bài Agent Harness Engineering ngày 19/4/2026, nêu công thức Agent = Model + Harness của Viv Trivedy",
+     "url": "https://addyosmani.com/blog/agent-harness-engineering/"
+    },
+    {
+     "claim": "Một nhóm đưa agent từ Top 30 lên Top 5 chỉ bằng cách đổi harness",
+     "url": "https://addyosmani.com/blog/agent-harness-engineering/"
+    },
+    {
+     "claim": "Ý 'skill issue', 'the ratchet: every mistake becomes a rule', file hướng dẫn như checklist phi công, hook để bắt buộc, viết định nghĩa 'done' trước",
+     "url": "https://addyosmani.com/blog/agent-harness-engineering/"
+    },
+    {
+     "claim": "WordLoop từng đẩy nhầm file JS lỗi lên web; chú thích mở không đóng; luật kiểm cú pháp trước khi đẩy",
+     "url": "https://github.com/teoteo1081/W02-tj-wordloop-hub/blob/main/CLAUDE.md"
+    }
+   ],
+   "words": [
+    {
+     "term": "leverage",
+     "pos": "noun",
+     "ipa": "/ˈlɛvərɪdʒ/",
+     "level": "C1",
+     "def_en": "the power to get a much bigger result from a small action or change",
+     "meaning_vi": "đòn bẩy",
+     "meaning_zh": "杠杆作用",
+     "meaning_es": "palanca"
+    },
+    {
+     "term": "reframe",
+     "pos": "verb",
+     "ipa": "/riˈfreɪm/",
+     "level": "C1",
+     "def_en": "to look at a problem in a new way so that it seems different",
+     "meaning_vi": "nhìn lại theo cách mới",
+     "meaning_zh": "重新看待",
+     "meaning_es": "replantear"
+    },
+    {
+     "term": "ratchet",
+     "pos": "noun",
+     "ipa": "/ˈrætʃɪt/",
+     "level": "C1",
+     "def_en": "a tool or system that moves forward one step at a time and cannot slip back",
+     "meaning_vi": "bánh cóc",
+     "meaning_zh": "棘轮",
+     "meaning_es": "trinquete"
+    },
+    {
+     "term": "recur",
+     "pos": "verb",
+     "ipa": "/rɪˈkɝ/",
+     "level": "C1",
+     "def_en": "to happen again, often more than once",
+     "meaning_vi": "tái diễn",
+     "meaning_zh": "再次发生",
+     "meaning_es": "repetirse"
+    },
+    {
+     "term": "redundant",
+     "pos": "adjective",
+     "ipa": "/rɪˈdʌndənt/",
+     "level": "C1",
+     "def_en": "no longer needed because something else already does the job",
+     "meaning_vi": "thừa",
+     "meaning_zh": "多余的",
+     "meaning_es": "innecesario"
+    },
+    {
+     "term": "scope creep",
+     "pos": "noun phrase",
+     "ipa": "/ˈskoʊp ˌkrip/",
+     "level": "C1",
+     "def_en": "when a task slowly grows bigger than first planned, without anyone clearly deciding it",
+     "meaning_vi": "phình phạm vi công việc",
+     "meaning_zh": "范围蔓延",
+     "meaning_es": "desviación del alcance"
+    },
+    {
+     "term": "checklist",
+     "pos": "noun",
+     "ipa": "/ˈtʃɛkˌlɪst/",
+     "level": "B2",
+     "def_en": "a short list of things you must look at or do, one by one",
+     "meaning_vi": "danh sách kiểm tra",
+     "meaning_zh": "检查清单",
+     "meaning_es": "lista de verificación"
+    },
+    {
+     "term": "constraint",
+     "pos": "noun",
+     "ipa": "/kənˈstreɪnt/",
+     "level": "B2",
+     "def_en": "a limit or rule that controls what you are allowed to do",
+     "meaning_vi": "ràng buộc",
+     "meaning_zh": "约束",
+     "meaning_es": "restricción"
+    },
+    {
+     "term": "enforce",
+     "pos": "verb",
+     "ipa": "/ɪnˈfɔrs/",
+     "level": "B2",
+     "def_en": "to make sure that a rule is always obeyed",
+     "meaning_vi": "bắt buộc thực thi",
+     "meaning_zh": "强制执行",
+     "meaning_es": "hacer cumplir"
+    },
+    {
+     "term": "iterate",
+     "pos": "verb",
+     "ipa": "/ˈɪtəˌreɪt/",
+     "level": "C1",
+     "def_en": "to repeat a process many times, improving the result a little each time",
+     "meaning_vi": "lặp lại để cải tiến",
+     "meaning_zh": "迭代",
+     "meaning_es": "iterar"
+    }
+   ]
+  },
+  {
+   "id": "h2_02",
+   "section": "c1",
+   "title": "Three patterns from Anthropic: lean on the model, strip down, set boundaries",
+   "titleVi": "Ba mẫu thiết kế của Anthropic: dựa vào mô hình, bớt rườm rà, đặt ranh giới",
+   "sources": [
+    {
+     "title": "Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence",
+     "publisher": "Claude by Anthropic",
+     "url": "https://claude.com/resources/articles/harnessing-claudes-intelligence"
+    }
+   ],
+   "marked": "In April 2026, Lance Martin from the Claude Platform team at Anthropic wrote a short guide about agent harness design. The main message surprises many beginners. As models get smarter, the best harness often becomes smaller, not bigger. The guide gives three patterns, and each one is really a new way of thinking.\n\nThe first pattern says that you should [lean on] what the model already knows well instead of inventing many special tools. Claude has seen huge amounts of work done with two simple tools, a command line called bash and a basic text editor. Anthropic points out that bigger features such as Agent Skills and the memory tool are really built from these two simple pieces. So when you design an agent, start with familiar tools, because the model already knows how to use them in clever ways.\n\nThe second pattern asks you to [strip down] the harness by asking one honest question: what can I stop doing? Every harness hides beliefs about what the model cannot do on its own. Anthropic writes that a harness tends to [encode] these beliefs as fixed steps, filters and extra prompts. The trouble is that such beliefs go [stale] when a stronger model arrives. In the past, developers told the model exactly which tool results to read, but now the model can run code and choose the useful parts by itself. It can also load a skill only when needed, and it can [persist] important notes in memory files or summaries so the work survives a long session. The guide shares a clear example. An older model used to rush to finish when it believed its memory was almost full, so builders added full resets of the conversation. A newer model no longer showed this habit, and the resets were simply removed.\n\nThe third pattern is about boundaries, because some things should stay in the harness. One is cost. The model does not remember the conversation between requests, so the harness sends the whole context again on each turn. If the beginning of that context stays the same, the system gets a [cache hit] and pays far less for those tokens, about one tenth of the normal input price. That is why the guide says to put fixed content first, add new updates at the end, and avoid switching models in the middle of a session. The other boundary is safety and visibility. When the agent uses a clearly named tool instead of a free command, the harness can [intercept] the action, show it nicely to the user, log it, or block it. This matters most for actions that are [irreversible], such as deleting files or sending messages, where the user should confirm first.\n\nWhat is the mindset shift here? Stop treating the harness as a finished building. Each time a model makes a [step change] in skill, your old harness may quietly hold it back. So sit down and [retest] your old assumptions one by one. Keep the parts that still protect money, users and safety, and remove the parts that only made up for an old weakness. The guide ends with the same simple question you can ask every month: what can I stop doing?",
+   "translation": "Tháng 4 năm 2026, Lance Martin thuộc nhóm Claude Platform của Anthropic viết một hướng dẫn ngắn về cách thiết kế harness cho agent. Thông điệp chính của bài làm nhiều người mới học bất ngờ: khi mô hình càng thông minh, harness tốt nhất thường càng nhỏ lại, chứ không to ra. Bài đưa ra ba mẫu thiết kế, và mỗi mẫu thật ra là một cách nghĩ mới.\n\nMẫu thứ nhất: bạn nên dựa vào những gì mô hình đã giỏi sẵn, thay vì tự chế ra thật nhiều công cụ đặc biệt. Claude đã thấy rất nhiều công việc được làm bằng hai công cụ đơn giản: dòng lệnh bash và một trình sửa văn bản cơ bản. Anthropic chỉ ra rằng các tính năng lớn hơn như Agent Skills hay công cụ ghi nhớ thật ra đều được xây từ hai mảnh đơn giản này. Vì vậy khi thiết kế agent, hãy bắt đầu bằng công cụ quen thuộc, vì mô hình đã biết dùng chúng rất khéo.\n\nMẫu thứ hai: hãy bớt rườm rà cho harness bằng một câu hỏi thật lòng: \"Mình có thể ngừng làm việc gì?\" Harness nào cũng ẩn chứa những niềm tin về việc mô hình không tự làm được. Anthropic viết rằng harness thường mã hoá những niềm tin đó thành các bước cố định, bộ lọc và prompt phụ. Rắc rối là những niềm tin ấy trở nên lỗi thời khi có mô hình mạnh hơn. Trước đây, lập trình viên phải chỉ cho mô hình đọc kết quả công cụ nào, còn bây giờ mô hình có thể tự chạy code và tự chọn phần hữu ích. Nó cũng có thể chỉ tải một skill khi cần, và có thể lưu giữ ghi chú quan trọng vào file ghi nhớ hoặc bản tóm tắt để công việc sống sót qua một phiên dài. Bài có một ví dụ rõ ràng: một mô hình đời cũ hay vội kết thúc khi nó tưởng bộ nhớ sắp đầy, nên người ta phải thêm bước \"đặt lại\" toàn bộ cuộc trò chuyện. Mô hình mới hơn không còn thói quen đó nữa, và các bước đặt lại được bỏ đi luôn.\n\nMẫu thứ ba nói về ranh giới, vì có những thứ nên ở lại trong harness. Thứ nhất là chi phí. Mô hình không nhớ cuộc trò chuyện giữa các lần gọi, nên harness phải gửi lại toàn bộ ngữ cảnh ở mỗi lượt. Nếu phần đầu của ngữ cảnh giữ nguyên, hệ thống sẽ trúng bộ nhớ đệm và trả ít tiền hơn hẳn cho các token đó, chỉ khoảng một phần mười giá đầu vào bình thường. Vì thế bài khuyên đặt nội dung cố định lên đầu, thêm cập nhật mới vào cuối, và đừng đổi mô hình giữa chừng một phiên. Ranh giới thứ hai là an toàn và khả năng quan sát. Khi agent dùng một công cụ có tên rõ ràng thay vì một câu lệnh tự do, harness có thể chặn lại hành động đó, hiển thị đẹp cho người dùng, ghi log, hoặc từ chối. Điều này quan trọng nhất với những hành động không thể đảo ngược, như xoá file hay gửi tin nhắn, khi người dùng nên xác nhận trước.\n\nVậy cách nghĩ cần đổi là gì? Đừng coi harness là một toà nhà đã xây xong. Mỗi khi mô hình có một bước nhảy vọt về khả năng, harness cũ của bạn có thể đang âm thầm kìm nó lại. Vậy hãy ngồi lại và kiểm tra lại từng giả định cũ, từng cái một. Giữ những phần vẫn đang bảo vệ tiền bạc, người dùng và sự an toàn; bỏ những phần chỉ để bù cho một điểm yếu cũ. Bài kết thúc bằng đúng câu hỏi đơn giản bạn có thể tự hỏi mỗi tháng: \"Mình có thể ngừng làm việc gì?\"",
+   "vi": {
+    "lean on": "Mẫu thứ nhất nói rằng bạn nên dựa vào những gì mô hình đã giỏi sẵn, thay vì tự chế ra thật nhiều công cụ đặc biệt.",
+    "strip down": "Mẫu thứ hai yêu cầu bạn bớt rườm rà cho harness bằng một câu hỏi thật lòng: mình có thể ngừng làm việc gì?",
+    "encode": "Anthropic viết rằng harness thường mã hoá những niềm tin đó thành các bước cố định, bộ lọc và prompt phụ.",
+    "stale": "Rắc rối là những niềm tin ấy trở nên lỗi thời khi có một mô hình mạnh hơn xuất hiện.",
+    "persist": "Nó cũng có thể chỉ tải một skill khi cần, và có thể lưu giữ ghi chú quan trọng vào file ghi nhớ hoặc bản tóm tắt để công việc sống sót qua một phiên dài.",
+    "cache hit": "Nếu phần đầu của ngữ cảnh giữ nguyên, hệ thống sẽ trúng bộ nhớ đệm và trả ít tiền hơn hẳn cho các token đó, khoảng một phần mười giá đầu vào bình thường.",
+    "intercept": "Khi agent dùng một công cụ có tên rõ ràng thay vì một câu lệnh tự do, harness có thể chặn lại hành động đó, hiển thị đẹp cho người dùng, ghi log hoặc từ chối.",
+    "irreversible": "Điều này quan trọng nhất với những hành động không thể đảo ngược, như xoá file hay gửi tin nhắn, khi người dùng nên xác nhận trước.",
+    "step change": "Mỗi khi mô hình có một bước nhảy vọt về khả năng, harness cũ của bạn có thể đang âm thầm kìm nó lại.",
+    "retest": "Vậy hãy ngồi lại và kiểm tra lại từng giả định cũ, từng cái một."
+   },
+   "facts": [
+    {
+     "claim": "Bài của Lance Martin (Claude Platform team), ngày 2/4/2026, ba mẫu thiết kế harness",
+     "url": "https://claude.com/resources/articles/harnessing-claudes-intelligence"
+    },
+    {
+     "claim": "Agent Skills, programmatic tool calling và memory tool được xây từ bash và text editor",
+     "url": "https://claude.com/resources/articles/harnessing-claudes-intelligence"
+    },
+    {
+     "claim": "Token trong cache tốn khoảng 10% giá token đầu vào; đặt nội dung tĩnh trước, không đổi mô hình giữa phiên",
+     "url": "https://claude.com/resources/articles/harnessing-claudes-intelligence"
+    },
+    {
+     "claim": "Các lần reset vì 'context anxiety' của mô hình cũ trở nên không cần với mô hình mới hơn; câu hỏi 'what can I stop doing?'",
+     "url": "https://claude.com/resources/articles/harnessing-claudes-intelligence"
+    }
+   ],
+   "words": [
+    {
+     "term": "lean on",
+     "pos": "phrasal verb",
+     "ipa": "/ˈlin ˌɑn/",
+     "level": "B2",
+     "def_en": "to depend on someone or something for help or support",
+     "meaning_vi": "dựa vào",
+     "meaning_zh": "依靠",
+     "meaning_es": "apoyarse en"
+    },
+    {
+     "term": "strip down",
+     "pos": "phrasal verb",
+     "ipa": "/ˈstrɪp ˌdaʊn/",
+     "level": "C1",
+     "def_en": "to remove all the extra parts so only the basic and necessary ones remain",
+     "meaning_vi": "lược bỏ phần thừa",
+     "meaning_zh": "精简",
+     "meaning_es": "simplificar al máximo"
+    },
+    {
+     "term": "encode",
+     "pos": "verb",
+     "ipa": "/ɪnˈkoʊd/",
+     "level": "C1",
+     "def_en": "to turn an idea or belief into fixed rules or a system",
+     "meaning_vi": "mã hoá thành quy tắc",
+     "meaning_zh": "编码成规则",
+     "meaning_es": "codificar"
+    },
+    {
+     "term": "stale",
+     "pos": "adjective",
+     "ipa": "/steɪl/",
+     "level": "B2",
+     "def_en": "no longer fresh, true or useful because time has passed",
+     "meaning_vi": "lỗi thời",
+     "meaning_zh": "过时的",
+     "meaning_es": "obsoleto"
+    },
+    {
+     "term": "persist",
+     "pos": "verb",
+     "ipa": "/pɚˈsɪst/",
+     "level": "C1",
+     "def_en": "to keep information saved so that it is still there later",
+     "meaning_vi": "lưu giữ lâu dài",
+     "meaning_zh": "持久保存",
+     "meaning_es": "conservar"
+    },
+    {
+     "term": "cache hit",
+     "pos": "noun phrase",
+     "ipa": "/ˈkæʃ ˌhɪt/",
+     "level": "C1",
+     "def_en": "when a system finds the data it needs already stored nearby, so it is faster and cheaper",
+     "meaning_vi": "trúng bộ nhớ đệm",
+     "meaning_zh": "缓存命中",
+     "meaning_es": "acierto de caché"
+    },
+    {
+     "term": "intercept",
+     "pos": "verb",
+     "ipa": "/ˌɪntɚˈsɛpt/",
+     "level": "C1",
+     "def_en": "to stop and catch something before it reaches where it was going",
+     "meaning_vi": "chặn lại",
+     "meaning_zh": "拦截",
+     "meaning_es": "interceptar"
+    },
+    {
+     "term": "irreversible",
+     "pos": "adjective",
+     "ipa": "/ˌɪrɪˈvɝsəbəl/",
+     "level": "C1",
+     "def_en": "impossible to undo or change back once it has happened",
+     "meaning_vi": "không thể đảo ngược",
+     "meaning_zh": "不可逆的",
+     "meaning_es": "irreversible"
+    },
+    {
+     "term": "step change",
+     "pos": "noun phrase",
+     "ipa": "/ˈstɛp ˌtʃeɪndʒ/",
+     "level": "C1",
+     "def_en": "a big, sudden improvement instead of a small gradual one",
+     "meaning_vi": "bước nhảy vọt",
+     "meaning_zh": "跨越式变化",
+     "meaning_es": "salto cualitativo"
+    },
+    {
+     "term": "retest",
+     "pos": "verb",
+     "ipa": "/riˈtɛst/",
+     "level": "B2",
+     "def_en": "to check something again to see if the earlier result is still true",
+     "meaning_vi": "kiểm tra lại",
+     "meaning_zh": "重新测试",
+     "meaning_es": "volver a probar"
+    }
+   ]
+  },
+  {
+   "id": "h2_03",
+   "section": "c2",
+   "title": "New model, old instructions: clean up your skills and prompts",
+   "titleVi": "Mô hình mới, lời dặn cũ: dọn dẹp skill và prompt của bạn",
+   "sources": [
+    {
+     "title": "Rethinking skills and prompts for GPT-6 Astra",
+     "publisher": "OpenAI Developers",
+     "url": "https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra"
+    }
+   ],
+   "marked": "Think about the notes you wrote for a new employee two years ago. Some of them were useful, but many were written for a person who no longer works there. AI instructions age in the same way. In September 2026, Eric Provencher from OpenAI published a short post about this problem for teams that use the coding agent Codex with the model GPT-6 Astra. The advice is simple: the tips you wrote for older models may now be slowing the new one down.\n\nTeams [accumulate] instructions over months, one small rule at a time, and almost nobody goes back to clean them. The post looks at three places where these instructions live. The first is skills, which are small instruction files with extra resources that the agent loads for a specific job. The second is the AGENTS file, a note at the root of a project that the agent reads on every task. The third is the normal task prompt that you type each time.\n\nFor skills, the key fix is the short description that tells the agent when to use each skill. If many skills have long or [overlapping] descriptions, the agent may cut them off or pick the wrong one. So write one or two clear lines that say exactly when the skill applies. Keep the main skill file small and let it point to supporting files only when they are needed. Also avoid writing a detailed step by step [recipe] for every case, because a strong model usually knows how to reach the goal and only needs the goal and the limits. Remember that another [contributor] on your team may use a different model, so the skill should still make sense to them.\n\nFor the AGENTS file, review each line on a regular schedule. A common old habit is to [mandate] that the agent reads ten documents before every edit. That rule fills the agent's memory with text it does not need, which is [wasteful] for both time and money. A better approach is to point to a document only in the situation where it matters. The post also notes that the new model runs tests on its own, but the file can still say which safe commands it may run without asking.\n\nThe last two lessons are about courage. Older models sometimes did risky things, so people wrote very strong rules like ask me before every change. With a careful new model, such rules can make it stop again and again for no reason, so the post suggests you [soften] them where the risk is low. At the same time, the new model can feel [tentative] about when to stop, and it may pause for review after its first try. The fix is to state your finish line [upfront], for example build it, run it, check the result, fix the problems and only then report back.\n\nHere is the mindset in one sentence. Your instructions are not a monument, they are a garden, and you need to [revisit] them every time the model changes. Delete what is old, shorten what is long, and say clearly what done looks like.",
+   "translation": "Hãy nghĩ về những ghi chú bạn viết cho một nhân viên mới cách đây hai năm. Vài cái vẫn hữu ích, nhưng nhiều cái được viết cho một người giờ đã không còn làm ở đó. Lời hướng dẫn cho AI cũng \"già\" đi y như vậy. Tháng 9 năm 2026, Eric Provencher của OpenAI đăng một bài ngắn về vấn đề này, dành cho các nhóm dùng agent viết code Codex với mô hình GPT-6 Astra. Lời khuyên của bài rất đơn giản: những mẹo bạn viết cho mô hình cũ giờ có thể đang làm chậm mô hình mới.\n\nCác nhóm tích luỹ lời hướng dẫn qua nhiều tháng, mỗi lần thêm một luật nhỏ, và gần như chẳng ai quay lại dọn dẹp. Bài viết xem xét ba nơi chứa những lời hướng dẫn này. Thứ nhất là skill, tức là các file hướng dẫn nhỏ kèm tài nguyên mà agent tải vào khi làm một việc cụ thể. Thứ hai là file AGENTS, một ghi chú ở thư mục gốc của dự án mà agent đọc trong mọi tác vụ. Thứ ba là prompt bình thường mà bạn gõ mỗi lần giao việc.\n\nVới skill, chỗ cần sửa quan trọng nhất là đoạn mô tả ngắn cho agent biết khi nào dùng skill nào. Nếu nhiều skill có mô tả dài hoặc chồng chéo nhau, agent có thể cắt bớt chúng hoặc chọn nhầm. Vì vậy hãy viết một hai dòng rõ ràng, nói chính xác khi nào skill đó áp dụng. Giữ file skill chính thật gọn và để nó chỉ sang các file phụ khi nào cần. Cũng đừng viết một công thức từng bước thật chi tiết cho mọi trường hợp, vì mô hình mạnh thường biết cách đi tới mục tiêu, nó chỉ cần biết mục tiêu và giới hạn. Nhớ rằng một người cùng đóng góp khác trong nhóm có thể dùng mô hình khác, nên skill vẫn phải dễ hiểu với họ.\n\nVới file AGENTS, hãy rà lại từng dòng theo lịch đều đặn. Một thói quen cũ phổ biến là bắt buộc agent đọc mười tài liệu trước mỗi lần sửa. Luật đó nhét đầy bộ nhớ của agent bằng chữ nó không cần, vừa phí thời gian vừa phí tiền. Cách tốt hơn là chỉ nhắc tới một tài liệu đúng lúc nó quan trọng. Bài viết cũng nói mô hình mới tự chạy test, nhưng file vẫn có thể ghi rõ những lệnh an toàn nào nó được chạy mà không cần hỏi.\n\nHai bài học cuối là về sự can đảm. Mô hình cũ đôi khi làm chuyện liều, nên người ta viết luật rất gắt kiểu \"hỏi tôi trước mỗi thay đổi\". Với một mô hình mới cẩn thận, những luật như vậy có thể khiến nó dừng hoài không lý do, nên bài gợi ý làm mềm chúng ở chỗ rủi ro thấp. Đồng thời, mô hình mới có thể hơi rụt rè, không chắc khi nào nên dừng, và có thể tạm nghỉ chờ duyệt ngay sau lần thử đầu. Cách sửa là nói rõ vạch đích ngay từ đầu, ví dụ: làm xong, chạy thử, kiểm kết quả, sửa lỗi rồi mới báo lại.\n\nĐây là cách nghĩ gói trong một câu: lời hướng dẫn của bạn không phải là tượng đài, mà là một khu vườn, và bạn cần xem lại nó mỗi khi mô hình thay đổi. Xoá cái cũ, rút gọn cái dài, và nói rõ thế nào là \"xong\".",
+   "vi": {
+    "accumulate": "Các nhóm tích luỹ lời hướng dẫn qua nhiều tháng, mỗi lần thêm một luật nhỏ, và gần như chẳng ai quay lại dọn dẹp.",
+    "overlapping": "Nếu nhiều skill có mô tả dài hoặc chồng chéo nhau, agent có thể cắt bớt chúng hoặc chọn nhầm.",
+    "recipe": "Cũng đừng viết một công thức từng bước thật chi tiết cho mọi trường hợp, vì mô hình mạnh thường biết cách đi tới mục tiêu và chỉ cần mục tiêu với giới hạn.",
+    "contributor": "Nhớ rằng một người cùng đóng góp khác trong nhóm có thể dùng mô hình khác, nên skill vẫn phải dễ hiểu với họ.",
+    "mandate": "Một thói quen cũ phổ biến là bắt buộc agent đọc mười tài liệu trước mỗi lần sửa.",
+    "wasteful": "Luật đó nhét đầy bộ nhớ của agent bằng chữ nó không cần, vừa phí thời gian vừa phí tiền.",
+    "soften": "Với một mô hình mới cẩn thận, những luật như vậy có thể khiến nó dừng hoài không lý do, nên bài gợi ý làm mềm chúng ở chỗ rủi ro thấp.",
+    "tentative": "Đồng thời, mô hình mới có thể hơi rụt rè, không chắc khi nào nên dừng, và có thể tạm nghỉ chờ duyệt sau lần thử đầu.",
+    "upfront": "Cách sửa là nói rõ vạch đích ngay từ đầu, ví dụ làm xong, chạy thử, kiểm kết quả, sửa lỗi rồi mới báo lại.",
+    "revisit": "Lời hướng dẫn của bạn không phải là tượng đài mà là một khu vườn, và bạn cần xem lại nó mỗi khi mô hình thay đổi."
+   },
+   "facts": [
+    {
+     "claim": "Eric Provencher, OpenAI Developers, 11/9/2026: Rethinking skills and prompts for GPT-6 Astra",
+     "url": "https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra"
+    },
+    {
+     "claim": "Mô tả skill ngắn, nói khi nào dùng; mô tả dài/chồng chéo bị cắt và làm chọn nhầm; progressive disclosure; tránh công thức quá chi tiết; người khác có thể dùng mô hình khác",
+     "url": "https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra"
+    },
+    {
+     "claim": "AGENTS.md: không bắt đọc nhiều tài liệu trước mỗi lần sửa; mô hình tự chạy test; cho phép quy trình an toàn",
+     "url": "https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra"
+    },
+    {
+     "claim": "Decision boundaries: làm mềm lời 'ask first'; Persistence: Astra hay dừng sớm, nên nêu tiêu chí hoàn thành từ đầu",
+     "url": "https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra"
+    }
+   ],
+   "words": [
+    {
+     "term": "accumulate",
+     "pos": "verb",
+     "ipa": "/əˈkjumjəˌleɪt/",
+     "level": "B2",
+     "def_en": "to slowly collect more and more of something over time",
+     "meaning_vi": "tích luỹ",
+     "meaning_zh": "积累",
+     "meaning_es": "acumular"
+    },
+    {
+     "term": "overlapping",
+     "pos": "adjective",
+     "ipa": "/ˌoʊvɚˈlæpɪŋ/",
+     "level": "B2",
+     "def_en": "covering some of the same area or purpose as another thing",
+     "meaning_vi": "chồng chéo",
+     "meaning_zh": "重叠的",
+     "meaning_es": "superpuesto"
+    },
+    {
+     "term": "recipe",
+     "pos": "noun",
+     "ipa": "/ˈrɛsəpi/",
+     "level": "B1",
+     "def_en": "a fixed list of steps that tells you exactly how to make or do something",
+     "meaning_vi": "công thức từng bước",
+     "meaning_zh": "步骤清单",
+     "meaning_es": "receta"
+    },
+    {
+     "term": "contributor",
+     "pos": "noun",
+     "ipa": "/kənˈtrɪbjətɚ/",
+     "level": "B2",
+     "def_en": "a person who adds work or ideas to a shared project",
+     "meaning_vi": "người cùng đóng góp",
+     "meaning_zh": "贡献者",
+     "meaning_es": "colaborador"
+    },
+    {
+     "term": "mandate",
+     "pos": "verb",
+     "ipa": "/ˈmænˌdeɪt/",
+     "level": "C1",
+     "def_en": "to officially order that something must be done",
+     "meaning_vi": "bắt buộc",
+     "meaning_zh": "强制要求",
+     "meaning_es": "exigir"
+    },
+    {
+     "term": "wasteful",
+     "pos": "adjective",
+     "ipa": "/ˈweɪstfəl/",
+     "level": "B2",
+     "def_en": "using more time, money or effort than is really needed",
+     "meaning_vi": "lãng phí",
+     "meaning_zh": "浪费的",
+     "meaning_es": "derrochador"
+    },
+    {
+     "term": "soften",
+     "pos": "verb",
+     "ipa": "/ˈsɔfən/",
+     "level": "B2",
+     "def_en": "to make a rule or message less strict or less strong",
+     "meaning_vi": "làm mềm",
+     "meaning_zh": "放宽",
+     "meaning_es": "suavizar"
+    },
+    {
+     "term": "tentative",
+     "pos": "adjective",
+     "ipa": "/ˈtɛntətɪv/",
+     "level": "C1",
+     "def_en": "not confident or sure, and so acting slowly or carefully",
+     "meaning_vi": "rụt rè",
+     "meaning_zh": "犹豫的",
+     "meaning_es": "vacilante"
+    },
+    {
+     "term": "upfront",
+     "pos": "adverb",
+     "ipa": "/ʌpˈfrʌnt/",
+     "level": "C1",
+     "def_en": "at the very beginning, before the main work starts",
+     "meaning_vi": "ngay từ đầu",
+     "meaning_zh": "事先",
+     "meaning_es": "desde el principio"
+    },
+    {
+     "term": "revisit",
+     "pos": "verb",
+     "ipa": "/riˈvɪzɪt/",
+     "level": "B2",
+     "def_en": "to look at or think about something again in order to change it",
+     "meaning_vi": "xem lại",
+     "meaning_zh": "重新审视",
+     "meaning_es": "revisar de nuevo"
+    }
+   ]
+  },
+  {
+   "id": "h2_04",
+   "section": "c2",
+   "title": "Tell the agent only what it cannot see",
+   "titleVi": "Chỉ dặn agent những gì nó không tự thấy được",
+   "sources": [
+    {
+     "title": "Best practices for Claude Code",
+     "publisher": "Claude Code Docs",
+     "url": "https://code.claude.com/docs/en/best-practices"
+    }
+   ],
+   "marked": "Many beginners write very long instructions for their AI helper. They describe every folder, every file and every habit, because they believe more words mean better work. The official guide called Best practices for Claude Code says almost the opposite. Current models are very good at reading a project by themselves. So the real job of the human is to give the agent the few things it cannot find alone.\n\nWhat are those things? The guide lists examples such as a decision your team made in a meeting, a deploy process that lives only in one person's head, or a secret setting your tests need. There is also knowledge that is in the project but hard to find, so the agent would [rediscover] it slowly at the start of every session. Before you write a line, the guide suggests two quick questions: could the agent find this by reading the code, and would it actually go and look? If both answers are yes, leave the line out. This keeps the main instruction file short, because every line in it takes a little attention on every task. Good lines include the exact command to run the tests, places where the code is [misleading], decisions that are not written anywhere, and anything you have already had to correct twice.\n\nThe second big idea is to give the agent a way to check its own work. The guide warns that an agent stops when the work looks done, and without a check, you become the only tester. So give it something that comes back [pass or fail], such as a test file, a build, a linter or a script that compares output. A useful clue is the [exit code] of a command, a number that tells the computer whether the command succeeded. When Claude says it is finished, ask it for [evidence], which means the command it ran and the real output, not just the sentence all tests pass.\n\nThe third idea separates soft advice from hard rules. A line in a prompt is still the model's choice to follow, even if you write it in capital letters. The guide notes that if you keep adding [emphasis] to a rule and the agent still misses it, the rule belongs in a hook instead. In the same way, a [deny rule] in the settings can block the agent from touching a file, no matter what the model decides. On the other hand, a [nice-to-have] such as a favorite writing style should stay as normal text, so the agent can use judgment.\n\nThere is also advice about ambition. Claude tends to read a request [conservatively] and build the smallest thing that works, because it cannot see how much you hoped for. If you want the fuller version with edge cases handled, simply say so.\n\nFinally, the guide has a funny and honest section called What you can stop doing. Old tricks like writing think harder, shouting in capital letters or explaining the whole folder layout were workarounds for weaker models. If some advice now feels like [busywork], it probably belongs on that list too. The mindset is clear: say less, but say the right things, and let a real check decide when the job is done.",
+   "translation": "Nhiều người mới hay viết lời hướng dẫn rất dài cho trợ lý AI. Họ mô tả từng thư mục, từng file, từng thói quen, vì nghĩ càng nhiều chữ thì làm càng tốt. Bản hướng dẫn chính thức \"Best practices for Claude Code\" lại nói gần như ngược lại. Các mô hình hiện nay đọc một dự án rất giỏi. Vì vậy việc thật sự của con người là đưa cho agent vài thứ nó không tự tìm ra được.\n\nĐó là những thứ gì? Bài liệt kê ví dụ như một quyết định nhóm chốt trong cuộc họp, một quy trình đưa lên web chỉ nằm trong đầu một người, hay một cài đặt bí mật mà bài test cần. Cũng có kiến thức nằm sẵn trong dự án nhưng khó tìm, khiến agent phải tự khám phá lại từ đầu một cách chậm chạp ở mỗi phiên. Trước khi viết một dòng, bài gợi ý hai câu hỏi nhanh: agent có tự tìm ra điều này bằng cách đọc code không, và nó có thật sự đi tìm không? Nếu cả hai đều \"có\", bỏ dòng đó đi. Như vậy file hướng dẫn chính sẽ ngắn, vì mỗi dòng trong đó đều lấy một chút sự chú ý ở mọi tác vụ. Dòng tốt là: lệnh chính xác để chạy test, những chỗ code dễ gây hiểu lầm, những quyết định chưa ghi ở đâu cả, và bất cứ điều gì bạn đã phải sửa hai lần.\n\nÝ lớn thứ hai là cho agent cách tự kiểm tra việc mình làm. Bài cảnh báo: agent sẽ dừng khi việc trông có vẻ xong, và nếu không có bước kiểm tra thì bạn trở thành người test duy nhất. Vì vậy hãy cho nó thứ gì đó trả về kết quả đạt hoặc trượt, như file test, bản build, linter hay một script so sánh đầu ra. Một manh mối hữu ích là mã thoát của một lệnh, tức con số cho máy biết lệnh đó chạy thành công hay không. Khi Claude nói đã xong, hãy hỏi nó bằng chứng, tức là lệnh nó đã chạy và kết quả thật, chứ không chỉ một câu \"mọi test đều đạt\".\n\nÝ thứ ba tách lời khuyên mềm khỏi luật cứng. Một dòng trong prompt vẫn là chuyện mô hình tự chọn có làm theo hay không, kể cả khi bạn viết bằng chữ in hoa. Bài nói: nếu bạn cứ thêm nhấn mạnh cho một luật mà agent vẫn bỏ sót, thì luật đó nên nằm trong hook. Tương tự, một luật cấm trong phần cài đặt có thể chặn agent đụng vào một file, bất kể mô hình quyết định gì. Ngược lại, một điều \"nên có\" nhưng không bắt buộc, như văn phong bạn thích, nên để dạng chữ bình thường, để agent tự cân nhắc.\n\nCòn có lời khuyên về tham vọng. Claude có xu hướng hiểu yêu cầu một cách dè dặt và làm ra thứ nhỏ nhất chạy được, vì nó không thấy bạn mong nhiều tới đâu. Nếu bạn muốn bản đầy đủ, xử lý cả các trường hợp ngoại lệ, cứ nói thẳng ra.\n\nCuối cùng, bài có một phần vui và thật thà tên là \"What you can stop doing\" (Những gì bạn có thể ngừng làm). Các mẹo cũ như viết \"think harder\", hét bằng chữ in hoa hay giải thích cả cấu trúc thư mục đều là cách chữa cháy cho mô hình yếu hơn ngày xưa. Nếu lời khuyên nào giờ thấy như việc vặt vô ích, có lẽ nó cũng nên nằm trong danh sách đó. Cách nghĩ rất rõ: nói ít hơn, nhưng nói đúng thứ cần nói, và để một bước kiểm tra thật quyết định khi nào xong việc.",
+   "vi": {
+    "rediscover": "Cũng có kiến thức nằm sẵn trong dự án nhưng khó tìm, khiến agent phải tự khám phá lại nó một cách chậm chạp ở đầu mỗi phiên.",
+    "misleading": "Dòng tốt là lệnh chính xác để chạy test, những chỗ code dễ gây hiểu lầm, những quyết định chưa ghi ở đâu cả, và bất cứ điều gì bạn đã phải sửa hai lần.",
+    "pass or fail": "Vì vậy hãy cho nó thứ gì đó trả về kết quả đạt hoặc trượt, như file test, bản build, linter hay một script so sánh đầu ra.",
+    "exit code": "Một manh mối hữu ích là mã thoát của một lệnh, tức con số cho máy biết lệnh đó chạy thành công hay không.",
+    "evidence": "Khi Claude nói đã xong, hãy hỏi nó bằng chứng, tức là lệnh nó đã chạy và kết quả thật, chứ không chỉ một câu mọi test đều đạt.",
+    "emphasis": "Bài nói nếu bạn cứ thêm nhấn mạnh cho một luật mà agent vẫn bỏ sót, thì luật đó nên nằm trong hook.",
+    "deny rule": "Tương tự, một luật cấm trong phần cài đặt có thể chặn agent đụng vào một file, bất kể mô hình quyết định gì.",
+    "conservatively": "Claude có xu hướng hiểu yêu cầu một cách dè dặt và làm ra thứ nhỏ nhất chạy được, vì nó không thấy bạn mong nhiều tới đâu.",
+    "busywork": "Nếu lời khuyên nào giờ thấy như việc vặt vô ích, có lẽ nó cũng nên nằm trong danh sách đó.",
+    "nice-to-have": "Ngược lại, một điều nên có nhưng không bắt buộc, như văn phong bạn thích, nên để dạng chữ bình thường để agent tự cân nhắc."
+   },
+   "facts": [
+    {
+     "claim": "Best practices for Claude Code: chỉ ghi những gì Claude không thấy từ code; hai câu hỏi trước khi ghi; giữ CLAUDE.md ngắn",
+     "url": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "claim": "Cho Claude một bước kiểm tra trả về pass/fail; hỏi bằng chứng (lệnh đã chạy và output); Stop hook dùng exit code 2",
+     "url": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "claim": "Luật hay bị bỏ sót dù thêm nhấn mạnh thì nên thành hook; deny rule; 'be ambitious'; Claude đọc yêu cầu dè dặt",
+     "url": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "claim": "Mục 'What you can stop doing': bỏ chữ in hoa, 'think harder', mô tả cấu trúc thư mục",
+     "url": "https://code.claude.com/docs/en/best-practices"
+    }
+   ],
+   "words": [
+    {
+     "term": "rediscover",
+     "pos": "verb",
+     "ipa": "/ˌridɪˈskʌvɚ/",
+     "level": "B2",
+     "def_en": "to find or learn something again after it was forgotten or lost",
+     "meaning_vi": "khám phá lại",
+     "meaning_zh": "重新发现",
+     "meaning_es": "redescubrir"
+    },
+    {
+     "term": "misleading",
+     "pos": "adjective",
+     "ipa": "/mɪsˈlidɪŋ/",
+     "level": "B2",
+     "def_en": "giving a wrong idea or making someone believe something untrue",
+     "meaning_vi": "dễ gây hiểu lầm",
+     "meaning_zh": "误导性的",
+     "meaning_es": "engañoso"
+    },
+    {
+     "term": "pass or fail",
+     "pos": "phrase",
+     "ipa": "/ˈpæs ɔr ˈfeɪl/",
+     "level": "B1",
+     "def_en": "a result with only two choices: it worked or it did not work",
+     "meaning_vi": "đạt hoặc trượt",
+     "meaning_zh": "通过或失败",
+     "meaning_es": "aprobado o suspenso"
+    },
+    {
+     "term": "exit code",
+     "pos": "noun phrase",
+     "ipa": "/ˈɛɡzɪt ˌkoʊd/",
+     "level": "C1",
+     "def_en": "a number a program returns when it ends, showing success or an error",
+     "meaning_vi": "mã thoát",
+     "meaning_zh": "退出码",
+     "meaning_es": "código de salida"
+    },
+    {
+     "term": "evidence",
+     "pos": "noun",
+     "ipa": "/ˈɛvədəns/",
+     "level": "B2",
+     "def_en": "facts or results that show clearly whether something is true",
+     "meaning_vi": "bằng chứng",
+     "meaning_zh": "证据",
+     "meaning_es": "prueba"
+    },
+    {
+     "term": "emphasis",
+     "pos": "noun",
+     "ipa": "/ˈɛmfəsɪs/",
+     "level": "B2",
+     "def_en": "special force given to words so people notice that they are important",
+     "meaning_vi": "sự nhấn mạnh",
+     "meaning_zh": "强调",
+     "meaning_es": "énfasis"
+    },
+    {
+     "term": "deny rule",
+     "pos": "noun phrase",
+     "ipa": "/dɪˈnaɪ ˌrul/",
+     "level": "C1",
+     "def_en": "a setting that blocks an action every time, whatever the program wants",
+     "meaning_vi": "luật cấm",
+     "meaning_zh": "拒绝规则",
+     "meaning_es": "regla de denegación"
+    },
+    {
+     "term": "nice-to-have",
+     "pos": "noun",
+     "ipa": "/ˌnaɪs tə ˈhæv/",
+     "level": "C1",
+     "def_en": "something you would like to have but do not strictly need",
+     "meaning_vi": "điều nên có",
+     "meaning_zh": "锦上添花之事",
+     "meaning_es": "algo deseable"
+    },
+    {
+     "term": "conservatively",
+     "pos": "adverb",
+     "ipa": "/kənˈsɝvətɪvli/",
+     "level": "C1",
+     "def_en": "in a careful way that avoids doing more than seems clearly asked",
+     "meaning_vi": "một cách dè dặt",
+     "meaning_zh": "保守地",
+     "meaning_es": "de forma prudente"
+    },
+    {
+     "term": "busywork",
+     "pos": "noun",
+     "ipa": "/ˈbɪziˌwɝk/",
+     "level": "C1",
+     "def_en": "tasks that keep you busy but do not create real value",
+     "meaning_vi": "việc vặt vô ích",
+     "meaning_zh": "无意义的忙碌",
+     "meaning_es": "trabajo inútil"
+    }
+   ]
+  },
+  {
+   "id": "h2_05",
+   "section": "c3",
+   "title": "Tools are a contract with the agent, not just a function",
+   "titleVi": "Công cụ là bản hợp đồng với agent, không chỉ là một hàm",
+   "sources": [
+    {
+     "title": "Writing effective tools for AI agents, with agents",
+     "publisher": "Anthropic Engineering",
+     "url": "https://www.anthropic.com/research/writing-tools-for-agents"
+    }
+   ],
+   "marked": "When you give an agent a tool, such as search the customer list or create a calendar event, you are not only writing code. Anthropic describes a tool as a [contract] between a normal, predictable computer system and an agent that does not always behave the same way. The agent may call the tool, answer from memory, ask a question, or even use the tool wrongly. That is why a tool for an agent must be designed for an agent, and not copied straight from an old programming interface written for human developers.\n\nThe guide, published in September 2025, suggests a simple loop. First, build a quick [prototype] of the tool and try it inside Claude Code or Claude Desktop. Second, write a set of realistic tasks, ideally tasks that need several tool calls, and give each one a result you can check. Third, run the tasks, read what the agent did, and look for patterns. If the agent calls a tool again and again, maybe the results are cut too short. If it often sends wrong inputs, maybe the description is unclear. Fourth, paste these logs back into Claude and let it suggest better tools. To avoid fooling yourself, keep a [held-out] set of tasks that you never use while improving the tools, and test on it only at the end. Anthropic says tools improved this way beat tools written by its own experts on such hidden tests.\n\nThe guide also gives clear principles. More tools are not always better, because each tool description takes space in the agent's memory. Instead, [consolidate] several small steps into one useful tool, for example one tool that schedules a meeting instead of separate tools for listing people, checking calendars and creating events. When you have many tools from different services, use a [namespace], a shared prefix like asana or slack at the start of each tool name, so the agent knows which family a tool belongs to.\n\nWhat a tool returns matters as much as what it does. Return [human-readable] names instead of long technical codes, because the agent reasons better with words it understands. Let the agent choose a short or a detailed answer; in Anthropic's example the short answer used about one third of the tokens. For big results, use [pagination], filters or sensible limits, so the agent receives a page at a time instead of a flood. Claude Code itself limits a tool response to 25,000 tokens by default. When something goes wrong, the error message should be [actionable], telling the agent exactly what to try next instead of printing a mysterious code.\n\nFinally, write tool descriptions the way you would brief a [new hire] on the first day. Explain the hidden context, the special terms and how the pieces fit together. Parameter names should be [unambiguous], so a field called user_id is better than a field called user. Anthropic shares a small but real example: Claude kept adding the year 2025 to its web searches, which made results worse, and a better tool description fixed it.\n\nFor a non-programmer, the lesson is still useful. Whenever you connect an AI to your spreadsheet, your shop or your calendar, ask yourself whether a smart beginner could use this tool correctly from its name and description alone.",
+   "translation": "Khi bạn đưa cho agent một công cụ, ví dụ \"tìm trong danh sách khách hàng\" hay \"tạo sự kiện trên lịch\", bạn không chỉ đang viết code. Anthropic mô tả công cụ như một bản hợp đồng giữa một hệ thống máy tính bình thường, dễ đoán, với một agent không phải lúc nào cũng hành xử giống nhau. Agent có thể gọi công cụ, trả lời theo trí nhớ, đặt câu hỏi lại, hoặc thậm chí dùng sai công cụ. Vì thế công cụ cho agent phải được thiết kế riêng cho agent, chứ không phải chép nguyên từ một giao diện lập trình cũ viết cho lập trình viên con người.\n\nBài hướng dẫn, đăng tháng 9 năm 2025, gợi ý một vòng lặp đơn giản. Bước 1: làm nhanh một bản thử của công cụ và dùng thử trong Claude Code hoặc Claude Desktop. Bước 2: viết một bộ nhiệm vụ thực tế, tốt nhất là nhiệm vụ cần gọi công cụ nhiều lần, và mỗi nhiệm vụ có một kết quả kiểm tra được. Bước 3: chạy các nhiệm vụ, đọc xem agent đã làm gì, và tìm quy luật. Nếu agent gọi một công cụ lặp đi lặp lại, có thể kết quả bị cắt quá ngắn. Nếu nó hay gửi đầu vào sai, có thể phần mô tả chưa rõ. Bước 4: dán các log này lại cho Claude và để nó đề xuất công cụ tốt hơn. Để khỏi tự lừa mình, hãy giữ riêng một bộ nhiệm vụ để dành, không bao giờ dùng trong lúc cải tiến, và chỉ kiểm tra trên nó ở cuối. Anthropic nói công cụ cải tiến theo cách này thắng cả công cụ do chuyên gia của họ viết, trên những bài kiểm tra ẩn như vậy.\n\nBài cũng đưa ra các nguyên tắc rõ ràng. Nhiều công cụ hơn không phải lúc nào cũng tốt hơn, vì mỗi mô tả công cụ chiếm chỗ trong bộ nhớ của agent. Thay vào đó, hãy gộp nhiều bước nhỏ thành một công cụ hữu ích, ví dụ một công cụ \"đặt lịch họp\" thay vì các công cụ riêng để liệt kê người, kiểm tra lịch và tạo sự kiện. Khi có nhiều công cụ từ các dịch vụ khác nhau, hãy dùng tiền tố nhóm tên, một chữ chung như asana hay slack đặt ở đầu tên mỗi công cụ, để agent biết công cụ thuộc \"họ\" nào.\n\nCông cụ trả về cái gì cũng quan trọng như nó làm gì. Hãy trả về tên con người đọc được thay vì những mã kỹ thuật dài, vì agent suy luận tốt hơn với chữ nó hiểu. Cho agent chọn câu trả lời ngắn hay chi tiết; trong ví dụ của Anthropic, bản ngắn chỉ tốn khoảng một phần ba số token. Với kết quả lớn, hãy dùng phân trang, bộ lọc hoặc giới hạn hợp lý, để agent nhận từng trang một thay vì bị \"lụt\" dữ liệu. Chính Claude Code mặc định giới hạn một phản hồi công cụ ở 25.000 token. Khi có lỗi, thông báo lỗi nên chỉ ra được việc cần làm, nói rõ agent nên thử gì tiếp theo, thay vì in ra một mã khó hiểu.\n\nCuối cùng, hãy viết mô tả công cụ giống như cách bạn hướng dẫn một nhân viên mới trong ngày đầu tiên. Giải thích bối cảnh ẩn, các thuật ngữ riêng và cách các phần ghép với nhau. Tên tham số nên rõ ràng, không thể hiểu hai nghĩa, nên một ô tên user_id tốt hơn một ô tên user. Anthropic kể một ví dụ nhỏ mà thật: Claude cứ tự thêm năm 2025 vào các lần tìm kiếm web, làm kết quả tệ đi, và một mô tả công cụ tốt hơn đã sửa được.\n\nVới người không biết lập trình, bài học vẫn hữu ích. Mỗi khi bạn nối AI với bảng tính, cửa hàng hay lịch của mình, hãy tự hỏi: một người mới nhưng thông minh có dùng đúng công cụ này chỉ nhờ cái tên và đoạn mô tả không?",
+   "vi": {
+    "contract": "Anthropic mô tả công cụ như một bản hợp đồng giữa một hệ thống máy tính bình thường, dễ đoán, với một agent không phải lúc nào cũng hành xử giống nhau.",
+    "prototype": "Bước 1: làm nhanh một bản thử của công cụ và dùng thử trong Claude Code hoặc Claude Desktop.",
+    "held-out": "Để khỏi tự lừa mình, hãy giữ riêng một bộ nhiệm vụ để dành, không bao giờ dùng trong lúc cải tiến, và chỉ kiểm tra trên nó ở cuối.",
+    "consolidate": "Thay vào đó, hãy gộp nhiều bước nhỏ thành một công cụ hữu ích, ví dụ một công cụ đặt lịch họp thay vì các công cụ riêng để liệt kê người, kiểm tra lịch và tạo sự kiện.",
+    "namespace": "Khi có nhiều công cụ từ các dịch vụ khác nhau, hãy dùng tiền tố nhóm tên, một chữ chung như asana hay slack ở đầu tên mỗi công cụ, để agent biết công cụ thuộc họ nào.",
+    "human-readable": "Hãy trả về tên con người đọc được thay vì những mã kỹ thuật dài, vì agent suy luận tốt hơn với chữ nó hiểu.",
+    "pagination": "Với kết quả lớn, hãy dùng phân trang, bộ lọc hoặc giới hạn hợp lý, để agent nhận từng trang một thay vì bị lụt dữ liệu.",
+    "actionable": "Khi có lỗi, thông báo lỗi nên chỉ ra được việc cần làm, nói rõ agent nên thử gì tiếp theo, thay vì in ra một mã khó hiểu.",
+    "new hire": "Cuối cùng, hãy viết mô tả công cụ giống như cách bạn hướng dẫn một nhân viên mới trong ngày đầu tiên.",
+    "unambiguous": "Tên tham số nên rõ ràng không thể hiểu hai nghĩa, nên một ô tên user_id tốt hơn một ô tên user."
+   },
+   "facts": [
+    {
+     "claim": "Writing effective tools for agents, Anthropic Engineering, 11/9/2025; tool là hợp đồng giữa hệ thống xác định và agent không xác định",
+     "url": "https://www.anthropic.com/research/writing-tools-for-agents"
+    },
+    {
+     "claim": "Vòng lặp prototype, evaluation, phân tích transcript, hợp tác với Claude; held-out test; công cụ do Claude tối ưu thắng bản chuyên gia viết",
+     "url": "https://www.anthropic.com/research/writing-tools-for-agents"
+    },
+    {
+     "claim": "Gộp công cụ (schedule_event), namespacing, response_format concise dùng khoảng 1/3 token (72 so với 206), Claude Code giới hạn 25.000 token",
+     "url": "https://www.anthropic.com/research/writing-tools-for-agents"
+    },
+    {
+     "claim": "Viết mô tả như cho nhân viên mới, user_id thay vì user, Claude thêm '2025' vào truy vấn tìm kiếm",
+     "url": "https://www.anthropic.com/research/writing-tools-for-agents"
+    }
+   ],
+   "words": [
+    {
+     "term": "contract",
+     "pos": "noun",
+     "ipa": "/ˈkɑnˌtrækt/",
+     "level": "B2",
+     "def_en": "a clear agreement about what each side will give and expect",
+     "meaning_vi": "bản hợp đồng",
+     "meaning_zh": "契约",
+     "meaning_es": "contrato"
+    },
+    {
+     "term": "prototype",
+     "pos": "noun",
+     "ipa": "/ˈproʊtəˌtaɪp/",
+     "level": "B2",
+     "def_en": "a first simple version made quickly to test an idea",
+     "meaning_vi": "bản thử",
+     "meaning_zh": "原型",
+     "meaning_es": "prototipo"
+    },
+    {
+     "term": "held-out",
+     "pos": "adjective",
+     "ipa": "/ˈhɛld ˌaʊt/",
+     "level": "C1",
+     "def_en": "kept apart and not used during training, so it can test results fairly later",
+     "meaning_vi": "để dành riêng",
+     "meaning_zh": "预留的",
+     "meaning_es": "reservado"
+    },
+    {
+     "term": "consolidate",
+     "pos": "verb",
+     "ipa": "/kənˈsɑləˌdeɪt/",
+     "level": "C1",
+     "def_en": "to join several small things into one bigger and more useful thing",
+     "meaning_vi": "gộp lại",
+     "meaning_zh": "合并",
+     "meaning_es": "consolidar"
+    },
+    {
+     "term": "namespace",
+     "pos": "noun",
+     "ipa": "/ˈneɪmˌspeɪs/",
+     "level": "C1",
+     "def_en": "a shared label at the start of names that shows which group they belong to",
+     "meaning_vi": "tiền tố nhóm tên",
+     "meaning_zh": "命名空间",
+     "meaning_es": "espacio de nombres"
+    },
+    {
+     "term": "human-readable",
+     "pos": "adjective",
+     "ipa": "/ˈhjumən ˈridəbəl/",
+     "level": "C1",
+     "def_en": "written in words that a person can easily read and understand",
+     "meaning_vi": "người đọc hiểu được",
+     "meaning_zh": "人类可读的",
+     "meaning_es": "legible para personas"
+    },
+    {
+     "term": "pagination",
+     "pos": "noun",
+     "ipa": "/ˌpædʒəˈneɪʃən/",
+     "level": "C1",
+     "def_en": "splitting a long list of results into smaller pages",
+     "meaning_vi": "phân trang",
+     "meaning_zh": "分页",
+     "meaning_es": "paginación"
+    },
+    {
+     "term": "actionable",
+     "pos": "adjective",
+     "ipa": "/ˈækʃənəbəl/",
+     "level": "C1",
+     "def_en": "clear enough that you know exactly what to do next",
+     "meaning_vi": "chỉ ra được việc cần làm",
+     "meaning_zh": "可操作的",
+     "meaning_es": "práctico"
+    },
+    {
+     "term": "new hire",
+     "pos": "noun phrase",
+     "ipa": "/ˈnu ˌhaɪɚ/",
+     "level": "B2",
+     "def_en": "a person who has just started working at a company",
+     "meaning_vi": "nhân viên mới",
+     "meaning_zh": "新员工",
+     "meaning_es": "nuevo empleado"
+    },
+    {
+     "term": "unambiguous",
+     "pos": "adjective",
+     "ipa": "/ˌʌnæmˈbɪɡjuəs/",
+     "level": "C1",
+     "def_en": "having only one clear meaning, so nobody can misunderstand it",
+     "meaning_vi": "rõ ràng một nghĩa",
+     "meaning_zh": "明确无歧义的",
+     "meaning_es": "inequívoco"
+    }
+   ]
+  },
+  {
+   "id": "h2_06",
+   "section": "c3",
+   "title": "Treat the agent as a stranger: how OpenAI secures always-on agents",
+   "titleVi": "Coi agent như người lạ: OpenAI bảo vệ các agent chạy liên tục ra sao",
+   "sources": [
+    {
+     "title": "Securing persistent agents like OpenClaw at OpenAI",
+     "publisher": "OpenAI Developers",
+     "url": "https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai"
+    }
+   ],
+   "marked": "Some agents only work while you watch them. Others keep running for days, reading messages, calling tools and writing code while you sleep. In November 2026, Kevin S Lin from OpenAI explained how the company protects these [persistent] agents inside its own offices, where more than five hundred internal agents were running. The tool they use is called OpenClaw. The post is written for security teams, but its five ideas are easy to understand and useful for anyone who connects an AI to real accounts.\n\nThe first idea sounds strange at first. The agent, the place where it runs and the code it writes are all treated as untrusted, like a clever stranger. The parts that can be trusted, such as networking, identity and the sandbox, are kept separate from the agent. To do this, OpenAI added a way to run the harness remotely, so the main gateway lives apart from the agent and the agent cannot change it.\n\nThe second idea is hard walls. OpenAI uses a sandbox to [isolate] each agent, which controls what it can reach on the network, which files it can write and which programs it can start. Websites must be on an approved list. Settings also block the most dangerous mode, where the agent would have full access to the whole computer. The agent never holds a real password or [credential] in its own space. Instead, a [broker] stands in the middle, uses the secret on the agent's behalf and gives back only the result. So even if someone tricks the agent with a hidden instruction, there is no key for it to leak.\n\nThe third idea uses a second AI as a guard. If people must click approve for every small action, they soon stop reading and just click yes. Security people call this [approval fatigue], and it makes human review almost useless. So OpenAI turned on automatic review for every agent action, with a second model that checks or watches the first one. Humans then keep their attention for the decisions that really matter.\n\nThe fourth idea is about names. Each agent gets its own [identity], separate from the person who owns it. This means every action can be traced to the agent, and the team can [revoke] the agent's access to the model with one switch, without locking out the human. The fifth idea is simple: log everything, including every change to the settings and every turn of the agent. Because these logs can contain [sensitive] information, only a small security team can read them.\n\nThe post ends with honesty. Best practices for always-on agents are still young. OpenAI is building an open source [control plane] called OpenClaw Enterprise, a central place to manage many agents. In November it was still a [pilot], with a full release planned for the end of the year.\n\nWhat can a beginner take from this? Before you let an AI agent touch your email, shop or bank, ask four questions. Where does it run, and what can it reach? Does it hold my passwords, or does something hold them for it? Who approves the risky steps? And can I see a record of what it did?",
+   "translation": "Có những agent chỉ làm việc khi bạn đang nhìn. Có những agent khác chạy liền nhiều ngày, đọc tin nhắn, gọi công cụ và viết code trong lúc bạn ngủ. Tháng 11 năm 2026, Kevin S Lin của OpenAI giải thích cách công ty bảo vệ những agent chạy liên tục như vậy ngay trong nội bộ, nơi có hơn năm trăm agent đang hoạt động. Công cụ họ dùng tên là OpenClaw. Bài viết dành cho đội bảo mật, nhưng năm ý chính rất dễ hiểu và hữu ích cho bất kỳ ai nối AI với tài khoản thật.\n\nÝ thứ nhất nghe lạ lúc đầu: agent, nơi nó chạy và code nó viết đều bị coi là không đáng tin, giống như một người lạ thông minh. Những phần đáng tin, như mạng, danh tính và sandbox, được tách riêng khỏi agent. Để làm vậy, OpenAI thêm cách chạy harness từ xa, để cổng chính nằm tách biệt và agent không thể sửa nó.\n\nÝ thứ hai là những bức tường cứng. OpenAI dùng sandbox để cô lập từng agent, kiểm soát nó vào được đâu trên mạng, được ghi file nào và được chạy chương trình nào. Các trang web phải nằm trong danh sách được duyệt. Phần cài đặt còn chặn chế độ nguy hiểm nhất, khi agent có toàn quyền trên cả máy. Agent không bao giờ giữ mật khẩu hay thông tin đăng nhập thật trong khu vực của nó. Thay vào đó, một bên trung gian đứng giữa, thay mặt agent dùng bí mật đó và chỉ trả lại kết quả. Vì vậy dù có ai lừa agent bằng một lệnh giấu kín, nó cũng chẳng có chìa khoá nào để làm lộ.\n\nÝ thứ ba dùng một AI thứ hai làm bảo vệ. Nếu người ta phải bấm \"duyệt\" cho từng hành động nhỏ, họ sẽ sớm không đọc nữa mà cứ bấm đồng ý. Dân bảo mật gọi đó là mệt mỏi vì phải duyệt quá nhiều, và nó khiến việc con người kiểm tra gần như vô dụng. Vì thế OpenAI bật chế độ tự động duyệt cho mọi hành động của agent, với một mô hình thứ hai kiểm tra hoặc theo dõi mô hình thứ nhất. Con người giữ sự chú ý cho những quyết định thật sự quan trọng.\n\nÝ thứ tư là về danh tính. Mỗi agent có danh tính riêng, tách khỏi người sở hữu nó. Nhờ vậy mọi hành động đều truy ra được là của agent, và đội có thể thu hồi quyền dùng mô hình của agent chỉ bằng một công tắc, mà không khoá luôn người dùng. Ý thứ năm rất đơn giản: ghi log mọi thứ, gồm mọi thay đổi cài đặt và mọi lượt làm việc của agent. Vì log có thể chứa thông tin nhạy cảm, chỉ một nhóm bảo mật nhỏ được đọc.\n\nBài kết thúc rất thật thà: cách làm tốt nhất cho agent chạy liên tục vẫn còn non trẻ. OpenAI đang xây một tầng điều khiển mã nguồn mở tên OpenClaw Enterprise, nơi quản lý tập trung nhiều agent. Vào tháng 11 nó vẫn còn đang chạy thử, dự kiến ra bản đầy đủ cuối năm.\n\nNgười mới học được gì? Trước khi cho agent đụng vào email, cửa hàng hay tài khoản ngân hàng, hãy hỏi bốn câu: Nó chạy ở đâu và vào được những gì? Nó tự giữ mật khẩu của mình, hay có bên khác giữ giùm? Ai duyệt các bước rủi ro? Và mình có xem được nhật ký những gì nó đã làm không?",
+   "vi": {
+    "persistent": "Tháng 11 năm 2026, Kevin S Lin của OpenAI giải thích cách công ty bảo vệ những agent chạy liên tục như vậy trong nội bộ, nơi có hơn năm trăm agent đang hoạt động.",
+    "isolate": "OpenAI dùng sandbox để cô lập từng agent, kiểm soát nó vào được đâu trên mạng, được ghi file nào và được chạy chương trình nào.",
+    "credential": "Agent không bao giờ giữ mật khẩu hay thông tin đăng nhập thật trong khu vực của nó.",
+    "broker": "Thay vào đó, một bên trung gian đứng giữa, thay mặt agent dùng bí mật đó và chỉ trả lại kết quả.",
+    "approval fatigue": "Dân bảo mật gọi đó là mệt mỏi vì phải duyệt quá nhiều, và nó khiến việc con người kiểm tra gần như vô dụng.",
+    "identity": "Mỗi agent có danh tính riêng, tách khỏi người sở hữu nó.",
+    "revoke": "Nhờ vậy mọi hành động đều truy ra được là của agent, và đội có thể thu hồi quyền dùng mô hình của agent chỉ bằng một công tắc mà không khoá luôn người dùng.",
+    "sensitive": "Vì log có thể chứa thông tin nhạy cảm, chỉ một nhóm bảo mật nhỏ được đọc.",
+    "control plane": "OpenAI đang xây một tầng điều khiển mã nguồn mở tên OpenClaw Enterprise, nơi quản lý tập trung nhiều agent.",
+    "pilot": "Vào tháng 11 nó vẫn còn đang chạy thử, dự kiến ra bản đầy đủ vào cuối năm."
+   },
+   "facts": [
+    {
+     "claim": "Kevin S Lin, OpenAI Developers, 12/11/2026: Securing persistent agents like OpenClaw at OpenAI; hơn 500 agent nội bộ",
+     "url": "https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai"
+    },
+    {
+     "claim": "Agent, môi trường và code của nó bị coi là untrusted; remote harness execution tách Gateway khỏi agent",
+     "url": "https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai"
+    },
+    {
+     "claim": "Sandbox, domain allowlist, credential broker, cấu hình chặn danger-full-access; auto-review mọi hành động để giảm approval fatigue",
+     "url": "https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai"
+    },
+    {
+     "claim": "Agent identity tách khỏi user identity, tắt được inference; log mọi thay đổi, chỉ nhóm bảo mật nhỏ đọc; OpenClaw Enterprise còn pilot, 1.0 cuối năm",
+     "url": "https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai"
+    }
+   ],
+   "words": [
+    {
+     "term": "persistent",
+     "pos": "adjective",
+     "ipa": "/pɚˈsɪstənt/",
+     "level": "C1",
+     "def_en": "continuing to run or exist for a long time without stopping",
+     "meaning_vi": "chạy liên tục",
+     "meaning_zh": "持续运行的",
+     "meaning_es": "persistente"
+    },
+    {
+     "term": "isolate",
+     "pos": "verb",
+     "ipa": "/ˈaɪsəˌleɪt/",
+     "level": "B2",
+     "def_en": "to keep something apart so it cannot touch or harm other things",
+     "meaning_vi": "cô lập",
+     "meaning_zh": "隔离",
+     "meaning_es": "aislar"
+    },
+    {
+     "term": "credential",
+     "pos": "noun",
+     "ipa": "/krəˈdɛnʃəl/",
+     "level": "C1",
+     "def_en": "a password, key or token that proves you may log in or use a service",
+     "meaning_vi": "thông tin đăng nhập",
+     "meaning_zh": "登录凭证",
+     "meaning_es": "credencial"
+    },
+    {
+     "term": "broker",
+     "pos": "noun",
+     "ipa": "/ˈbroʊkɚ/",
+     "level": "C1",
+     "def_en": "a middle service that acts for someone else so they never touch the secret directly",
+     "meaning_vi": "bên trung gian",
+     "meaning_zh": "中间代理",
+     "meaning_es": "intermediario"
+    },
+    {
+     "term": "approval fatigue",
+     "pos": "noun phrase",
+     "ipa": "/əˈpruvəl fəˌtiɡ/",
+     "level": "C1",
+     "def_en": "when people must say yes so often that they stop checking carefully",
+     "meaning_vi": "mệt mỏi vì duyệt quá nhiều",
+     "meaning_zh": "审批疲劳",
+     "meaning_es": "fatiga de aprobaciones"
+    },
+    {
+     "term": "identity",
+     "pos": "noun",
+     "ipa": "/aɪˈdɛntəti/",
+     "level": "B2",
+     "def_en": "the name or account that shows exactly who or what is doing something",
+     "meaning_vi": "danh tính",
+     "meaning_zh": "身份",
+     "meaning_es": "identidad"
+    },
+    {
+     "term": "revoke",
+     "pos": "verb",
+     "ipa": "/rɪˈvoʊk/",
+     "level": "C1",
+     "def_en": "to officially take away a right or permission that was given before",
+     "meaning_vi": "thu hồi",
+     "meaning_zh": "撤销",
+     "meaning_es": "revocar"
+    },
+    {
+     "term": "sensitive",
+     "pos": "adjective",
+     "ipa": "/ˈsɛnsətɪv/",
+     "level": "B2",
+     "def_en": "private or secret, so it could cause harm if the wrong people saw it",
+     "meaning_vi": "nhạy cảm",
+     "meaning_zh": "敏感的",
+     "meaning_es": "confidencial"
+    },
+    {
+     "term": "control plane",
+     "pos": "noun phrase",
+     "ipa": "/kənˈtroʊl ˌpleɪn/",
+     "level": "C1",
+     "def_en": "the central system that manages settings and rules for many other systems",
+     "meaning_vi": "tầng điều khiển",
+     "meaning_zh": "控制平面",
+     "meaning_es": "plano de control"
+    },
+    {
+     "term": "pilot",
+     "pos": "noun",
+     "ipa": "/ˈpaɪlət/",
+     "level": "B2",
+     "def_en": "a small early test of a new product before it is fully launched",
+     "meaning_vi": "giai đoạn chạy thử",
+     "meaning_zh": "试点",
+     "meaning_es": "fase piloto"
+    }
+   ]
+  },
+  {
+   "id": "h2_07",
+   "section": "c4",
+   "title": "Brain and hands: building agents that survive a crash",
+   "titleVi": "Bộ não và đôi tay: xây agent sống sót được khi gặp sự cố",
+   "sources": [
+    {
+     "title": "Scaling Managed Agents: Decoupling the brain from the hands",
+     "publisher": "Anthropic Engineering",
+     "url": "https://www.anthropic.com/engineering/managed-agents"
+    }
+   ],
+   "marked": "Imagine a chef who cooks, keeps all the orders in their head and also owns the only kitchen. If that chef gets sick, the kitchen closes and every order is lost. Early agent systems often looked like this chef. In April 2026, three Anthropic engineers, Lance Martin, Gabe Cemaj and Michael Cohen, described how they redesigned their hosted agent service, called Managed Agents, so that one failure would no longer destroy the whole job.\n\nTheir first version put everything in one container: the conversation record, the harness loop that talks to Claude, and the sandbox where code runs. It was simple, but the container became what engineers call a pet, a server you must care for by hand. If it crashed, the session was gone. It was also hard to debug, and the design made it difficult to connect the agent to a customer's private network.\n\nThe solution borrows an old idea from operating systems, which [virtualize] hardware into stable building blocks like processes and files. Anthropic split the agent into three parts with simple connections between them. The session is an [append-only] log of events, a diary where you can add new lines but never erase old ones. The harness is the brain, the loop that calls Claude and decides which tool to use. The sandbox is the hands, the place where files are edited and code is executed. The main move was to [decouple] the brain from the hands, so each part makes very few assumptions about the others.\n\nThis change brings real benefits. A sandbox is now called like any other tool, so if one stops working, Claude simply sees an error and a fresh one can be started. Even the harness has become [disposable], because all the important state lives in the session log. A new harness can wake up and [resume] the work from the last event in the log. Security also improves. In the old design, code written by the model ran next to secret tokens, so a tricky instruction could steal them. Now tokens stay outside the sandbox, and connection secrets are kept in a [vault] behind a proxy, so the harness never sees them at all.\n\nAnother lesson is that the session is not the same as Claude's context window. Normal tricks like summaries or trimming make permanent choices about what to forget. The session log keeps everything safely outside the window, and the brain can read any slice of it, or even [rewind] to an earlier point and read it again. Because the harness no longer needs its own container, many [stateless] brains can start quickly, and the team reports that the time to the first word fell by about sixty percent in the typical case. Sandboxes are created only when the work needs them.\n\nThe mindset shift for builders is powerful. Do not design an agent around one lucky machine that must never [crash]. Keep the memory of the work in a safe, durable record, make the workers easy to replace, and build simple interfaces that can [outlast] any single harness or model.",
+   "translation": "Hãy tưởng tượng một đầu bếp vừa nấu, vừa nhớ hết mọi đơn hàng trong đầu, lại vừa là chủ của căn bếp duy nhất. Nếu người đó ốm, bếp đóng cửa và mọi đơn hàng đều mất. Các hệ thống agent đời đầu thường giống người đầu bếp này. Tháng 4 năm 2026, ba kỹ sư của Anthropic là Lance Martin, Gabe Cemaj và Michael Cohen kể lại cách họ thiết kế lại dịch vụ agent của mình, tên là Managed Agents, để một sự cố không còn phá hỏng cả công việc nữa.\n\nPhiên bản đầu tiên của họ để mọi thứ trong một container: bản ghi cuộc trò chuyện, vòng lặp harness nói chuyện với Claude, và sandbox nơi code chạy. Cách này đơn giản, nhưng container trở thành thứ mà kỹ sư gọi là \"thú cưng\", một cái máy chủ phải chăm bằng tay. Nếu nó sập, phiên làm việc mất luôn. Nó cũng khó tìm lỗi, và thiết kế này làm việc nối agent vào mạng riêng của khách hàng trở nên khó khăn.\n\nGiải pháp mượn một ý tưởng cũ từ hệ điều hành, vốn ảo hoá phần cứng thành các khối xây dựng ổn định như tiến trình và file. Anthropic chia agent thành ba phần với các đường nối đơn giản giữa chúng. Session là một nhật ký sự kiện chỉ được ghi thêm, giống cuốn nhật ký chỉ thêm dòng mới mà không bao giờ xoá dòng cũ. Harness là bộ não, vòng lặp gọi Claude và quyết định dùng công cụ nào. Sandbox là đôi tay, nơi sửa file và chạy code. Bước then chốt là tách rời bộ não khỏi đôi tay, để mỗi phần giả định rất ít về các phần còn lại.\n\nThay đổi này mang lại lợi ích thật. Sandbox giờ được gọi như mọi công cụ khác, nên nếu một cái hỏng, Claude chỉ thấy một lỗi và có thể khởi động cái mới. Ngay cả harness cũng trở thành thứ dùng xong bỏ được, vì mọi trạng thái quan trọng đều nằm trong nhật ký session. Một harness mới có thể thức dậy và làm tiếp công việc từ sự kiện cuối cùng trong nhật ký. Bảo mật cũng tốt hơn. Trong thiết kế cũ, code do mô hình viết chạy cạnh các token bí mật, nên một lệnh lừa có thể đánh cắp chúng. Giờ token nằm ngoài sandbox, còn bí mật kết nối được cất trong một két bảo mật sau một proxy, nên harness không bao giờ thấy chúng.\n\nMột bài học khác: session không giống cửa sổ ngữ cảnh của Claude. Các mẹo thông thường như tóm tắt hay cắt bớt đều đưa ra lựa chọn vĩnh viễn về việc quên cái gì. Nhật ký session giữ mọi thứ an toàn bên ngoài cửa sổ, và bộ não có thể đọc bất kỳ đoạn nào, thậm chí tua lại một điểm trước đó để đọc lại. Vì harness không cần container riêng nữa, nhiều bộ não không lưu trạng thái có thể khởi động rất nhanh, và nhóm cho biết thời gian tới chữ đầu tiên giảm khoảng sáu mươi phần trăm trong trường hợp thông thường. Sandbox chỉ được tạo khi công việc thật sự cần.\n\nBài học về cách nghĩ cho người xây agent rất mạnh mẽ. Đừng thiết kế agent quanh một cái máy \"may mắn\" không bao giờ được phép sập. Hãy giữ trí nhớ của công việc trong một bản ghi an toàn, bền vững; làm cho người làm việc dễ thay thế; và xây những giao diện đơn giản có thể tồn tại lâu hơn bất kỳ harness hay mô hình nào.",
+   "vi": {
+    "virtualize": "Giải pháp mượn một ý tưởng cũ từ hệ điều hành, vốn ảo hoá phần cứng thành các khối xây dựng ổn định như tiến trình và file.",
+    "append-only": "Session là một nhật ký sự kiện chỉ được ghi thêm, giống cuốn nhật ký chỉ thêm dòng mới mà không bao giờ xoá dòng cũ.",
+    "decouple": "Bước then chốt là tách rời bộ não khỏi đôi tay, để mỗi phần giả định rất ít về các phần còn lại.",
+    "disposable": "Ngay cả harness cũng trở thành thứ dùng xong bỏ được, vì mọi trạng thái quan trọng đều nằm trong nhật ký session.",
+    "resume": "Một harness mới có thể thức dậy và làm tiếp công việc từ sự kiện cuối cùng trong nhật ký.",
+    "vault": "Giờ token nằm ngoài sandbox, còn bí mật kết nối được cất trong một két bảo mật sau một proxy, nên harness không bao giờ thấy chúng.",
+    "rewind": "Nhật ký session giữ mọi thứ an toàn bên ngoài cửa sổ, và bộ não có thể đọc bất kỳ đoạn nào, thậm chí tua lại một điểm trước đó để đọc lại.",
+    "stateless": "Vì harness không cần container riêng nữa, nhiều bộ não không lưu trạng thái có thể khởi động rất nhanh, và nhóm cho biết thời gian tới chữ đầu tiên giảm khoảng sáu mươi phần trăm.",
+    "crash": "Đừng thiết kế agent quanh một cái máy may mắn không bao giờ được phép sập.",
+    "outlast": "Hãy giữ trí nhớ công việc trong một bản ghi an toàn, làm cho người làm việc dễ thay thế, và xây những giao diện đơn giản có thể tồn tại lâu hơn bất kỳ harness hay mô hình nào."
+   },
+   "facts": [
+    {
+     "claim": "Scaling Managed Agents: Decoupling the brain from the hands, Lance Martin, Gabe Cemaj, Michael Cohen, 8/4/2026",
+     "url": "https://www.anthropic.com/engineering/managed-agents"
+    },
+    {
+     "claim": "Bản đầu để session, harness, sandbox trong một container thành 'pet'; container lỗi thì mất session; khó nối VPC khách hàng",
+     "url": "https://www.anthropic.com/engineering/managed-agents"
+    },
+    {
+     "claim": "Ảo hoá giống hệ điều hành; session là event log append-only; harness rời container; token ngoài sandbox, OAuth trong vault sau proxy",
+     "url": "https://www.anthropic.com/engineering/managed-agents"
+    },
+    {
+     "claim": "Session không phải context window; getEvents đọc lát cắt; TTFT giảm khoảng 60% ở p50",
+     "url": "https://www.anthropic.com/engineering/managed-agents"
+    }
+   ],
+   "words": [
+    {
+     "term": "virtualize",
+     "pos": "verb",
+     "ipa": "/ˈvɝtʃuəˌlaɪz/",
+     "level": "C1",
+     "def_en": "to turn real machines into flexible software versions that behave the same way",
+     "meaning_vi": "ảo hoá",
+     "meaning_zh": "虚拟化",
+     "meaning_es": "virtualizar"
+    },
+    {
+     "term": "append-only",
+     "pos": "adjective",
+     "ipa": "/əˈpɛnd ˌoʊnli/",
+     "level": "C1",
+     "def_en": "allowing new records to be added at the end but never changed or deleted",
+     "meaning_vi": "chỉ được ghi thêm",
+     "meaning_zh": "只追加的",
+     "meaning_es": "solo de anexado"
+    },
+    {
+     "term": "decouple",
+     "pos": "verb",
+     "ipa": "/diˈkʌpəl/",
+     "level": "C1",
+     "def_en": "to separate two parts so that each can work or change without the other",
+     "meaning_vi": "tách rời",
+     "meaning_zh": "解耦",
+     "meaning_es": "desacoplar"
+    },
+    {
+     "term": "disposable",
+     "pos": "adjective",
+     "ipa": "/dɪˈspoʊzəbəl/",
+     "level": "B2",
+     "def_en": "easy to throw away and replace without losing anything important",
+     "meaning_vi": "dùng xong bỏ được",
+     "meaning_zh": "可随时替换的",
+     "meaning_es": "desechable"
+    },
+    {
+     "term": "resume",
+     "pos": "verb",
+     "ipa": "/rɪˈzum/",
+     "level": "B2",
+     "def_en": "to start doing something again from the point where it stopped",
+     "meaning_vi": "làm tiếp",
+     "meaning_zh": "继续进行",
+     "meaning_es": "reanudar"
+    },
+    {
+     "term": "vault",
+     "pos": "noun",
+     "ipa": "/vɔlt/",
+     "level": "B2",
+     "def_en": "a very safe place where valuable things or secrets are locked away",
+     "meaning_vi": "két bảo mật",
+     "meaning_zh": "保险库",
+     "meaning_es": "bóveda"
+    },
+    {
+     "term": "rewind",
+     "pos": "verb",
+     "ipa": "/riˈwaɪnd/",
+     "level": "B2",
+     "def_en": "to go back to an earlier point in a record or recording",
+     "meaning_vi": "tua lại",
+     "meaning_zh": "倒回",
+     "meaning_es": "rebobinar"
+    },
+    {
+     "term": "stateless",
+     "pos": "adjective",
+     "ipa": "/ˈsteɪtləs/",
+     "level": "C1",
+     "def_en": "keeping no memory of its own between uses, so any copy can do the job",
+     "meaning_vi": "không lưu trạng thái",
+     "meaning_zh": "无状态的",
+     "meaning_es": "sin estado"
+    },
+    {
+     "term": "crash",
+     "pos": "verb",
+     "ipa": "/kræʃ/",
+     "level": "B1",
+     "def_en": "to stop working suddenly because of an error",
+     "meaning_vi": "sập",
+     "meaning_zh": "崩溃",
+     "meaning_es": "colapsar"
+    },
+    {
+     "term": "outlast",
+     "pos": "verb",
+     "ipa": "/aʊtˈlæst/",
+     "level": "C1",
+     "def_en": "to continue to exist or work longer than something else",
+     "meaning_vi": "tồn tại lâu hơn",
+     "meaning_zh": "比某物持久",
+     "meaning_es": "durar más que"
+    }
+   ]
+  },
+  {
+   "id": "h2_08",
+   "section": "c4",
+   "title": "Plan first, approve, then let the agent run: a notebook workflow",
+   "titleVi": "Lên kế hoạch, duyệt, rồi để agent chạy: quy trình bằng sổ tay",
+   "sources": [
+    {
+     "title": "Automating repetitive work at OpenAI with Codex",
+     "publisher": "OpenAI Developers",
+     "url": "https://developers.openai.com/blog/automating-repetitive-work-at-openai-with-codex"
+    }
+   ],
+   "marked": "Jeremy Lewi has spent much of a long career on boring but important jobs. On a cloud team, Lewi once spent about a week at a time bringing up groups of servers. Later, on an API team, Lewi ran model tests again and again, fighting with settings, limits and broken configs. In a post from August 2026, Lewi explains how they now hand this kind of [operational] work to the coding agent Codex, while they stay in charge of the important choices.\n\nThe workflow is easy to copy, even if you are not an engineer. First, Lewi opens a shared notebook and writes a goal at the top. The goal asks Codex to read the notes from the previous run, write a detailed plan in the notebook, and wait for a human review before doing anything. Second, Codex reads the goal and writes the plan. Third, Lewi reads the plan and edits it. The human's main job here is choosing between options, such as whether to build new machines or reuse old ones. Only after Lewi decides to [sign off] on the plan does Codex start the real work.\n\nWhile the agent works, Lewi does not sit and stare at it. Lewi likes to [keep tabs on] progress from time to time, sometimes from a phone. When Codex gets stuck, Lewi gives a small push. For example, if the account has no more [quota] for new machines, Lewi might suggest reusing an environment that already exists. At the end, Lewi and Codex write down what happened: why they picked one [alternative] over another, which way is now preferred, and what to do next time. The notebook keeps every step, including each [dead end], so the next run does not repeat the same mistakes.\n\nWhy a notebook? Lewi builds an open source notebook app called Runme, similar to Jupyter or Colab, that mixes text, code and results. The notebooks are saved to a shared drive, so teammates can find them. For each notebook, Runme also writes a small [companion] file that the drive can search, which helps agents find earlier examples. Lewi argues that useful knowledge is usually [scattered] across terminal history, chat messages, documents and dashboards. The hard part is making notes cheap enough to write while you work, so good documentation becomes a [by-product] of the job instead of extra homework.\n\nTwo more details make the system safe. A persistent goal at the top of the notebook keeps the agent [on task] during long runs. Automatic review can approve simple, safe actions without changing the existing permission rules. Lewi still decides when a plan is ready and when human judgment is needed.\n\nWhat is the mindset here? Do not ask the agent to do a big job in one blind step. Ask it to plan in writing, read that plan like a manager, approve it, and let the agent work while you check in. Then save the story of the run, because tomorrow's agent will learn from today's notes. You can use the same idea for your own work, such as a monthly report or a tax checklist, with a simple shared document instead of a special app.",
+   "translation": "Jeremy Lewi đã dành phần lớn sự nghiệp cho những công việc nhàm chán nhưng quan trọng. Ở một nhóm điện toán đám mây, có lúc Lewi mất khoảng một tuần mỗi đợt chỉ để dựng các nhóm máy chủ. Sau đó, ở một nhóm API, Lewi chạy đi chạy lại các bài kiểm tra mô hình, vật lộn với cài đặt, giới hạn và cấu hình bị lỗi. Trong một bài viết tháng 8 năm 2026, Lewi giải thích cách giờ mình giao loại việc vận hành này cho agent viết code Codex, trong khi vẫn tự nắm quyền với các lựa chọn quan trọng.\n\nQuy trình này rất dễ học theo, kể cả khi bạn không phải kỹ sư. Bước 1: Lewi mở một cuốn sổ tay dùng chung và viết mục tiêu ở đầu. Mục tiêu yêu cầu Codex đọc ghi chú của lần chạy trước, viết kế hoạch chi tiết vào sổ, và chờ người duyệt rồi mới làm gì. Bước 2: Codex đọc mục tiêu và viết kế hoạch. Bước 3: Lewi đọc kế hoạch và sửa. Việc chính của con người ở đây là chọn giữa các phương án, như dựng máy mới hay dùng lại máy cũ. Chỉ sau khi Lewi quyết định chấp thuận kế hoạch thì Codex mới bắt đầu làm thật.\n\nTrong lúc agent làm, Lewi không ngồi nhìn chằm chằm. Lewi thích thỉnh thoảng theo dõi tiến độ, đôi khi bằng điện thoại. Khi Codex bị kẹt, Lewi đẩy nhẹ một cái. Ví dụ, nếu tài khoản đã hết hạn mức tạo máy mới, Lewi có thể gợi ý dùng lại một môi trường đã có sẵn. Cuối cùng, Lewi và Codex ghi lại chuyện đã xảy ra: vì sao chọn phương án này thay vì phương án khác, cách nào giờ được ưu tiên, và lần sau nên làm gì. Cuốn sổ giữ mọi bước, kể cả từng ngõ cụt, để lần chạy sau không lặp lại lỗi cũ.\n\nVì sao lại là sổ tay? Lewi xây một ứng dụng sổ tay mã nguồn mở tên Runme, giống Jupyter hay Colab, trộn chữ, code và kết quả. Các sổ được lưu lên ổ đĩa dùng chung để đồng đội tìm thấy. Với mỗi cuốn sổ, Runme còn viết thêm một file đi kèm nhỏ mà ổ đĩa có thể tìm kiếm, giúp agent tìm ra các ví dụ trước đây. Lewi cho rằng kiến thức hữu ích thường nằm rải rác trong lịch sử dòng lệnh, tin nhắn chat, tài liệu và bảng điều khiển. Phần khó là làm cho việc ghi chú đủ \"rẻ\" để viết ngay trong lúc làm, để tài liệu tốt trở thành sản phẩm phụ của công việc chứ không phải bài tập về nhà thêm.\n\nHai chi tiết nữa giúp hệ thống an toàn. Một mục tiêu cố định ở đầu sổ giúp agent bám đúng việc trong những lần chạy dài. Chế độ tự động duyệt có thể chấp thuận các thao tác đơn giản, an toàn mà không đổi luật phân quyền sẵn có. Lewi vẫn là người quyết định khi nào kế hoạch đã sẵn sàng và khi nào cần con người phán đoán.\n\nCách nghĩ ở đây là gì? Đừng bắt agent làm một việc lớn trong một bước \"nhắm mắt\". Hãy yêu cầu nó lên kế hoạch bằng chữ, đọc kế hoạch như một người quản lý, duyệt, rồi để agent làm trong lúc bạn ghé xem. Sau đó lưu lại câu chuyện của lần chạy, vì agent ngày mai sẽ học từ ghi chú hôm nay. Bạn có thể dùng ý này cho chính công việc của mình, như báo cáo hằng tháng hay danh sách kiểm tra khi làm thuế, chỉ với một tài liệu dùng chung đơn giản thay vì một app đặc biệt.",
+   "vi": {
+    "operational": "Trong một bài viết tháng 8 năm 2026, Lewi giải thích cách giờ mình giao loại việc vận hành này cho agent Codex, trong khi vẫn tự nắm quyền với các lựa chọn quan trọng.",
+    "sign off": "Chỉ sau khi Lewi quyết định chấp thuận kế hoạch thì Codex mới bắt đầu làm thật.",
+    "keep tabs on": "Lewi thích thỉnh thoảng theo dõi tiến độ, đôi khi bằng điện thoại.",
+    "quota": "Ví dụ, nếu tài khoản đã hết hạn mức tạo máy mới, Lewi có thể gợi ý dùng lại một môi trường đã có sẵn.",
+    "alternative": "Cuối cùng, Lewi và Codex ghi lại chuyện đã xảy ra: vì sao chọn phương án này thay vì phương án khác, cách nào giờ được ưu tiên, và lần sau nên làm gì.",
+    "dead end": "Cuốn sổ giữ mọi bước, kể cả từng ngõ cụt, để lần chạy sau không lặp lại lỗi cũ.",
+    "companion": "Với mỗi cuốn sổ, Runme còn viết thêm một file đi kèm nhỏ mà ổ đĩa có thể tìm kiếm, giúp agent tìm ra các ví dụ trước đây.",
+    "scattered": "Lewi cho rằng kiến thức hữu ích thường nằm rải rác trong lịch sử dòng lệnh, tin nhắn chat, tài liệu và bảng điều khiển.",
+    "by-product": "Phần khó là làm cho việc ghi chú đủ rẻ để viết ngay trong lúc làm, để tài liệu tốt trở thành sản phẩm phụ của công việc chứ không phải bài tập về nhà thêm.",
+    "on task": "Một mục tiêu cố định ở đầu sổ giúp agent bám đúng việc trong những lần chạy dài."
+   },
+   "facts": [
+    {
+     "claim": "Jeremy Lewi, OpenAI Developers, 25/8/2026: Automating repetitive work at OpenAI with Codex; khoảng một tuần mỗi đợt dựng cluster Kubernetes",
+     "url": "https://developers.openai.com/blog/automating-repetitive-work-at-openai-with-codex"
+    },
+    {
+     "claim": "Quy trình: goal cell, Codex viết kế hoạch và chờ duyệt, người chọn phương án, theo dõi từ điện thoại, gợi ý dùng lại môi trường khi hết quota, ghi lại quyết định và ngõ cụt",
+     "url": "https://developers.openai.com/blog/automating-repetitive-work-at-openai-with-codex"
+    },
+    {
+     "claim": "Runme là notebook mã nguồn mở, lưu Google Drive, viết file *.index.md đi kèm; kiến thức rải rác ở terminal, Slack, runbook, dashboard",
+     "url": "https://developers.openai.com/blog/automating-repetitive-work-at-openai-with-codex"
+    },
+    {
+     "claim": "Mục tiêu cố định giữ Codex đúng việc; auto approval review không đổi ranh giới quyền; Lewi quyết khi nào kế hoạch sẵn sàng",
+     "url": "https://developers.openai.com/blog/automating-repetitive-work-at-openai-with-codex"
+    }
+   ],
+   "words": [
+    {
+     "term": "operational",
+     "pos": "adjective",
+     "ipa": "/ˌɑpəˈreɪʃənəl/",
+     "level": "C1",
+     "def_en": "connected with the daily running of systems or a business",
+     "meaning_vi": "thuộc về vận hành",
+     "meaning_zh": "运营的",
+     "meaning_es": "operativo"
+    },
+    {
+     "term": "sign off",
+     "pos": "phrasal verb",
+     "ipa": "/ˈsaɪn ˌɔf/",
+     "level": "C1",
+     "def_en": "to give official approval so that work can go ahead",
+     "meaning_vi": "chấp thuận",
+     "meaning_zh": "签字批准",
+     "meaning_es": "dar el visto bueno"
+    },
+    {
+     "term": "keep tabs on",
+     "pos": "idiom",
+     "ipa": "/ˌkip ˈtæbz ɑn/",
+     "level": "C1",
+     "def_en": "to watch something from time to time to know what is happening",
+     "meaning_vi": "theo dõi",
+     "meaning_zh": "留意",
+     "meaning_es": "estar pendiente de"
+    },
+    {
+     "term": "quota",
+     "pos": "noun",
+     "ipa": "/ˈkwoʊtə/",
+     "level": "B2",
+     "def_en": "the fixed amount of something that you are allowed to use",
+     "meaning_vi": "hạn mức",
+     "meaning_zh": "配额",
+     "meaning_es": "cuota"
+    },
+    {
+     "term": "alternative",
+     "pos": "noun",
+     "ipa": "/ɔlˈtɝnətɪv/",
+     "level": "B2",
+     "def_en": "another possible choice instead of the first one",
+     "meaning_vi": "phương án khác",
+     "meaning_zh": "替代方案",
+     "meaning_es": "alternativa"
+    },
+    {
+     "term": "dead end",
+     "pos": "noun phrase",
+     "ipa": "/ˌdɛd ˈɛnd/",
+     "level": "B2",
+     "def_en": "a path or idea that leads nowhere and cannot give a result",
+     "meaning_vi": "ngõ cụt",
+     "meaning_zh": "死胡同",
+     "meaning_es": "callejón sin salida"
+    },
+    {
+     "term": "companion",
+     "pos": "adjective",
+     "ipa": "/kəmˈpænjən/",
+     "level": "B2",
+     "def_en": "made to go together with another main thing and support it",
+     "meaning_vi": "đi kèm",
+     "meaning_zh": "配套的",
+     "meaning_es": "complementario"
+    },
+    {
+     "term": "scattered",
+     "pos": "adjective",
+     "ipa": "/ˈskætɚd/",
+     "level": "B2",
+     "def_en": "spread across many different places instead of kept together",
+     "meaning_vi": "rải rác",
+     "meaning_zh": "分散的",
+     "meaning_es": "disperso"
+    },
+    {
+     "term": "by-product",
+     "pos": "noun",
+     "ipa": "/ˈbaɪˌprɑdəkt/",
+     "level": "C1",
+     "def_en": "something extra that is produced naturally while making something else",
+     "meaning_vi": "sản phẩm phụ",
+     "meaning_zh": "副产品",
+     "meaning_es": "subproducto"
+    },
+    {
+     "term": "on task",
+     "pos": "phrase",
+     "ipa": "/ɑn ˈtæsk/",
+     "level": "B2",
+     "def_en": "focused on the job you are supposed to be doing",
+     "meaning_vi": "bám đúng việc",
+     "meaning_zh": "专注于任务",
+     "meaning_es": "centrado en la tarea"
+    }
+   ]
+  },
+  {
+   "id": "h2_09",
+   "section": "c5",
+   "title": "Test a skill the way you test code",
+   "titleVi": "Kiểm tra một skill giống như kiểm tra code",
+   "sources": [
+    {
+     "title": "Testing Agent Skills Systematically with Evals",
+     "publisher": "OpenAI Developers",
+     "url": "https://developers.openai.com/blog/eval-skills"
+    }
+   ],
+   "marked": "A skill is a small folder of instructions that teaches an agent how to do one job, for example how to set up a new web app in your team's style. Many people write a skill, try it once, see that it works, and move on. In January 2026, Dominik Kundel and Gabriel Chua from OpenAI wrote a guide that asks for more discipline. If a skill will be used many times, you should test it as seriously as you test normal code. Their method has a few clear steps that anyone can follow.\n\nStep one is to decide what success means before you even write the skill. The guide suggests four kinds of goals: the final outcome, the process the agent followed, the style of the result, and how efficient the run was. Each goal must be [measurable], so a computer or a person can say clearly whether it was met. Keep the list short and focus on the [must-pass] checks, the few things that would make the result useless if they failed.\n\nStep two is to write the skill, and step three is to run it by hand a few times. This manual stage is where you discover each [hidden assumption] in your instructions. Maybe the skill only triggers when you use one exact word. Maybe it expects a tool that is not installed. Maybe it quietly skips a step. Write these surprises down, because they are your first test cases.\n\nStep four is a small set of ten to twenty test prompts saved in a simple table. Some prompts should clearly need the skill, some should need it only indirectly, and some should not need it at all. That last group matters because a skill that starts when nobody asked for it is a [false positive], and it can break other work. Prompts that should not trigger the skill act as a [negative control], like a glass of plain water in a science experiment.\n\nStep five adds simple automatic graders. The agent runs from the command line and writes a log of every action. A short script then checks plain facts, such as whether the install command ran and whether the expected file exists. The guide likes this approach because everything is predictable and [debuggable], so when a test fails you can see exactly why. Step six covers the softer side. Some qualities, like clean structure or friendly wording, are [qualitative] and cannot be checked with a simple rule. For these, a second read-only agent scores the result against a small rubric, a table of criteria that lists your team's style and each important [convention].\n\nAs the skill begins to [mature], you can add more checks, such as how many commands it used, how many tokens it spent and whether the app actually builds and runs. You can also check the [cleanliness] of the project folder after the run. The final advice is the most important one. Every time the skill fails in real life, turn that failure into a new test, so the same problem can never sneak back.\n\nFor a non-programmer, the idea still applies. If you use a saved prompt to write ad copy every week, keep ten example requests and check the results against a short list of rules before you trust a new version.",
+   "translation": "Skill là một thư mục nhỏ chứa lời hướng dẫn dạy agent làm một việc, ví dụ cách dựng một web app mới theo phong cách của nhóm bạn. Nhiều người viết một skill, thử một lần, thấy chạy được là xong. Tháng 1 năm 2026, Dominik Kundel và Gabriel Chua của OpenAI viết một hướng dẫn yêu cầu kỷ luật hơn: nếu một skill sẽ được dùng nhiều lần, bạn nên kiểm tra nó nghiêm túc như kiểm tra code bình thường. Phương pháp của họ có vài bước rõ ràng mà ai cũng làm theo được.\n\nBước 1: quyết định thế nào là thành công trước cả khi viết skill. Bài gợi ý bốn loại mục tiêu: kết quả cuối cùng, quy trình agent đã đi theo, phong cách của sản phẩm, và lần chạy hiệu quả tới đâu. Mỗi mục tiêu phải đo lường được, để máy hoặc người nói rõ được là đạt hay chưa. Giữ danh sách ngắn và tập trung vào những bài kiểm tra bắt buộc phải đạt, tức vài điều mà nếu trượt thì kết quả coi như vô dụng.\n\nBước 2 là viết skill, và bước 3 là tự chạy bằng tay vài lần. Giai đoạn thủ công này là lúc bạn phát hiện từng giả định ngầm trong lời hướng dẫn. Có thể skill chỉ chạy khi bạn dùng đúng một chữ. Có thể nó cần một công cụ chưa được cài. Có thể nó lặng lẽ bỏ qua một bước. Hãy ghi lại những bất ngờ này, vì chúng là các ca kiểm tra đầu tiên của bạn.\n\nBước 4: một bộ nhỏ từ mười đến hai mươi prompt kiểm tra, lưu trong một bảng đơn giản. Có prompt rõ ràng cần skill, có prompt chỉ cần gián tiếp, và có prompt hoàn toàn không cần. Nhóm cuối quan trọng vì một skill tự chạy khi chẳng ai yêu cầu là một báo động nhầm, và nó có thể phá hỏng việc khác. Những prompt không được kích hoạt skill đóng vai trò nhóm đối chứng, giống cốc nước lọc trong một thí nghiệm khoa học.\n\nBước 5 thêm các bộ chấm tự động đơn giản. Agent chạy từ dòng lệnh và ghi nhật ký mọi hành động. Một script ngắn sau đó kiểm tra các sự thật rõ ràng, như lệnh cài đặt đã chạy chưa và file cần có đã xuất hiện chưa. Bài thích cách này vì mọi thứ đều dễ đoán và dễ tìm lỗi, nên khi một bài kiểm tra trượt bạn thấy ngay vì sao. Bước 6 lo phần \"mềm\". Một số phẩm chất, như cấu trúc gọn gàng hay câu chữ thân thiện, mang tính định tính và không kiểm được bằng một luật đơn giản. Với chúng, một agent thứ hai chỉ-đọc sẽ chấm kết quả theo một bảng tiêu chí nhỏ, liệt kê phong cách của nhóm và từng quy ước quan trọng.\n\nKhi skill bắt đầu trưởng thành, bạn có thể thêm kiểm tra: dùng bao nhiêu lệnh, tốn bao nhiêu token, app có build và chạy được thật không, và độ sạch sẽ của thư mục dự án sau khi chạy. Lời khuyên cuối là quan trọng nhất: mỗi lần skill hỏng ngoài đời thật, hãy biến lỗi đó thành một bài kiểm tra mới, để vấn đề cũ không bao giờ lẻn quay lại.\n\nVới người không biết lập trình, ý này vẫn áp dụng được. Nếu bạn dùng một prompt đã lưu để viết nội dung quảng cáo mỗi tuần, hãy giữ mười yêu cầu mẫu và kiểm tra kết quả theo một danh sách luật ngắn trước khi tin một phiên bản mới.",
+   "vi": {
+    "measurable": "Mỗi mục tiêu phải đo lường được, để máy hoặc người nói rõ được là đạt hay chưa.",
+    "must-pass": "Giữ danh sách ngắn và tập trung vào những bài kiểm tra bắt buộc phải đạt, tức vài điều mà nếu trượt thì kết quả coi như vô dụng.",
+    "hidden assumption": "Giai đoạn thủ công này là lúc bạn phát hiện từng giả định ngầm trong lời hướng dẫn.",
+    "false positive": "Nhóm cuối quan trọng vì một skill tự chạy khi chẳng ai yêu cầu là một báo động nhầm, và nó có thể phá hỏng việc khác.",
+    "negative control": "Những prompt không được kích hoạt skill đóng vai trò nhóm đối chứng, giống cốc nước lọc trong một thí nghiệm khoa học.",
+    "debuggable": "Bài thích cách này vì mọi thứ đều dễ đoán và dễ tìm lỗi, nên khi một bài kiểm tra trượt bạn thấy ngay vì sao.",
+    "qualitative": "Một số phẩm chất, như cấu trúc gọn gàng hay câu chữ thân thiện, mang tính định tính và không kiểm được bằng một luật đơn giản.",
+    "convention": "Với chúng, một agent thứ hai chỉ đọc sẽ chấm kết quả theo một bảng tiêu chí nhỏ, liệt kê phong cách của nhóm và từng quy ước quan trọng.",
+    "mature": "Khi skill bắt đầu trưởng thành, bạn có thể thêm kiểm tra, như dùng bao nhiêu lệnh, tốn bao nhiêu token, và app có build và chạy được thật không.",
+    "cleanliness": "Bạn cũng có thể kiểm tra độ sạch sẽ của thư mục dự án sau khi chạy."
+   },
+   "facts": [
+    {
+     "claim": "Testing Agent Skills Systematically with Evals, Dominik Kundel và Gabriel Chua, OpenAI Developers, 22/1/2026",
+     "url": "https://developers.openai.com/blog/eval-skills"
+    },
+    {
+     "claim": "Định nghĩa thành công trước: outcome, process, style, efficiency; giữ danh sách must-pass ngắn",
+     "url": "https://developers.openai.com/blog/eval-skills"
+    },
+    {
+     "claim": "Chạy tay để lộ giả định; 10-20 prompt trong CSV với should_trigger, negative controls chống false positive",
+     "url": "https://developers.openai.com/blog/eval-skills"
+    },
+    {
+     "claim": "codex exec --json, grader xác định 'deterministic and debuggable'; rubric bằng --output-schema; mở rộng: số lệnh, token, build, repo sạch; biến lỗi thật thành test",
+     "url": "https://developers.openai.com/blog/eval-skills"
+    }
+   ],
+   "words": [
+    {
+     "term": "measurable",
+     "pos": "adjective",
+     "ipa": "/ˈmɛʒərəbəl/",
+     "level": "B2",
+     "def_en": "clear enough to be checked or counted in a definite way",
+     "meaning_vi": "đo lường được",
+     "meaning_zh": "可衡量的",
+     "meaning_es": "medible"
+    },
+    {
+     "term": "must-pass",
+     "pos": "adjective",
+     "ipa": "/ˈmʌst ˌpæs/",
+     "level": "C1",
+     "def_en": "so important that the result is not acceptable if this check fails",
+     "meaning_vi": "bắt buộc phải đạt",
+     "meaning_zh": "必须通过的",
+     "meaning_es": "obligatorio de aprobar"
+    },
+    {
+     "term": "hidden assumption",
+     "pos": "noun phrase",
+     "ipa": "/ˈhɪdən əˈsʌmpʃən/",
+     "level": "C1",
+     "def_en": "a belief you rely on without noticing or saying it",
+     "meaning_vi": "giả định ngầm",
+     "meaning_zh": "隐含假设",
+     "meaning_es": "supuesto oculto"
+    },
+    {
+     "term": "false positive",
+     "pos": "noun phrase",
+     "ipa": "/ˌfɔls ˈpɑzətɪv/",
+     "level": "C1",
+     "def_en": "a result that says something happened or applies when it really does not",
+     "meaning_vi": "báo động nhầm",
+     "meaning_zh": "误报",
+     "meaning_es": "falso positivo"
+    },
+    {
+     "term": "negative control",
+     "pos": "noun phrase",
+     "ipa": "/ˈnɛɡətɪv kənˈtroʊl/",
+     "level": "C1",
+     "def_en": "a test case where nothing should happen, used to prove the test is fair",
+     "meaning_vi": "nhóm đối chứng",
+     "meaning_zh": "阴性对照",
+     "meaning_es": "control negativo"
+    },
+    {
+     "term": "debuggable",
+     "pos": "adjective",
+     "ipa": "/diˈbʌɡəbəl/",
+     "level": "C1",
+     "def_en": "easy to examine so you can find and fix the cause of an error",
+     "meaning_vi": "dễ tìm lỗi",
+     "meaning_zh": "易于调试的",
+     "meaning_es": "fácil de depurar"
+    },
+    {
+     "term": "qualitative",
+     "pos": "adjective",
+     "ipa": "/ˈkwɑləˌteɪtɪv/",
+     "level": "C1",
+     "def_en": "about how good something is, not about numbers or amounts",
+     "meaning_vi": "định tính",
+     "meaning_zh": "定性的",
+     "meaning_es": "cualitativo"
+    },
+    {
+     "term": "convention",
+     "pos": "noun",
+     "ipa": "/kənˈvɛnʃən/",
+     "level": "B2",
+     "def_en": "a usual way of doing something that a group agrees to follow",
+     "meaning_vi": "quy ước",
+     "meaning_zh": "惯例",
+     "meaning_es": "convención"
+    },
+    {
+     "term": "mature",
+     "pos": "verb",
+     "ipa": "/məˈtʃʊr/",
+     "level": "B2",
+     "def_en": "to grow and develop until it is complete and reliable",
+     "meaning_vi": "trưởng thành",
+     "meaning_zh": "成熟",
+     "meaning_es": "madurar"
+    },
+    {
+     "term": "cleanliness",
+     "pos": "noun",
+     "ipa": "/ˈklɛnlinəs/",
+     "level": "B2",
+     "def_en": "the state of being tidy, with nothing extra or messy left behind",
+     "meaning_vi": "độ sạch sẽ",
+     "meaning_zh": "整洁程度",
+     "meaning_es": "limpieza"
+    }
+   ]
+  },
+  {
+   "id": "h2_10",
+   "section": "c5",
+   "title": "An on-call helper that must show its evidence",
+   "titleVi": "Trợ lý trực sự cố phải đưa ra bằng chứng",
+   "sources": [
+    {
+     "title": "Production monitoring with Codex",
+     "publisher": "OpenAI Developers",
+     "url": "https://developers.openai.com/blog/production-monitoring-with-codex"
+    }
+   ],
+   "marked": "It is three in the morning and a phone starts buzzing. A website is slow, customers are angry, and the engineer who is [on-call] tonight must find the problem fast. Usually the slowest part is not fixing the bug but searching through logs, charts and code to understand what is happening. In November 2026, three OpenAI deployment engineers, Anke Hao, Tony Loehr and Tony Alaniz, showed how the coding agent Codex can do much of this searching, while a person keeps the final say.\n\nTheir workflow has eight steps in three phases. It starts when an [alert] fires, an incident is opened, or an operator asks a question. Next, Codex collects evidence such as logs, traces, metrics and the current state of the servers. Then it tries to [correlate] this data with recent code changes, deployments, settings and past incidents, looking for things that happened at the same time. From there it forms a few hypotheses about the [root cause], each backed by evidence and each with a test that can tell it apart from the others.\n\nThe second phase is about action, and here the guide is strict. Codex may only propose a [bounded] action, a small, specific and reversible change linked to the evidence, never a wide guess. Every proposal must include a [rollback] plan, so the team can return to the old state quickly if things get worse. A named human approver must say yes before anything is applied. If the proposal is rejected, the agent revises it.\n\nThe third phase checks the result. Codex watches the recovery signals that the team agreed on earlier, and if the system has not recovered, it keeps investigating. When it has recovered, the agent writes down the findings, the decision, the result and the follow-up tasks.\n\nThe setup advice is useful for any team. Give the agent read-only access by default, start with a narrow scope, and widen it only when needed. Use separate service accounts in each tool, so access can be controlled precisely. Require a [citation] for every judgment, meaning the agent must point to the exact log line or chart that supports it. Optionally, run two agents, one that investigates and one that challenges its ideas, and compare how fast each setup reaches the cause and the [mitigation], the first step that reduces the damage.\n\nFinally, the authors suggest that teams [rehearse] the workflow on past incidents before trusting it on a live one. After each practice run, fix the instructions at the exact points where a person had to correct the agent. Once the process is stable, [standardize] it by packaging it as a skill, so every on-call engineer gets the same careful helper. The post does not claim any measured time savings, which is an honest sign that this is still a young practice.\n\nThe mindset for beginners is simple. A good AI helper in a crisis is not a hero who fixes everything alone. It is a fast, careful assistant that gathers proof, suggests small safe steps, and waits for a human before touching anything important.",
+   "translation": "Ba giờ sáng, điện thoại bắt đầu rung. Một trang web chạy chậm, khách hàng đang bực, và kỹ sư trực sự cố đêm nay phải tìm ra vấn đề thật nhanh. Thường thì phần chậm nhất không phải là sửa lỗi, mà là lục tìm trong log, biểu đồ và code để hiểu chuyện gì đang xảy ra. Tháng 11 năm 2026, ba kỹ sư triển khai của OpenAI là Anke Hao, Tony Loehr và Tony Alaniz cho thấy agent viết code Codex có thể làm phần lớn việc tìm kiếm này, trong khi con người vẫn giữ quyết định cuối cùng.\n\nQuy trình của họ có tám bước, chia ba giai đoạn. Nó bắt đầu khi một cảnh báo bật lên, một sự cố được mở, hoặc một người vận hành đặt câu hỏi. Tiếp theo, Codex thu thập bằng chứng như log, dấu vết truy vết, số liệu đo và trạng thái hiện tại của máy chủ. Rồi nó cố đối chiếu liên hệ dữ liệu này với các thay đổi code gần đây, các lần triển khai, cài đặt và sự cố cũ, tìm những thứ xảy ra cùng lúc. Từ đó nó đưa ra vài giả thuyết về nguyên nhân gốc, mỗi giả thuyết có bằng chứng đi kèm và có một phép thử để phân biệt với các giả thuyết khác.\n\nGiai đoạn hai là hành động, và ở đây bài hướng dẫn rất nghiêm. Codex chỉ được đề xuất một hành động có giới hạn: một thay đổi nhỏ, cụ thể, đảo ngược được, gắn với bằng chứng, không bao giờ là một phỏng đoán rộng. Mỗi đề xuất phải có kế hoạch quay lui, để nhóm trở về trạng thái cũ thật nhanh nếu mọi thứ tệ hơn. Một người duyệt có tên cụ thể phải đồng ý trước khi bất cứ thứ gì được áp dụng. Nếu đề xuất bị từ chối, agent sẽ sửa lại.\n\nGiai đoạn ba kiểm tra kết quả. Codex theo dõi các tín hiệu phục hồi mà nhóm đã thống nhất từ trước, và nếu hệ thống chưa hồi phục, nó tiếp tục điều tra. Khi đã hồi phục, agent ghi lại phát hiện, quyết định, kết quả và các việc cần làm tiếp.\n\nLời khuyên về cách thiết lập hữu ích cho mọi nhóm. Mặc định chỉ cho agent quyền đọc, bắt đầu với phạm vi hẹp, và chỉ mở rộng khi cần. Dùng tài khoản dịch vụ riêng trong từng công cụ, để kiểm soát quyền thật chính xác. Bắt buộc có trích dẫn nguồn cho mọi nhận định, nghĩa là agent phải chỉ ra đúng dòng log hay biểu đồ hỗ trợ cho nó. Nếu muốn, chạy hai agent, một bên điều tra và một bên phản biện ý tưởng, rồi so xem cách nào tìm ra nguyên nhân và biện pháp giảm thiệt hại nhanh hơn, tức bước đầu tiên giúp giảm hậu quả.\n\nCuối cùng, các tác giả khuyên các nhóm diễn tập quy trình trên những sự cố cũ trước khi tin dùng với sự cố thật. Sau mỗi lần tập, sửa lời hướng dẫn đúng ở những chỗ con người phải chỉnh agent. Khi quy trình đã ổn định, hãy chuẩn hoá nó bằng cách đóng gói thành một skill, để kỹ sư trực nào cũng có cùng một trợ lý cẩn thận. Bài không hề khẳng định đã tiết kiệm được bao nhiêu thời gian, đó là dấu hiệu thật thà rằng cách làm này vẫn còn non trẻ.\n\nCách nghĩ cho người mới rất đơn giản: một trợ lý AI tốt lúc khủng hoảng không phải là người hùng tự sửa mọi thứ. Nó là một người phụ tá nhanh và cẩn thận, biết gom bằng chứng, đề xuất những bước nhỏ an toàn, và chờ con người trước khi đụng vào bất cứ thứ gì quan trọng.",
+   "vi": {
+    "on-call": "Một trang web chạy chậm, khách hàng đang bực, và kỹ sư trực sự cố đêm nay phải tìm ra vấn đề thật nhanh.",
+    "alert": "Nó bắt đầu khi một cảnh báo bật lên, một sự cố được mở, hoặc một người vận hành đặt câu hỏi.",
+    "correlate": "Rồi nó cố đối chiếu liên hệ dữ liệu này với các thay đổi code gần đây, các lần triển khai, cài đặt và sự cố cũ, tìm những thứ xảy ra cùng lúc.",
+    "root cause": "Từ đó nó đưa ra vài giả thuyết về nguyên nhân gốc, mỗi giả thuyết có bằng chứng đi kèm và có một phép thử để phân biệt với các giả thuyết khác.",
+    "bounded": "Codex chỉ được đề xuất một hành động có giới hạn: một thay đổi nhỏ, cụ thể, đảo ngược được, gắn với bằng chứng, không bao giờ là một phỏng đoán rộng.",
+    "rollback": "Mỗi đề xuất phải có kế hoạch quay lui, để nhóm trở về trạng thái cũ thật nhanh nếu mọi thứ tệ hơn.",
+    "citation": "Bắt buộc có trích dẫn nguồn cho mọi nhận định, nghĩa là agent phải chỉ ra đúng dòng log hay biểu đồ hỗ trợ cho nó.",
+    "mitigation": "Nếu muốn, chạy hai agent, một bên điều tra và một bên phản biện, rồi so xem cách nào tìm ra nguyên nhân và biện pháp giảm thiệt hại nhanh hơn, tức bước đầu tiên giúp giảm hậu quả.",
+    "rehearse": "Cuối cùng, các tác giả khuyên các nhóm diễn tập quy trình trên những sự cố cũ trước khi tin dùng với sự cố thật.",
+    "standardize": "Khi quy trình đã ổn định, hãy chuẩn hoá nó bằng cách đóng gói thành một skill, để kỹ sư trực nào cũng có cùng một trợ lý cẩn thận."
+   },
+   "facts": [
+    {
+     "claim": "Production monitoring with Codex, Anke Hao, Tony Loehr, Tony Alaniz (Codex deployment engineers), OpenAI Developers, 24/11/2026",
+     "url": "https://developers.openai.com/blog/production-monitoring-with-codex"
+    },
+    {
+     "claim": "Quy trình 8 bước trong 3 giai đoạn: trigger, thu bằng chứng, đối chiếu, giả thuyết, hành động có giới hạn, người duyệt, kiểm phục hồi, ghi lại",
+     "url": "https://developers.openai.com/blog/production-monitoring-with-codex"
+    },
+    {
+     "claim": "Mặc định chỉ đọc, phạm vi hẹp, service account, bắt buộc bằng chứng và trích dẫn, tuỳ chọn executor + reviewer, đề xuất kèm rollback",
+     "url": "https://developers.openai.com/blog/production-monitoring-with-codex"
+    },
+    {
+     "claim": "Diễn tập trên sự cố cũ, sửa hướng dẫn ở chỗ người phải sửa, đóng gói thành skill; bài không đưa số liệu tiết kiệm thời gian",
+     "url": "https://developers.openai.com/blog/production-monitoring-with-codex"
+    }
+   ],
+   "words": [
+    {
+     "term": "on-call",
+     "pos": "adjective",
+     "ipa": "/ˈɑn ˌkɔl/",
+     "level": "B2",
+     "def_en": "ready to be contacted and to work at any time if a problem happens",
+     "meaning_vi": "trực sự cố",
+     "meaning_zh": "值班待命的",
+     "meaning_es": "de guardia"
+    },
+    {
+     "term": "alert",
+     "pos": "noun",
+     "ipa": "/əˈlɝt/",
+     "level": "B2",
+     "def_en": "an automatic warning that tells people something may be wrong",
+     "meaning_vi": "cảnh báo",
+     "meaning_zh": "告警",
+     "meaning_es": "alerta"
+    },
+    {
+     "term": "correlate",
+     "pos": "verb",
+     "ipa": "/ˈkɔrəˌleɪt/",
+     "level": "C1",
+     "def_en": "to find how two or more sets of facts are connected",
+     "meaning_vi": "đối chiếu liên hệ",
+     "meaning_zh": "关联分析",
+     "meaning_es": "correlacionar"
+    },
+    {
+     "term": "root cause",
+     "pos": "noun phrase",
+     "ipa": "/ˌrut ˈkɔz/",
+     "level": "C1",
+     "def_en": "the deepest reason why a problem happened, not just its visible signs",
+     "meaning_vi": "nguyên nhân gốc",
+     "meaning_zh": "根本原因",
+     "meaning_es": "causa raíz"
+    },
+    {
+     "term": "bounded",
+     "pos": "adjective",
+     "ipa": "/ˈbaʊndɪd/",
+     "level": "C1",
+     "def_en": "kept inside clear limits so it cannot grow too big or risky",
+     "meaning_vi": "có giới hạn",
+     "meaning_zh": "有边界的",
+     "meaning_es": "acotado"
+    },
+    {
+     "term": "rollback",
+     "pos": "noun",
+     "ipa": "/ˈroʊlˌbæk/",
+     "level": "C1",
+     "def_en": "a return to the earlier working version after a change causes trouble",
+     "meaning_vi": "quay lui",
+     "meaning_zh": "回滚",
+     "meaning_es": "reversión"
+    },
+    {
+     "term": "citation",
+     "pos": "noun",
+     "ipa": "/saɪˈteɪʃən/",
+     "level": "C1",
+     "def_en": "a clear reference to the exact place where a fact came from",
+     "meaning_vi": "trích dẫn nguồn",
+     "meaning_zh": "引用出处",
+     "meaning_es": "cita"
+    },
+    {
+     "term": "mitigation",
+     "pos": "noun",
+     "ipa": "/ˌmɪtəˈɡeɪʃən/",
+     "level": "C1",
+     "def_en": "an action that makes the harm from a problem smaller",
+     "meaning_vi": "biện pháp giảm thiệt hại",
+     "meaning_zh": "缓解措施",
+     "meaning_es": "mitigación"
+    },
+    {
+     "term": "rehearse",
+     "pos": "verb",
+     "ipa": "/rɪˈhɝs/",
+     "level": "B2",
+     "def_en": "to practice something many times before doing it for real",
+     "meaning_vi": "diễn tập",
+     "meaning_zh": "演练",
+     "meaning_es": "ensayar"
+    },
+    {
+     "term": "standardize",
+     "pos": "verb",
+     "ipa": "/ˈstændɚˌdaɪz/",
+     "level": "B2",
+     "def_en": "to make a process the same every time by following one agreed method",
+     "meaning_vi": "chuẩn hoá",
+     "meaning_zh": "标准化",
+     "meaning_es": "estandarizar"
+    }
+   ]
+  }
+ ]
+}
