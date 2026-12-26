@@ -355,7 +355,7 @@ body.resizing-left,body.resizing-right{cursor:col-resize;user-select:none;}
   cursor:pointer;display:flex;align-items:center;gap:.25rem;border-left:2px solid transparent;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.nav-item:hover{background:var(--bg-hover);color:var(--text);}
+@media(hover:hover){.nav-item:hover{background:var(--bg-hover);color:var(--text);}}
 .nav-item.active{background:var(--bg-card);color:var(--text);border-left-color:var(--blue);}
 .sidebar-right .nav-item.active{border-left-color:var(--green);}
 .nav-item .count{margin-left:auto;font-size:.66rem;color:var(--text-3);white-space:nowrap;flex-shrink:0;}
@@ -526,7 +526,9 @@ body.resizing-left,body.resizing-right{cursor:col-resize;user-select:none;}
   font-size:.95rem;line-height:1;padding:.1rem .3rem;border-radius:5px;
   opacity:0;flex-shrink:0;margin-left:auto;
 }
-.nav-item:hover .dots,
+/* iPhone (TJ 2026-12-26): nút ⋯ hiện ra khi rê chuột -> Safari iPhone coi cú chạm đầu là "rê chuột", không tính là bấm,
+   nên bấm Notebook khác chỉ sáng lên (dính 2 mục) mà không đổi bài. Máy cảm ứng: không đổi gì khi rê, ⋯ chỉ hiện ở mục đang chọn. */
+@media(hover:hover){.nav-item:hover .dots{opacity:1;}}
 .nav-item.active .dots{opacity:1;}
 .dots:hover{background:var(--bg-raise);color:var(--text);}
 .section-tab,.batch-tab{position:relative;}
