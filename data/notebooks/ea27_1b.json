@@ -1,0 +1,839 @@
+{
+ "id": "ea27_1b",
+ "name": "EA 2027 · Part I Individuals (bài bổ sung)",
+ "hub_id": "hub_toeic_hub",
+ "sort": 1,
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Income & filing"
+  },
+  {
+   "id": "s2",
+   "name": "Deductions, credits & transfers"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "ea1_09",
+   "section": "s1",
+   "title": "The Food Truck and the Second Payroll Tax",
+   "titleVi": "Chiếc xe bán đồ ăn và khoản thuế lương thứ hai",
+   "sources": [
+    {
+     "title": "Publication 334, Tax Guide for Small Business",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p334"
+    },
+    {
+     "title": "Topic no. 554, Self-employment tax",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/taxtopics/tc554"
+    },
+    {
+     "title": "Contribution and benefit base",
+     "publisher": "Social Security Administration",
+     "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+   ],
+   "marked": "Khoa quit his restaurant job in March and bought a used food truck. By December he had sold banh mi at office parks and weekend markets, and he arrives at his preparer's desk with a box of receipts and a phone full of card payments. Because he owns the business alone and never formed a company, his results go on Schedule C, attached to his own Form 1040. A single-member LLC would usually land in the same place, since its income is treated as the owner's own.\n\nThe first question is whether this is a business at all. The tax code generally treats an activity as a trade or business when it is carried on to make money, and a person can be in business without earning a profit yet. What matters is a genuine [profit motive] backed by continuing effort. An occasional bake sale or a [hobby] pursued for pleasure falls on the other side of that line. Khoa works six days a week and markets the truck online, so his case is easy.\n\nSchedule C then works like a small income statement. At the top come [gross receipts], meaning every dollar customers paid before any costs are taken out. Next comes the cost of the bread, meat and vegetables he sold, which is figured from the [inventory] he held at the start and end of the year. Ordinary expenses follow, such as propane, permits and repairs. If he drives his own car to buy supplies, he can deduct business [mileage] at 72 and a half cents per mile for 2026 instead of tracking every fuel bill.\n\nWhat surprises most new owners is the second tax. An employee splits Social Security and Medicare taxes with the employer, but Khoa plays both roles. If his [net earnings] from self-employment reach $400, he must file Schedule SE and pay this tax himself. The rate is 12 and 4 tenths percent for Social Security plus 2 and 9 tenths percent for Medicare, applied to a little over 92 percent of his profit. Those two pieces together are the [equivalent] of what an employer and a worker would each pay on a paycheck.\n\nSuppose his Schedule C shows a profit of $50,000. About $46,175 of it is subject to the tax, which comes to roughly $7,065. The Social Security part stops once earnings pass $184,500 for 2026, but Medicare has no such ceiling, so a very successful truck would keep paying the smaller rate. Khoa may then deduct half of this tax, around $3,530, as an [adjustment] when figuring his adjusted gross income. That deduction lowers his income tax, yet the self-employment tax itself is not reduced.\n\nThe lesson for his preparer is practical. Profit drives two taxes at once, so an extra thousand dollars of revenue costs more than an employee would expect to lose. Accurate records keep the profit figure honest, and the phone's payment history is only a start. Khoa should also send a Form 1099-NEC to any helper he paid for services, because the IRS wants that form by January 31. A preparer who explains these points in the first year spares a [startled] client from a second surprise. Over time, the same client often becomes a [disciplined] record keeper rather than a nervous one.",
+   "viFull": [
+    "Khoa nghỉ việc ở nhà hàng hồi tháng Ba và mua một chiếc xe bán đồ ăn cũ. Tới tháng Mười Hai anh đã bán bánh mì ở các khu văn phòng và chợ cuối tuần, và anh tới bàn người soạn thuế với một hộp hóa đơn và chiếc điện thoại đầy các khoản thanh toán bằng thẻ. Vì anh làm chủ một mình và chưa bao giờ lập công ty, kết quả kinh doanh của anh ghi vào Schedule C, đính kèm Form 1040 của chính anh. Một LLC một thành viên thường cũng nằm ở chỗ đó, vì thu nhập của nó được coi là thu nhập của chính chủ.",
+    "Câu hỏi đầu tiên là đây có phải là một công việc kinh doanh hay không. Luật thuế nói chung coi một hoạt động là kinh doanh khi nó được tiến hành để kiếm tiền, và một người có thể đang kinh doanh dù chưa có lời. Điều quan trọng là có động cơ kiếm lời thật sự, đi kèm nỗ lực liên tục. Một lần bán bánh gây quỹ hay một sở thích làm cho vui thì nằm ở phía bên kia lằn ranh đó. Khoa làm sáu ngày một tuần và quảng cáo xe trên mạng, nên trường hợp của anh rất rõ ràng.",
+    "Sau đó Schedule C hoạt động như một bảng kết quả kinh doanh thu nhỏ. Trên cùng là tổng doanh thu, tức mọi đô la khách đã trả trước khi trừ bất kỳ chi phí nào. Tiếp theo là giá vốn của bánh mì, thịt và rau anh đã bán, tính từ hàng tồn kho anh có vào đầu năm và cuối năm. Sau đó là các chi phí thông thường, như gas, giấy phép và sửa chữa. Nếu anh lái xe riêng đi mua hàng, anh có thể khấu trừ số dặm đi công việc theo mức 72 xu rưỡi mỗi dặm cho năm 2026 thay vì ghi từng hóa đơn xăng.",
+    "Điều làm phần lớn chủ mới ngạc nhiên là khoản thuế thứ hai. Người làm công chia thuế An sinh Xã hội và Medicare với chủ, nhưng Khoa đóng cả hai vai. Nếu thu nhập ròng từ tự doanh của anh đạt 400 đô la, anh phải nộp Schedule SE và tự trả khoản thuế này. Thuế suất là 12,4 phần trăm cho An sinh Xã hội cộng 2,9 phần trăm cho Medicare, áp lên khoảng hơn 92 phần trăm tiền lời của anh. Gộp lại, hai phần đó tương đương với số mà chủ và người làm công mỗi bên phải trả trên một phiếu lương.",
+    "Giả sử Schedule C của anh cho thấy tiền lời 50.000 đô la. Khoảng 46.175 đô la trong số đó chịu thuế này, ra chừng 7.065 đô la. Phần An sinh Xã hội dừng lại khi thu nhập vượt 184.500 đô la cho năm 2026, nhưng Medicare không có mức trần như vậy, nên một chiếc xe bán cực đắt vẫn tiếp tục trả mức thuế nhỏ hơn. Sau đó Khoa được khấu trừ một nửa khoản thuế này, khoảng 3.530 đô la, như một khoản điều chỉnh khi tính tổng thu nhập đã điều chỉnh. Khoản khấu trừ này làm giảm thuế thu nhập của anh, nhưng bản thân thuế tự doanh không giảm.",
+    "Bài học cho người soạn thuế rất thực tế. Tiền lời kéo theo hai loại thuế cùng lúc, nên thêm một nghìn đô la doanh thu sẽ tốn nhiều hơn mức một người làm công nghĩ mình sẽ mất. Sổ sách chính xác giữ cho con số tiền lời trung thực, và lịch sử thanh toán trên điện thoại chỉ là bước khởi đầu. Khoa cũng nên gửi Form 1099-NEC cho bất kỳ người phụ việc nào anh đã trả tiền dịch vụ, vì IRS muốn nhận mẫu đó trước ngày 31 tháng 1. Người soạn thuế giải thích những điểm này ngay năm đầu sẽ giúp một vị khách đang bị bất ngờ tránh được cú sốc thứ hai. Dần dần, chính vị khách đó thường trở thành người ghi chép sổ sách có kỷ luật thay vì lo lắng."
+   ],
+   "vi": {
+    "profit motive": "Điều quan trọng là có động cơ kiếm lời thật sự, đi kèm nỗ lực liên tục.",
+    "hobby": "Một lần bán bánh gây quỹ hay một sở thích làm cho vui thì nằm ở phía bên kia lằn ranh đó.",
+    "gross receipts": "Trên cùng là tổng doanh thu, tức mọi đô la khách đã trả trước khi trừ bất kỳ chi phí nào.",
+    "inventory": "Tiếp theo là giá vốn của bánh mì, thịt và rau anh đã bán, tính từ hàng tồn kho anh có vào đầu năm và cuối năm.",
+    "mileage": "Nếu anh lái xe riêng đi mua hàng, anh có thể khấu trừ số dặm đi công việc theo mức 72 xu rưỡi mỗi dặm cho năm 2026 thay vì ghi từng hóa đơn xăng.",
+    "net earnings": "Nếu thu nhập ròng từ tự doanh của anh đạt 400 đô la, anh phải nộp Schedule SE và tự trả khoản thuế này.",
+    "equivalent": "Gộp lại, hai phần đó tương đương với số mà chủ và người làm công mỗi bên phải trả trên một phiếu lương.",
+    "adjustment": "Sau đó Khoa được khấu trừ một nửa khoản thuế này, khoảng 3.530 đô la, như một khoản điều chỉnh khi tính tổng thu nhập đã điều chỉnh.",
+    "startled": "Người soạn thuế giải thích những điểm này ngay năm đầu sẽ giúp một vị khách đang bị bất ngờ tránh được cú sốc thứ hai.",
+    "disciplined": "Người soạn thuế giải thích những điểm này ngay năm đầu sẽ giúp một vị khách đang bị bất ngờ tránh được cú sốc thứ hai."
+   },
+   "facts": [
+    {
+     "claim": "Sole proprietors file Schedule C; a single-member LLC is disregarded and its individual owner may use Schedule C",
+     "url": "https://www.irs.gov/publications/p334"
+    },
+    {
+     "claim": "A trade or business is generally an activity carried on to make a profit; a profit motive with ongoing effort is needed even without a profit",
+     "url": "https://www.irs.gov/publications/p334"
+    },
+    {
+     "claim": "Standard mileage rate is 72.5 cents per mile for 2026; Form 1099-NEC is due to the IRS by January 31",
+     "url": "https://www.irs.gov/publications/p334"
+    },
+    {
+     "claim": "SE tax applies at $400 of net earnings; 92.35% of net earnings; 12.4% Social Security and 2.9% Medicare; half of SE tax is deductible in figuring AGI",
+     "url": "https://www.irs.gov/taxtopics/tc554"
+    },
+    {
+     "claim": "2026 Social Security wage base $184,500; no limit on Medicare taxable earnings after 1993",
+     "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+   ],
+   "words": [
+    {
+     "term": "profit motive",
+     "pos": "phrase",
+     "ipa": "/ˈprɑːfɪt ˈmoʊtɪv/",
+     "level": "C1",
+     "def_en": "the real intention to earn money from an activity",
+     "meaning_vi": "động cơ kiếm lời",
+     "meaning_zh": "营利动机",
+     "meaning_es": "ánimo de lucro"
+    },
+    {
+     "term": "hobby",
+     "pos": "noun",
+     "ipa": "/ˈhɑːbi/",
+     "level": "B2",
+     "def_en": "something done for enjoyment in free time, not mainly to earn money",
+     "meaning_vi": "sở thích",
+     "meaning_zh": "业余爱好",
+     "meaning_es": "pasatiempo"
+    },
+    {
+     "term": "gross receipts",
+     "pos": "phrase",
+     "ipa": "/ɡroʊs rɪˈsiːts/",
+     "level": "C1",
+     "def_en": "all money taken in by a business before any costs are subtracted",
+     "meaning_vi": "tổng doanh thu",
+     "meaning_zh": "总收入",
+     "meaning_es": "ingresos brutos"
+    },
+    {
+     "term": "inventory",
+     "pos": "noun",
+     "ipa": "/ˈɪnvənˌtɔri/",
+     "level": "B2",
+     "def_en": "goods that a business holds and plans to sell",
+     "meaning_vi": "hàng tồn kho",
+     "meaning_zh": "存货",
+     "meaning_es": "inventario"
+    },
+    {
+     "term": "mileage",
+     "pos": "noun",
+     "ipa": "/ˈmaɪlɪdʒ/",
+     "level": "B2",
+     "def_en": "the number of miles traveled, used to work out a driving cost",
+     "meaning_vi": "số dặm đi",
+     "meaning_zh": "里程",
+     "meaning_es": "millaje"
+    },
+    {
+     "term": "net earnings",
+     "pos": "phrase",
+     "ipa": "/net ˈɜːrnɪŋz/",
+     "level": "B2",
+     "def_en": "what remains from business income after allowed costs are taken away",
+     "meaning_vi": "thu nhập ròng",
+     "meaning_zh": "净收益",
+     "meaning_es": "ganancias netas"
+    },
+    {
+     "term": "equivalent",
+     "pos": "noun",
+     "ipa": "/ɪˈkwɪvələnt/",
+     "level": "B2",
+     "def_en": "something that has the same value or effect as another thing",
+     "meaning_vi": "tương đương",
+     "meaning_zh": "等同物",
+     "meaning_es": "equivalente"
+    },
+    {
+     "term": "adjustment",
+     "pos": "noun",
+     "ipa": "/əˈdʒʌstmənt/",
+     "level": "B2",
+     "def_en": "one item taken off total income on the way to adjusted gross income",
+     "meaning_vi": "khoản điều chỉnh",
+     "meaning_zh": "调整项",
+     "meaning_es": "ajuste"
+    },
+    {
+     "term": "startled",
+     "pos": "adjective",
+     "ipa": "/ˈstɑːrtəld/",
+     "level": "C1",
+     "def_en": "suddenly surprised and a little alarmed",
+     "meaning_vi": "bị bất ngờ",
+     "meaning_zh": "吃惊的",
+     "meaning_es": "sobresaltado"
+    },
+    {
+     "term": "disciplined",
+     "pos": "adjective",
+     "ipa": "/ˈdɪsəˌplɪnd/",
+     "level": "C1",
+     "def_en": "following good habits and rules in a steady way",
+     "meaning_vi": "có kỷ luật",
+     "meaning_zh": "自律的",
+     "meaning_es": "disciplinado"
+    }
+   ]
+  },
+  {
+   "id": "ea1_10",
+   "section": "s1",
+   "title": "Renting the Beach Condo for Most of the Summer",
+   "titleVi": "Cho thuê căn hộ biển gần hết mùa hè",
+   "sources": [
+    {
+     "title": "Topic no. 415, Renting residential and vacation property",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/taxtopics/tc415"
+    },
+    {
+     "title": "Publication 527, Residential Rental Property",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p527"
+    },
+    {
+     "title": "Publication 925, Passive Activity and At-Risk Rules",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p925"
+    },
+    {
+     "title": "Topic no. 425, Passive activities, losses and credits",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/taxtopics/tc425"
+    }
+   ],
+   "marked": "The Nguyen family owns a small condo near the beach and wants it to pay for itself. Some weeks they stay there, and the rest of the time strangers book it online. That mix of family vacations and paying guests is exactly what makes rental property one of the trickier parts of an individual return. The answer depends less on how much rent they collect than on how they count the days.\n\nThe first count asks whether the condo is a [residence] for tax purposes. The family is treated as using it as a home if their personal days are more than 14, or more than 10 percent of the days it was rented at a fair price, whichever number is greater. An unusual rule sits at one end of the range. If they use it as a home and rent it for fewer than 15 days, the rent is not reported at all and the rental costs are not deducted. Some owners near a famous festival rely on this rule every year.\n\nOnce real renting begins, costs must be split. Mortgage interest, property tax, insurance and repairs are divided between rental and personal use, usually by the number of days in each [category]. Suppose guests stayed 120 days and the family stayed 30. The rental share is 120 out of 150 days, so four fifths of the shared costs go on Schedule E. The building itself can also be depreciated, because residential rental property is recovered over 27 and a half years. Land never qualifies, so the purchase price must be [apportioned] between land and building.\n\nWhen the condo counts as a residence, there is another limit. Rental expenses cannot exceed the gross rent collected, so the activity cannot produce a tax loss. Costs that do not fit are not wasted, since some may be [carried over] to a later year. Many families are [disappointed] to learn this. They had pictured a large loss reducing their wages, and the law is designed to stop exactly that.\n\nIf the family keeps personal use low, the condo becomes an ordinary rental, and the passive activity rules take over. A rental is generally passive, so its losses normally offset only other passive income. An exception helps middle income owners who take a [hands-on] role by approving guests, setting rates and arranging repairs, which the law calls active participation. They can deduct up to $25,000 of rental loss against wages each year, provided they own at least 10 percent of the property. That [allowance] shrinks by 50 cents for each dollar of modified adjusted gross income above $100,000, and it disappears at $150,000.\n\nLosses that are blocked are not lost forever. They are tracked on Form 8582 and become fully deductible in the year the owner sells the whole interest. Owners who spend more than 750 hours a year in real estate work, and more than half of their working time, may qualify as real estate professionals, which changes the analysis entirely. For a family with ordinary jobs, the practical advice is simple: keep a [calendar] of every night used and every night rented. Nights left [vacant] matter as well, because they show the condo was truly offered to guests. That one page usually settles the argument before an examiner ever [raises] it.",
+   "viFull": [
+    "Gia đình Nguyễn có một căn hộ nhỏ gần biển và muốn nó tự nuôi được nó. Có những tuần họ ở đó, còn thời gian còn lại người lạ đặt thuê qua mạng. Chính sự pha trộn giữa kỳ nghỉ gia đình và khách trả tiền khiến nhà cho thuê trở thành một trong những phần rắc rối hơn của tờ khai cá nhân. Câu trả lời phụ thuộc vào cách họ đếm ngày hơn là số tiền thuê họ thu được.",
+    "Lần đếm đầu tiên hỏi xem căn hộ có phải là nơi ở theo nghĩa thuế hay không. Gia đình bị coi là dùng nó làm nhà nếu số ngày dùng riêng nhiều hơn 14 ngày, hoặc nhiều hơn 10 phần trăm số ngày cho thuê với giá hợp lý, tùy con số nào lớn hơn. Có một quy tắc lạ nằm ở một đầu của khoảng này. Nếu họ dùng nó làm nhà và cho thuê dưới 15 ngày, tiền thuê hoàn toàn không phải khai và chi phí cho thuê cũng không được khấu trừ. Một số chủ nhà gần các lễ hội nổi tiếng năm nào cũng dựa vào quy tắc này.",
+    "Khi bắt đầu cho thuê thật sự, chi phí phải được chia ra. Tiền lãi vay mua nhà, thuế nhà đất, bảo hiểm và sửa chữa được chia giữa phần cho thuê và phần dùng riêng, thường theo số ngày của mỗi loại. Giả sử khách ở 120 ngày và gia đình ở 30 ngày. Phần cho thuê là 120 trên 150 ngày, nên bốn phần năm chi phí chung ghi vào Schedule E. Bản thân tòa nhà cũng được khấu hao, vì nhà ở cho thuê được thu hồi vốn trong 27 năm rưỡi. Đất thì không bao giờ được khấu hao, nên giá mua phải được phân bổ giữa đất và nhà.",
+    "Khi căn hộ được tính là nơi ở, còn một giới hạn nữa. Chi phí cho thuê không được vượt quá tổng tiền thuê thu được, nên hoạt động này không thể tạo ra lỗ thuế. Những chi phí không dùng hết cũng không phí, vì một phần có thể được chuyển sang năm sau. Nhiều gia đình thất vọng khi biết điều này. Họ đã tưởng tượng một khoản lỗ lớn làm giảm thu nhập từ lương, và luật được thiết kế chính là để chặn điều đó.",
+    "Nếu gia đình giữ số ngày dùng riêng ở mức thấp, căn hộ trở thành nhà cho thuê bình thường, và các quy tắc về hoạt động thụ động sẽ áp dụng. Cho thuê nói chung là hoạt động thụ động, nên khoản lỗ của nó thường chỉ bù trừ được với thu nhập thụ động khác. Có một ngoại lệ giúp những chủ nhà thu nhập trung bình trực tiếp nhúng tay vào việc như duyệt khách, định giá và sắp xếp sửa chữa, điều mà luật gọi là tham gia tích cực. Họ được trừ tối đa 25.000 đô la lỗ cho thuê vào tiền lương mỗi năm, miễn là họ sở hữu ít nhất 10 phần trăm căn nhà. Mức cho phép đó giảm 50 xu cho mỗi đô la tổng thu nhập điều chỉnh có sửa đổi trên 100.000 đô la, và mất hẳn ở mức 150.000 đô la.",
+    "Những khoản lỗ bị chặn không mất vĩnh viễn. Chúng được theo dõi trên Form 8582 và được khấu trừ toàn bộ vào năm chủ nhà bán toàn bộ phần sở hữu. Những người làm việc trong ngành bất động sản hơn 750 giờ một năm, và hơn một nửa thời gian làm việc của họ, có thể được coi là chuyên gia bất động sản, điều này thay đổi hoàn toàn cách phân tích. Với một gia đình làm công việc bình thường, lời khuyên thực tế rất đơn giản: giữ một cuốn lịch ghi từng đêm dùng riêng và từng đêm cho thuê. Những đêm để trống cũng quan trọng, vì chúng cho thấy căn hộ thật sự được mời khách thuê. Chỉ một trang đó thường đã giải quyết xong tranh cãi trước khi nhân viên kiểm tra kịp nêu ra."
+   ],
+   "vi": {
+    "residence": "Lần đếm đầu tiên hỏi xem căn hộ có phải là nơi ở theo nghĩa thuế hay không.",
+    "category": "Tiền lãi vay mua nhà, thuế nhà đất, bảo hiểm và sửa chữa được chia giữa phần cho thuê và phần dùng riêng, thường theo số ngày của mỗi loại.",
+    "apportioned": "Đất thì không bao giờ được khấu hao, nên giá mua phải được phân bổ giữa đất và nhà.",
+    "carried over": "Những chi phí không dùng hết cũng không phí, vì một phần có thể được chuyển sang năm sau.",
+    "hands-on": "Có một ngoại lệ giúp những chủ nhà thu nhập trung bình trực tiếp nhúng tay vào việc như duyệt khách, định giá và sắp xếp sửa chữa, điều mà luật gọi là tham gia tích cực.",
+    "allowance": "Mức cho phép đó giảm 50 xu cho mỗi đô la tổng thu nhập điều chỉnh có sửa đổi trên 100.000 đô la, và mất hẳn ở mức 150.000 đô la.",
+    "calendar": "Với một gia đình làm công việc bình thường, lời khuyên thực tế rất đơn giản: giữ một cuốn lịch ghi từng đêm dùng riêng và từng đêm cho thuê.",
+    "vacant": "Những đêm để trống cũng quan trọng, vì chúng cho thấy căn hộ thật sự được mời khách thuê.",
+    "disappointed": "Nhiều gia đình thất vọng khi biết điều này.",
+    "raises": "Chỉ một trang đó thường đã giải quyết xong tranh cãi trước khi nhân viên kiểm tra kịp nêu ra."
+   },
+   "facts": [
+    {
+     "claim": "A dwelling is used as a residence if personal use exceeds the greater of 14 days or 10% of days rented at fair rental price; if used as a residence and rented fewer than 15 days, no rental income is reported and no rental expenses deducted",
+     "url": "https://www.irs.gov/taxtopics/tc415"
+    },
+    {
+     "claim": "Expenses for mixed use are generally divided by days; rental expenses cannot exceed gross rental income and carryforwards may be allowed",
+     "url": "https://www.irs.gov/taxtopics/tc415"
+    },
+    {
+     "claim": "Residential rental property is depreciated over 27.5 years under GDS; rental income and expenses go on Schedule E",
+     "url": "https://www.irs.gov/publications/p527"
+    },
+    {
+     "claim": "$25,000 special allowance for active participation, reduced by 50% of MAGI over $100,000 and $0 at $150,000; at least 10% ownership; real estate professional needs more than half of services and more than 750 hours",
+     "url": "https://www.irs.gov/publications/p925"
+    },
+    {
+     "claim": "Disallowed passive losses carry forward and are fully deductible on disposition of the entire interest; Form 8582",
+     "url": "https://www.irs.gov/taxtopics/tc425"
+    }
+   ],
+   "words": [
+    {
+     "term": "residence",
+     "pos": "noun",
+     "ipa": "/ˈrezədəns/",
+     "level": "B2",
+     "def_en": "a place where a person lives, as opposed to property kept only to rent",
+     "meaning_vi": "nơi ở",
+     "meaning_zh": "住所",
+     "meaning_es": "residencia"
+    },
+    {
+     "term": "category",
+     "pos": "noun",
+     "ipa": "/ˈkætəˌɡɔri/",
+     "level": "B2",
+     "def_en": "a group of things that share a type or purpose",
+     "meaning_vi": "loại",
+     "meaning_zh": "类别",
+     "meaning_es": "categoría"
+    },
+    {
+     "term": "apportioned",
+     "pos": "verb",
+     "ipa": "/əˈpɔːrʃənd/",
+     "level": "C1",
+     "def_en": "divided and shared out according to a rule",
+     "meaning_vi": "được phân bổ",
+     "meaning_zh": "分摊",
+     "meaning_es": "prorrateado"
+    },
+    {
+     "term": "carried over",
+     "pos": "phrase",
+     "ipa": "/ˈkærid ˈoʊvər/",
+     "level": "C1",
+     "def_en": "moved to a later year because it could not be used now",
+     "meaning_vi": "được chuyển sang năm sau",
+     "meaning_zh": "结转",
+     "meaning_es": "trasladado"
+    },
+    {
+     "term": "hands-on",
+     "pos": "adjective",
+     "ipa": "/ˌhændzˈɑːn/",
+     "level": "B2",
+     "def_en": "personally involved in doing the work and making decisions",
+     "meaning_vi": "trực tiếp nhúng tay",
+     "meaning_zh": "亲力亲为的",
+     "meaning_es": "práctico y directo"
+    },
+    {
+     "term": "allowance",
+     "pos": "noun",
+     "ipa": "/əˈlaʊəns/",
+     "level": "B2",
+     "def_en": "an amount that the rules permit someone to deduct or receive",
+     "meaning_vi": "mức cho phép",
+     "meaning_zh": "准许额度",
+     "meaning_es": "asignación"
+    },
+    {
+     "term": "calendar",
+     "pos": "noun",
+     "ipa": "/ˈkæləndər/",
+     "level": "B2",
+     "def_en": "a chart of days used to record what happened on each date",
+     "meaning_vi": "cuốn lịch",
+     "meaning_zh": "日历记录",
+     "meaning_es": "calendario"
+    },
+    {
+     "term": "vacant",
+     "pos": "adjective",
+     "ipa": "/ˈveɪkənt/",
+     "level": "B2",
+     "def_en": "empty and not being used by anyone",
+     "meaning_vi": "để trống",
+     "meaning_zh": "空置的",
+     "meaning_es": "desocupado"
+    },
+    {
+     "term": "disappointed",
+     "pos": "adjective",
+     "ipa": "/ˌdɪsəˈpɔɪntɪd/",
+     "level": "B2",
+     "def_en": "unhappy because something was not as good as hoped",
+     "meaning_vi": "thất vọng",
+     "meaning_zh": "失望的",
+     "meaning_es": "decepcionado"
+    },
+    {
+     "term": "raises",
+     "pos": "verb",
+     "ipa": "/ˈreɪzɪz/",
+     "level": "B2",
+     "def_en": "brings up a question or issue for discussion",
+     "meaning_vi": "nêu ra",
+     "meaning_zh": "提出",
+     "meaning_es": "plantea"
+    }
+   ]
+  },
+  {
+   "id": "ea1_11",
+   "section": "s2",
+   "title": "A Second Tax That Runs in Parallel",
+   "titleVi": "Một loại thuế thứ hai chạy song song",
+   "sources": [
+    {
+     "title": "Instructions for Form 6251",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/instructions/i6251"
+    },
+    {
+     "title": "Revenue Procedure 2025-32",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    }
+   ],
+   "marked": "Every year a small group of clients pays two calculations of income tax and is billed for the larger one. The second calculation is the alternative minimum tax, created so that people with many tax breaks still pay something. It follows its own rules on Form 6251, starting from regular taxable income and then adding back items that the ordinary system forgives. If the result produces a higher bill, the difference is owed on top of regular tax. For most wage earners the two figures never meet.\n\nThe first step adds back certain items, known as [preferences] and adjustments. A taxpayer who itemizes must restore the state and local taxes deducted on Schedule A. The standard deduction is not allowed at all, and anyone who took it cannot switch to itemizing for this purpose. Interest from specified private activity bonds, which is free of regular tax, becomes taxable here. These items explain why the minimum tax once hit families in high tax states, although larger exemptions now shelter most of them.\n\nThe most dramatic trigger is an incentive stock option. When an employee exercises such an option, regular tax usually ignores the gain until the shares are sold. The alternative system does not wait. It counts the [spread] between the market value of the stock on the day it is received and the price the employee paid. An engineer who buys shares worth $300,000 for $20,000 has a large paper gain and no cash to show for it. If the stock price falls before the sale, the cash [crunch] that follows can be painful.\n\nAfter the add backs, a fixed [exemption] is subtracted. For 2026 it is $90,100 for unmarried filers and $140,200 for married couples filing jointly. It begins to [phase out] once alternative income passes $500,000 for single filers or $1,000,000 for joint filers, losing 50 cents for every extra dollar. What remains is taxed at 26 percent up to $244,500 and 28 percent above that, with capital gains still enjoying their usual lower rates. The tentative result is compared with regular tax, and only the excess is due.\n\nPart of that excess may come back later. When the minimum tax arose from [timing] items such as the stock option spread, the taxpayer can claim a credit for prior year minimum tax on Form 8801 in a later year. The credit applies only when regular tax rises above the tentative minimum tax again. Items that are permanent differences, such as the lost deduction for state taxes, do not generate this credit. Keeping track of the carryforward is a task software handles well but clients rarely understand.\n\nIn practice, a preparer watches for a few [warning signs]. A client who exercised stock options, holds private activity bonds, or claimed large deductions for state taxes deserves a closer look. The software will run the [parallel] calculation automatically, but the preparer must enter the inputs correctly. A short conversation in October about the timing of an option exercise can [spare] a client a large and unexpected bill in April. It also gives the preparer a chance to [model] two or three scenarios before the client commits.",
+   "viFull": [
+    "Mỗi năm có một nhóm nhỏ khách phải tính thuế thu nhập theo hai cách và bị tính theo con số lớn hơn. Cách tính thứ hai là thuế tối thiểu thay thế, được lập ra để những người có nhiều ưu đãi thuế vẫn phải trả một phần. Nó theo các quy tắc riêng trên Form 6251, bắt đầu từ thu nhập chịu thuế thông thường rồi cộng lại những khoản mà hệ thống thông thường bỏ qua. Nếu kết quả cho ra hóa đơn cao hơn, phần chênh lệch phải nộp thêm ngoài thuế thông thường. Với phần lớn người làm công ăn lương, hai con số này không bao giờ gặp nhau.",
+    "Bước đầu tiên cộng lại một số khoản, gọi là các khoản ưu đãi và các khoản điều chỉnh. Người khấu trừ từng khoản phải cộng lại tiền thuế tiểu bang và địa phương đã trừ trên Schedule A. Khấu trừ tiêu chuẩn hoàn toàn không được dùng, và ai đã lấy khấu trừ tiêu chuẩn thì không được đổi sang khấu trừ từng khoản cho mục đích này. Tiền lãi từ một số trái phiếu hoạt động tư nhân, vốn được miễn thuế thông thường, lại chịu thuế ở đây. Những khoản này giải thích vì sao thuế tối thiểu từng đánh vào các gia đình ở tiểu bang thuế cao, dù mức miễn trừ lớn hơn hiện nay đã che chắn được hầu hết họ.",
+    "Tác nhân gây chú ý nhất là quyền chọn mua cổ phiếu ưu đãi. Khi nhân viên thực hiện quyền chọn đó, thuế thông thường thường bỏ qua khoản lời cho tới khi bán cổ phiếu. Hệ thống thay thế thì không chờ. Nó tính phần chênh lệch giữa giá thị trường của cổ phiếu vào ngày nhận và giá nhân viên đã trả. Một kỹ sư mua số cổ phiếu trị giá 300.000 đô la với giá 20.000 đô la có một khoản lời lớn trên giấy mà không có đồng tiền mặt nào. Nếu giá cổ phiếu giảm trước khi bán, cảnh túng tiền mặt sau đó có thể rất đau.",
+    "Sau khi cộng lại, một mức miễn trừ cố định được trừ đi. Năm 2026, mức này là 90.100 đô la cho người không kết hôn và 140.200 đô la cho vợ chồng khai chung. Nó bắt đầu giảm dần khi thu nhập tính theo cách thay thế vượt 500.000 đô la với người khai độc thân hoặc 1.000.000 đô la với người khai chung, mất 50 xu cho mỗi đô la thêm. Phần còn lại chịu thuế 26 phần trăm tới 244.500 đô la và 28 phần trăm trên mức đó, còn lãi vốn vẫn được hưởng thuế suất thấp như thường lệ. Kết quả tạm tính được so với thuế thông thường, và chỉ phần vượt mới phải nộp.",
+    "Một phần khoản vượt đó có thể quay lại sau này. Khi thuế tối thiểu phát sinh từ các khoản lệch thời điểm như chênh lệch quyền chọn cổ phiếu, người nộp thuế có thể nhận tín thuế cho thuế tối thiểu năm trước trên Form 8801 vào một năm sau. Tín thuế này chỉ dùng được khi thuế thông thường lại cao hơn thuế tối thiểu tạm tính. Những khoản khác biệt vĩnh viễn, như khoản khấu trừ thuế tiểu bang bị mất, không tạo ra tín thuế này. Theo dõi khoản chuyển tiếp là việc phần mềm làm tốt nhưng khách hiếm khi hiểu.",
+    "Trên thực tế, người soạn thuế để ý một vài dấu hiệu cảnh báo. Khách đã thực hiện quyền chọn cổ phiếu, đang giữ trái phiếu hoạt động tư nhân, hoặc khấu trừ nhiều thuế tiểu bang thì đáng được xem kỹ hơn. Phần mềm sẽ tự chạy phép tính song song, nhưng người soạn thuế phải nhập dữ liệu đúng. Một cuộc nói chuyện ngắn vào tháng Mười về thời điểm thực hiện quyền chọn có thể giúp khách tránh được một hóa đơn lớn và bất ngờ vào tháng Tư. Nó cũng cho người soạn thuế cơ hội mô phỏng hai ba kịch bản trước khi khách quyết định."
+   ],
+   "vi": {
+    "preferences": "Bước đầu tiên cộng lại một số khoản, gọi là các khoản ưu đãi và các khoản điều chỉnh.",
+    "spread": "Nó tính phần chênh lệch giữa giá thị trường của cổ phiếu vào ngày nhận và giá nhân viên đã trả.",
+    "crunch": "Nếu giá cổ phiếu giảm trước khi bán, cảnh túng tiền mặt sau đó có thể rất đau.",
+    "exemption": "Sau khi cộng lại, một mức miễn trừ cố định được trừ đi.",
+    "phase out": "Nó bắt đầu giảm dần khi thu nhập tính theo cách thay thế vượt 500.000 đô la với người khai độc thân hoặc 1.000.000 đô la với người khai chung, mất 50 xu cho mỗi đô la thêm.",
+    "timing": "Khi thuế tối thiểu phát sinh từ các khoản lệch thời điểm như chênh lệch quyền chọn cổ phiếu, người nộp thuế có thể nhận tín thuế cho thuế tối thiểu năm trước trên Form 8801 vào một năm sau.",
+    "warning signs": "Trên thực tế, người soạn thuế để ý một vài dấu hiệu cảnh báo.",
+    "parallel": "Phần mềm sẽ tự chạy phép tính song song, nhưng người soạn thuế phải nhập dữ liệu đúng.",
+    "spare": "Một cuộc nói chuyện ngắn vào tháng Mười về thời điểm thực hiện quyền chọn có thể giúp khách tránh được một hóa đơn lớn và bất ngờ vào tháng Tư.",
+    "model": "Nó cũng cho người soạn thuế cơ hội mô phỏng hai ba kịch bản trước khi khách quyết định."
+   },
+   "facts": [
+    {
+     "claim": "Form 6251: itemizers add back Schedule A taxes; standard deduction not allowed for AMT; ISO exercise spread included; specified private activity bond interest added; Form 8801 prior year minimum tax credit",
+     "url": "https://www.irs.gov/instructions/i6251"
+    },
+    {
+     "claim": "2026 AMT exemption $90,100 unmarried and $140,200 MFJ; phaseout begins at $500,000 unmarried ($680,200 complete) and $1,000,000 MFJ ($1,280,400 complete); 28% rate above $244,500",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    }
+   ],
+   "words": [
+    {
+     "term": "preferences",
+     "pos": "noun",
+     "ipa": "/ˈprefərənsɪz/",
+     "level": "C2",
+     "def_en": "tax breaks that must be added back when the minimum tax is figured",
+     "meaning_vi": "các khoản ưu đãi",
+     "meaning_zh": "优惠项目",
+     "meaning_es": "preferencias fiscales"
+    },
+    {
+     "term": "spread",
+     "pos": "noun",
+     "ipa": "/spred/",
+     "level": "C1",
+     "def_en": "the gap between what shares are worth and what was paid for them",
+     "meaning_vi": "phần chênh lệch",
+     "meaning_zh": "差价",
+     "meaning_es": "diferencial"
+    },
+    {
+     "term": "crunch",
+     "pos": "noun",
+     "ipa": "/krʌntʃ/",
+     "level": "C1",
+     "def_en": "a difficult moment when there is not enough money or time",
+     "meaning_vi": "cảnh túng thiếu",
+     "meaning_zh": "资金紧张",
+     "meaning_es": "apuro"
+    },
+    {
+     "term": "exemption",
+     "pos": "noun",
+     "ipa": "/ɪɡˈzempʃən/",
+     "level": "B2",
+     "def_en": "a fixed amount of income that is not taxed",
+     "meaning_vi": "mức miễn trừ",
+     "meaning_zh": "免税额",
+     "meaning_es": "exención"
+    },
+    {
+     "term": "phase out",
+     "pos": "phrase",
+     "ipa": "/feɪz aʊt/",
+     "level": "C1",
+     "def_en": "to get smaller step by step until nothing is left",
+     "meaning_vi": "giảm dần",
+     "meaning_zh": "逐步取消",
+     "meaning_es": "reducirse gradualmente"
+    },
+    {
+     "term": "timing",
+     "pos": "noun",
+     "ipa": "/ˈtaɪmɪŋ/",
+     "level": "B2",
+     "def_en": "when something is counted, rather than whether it counts at all",
+     "meaning_vi": "thời điểm",
+     "meaning_zh": "时间差异",
+     "meaning_es": "momento"
+    },
+    {
+     "term": "warning signs",
+     "pos": "phrase",
+     "ipa": "/ˈwɔːrnɪŋ saɪnz/",
+     "level": "B2",
+     "def_en": "clues that a problem may be about to happen",
+     "meaning_vi": "dấu hiệu cảnh báo",
+     "meaning_zh": "警示信号",
+     "meaning_es": "señales de alerta"
+    },
+    {
+     "term": "parallel",
+     "pos": "adjective",
+     "ipa": "/ˈpærəˌlel/",
+     "level": "B2",
+     "def_en": "happening side by side at the same time",
+     "meaning_vi": "song song",
+     "meaning_zh": "并行的",
+     "meaning_es": "paralelo"
+    },
+    {
+     "term": "spare",
+     "pos": "verb",
+     "ipa": "/sper/",
+     "level": "B2",
+     "def_en": "to save someone from something unpleasant",
+     "meaning_vi": "giúp tránh",
+     "meaning_zh": "使免受",
+     "meaning_es": "ahorrar"
+    },
+    {
+     "term": "model",
+     "pos": "verb",
+     "ipa": "/ˈmɑːdəl/",
+     "level": "B2",
+     "def_en": "to calculate how different choices would turn out",
+     "meaning_vi": "mô phỏng",
+     "meaning_zh": "模拟测算",
+     "meaning_es": "simular"
+    }
+   ]
+  },
+  {
+   "id": "ea1_12",
+   "section": "s2",
+   "title": "Tuition Credits and the Tax on a Child Investor",
+   "titleVi": "Tín thuế học phí và thuế đánh vào con trẻ có tiền đầu tư",
+   "sources": [
+    {
+     "title": "Publication 970, Tax Benefits for Education",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p970"
+    },
+    {
+     "title": "Lifetime learning credit",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/credits-deductions/individuals/llc"
+    },
+    {
+     "title": "Topic no. 553, Tax on a child's investment and other unearned income (kiddie tax)",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/taxtopics/tc553"
+    },
+    {
+     "title": "Revenue Procedure 2025-32",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    }
+   ],
+   "marked": "Parents often treat education costs and a child's savings as two unrelated topics. On a tax return they sit side by side, because both decide how much a family keeps while a child is growing up. This lesson follows the Pham family, whose daughter Vy started university in 2026 and whose younger son holds a brokerage account funded by his grandparents. Each child raises a different set of rules, and a preparer needs both in mind during the same interview.\n\nVy's tuition opens the door to two credits. The American opportunity credit can be worth up to $2,500 for each eligible student. It is designed for the early years of a degree and is [partially] refundable, since up to 40 percent of it can reach a family with little tax as cash. The lifetime learning credit is smaller, at 20 percent of the first $10,000 of qualified expenses, for a [maximum] of $2,000 per return. It cannot be refunded, but there is no limit on the number of years it may be claimed, which suits graduate school or a single course taken years later.\n\nThe family cannot simply take both for Vy. For each student, only one of the two credits may be [elected] in a given year. The Phams can still claim the larger credit for Vy and the smaller one for a second student in the household, such as a parent taking night classes. Income limits apply as well. For the American opportunity credit, eligibility ends at a modified adjusted gross income of $90,000 for single filers and $180,000 for joint filers. The school reports [tuition] paid on Form 1098-T, which the preparer should request rather than guess.\n\nThe younger son's account brings a different issue. Children were once used as a [shelter] for investment income, since their low tax brackets made dividends nearly tax-free. Congress answered with what is commonly called the kiddie tax. When a child's interest, dividends and other unearned income total more than $2,700, part of that income is taxed at the parent's rate on Form 8615. The rule covers children under 18, and some young adults who are full-time students, unless their own earnings pay for more than half of their support.\n\nParents sometimes prefer to skip a separate child return. If the child had only interest and dividends, gross income below $13,500, and no estimated payments, a parent may [elect] to report that income on the parent's own return using Form 8814. The choice saves paperwork, but it can raise the parent's adjusted gross income and [reduce] credits that depend on it. Vy's American opportunity credit is exactly such a credit. A preparer should therefore run both versions before recommending the [shortcut]. The few minutes spent on that test can be worth hundreds of dollars to the family.\n\nThe wider point is that a family return is one system rather than a set of separate boxes. A child's dividend can [ripple] into a sibling's college credit through the parents' income. Good preparers explain these links in plain language, so that parents and grandparents can plan gifts with the whole household in [view].",
+   "viFull": [
+    "Cha mẹ thường xem chi phí học hành và tiền tiết kiệm của con là hai chuyện chẳng liên quan. Trên tờ khai thuế, chúng nằm cạnh nhau, vì cả hai đều quyết định gia đình giữ lại được bao nhiêu trong lúc con lớn lên. Bài này theo chân gia đình Phạm, có con gái Vy vào đại học năm 2026 và cậu con trai nhỏ có một tài khoản chứng khoán do ông bà góp tiền. Mỗi đứa con kéo theo một bộ quy tắc khác nhau, và người soạn thuế cần nhớ cả hai trong cùng một buổi phỏng vấn.",
+    "Học phí của Vy mở ra hai loại tín thuế. Tín thuế American opportunity có thể lên tới 2.500 đô la cho mỗi sinh viên đủ điều kiện. Nó được thiết kế cho những năm đầu của một bằng đại học và được hoàn lại một phần, vì tối đa 40 phần trăm của nó có thể tới tay gia đình ít thuế dưới dạng tiền mặt. Tín thuế lifetime learning nhỏ hơn, bằng 20 phần trăm của 10.000 đô la chi phí đủ điều kiện đầu tiên, tối đa 2.000 đô la mỗi tờ khai. Nó không được hoàn lại, nhưng không giới hạn số năm được nhận, rất hợp với cao học hay một khóa học lẻ nhiều năm sau.",
+    "Gia đình không thể lấy cả hai cho Vy. Với mỗi sinh viên, mỗi năm chỉ được chọn một trong hai tín thuế. Nhà Phạm vẫn có thể nhận tín thuế lớn hơn cho Vy và tín thuế nhỏ hơn cho một người đi học khác trong nhà, như cha hoặc mẹ học lớp buổi tối. Cũng có giới hạn thu nhập. Với tín thuế American opportunity, quyền nhận chấm dứt ở mức tổng thu nhập điều chỉnh có sửa đổi 90.000 đô la cho người khai độc thân và 180.000 đô la cho người khai chung. Trường báo số học phí đã đóng trên Form 1098-T, và người soạn thuế nên xin mẫu này thay vì đoán.",
+    "Tài khoản của cậu con trai nhỏ đặt ra một vấn đề khác. Trẻ em từng bị dùng làm chỗ trú ẩn cho thu nhập đầu tư, vì bậc thuế thấp của các em khiến cổ tức gần như được miễn thuế. Quốc hội đáp lại bằng thứ thường gọi là thuế trẻ em có thu nhập đầu tư. Khi tiền lãi, cổ tức và các thu nhập không do lao động khác của trẻ vượt quá 2.700 đô la, một phần thu nhập đó bị đánh thuế theo thuế suất của cha mẹ trên Form 8615. Quy tắc này áp cho trẻ dưới 18 tuổi, và một số người trẻ là sinh viên toàn thời gian, trừ khi tiền tự kiếm của họ trang trải hơn một nửa chi phí sinh hoạt.",
+    "Cha mẹ đôi khi muốn khỏi làm tờ khai riêng cho con. Nếu con chỉ có tiền lãi và cổ tức, tổng thu nhập dưới 13.500 đô la, và không nộp thuế ước tính, cha hoặc mẹ có thể chọn khai thu nhập đó trên tờ khai của chính mình bằng Form 8814. Lựa chọn này đỡ giấy tờ, nhưng có thể làm tăng tổng thu nhập điều chỉnh của cha mẹ và làm giảm các tín thuế phụ thuộc vào con số đó. Tín thuế American opportunity của Vy chính là một tín thuế như vậy. Vì thế người soạn thuế nên chạy thử cả hai phương án trước khi đề nghị lối tắt. Vài phút bỏ ra cho phép thử đó có thể đáng giá hàng trăm đô la với gia đình.",
+    "Điều rộng hơn là tờ khai của một gia đình là một hệ thống chứ không phải các ô rời rạc. Cổ tức của một đứa con có thể lan sang tín thuế đại học của anh chị em qua thu nhập của cha mẹ. Người soạn thuế giỏi giải thích các mối liên hệ này bằng lời dễ hiểu, để cha mẹ và ông bà có thể tính chuyện cho tiền khi nhìn được toàn cảnh cả nhà."
+   ],
+   "vi": {
+    "partially": "Nó được thiết kế cho những năm đầu của một bằng đại học và được hoàn lại một phần, vì tối đa 40 phần trăm của nó có thể tới tay gia đình ít thuế dưới dạng tiền mặt.",
+    "maximum": "Tín thuế lifetime learning nhỏ hơn, bằng 20 phần trăm của 10.000 đô la chi phí đủ điều kiện đầu tiên, tối đa 2.000 đô la mỗi tờ khai.",
+    "elected": "Với mỗi sinh viên, mỗi năm chỉ được chọn một trong hai tín thuế.",
+    "tuition": "Trường báo số học phí đã đóng trên Form 1098-T, và người soạn thuế nên xin mẫu này thay vì đoán.",
+    "shelter": "Trẻ em từng bị dùng làm chỗ trú ẩn cho thu nhập đầu tư, vì bậc thuế thấp của các em khiến cổ tức gần như được miễn thuế.",
+    "elect": "Nếu con chỉ có tiền lãi và cổ tức, tổng thu nhập dưới 13.500 đô la, và không nộp thuế ước tính, cha hoặc mẹ có thể chọn khai thu nhập đó trên tờ khai của chính mình bằng Form 8814.",
+    "reduce": "Lựa chọn này đỡ giấy tờ, nhưng có thể làm tăng tổng thu nhập điều chỉnh của cha mẹ và làm giảm các tín thuế phụ thuộc vào con số đó.",
+    "shortcut": "Vì thế người soạn thuế nên chạy thử cả hai phương án trước khi đề nghị lối tắt.",
+    "ripple": "Cổ tức của một đứa con có thể lan sang tín thuế đại học của anh chị em qua thu nhập của cha mẹ.",
+    "view": "Người soạn thuế giỏi giải thích các mối liên hệ này bằng lời dễ hiểu, để cha mẹ và ông bà có thể tính chuyện cho tiền khi nhìn được toàn cảnh cả nhà."
+   },
+   "facts": [
+    {
+     "claim": "American opportunity credit up to $2,500 per eligible student; 40% may be refundable; only one credit per student per year; MAGI limit $90,000 single and $180,000 joint",
+     "url": "https://www.irs.gov/publications/p970"
+    },
+    {
+     "claim": "Lifetime learning credit is 20% of the first $10,000 of expenses, up to $2,000 per return, no limit on years, not refundable",
+     "url": "https://www.irs.gov/credits-deductions/individuals/llc"
+    },
+    {
+     "claim": "Kiddie tax applies when unearned income is more than $2,700; Form 8615; under 18, or 18 or full-time students under 24 whose earned income is not more than half their support; Form 8814 election if only interest and dividends, gross income under $13,500, no estimated payments",
+     "url": "https://www.irs.gov/taxtopics/tc553"
+    },
+    {
+     "claim": "The 2026 inflation-adjusted kiddie tax base amount under section 1(g) is $1,350",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    }
+   ],
+   "words": [
+    {
+     "term": "partially",
+     "pos": "adverb",
+     "ipa": "/ˈpɑːrʃəli/",
+     "level": "B2",
+     "def_en": "to some degree but not completely",
+     "meaning_vi": "một phần",
+     "meaning_zh": "部分地",
+     "meaning_es": "parcialmente"
+    },
+    {
+     "term": "maximum",
+     "pos": "noun",
+     "ipa": "/ˈmæksəməm/",
+     "level": "B2",
+     "def_en": "the largest amount that is allowed",
+     "meaning_vi": "mức tối đa",
+     "meaning_zh": "最高额",
+     "meaning_es": "máximo"
+    },
+    {
+     "term": "elected",
+     "pos": "verb",
+     "ipa": "/ɪˈlektɪd/",
+     "level": "C1",
+     "def_en": "formally chosen as an option under the rules",
+     "meaning_vi": "được chọn",
+     "meaning_zh": "被选用",
+     "meaning_es": "elegido"
+    },
+    {
+     "term": "tuition",
+     "pos": "noun",
+     "ipa": "/tuˈɪʃən/",
+     "level": "B2",
+     "def_en": "money paid to a school or university for teaching",
+     "meaning_vi": "học phí",
+     "meaning_zh": "学费",
+     "meaning_es": "matrícula"
+    },
+    {
+     "term": "shelter",
+     "pos": "noun",
+     "ipa": "/ˈʃeltər/",
+     "level": "C1",
+     "def_en": "a way of protecting money from being taxed",
+     "meaning_vi": "chỗ trú ẩn",
+     "meaning_zh": "避税手段",
+     "meaning_es": "refugio fiscal"
+    },
+    {
+     "term": "elect",
+     "pos": "verb",
+     "ipa": "/ɪˈlekt/",
+     "level": "C1",
+     "def_en": "to make a formal choice that the tax rules allow",
+     "meaning_vi": "chọn",
+     "meaning_zh": "选择适用",
+     "meaning_es": "optar"
+    },
+    {
+     "term": "reduce",
+     "pos": "verb",
+     "ipa": "/rɪˈduːs/",
+     "level": "B2",
+     "def_en": "to make something smaller in amount",
+     "meaning_vi": "làm giảm",
+     "meaning_zh": "减少",
+     "meaning_es": "reducir"
+    },
+    {
+     "term": "shortcut",
+     "pos": "noun",
+     "ipa": "/ˈʃɔːrtˌkʌt/",
+     "level": "B2",
+     "def_en": "a quicker way of doing something that may have hidden costs",
+     "meaning_vi": "lối tắt",
+     "meaning_zh": "捷径",
+     "meaning_es": "atajo"
+    },
+    {
+     "term": "ripple",
+     "pos": "verb",
+     "ipa": "/ˈrɪpəl/",
+     "level": "C1",
+     "def_en": "to spread outward and affect other things",
+     "meaning_vi": "lan sang",
+     "meaning_zh": "连带波及",
+     "meaning_es": "repercutir"
+    },
+    {
+     "term": "view",
+     "pos": "noun",
+     "ipa": "/vjuː/",
+     "level": "B2",
+     "def_en": "the full picture that someone can see or consider",
+     "meaning_vi": "toàn cảnh",
+     "meaning_zh": "全局视野",
+     "meaning_es": "panorama"
+    }
+   ]
+  },
+  {
+   "id": "ea1_13",
+   "section": "s1",
+   "title": "Selling the Family Home After Fourteen Years",
+   "titleVi": "Bán ngôi nhà của gia đình sau mười bốn năm",
+   "sources": [
+    {
+     "title": "Topic no. 701, Sale of your home",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/taxtopics/tc701"
+    },
+    {
+     "title": "Publication 523, Selling Your Home",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p523"
+    },
+    {
+     "title": "Revenue Procedure 2025-32",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    }
+   ],
+   "marked": "Tuan and Hoa bought a three bedroom house in 2012 for $300,000, raised two children there, and sold it in 2026 so they could move closer to their daughter. The buyer paid $950,000. To many clients that sounds like a huge taxable gain, and some delay a move for years out of fear. For most homeowners, however, a generous rule removes most or all of the tax. The preparer's job is to measure the gain correctly and then test whether the rule applies.\n\nThe gain is not simply the sale price minus the purchase price. The starting point is the [amount realized], which is the price minus selling expenses such as agent commissions and closing fees. Suppose those costs were $50,000, leaving $900,000. The other side is the adjusted basis, which adds the cost of real improvements to what the couple originally paid. A new roof and a kitchen [remodel] costing $60,000 raise their basis to $360,000. Ordinary repairs, like fixing a leaking pipe, generally do not count. The gain is therefore $540,000.\n\nNext comes the part of the law that clients find almost too [favorable] to believe. A single owner may exclude up to $250,000 of gain, and a married couple filing jointly up to $500,000. Two tests must be met within the five years ending on the sale date. One spouse must have owned the home for at least 24 months, and each spouse must have lived there as a main home for at least 24 months. The months do not have to be [consecutive], so a family that moved away for a year can still qualify. The exclusion is also generally unavailable if the couple used it for another home within the previous two years.\n\nTuan and Hoa pass both tests easily, so $500,000 of their gain disappears from income. The remaining $40,000 is a long-term capital gain, reported on Form 8949 and Schedule D. Because their other income is modest, part of it may even fall within the 0 percent rate, which for 2026 covers taxable income up to $98,900 on a joint return. They must report the sale if they receive Form 1099-S, even when the entire gain is [excludable].\n\nSeveral [complications] deserve attention before the preparer signs off on the sale. Owners who move early because of a new job at least 50 miles farther away, a health problem, or an [unforeseeable] event such as a divorce may qualify for a partial exclusion. If part of the home was rented or used as an office, depreciation claimed after May 6, 1997 cannot be excluded and is taxed when the house is sold. Periods after 2008 when the property was not the main home can also limit the [benefit]. Members of the armed forces and the Foreign Service may suspend the five year test for up to ten years while on extended duty.\n\nFor the preparer, the most important document is often a folder of old receipts. Without proof of the roof and the kitchen, the couple's basis would fall back to $300,000 and their taxable gain would more than [double]. Clients who plan to stay in a home for decades should be told early to [preserve] those records, because the sale may come long after they have forgotten what they spent.",
+   "viFull": [
+    "Tuấn và Hoa mua một căn nhà ba phòng ngủ năm 2012 với giá 300.000 đô la, nuôi hai con lớn lên ở đó, và bán nó năm 2026 để dọn tới gần con gái. Người mua trả 950.000 đô la. Với nhiều khách hàng, nghe như một khoản lời chịu thuế khổng lồ, và có người trì hoãn việc dọn nhà nhiều năm vì sợ. Tuy nhiên, với phần lớn chủ nhà, một quy tắc rộng rãi xóa đi phần lớn hoặc toàn bộ tiền thuế. Việc của người soạn thuế là tính đúng khoản lời rồi kiểm xem quy tắc đó có áp dụng không.",
+    "Khoản lời không chỉ đơn giản là giá bán trừ giá mua. Điểm xuất phát là số tiền thực nhận, tức giá bán trừ chi phí bán như hoa hồng môi giới và phí làm thủ tục. Giả sử các chi phí đó là 50.000 đô la, còn lại 900.000 đô la. Phía bên kia là giá vốn đã điều chỉnh, cộng chi phí của những cải tạo thật sự vào số tiền hai vợ chồng đã trả lúc đầu. Một mái nhà mới và một lần sửa sang lại nhà bếp tốn 60.000 đô la nâng giá vốn của họ lên 360.000 đô la. Những sửa chữa thông thường, như sửa ống nước rỉ, nói chung không được tính. Vậy khoản lời là 540.000 đô la.",
+    "Tiếp theo là phần luật mà khách thấy ưu ái tới mức khó tin. Chủ nhà độc thân có thể loại trừ tối đa 250.000 đô la tiền lời, và vợ chồng khai chung tối đa 500.000 đô la. Phải đáp ứng hai điều kiện trong năm năm tính tới ngày bán. Một người phải sở hữu căn nhà ít nhất 24 tháng, và mỗi người phải sống ở đó làm nhà chính ít nhất 24 tháng. Các tháng không cần liên tiếp nhau, nên một gia đình đi xa một năm vẫn có thể đủ điều kiện. Quyền loại trừ nói chung cũng không dùng được nếu hai vợ chồng đã dùng nó cho một căn nhà khác trong hai năm trước đó.",
+    "Tuấn và Hoa dễ dàng đạt cả hai điều kiện, nên 500.000 đô la tiền lời biến mất khỏi thu nhập. 40.000 đô la còn lại là lãi vốn dài hạn, khai trên Form 8949 và Schedule D. Vì thu nhập khác của họ khiêm tốn, một phần thậm chí có thể rơi vào mức thuế 0 phần trăm, mà năm 2026 áp cho thu nhập chịu thuế tới 98.900 đô la trên tờ khai chung. Họ phải khai việc bán nhà nếu nhận Form 1099-S, kể cả khi toàn bộ tiền lời đều được loại trừ.",
+    "Có vài điểm phức tạp cần chú ý trước khi người soạn thuế chốt phần bán nhà. Chủ nhà dọn đi sớm vì công việc mới xa hơn ít nhất 50 dặm, vì vấn đề sức khỏe, hoặc vì một biến cố không lường trước như ly hôn có thể được loại trừ một phần. Nếu một phần căn nhà từng cho thuê hoặc dùng làm văn phòng, phần khấu hao đã nhận sau ngày 6 tháng 5 năm 1997 không được loại trừ và bị đánh thuế khi bán nhà. Những giai đoạn sau năm 2008 khi căn nhà không phải nhà chính cũng có thể giới hạn quyền lợi này. Quân nhân và nhân viên ngoại giao có thể tạm ngưng tính mốc năm năm tối đa mười năm khi đi công tác dài hạn.",
+    "Với người soạn thuế, giấy tờ quan trọng nhất thường là một tập hóa đơn cũ. Không có bằng chứng về mái nhà và nhà bếp, giá vốn của hai vợ chồng sẽ quay về 300.000 đô la và khoản lời chịu thuế sẽ tăng hơn gấp đôi. Những khách định ở một căn nhà hàng chục năm nên được dặn sớm là phải giữ gìn các giấy tờ đó, vì việc bán nhà có thể xảy ra rất lâu sau khi họ đã quên mình từng tiêu những gì."
+   ],
+   "vi": {
+    "amount realized": "Điểm xuất phát là số tiền thực nhận, tức giá bán trừ chi phí bán như hoa hồng môi giới và phí làm thủ tục.",
+    "remodel": "Một mái nhà mới và một lần sửa sang lại nhà bếp tốn 60.000 đô la nâng giá vốn của họ lên 360.000 đô la.",
+    "favorable": "Tiếp theo là phần luật mà khách thấy ưu ái tới mức khó tin.",
+    "consecutive": "Các tháng không cần liên tiếp nhau, nên một gia đình đi xa một năm vẫn có thể đủ điều kiện.",
+    "excludable": "Họ phải khai việc bán nhà nếu nhận Form 1099-S, kể cả khi toàn bộ tiền lời đều được loại trừ.",
+    "complications": "Có vài điểm phức tạp cần chú ý trước khi người soạn thuế chốt phần bán nhà.",
+    "unforeseeable": "Chủ nhà dọn đi sớm vì công việc mới xa hơn ít nhất 50 dặm, vì vấn đề sức khỏe, hoặc vì một biến cố không lường trước như ly hôn có thể được loại trừ một phần.",
+    "benefit": "Những giai đoạn sau năm 2008 khi căn nhà không phải nhà chính cũng có thể giới hạn quyền lợi này.",
+    "double": "Không có bằng chứng về mái nhà và nhà bếp, giá vốn của hai vợ chồng sẽ quay về 300.000 đô la và khoản lời chịu thuế sẽ tăng hơn gấp đôi.",
+    "preserve": "Những khách định ở một căn nhà hàng chục năm nên được dặn sớm là phải giữ gìn các giấy tờ đó, vì việc bán nhà có thể xảy ra rất lâu sau khi họ đã quên mình từng tiêu những gì."
+   },
+   "facts": [
+    {
+     "claim": "Exclude up to $250,000, or $500,000 joint; owned and used as residence at least 24 months of the 5 years before sale; generally not available if another home sale exclusion used within 2 years; report if Form 1099-S received; Form 8949 and Schedule D; uniformed and Foreign Service may suspend the 5-year test up to 10 years",
+     "url": "https://www.irs.gov/taxtopics/tc701"
+    },
+    {
+     "claim": "Amount realized is selling price minus selling expenses; improvements are added to basis, repairs generally are not; partial exclusion for work move 50 miles farther, health, or unforeseeable events; depreciation after May 6, 1997 cannot be excluded; nonqualified use after 2008",
+     "url": "https://www.irs.gov/publications/p523"
+    },
+    {
+     "claim": "2026 0% capital gains rate applies up to $98,900 of taxable income for joint filers",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    }
+   ],
+   "words": [
+    {
+     "term": "amount realized",
+     "pos": "phrase",
+     "ipa": "/əˈmaʊnt ˈriːəˌlaɪzd/",
+     "level": "C1",
+     "def_en": "the sale price of property after selling costs are taken away",
+     "meaning_vi": "số tiền thực nhận",
+     "meaning_zh": "实现金额",
+     "meaning_es": "importe obtenido"
+    },
+    {
+     "term": "remodel",
+     "pos": "noun",
+     "ipa": "/riːˈmɑːdəl/",
+     "level": "B2",
+     "def_en": "a project that changes the structure or look of a room or building",
+     "meaning_vi": "sự sửa sang lại",
+     "meaning_zh": "翻修",
+     "meaning_es": "remodelación"
+    },
+    {
+     "term": "favorable",
+     "pos": "adjective",
+     "ipa": "/ˈfeɪvərəbəl/",
+     "level": "B2",
+     "def_en": "giving an advantage or a good result",
+     "meaning_vi": "ưu ái",
+     "meaning_zh": "有利的",
+     "meaning_es": "favorable"
+    },
+    {
+     "term": "consecutive",
+     "pos": "adjective",
+     "ipa": "/kənˈsekjətɪv/",
+     "level": "B2",
+     "def_en": "following one after another without a break",
+     "meaning_vi": "liên tiếp",
+     "meaning_zh": "连续的",
+     "meaning_es": "consecutivo"
+    },
+    {
+     "term": "excludable",
+     "pos": "adjective",
+     "ipa": "/ɪkˈskluːdəbəl/",
+     "level": "C1",
+     "def_en": "allowed to be kept out of taxable income",
+     "meaning_vi": "được loại trừ",
+     "meaning_zh": "可排除的",
+     "meaning_es": "excluible"
+    },
+    {
+     "term": "complications",
+     "pos": "noun",
+     "ipa": "/ˌkɑːmpləˈkeɪʃənz/",
+     "level": "B2",
+     "def_en": "extra factors that make a situation harder to handle",
+     "meaning_vi": "điểm phức tạp",
+     "meaning_zh": "复杂情况",
+     "meaning_es": "complicaciones"
+    },
+    {
+     "term": "unforeseeable",
+     "pos": "adjective",
+     "ipa": "/ˌʌnfɔːrˈsiːəbəl/",
+     "level": "C1",
+     "def_en": "impossible to predict or expect in advance",
+     "meaning_vi": "không lường trước",
+     "meaning_zh": "无法预见的",
+     "meaning_es": "imprevisible"
+    },
+    {
+     "term": "benefit",
+     "pos": "noun",
+     "ipa": "/ˈbenəfɪt/",
+     "level": "B2",
+     "def_en": "an advantage or saving that a rule provides",
+     "meaning_vi": "quyền lợi",
+     "meaning_zh": "优惠",
+     "meaning_es": "beneficio"
+    },
+    {
+     "term": "double",
+     "pos": "verb",
+     "ipa": "/ˈdʌbəl/",
+     "level": "B2",
+     "def_en": "to become twice as large",
+     "meaning_vi": "tăng gấp đôi",
+     "meaning_zh": "翻倍",
+     "meaning_es": "duplicarse"
+    },
+    {
+     "term": "preserve",
+     "pos": "verb",
+     "ipa": "/prɪˈzɜːrv/",
+     "level": "B2",
+     "def_en": "to keep something safe so that it lasts",
+     "meaning_vi": "giữ gìn",
+     "meaning_zh": "妥善保存",
+     "meaning_es": "preservar"
+    }
+   ]
+  }
+ ]
+}
