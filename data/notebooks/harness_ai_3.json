@@ -1,0 +1,1336 @@
+{
+ "id": "hai3",
+ "name": "Harness AI 3 · Dùng AI trong công việc thật",
+ "hub_id": "hub_toeic_hub",
+ "sort": 10,
+ "sections": [
+  {
+   "id": "c1",
+   "name": "1 · Chạy quảng cáo"
+  },
+  {
+   "id": "c2",
+   "name": "2 · Landing page & website"
+  },
+  {
+   "id": "c3",
+   "name": "3 · Video & xưởng video"
+  },
+  {
+   "id": "c4",
+   "name": "4 · Data analyst & data scientist"
+  },
+  {
+   "id": "c5",
+   "name": "5 · Kế hoạch & chi phí"
+  },
+  {
+   "id": "c6",
+   "name": "6 · Lương thưởng & incentive"
+  },
+  {
+   "id": "c7",
+   "name": "7 · Kế toán, kiểm toán & thuế Mỹ"
+  }
+ ],
+ "nested": true,
+ "lessons": [
+  {
+   "id": "h3_01",
+   "section": "c1",
+   "title": "From thirty minutes to thirty seconds: a marketer builds ad tools with Claude Code",
+   "titleVi": "Từ 30 phút còn 30 giây: một người làm marketing tự làm công cụ quảng cáo bằng Claude Code",
+   "sources": [
+    {
+     "title": "How Anthropic's Growth Marketing team cut ad creation time from 30 minutes to 30 seconds with Claude Code",
+     "publisher": "Claude by Anthropic",
+     "url": "https://claude.com/blog/how-anthropic-uses-claude-marketing"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Austin Lau, Growth Marketing ở Anthropic, chưa từng viết code; bài đăng 26/1/2026; sau 1 tuần làm được 2 workflow",
+     "url": "https://claude.com/blog/how-anthropic-uses-claude-marketing"
+    },
+    {
+     "claim": "Plugin Figma tạo mọi biến thể ảnh quảng cáo theo nhiều tỉ lệ khung hình, làm trong 45 phút tới 1 giờ, tiết kiệm gần 30 phút mỗi đợt",
+     "url": "https://claude.com/blog/how-anthropic-uses-claude-marketing"
+    },
+    {
+     "claim": "Lệnh /rsa: kiểm theo skill về giọng thương hiệu, độ chính xác sản phẩm, best practice Google Ads; xuất CSV 15 headline + 4 description; người duyệt tay trước khi tải lên; 30 phút còn 30 giây mỗi quảng cáo",
+     "url": "https://claude.com/blog/how-anthropic-uses-claude-marketing"
+    }
+   ],
+   "marked": "Austin Lau works on the Growth Marketing team at Anthropic, and until recently Austin had never written a single line of code. In a post from January 2026, Austin admits being [skeptical] at first and even saying, I have zero idea what this product is for. Then a colleague shared a simple guide for installing Claude Code as a non-technical employee. One week later, Austin had built two small tools that changed the daily work of making ads.\n\nThe secret was not learning to program. Austin's main advice is to describe the problem in [plain language], the way you would explain it to a helpful coworker. For example, the team often needed ten or more versions of the same ad picture, each carrying different words. Doing this by hand in the design tool Figma took about thirty minutes for every large batch. Austin asked Claude Code to build a small Figma plugin, pointed it to the public Figma documentation, and had a working tool in about an hour.\n\nNow the process is simple. Austin copies the ad text from a Google Sheet, pastes it into the plugin and chooses the picture frame. With one click, the plugin creates every [permutation] of text and image. It also produces each version in every [aspect ratio] the team needs, such as square for feeds or tall for stories.\n\nThe second tool is for Google search ads. Google lets you give up to fifteen unique short titles in each responsive search ad, and it mixes them to find the best combination. Writing a fresh [headline] fifteen times, with strict character limits, is slow and tiring. So Austin created a [slash command], a short shortcut typed into Claude Code that starts a saved workflow. When Austin types it, Claude asks for the campaign data, the current ads and the keywords. It then checks every line against saved skills that describe the brand's [tone of voice], the product facts and Google's own advice.\n\nThe human is still in charge. Austin reads the drafts and asks whether the main promise to the customer will really [land] with real people. After some back and forth, Claude puts everything into one spreadsheet file with fifteen titles and four descriptions per ad. Austin reviews that file by hand before uploading it to Google Ads. Because ads need a [refresh] every few weeks, this saves time again and again. The post says work that used to take thirty minutes per ad now takes about thirty seconds.\n\nWhat can a beginner copy from this story? Start with a tiny project, because the very first test Austin tried was a simple calculator app. Explain the challenge instead of worrying about code. Give the AI the official documents it needs. Keep people in the loop, since the example copy came from real product marketers and copywriters. Most of all, expect a rough first draft and treat [persistence] as part of the skill. In the words of Austin, all you need to know is how to explain your challenge.",
+   "vi": {
+    "skeptical": "Trong một bài viết tháng 1 năm 2026, Austin thừa nhận lúc đầu rất hoài nghi, thậm chí còn nói: mình chẳng biết sản phẩm này dùng để làm gì.",
+    "plain language": "Lời khuyên chính của Austin là mô tả vấn đề bằng ngôn ngữ đời thường, như cách bạn giải thích cho một đồng nghiệp tốt bụng.",
+    "permutation": "Chỉ với một cú bấm, plugin tạo ra mọi cách kết hợp giữa chữ và hình.",
+    "aspect ratio": "Nó còn xuất mỗi phiên bản theo mọi tỉ lệ khung hình mà nhóm cần, như hình vuông cho bảng tin hay hình dọc cho story.",
+    "headline": "Viết mới một tiêu đề tới mười lăm lần, với giới hạn số ký tự rất gắt, vừa chậm vừa mệt.",
+    "slash command": "Vì vậy Austin tạo một lệnh tắt, tức một phím tắt ngắn gõ vào Claude Code để chạy một quy trình đã lưu sẵn.",
+    "tone of voice": "Sau đó nó kiểm từng dòng theo các skill đã lưu, mô tả giọng điệu thương hiệu, thông tin sản phẩm và lời khuyên của chính Google.",
+    "land": "Austin đọc bản nháp và tự hỏi lời hứa chính với khách hàng có thật sự chạm tới người đọc thật không.",
+    "refresh": "Vì quảng cáo cần làm mới vài tuần một lần, cách này tiết kiệm thời gian hết lần này tới lần khác.",
+    "persistence": "Quan trọng nhất, hãy chờ đợi một bản nháp đầu còn thô và coi sự kiên trì là một phần của kỹ năng."
+   },
+   "translation": "Austin Lau làm ở nhóm Growth Marketing (marketing tăng trưởng) của Anthropic, và cho tới gần đây Austin chưa từng viết một dòng code nào. Trong một bài viết tháng 1 năm 2026, Austin thừa nhận lúc đầu rất hoài nghi, thậm chí còn nói: \"Mình chẳng biết sản phẩm này dùng để làm gì.\" Rồi một đồng nghiệp chia sẻ một hướng dẫn đơn giản để cài Claude Code cho nhân viên không rành kỹ thuật. Một tuần sau, Austin đã làm được hai công cụ nhỏ, thay đổi hẳn công việc làm quảng cáo hằng ngày.\n\nBí quyết không phải là học lập trình. Lời khuyên chính của Austin là mô tả vấn đề bằng ngôn ngữ đời thường, như cách bạn giải thích cho một đồng nghiệp tốt bụng. Ví dụ, nhóm thường cần mười phiên bản trở lên của cùng một tấm hình quảng cáo, mỗi bản mang dòng chữ khác nhau. Làm tay việc này trong phần mềm thiết kế Figma mất khoảng ba mươi phút cho mỗi đợt lớn. Austin nhờ Claude Code làm một plugin nhỏ cho Figma, chỉ cho nó tài liệu công khai của Figma, và có công cụ chạy được trong khoảng một giờ.\n\nGiờ quy trình rất đơn giản. Austin chép chữ quảng cáo từ Google Sheet, dán vào plugin và chọn khung hình. Chỉ với một cú bấm, plugin tạo ra mọi cách kết hợp giữa chữ và hình. Nó còn xuất mỗi phiên bản theo mọi tỉ lệ khung hình mà nhóm cần, như hình vuông cho bảng tin hay hình dọc cho story.\n\nCông cụ thứ hai dành cho quảng cáo tìm kiếm của Google. Google cho phép đưa tối đa mười lăm dòng tiêu đề ngắn khác nhau cho mỗi quảng cáo tìm kiếm thích ứng, rồi tự trộn để tìm tổ hợp tốt nhất. Viết mới một tiêu đề tới mười lăm lần, với giới hạn số ký tự rất gắt, vừa chậm vừa mệt. Vì vậy Austin tạo một lệnh tắt, tức một phím tắt ngắn gõ vào Claude Code để chạy một quy trình đã lưu sẵn. Khi Austin gõ lệnh, Claude hỏi dữ liệu chiến dịch, các quảng cáo hiện có và từ khoá. Sau đó nó kiểm từng dòng theo các skill đã lưu, mô tả giọng điệu thương hiệu, thông tin sản phẩm và lời khuyên của chính Google.\n\nCon người vẫn là người cầm lái. Austin đọc bản nháp và tự hỏi lời hứa chính với khách hàng có thật sự chạm tới người đọc thật không. Sau vài lượt qua lại, Claude gom tất cả vào một file bảng tính với mười lăm tiêu đề và bốn đoạn mô tả cho mỗi quảng cáo. Austin tự kiểm file đó bằng tay trước khi tải lên Google Ads. Vì quảng cáo cần làm mới vài tuần một lần, cách này tiết kiệm thời gian hết lần này tới lần khác. Bài viết cho biết việc trước đây mất ba mươi phút cho mỗi quảng cáo, giờ chỉ còn khoảng ba mươi giây.\n\nNgười mới có thể học theo điều gì? Bắt đầu bằng một dự án thật nhỏ, vì bài thử đầu tiên của Austin chỉ là một app máy tính bỏ túi đơn giản. Giải thích thử thách của mình thay vì lo lắng về code. Đưa cho AI những tài liệu chính thức nó cần. Giữ con người trong vòng kiểm tra, vì các mẫu chữ quảng cáo đến từ những người làm marketing sản phẩm và viết quảng cáo thật. Quan trọng nhất, hãy chờ đợi một bản nháp đầu còn thô và coi sự kiên trì là một phần của kỹ năng. Như Austin nói: tất cả những gì bạn cần biết là cách giải thích thử thách của mình.",
+   "words": [
+    {
+     "term": "skeptical",
+     "pos": "adjective",
+     "ipa": "/ˈskɛptɪkəl/",
+     "level": "B2",
+     "def_en": "doubting that something is true or useful",
+     "meaning_vi": "hoài nghi",
+     "meaning_zh": "怀疑的",
+     "meaning_es": "escéptico"
+    },
+    {
+     "term": "plain language",
+     "pos": "noun phrase",
+     "ipa": "/ˌpleɪn ˈlæŋɡwɪdʒ/",
+     "level": "B2",
+     "def_en": "simple everyday words that anyone can understand",
+     "meaning_vi": "ngôn ngữ đời thường",
+     "meaning_zh": "浅白的语言",
+     "meaning_es": "lenguaje sencillo"
+    },
+    {
+     "term": "permutation",
+     "pos": "noun",
+     "ipa": "/ˌpɝmjəˈteɪʃən/",
+     "level": "C1",
+     "def_en": "one of the possible ways to combine or arrange a set of items",
+     "meaning_vi": "cách kết hợp",
+     "meaning_zh": "排列组合",
+     "meaning_es": "permutación"
+    },
+    {
+     "term": "aspect ratio",
+     "pos": "noun phrase",
+     "ipa": "/ˈæspɛkt ˌreɪʃioʊ/",
+     "level": "C1",
+     "def_en": "the relation between the width and height of a picture or screen",
+     "meaning_vi": "tỉ lệ khung hình",
+     "meaning_zh": "宽高比",
+     "meaning_es": "relación de aspecto"
+    },
+    {
+     "term": "headline",
+     "pos": "noun",
+     "ipa": "/ˈhɛdˌlaɪn/",
+     "level": "B1",
+     "def_en": "the short title at the top of an ad or article",
+     "meaning_vi": "tiêu đề",
+     "meaning_zh": "标题",
+     "meaning_es": "titular"
+    },
+    {
+     "term": "slash command",
+     "pos": "noun phrase",
+     "ipa": "/ˈslæʃ kəˌmænd/",
+     "level": "C1",
+     "def_en": "a short typed shortcut beginning with a special symbol that starts a saved task",
+     "meaning_vi": "lệnh tắt",
+     "meaning_zh": "斜杠命令",
+     "meaning_es": "comando de barra"
+    },
+    {
+     "term": "tone of voice",
+     "pos": "noun phrase",
+     "ipa": "/ˌtoʊn əv ˈvɔɪs/",
+     "level": "B2",
+     "def_en": "the personality and feeling that a brand shows in its words",
+     "meaning_vi": "giọng điệu thương hiệu",
+     "meaning_zh": "品牌语调",
+     "meaning_es": "tono de voz"
+    },
+    {
+     "term": "land",
+     "pos": "verb",
+     "ipa": "/lænd/",
+     "level": "B2",
+     "def_en": "to be understood and have the effect you wanted on an audience",
+     "meaning_vi": "chạm tới người xem",
+     "meaning_zh": "打动人心",
+     "meaning_es": "calar"
+    },
+    {
+     "term": "refresh",
+     "pos": "noun",
+     "ipa": "/ˈriˌfrɛʃ/",
+     "level": "B2",
+     "def_en": "an update that replaces old content with new versions",
+     "meaning_vi": "làm mới",
+     "meaning_zh": "更新换代",
+     "meaning_es": "renovación"
+    },
+    {
+     "term": "persistence",
+     "pos": "noun",
+     "ipa": "/pɚˈsɪstəns/",
+     "level": "C1",
+     "def_en": "continuing to try even when something is difficult",
+     "meaning_vi": "sự kiên trì",
+     "meaning_zh": "坚持不懈",
+     "meaning_es": "perseverancia"
+    }
+   ]
+  },
+  {
+   "id": "h3_02",
+   "section": "c1",
+   "title": "AI Max for Search: give the co-pilot clear rules",
+   "titleVi": "AI Max cho quảng cáo tìm kiếm: đặt luật rõ ràng cho phi công phụ",
+   "sources": [
+    {
+     "title": "Optimize Google Ads with AI Max for Search campaigns",
+     "publisher": "Google Ads Help",
+     "url": "https://support.google.com/google-ads/answer/15910187"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "AI Max không phải loại chiến dịch mới mà là bộ tính năng bật trong chiến dịch Search; gồm search term matching (broad match + keywordless, location of interest, brand/URL inclusion và exclusion) và asset optimization (text customization, final URL expansion)",
+     "url": "https://support.google.com/google-ads/answer/15910187"
+    },
+    {
+     "claim": "Muốn chặn truy vấn, trang, chữ không mong muốn: giữ AI Max bật và dùng negative keyword, brand exclusion, URL exclusion, text guidelines, xoá asset",
+     "url": "https://support.google.com/google-ads/answer/15910187"
+    },
+    {
+     "claim": "Kiểm tracking template với lpurl dạng khuyến nghị; chiến dịch bị giới hạn ngân sách thì AI Max kém hiệu quả; báo cáo search terms có match type AI Max; final URL expansion có thể không tôn trọng asset đã ghim",
+     "url": "https://support.google.com/google-ads/answer/15910187"
+    }
+   ],
+   "marked": "Many small business owners open Google Ads and see a new switch called AI Max. It sounds like a robot that will spend your money on its own. The Google Ads help page explains that it is something calmer. AI Max is not a new campaign type but a set of features you turn on inside a normal Search campaign. The key mindset is that you are not handing over the steering wheel. You are giving a fast [co-pilot] clear rules to follow.\n\nThe first feature is search term matching, which looks beyond the exact keywords you typed. It uses [broad match] and keywordless technology to read your ads and your website, then shows your ad for searches with the same meaning. For example, a bakery that bids on birthday cake might also appear for someone who types where can I order a cake for my daughter tomorrow. It can also reach people by their interest in a [destination], such as someone in Hanoi who is planning a trip to Da Nang. You can turn this feature off for a single ad group if you need tight control.\n\nThe second feature is about the ad itself. Text [customization] writes new ad lines from your existing ads, your landing page and your other assets. Final URL expansion sends each visitor to the page on your site that best matches the search. Both are on by default, and you can [toggle] each one separately at the campaign level. One warning matters here, because if Final URL expansion is on, lines you have pinned to a fixed position may not be respected.\n\nSo how do you keep the robot polite? The advice from Google is not to switch AI Max off, but to use the controls around it. A brand [exclusion] stops your ad from showing for brands you do not want to be linked with. Text guidelines let you block words and set rules for your [messaging], such as never promising the cheapest price. Negative keywords block searches that are [irrelevant] to you, like the word free for a paid course. You can also remove any single asset you do not like.\n\nAI also needs good data to learn. The help page reminds you to check that your [tracking] still works with dynamic landing pages, using the recommended forms of the lpurl tag, otherwise visitors may land on a missing page. It also warns that a campaign limited by its budget will not get much benefit. The search terms report now shows AI Max as its own match type, and the landing pages report shows which page the system selected. Read these reports every week, because they are your window into what the machine has been doing, often adjusting in [real time].\n\nHere is a simple weekly routine for a beginner. On Monday, read the search terms and add negatives for anything strange. On Wednesday, look at the new text the system wrote and remove lines that do not sound like you. On Friday, compare cost and sales with the week before. The AI does the fast guessing, and you stay the editor who decides what represents your business.",
+   "vi": {
+    "co-pilot": "Bạn đang đưa cho một phi công phụ nhanh nhẹn những luật rõ ràng để làm theo.",
+    "broad match": "Nó dùng đối sánh rộng và công nghệ không cần từ khoá để đọc quảng cáo và website của bạn, rồi hiện quảng cáo cho những lượt tìm kiếm cùng ý nghĩa.",
+    "destination": "Nó còn tiếp cận người dùng theo mối quan tâm của họ tới một điểm đến, như một người ở Hà Nội đang lên kế hoạch đi Đà Nẵng.",
+    "customization": "Tính năng tuỳ biến chữ sẽ viết những dòng quảng cáo mới từ quảng cáo hiện có, trang đích và các tài sản khác của bạn.",
+    "toggle": "Cả hai đều bật sẵn, và bạn có thể bật tắt riêng từng cái ở cấp chiến dịch.",
+    "exclusion": "Loại trừ thương hiệu ngăn quảng cáo của bạn hiện ra với những thương hiệu bạn không muốn bị gắn tên.",
+    "messaging": "Hướng dẫn về chữ cho phép bạn chặn từ ngữ và đặt luật cho thông điệp, như không bao giờ hứa giá rẻ nhất.",
+    "irrelevant": "Từ khoá phủ định chặn những lượt tìm kiếm không liên quan tới bạn, như chữ miễn phí cho một khoá học có thu phí.",
+    "tracking": "Trang hướng dẫn nhắc bạn kiểm tra việc theo dõi đo lường vẫn chạy với trang đích động, dùng đúng dạng thẻ lpurl được khuyến nghị, nếu không khách có thể vào phải một trang không tồn tại.",
+    "real time": "Hãy đọc các báo cáo này mỗi tuần, vì chúng là cửa sổ để bạn thấy cỗ máy đã làm gì, vốn thường tự điều chỉnh theo thời gian thực."
+   },
+   "translation": "Nhiều chủ doanh nghiệp nhỏ mở Google Ads và thấy một công tắc mới tên AI Max. Nghe như một con robot sẽ tự tiêu tiền của bạn. Trang hướng dẫn của Google Ads giải thích rằng nó hiền hơn vậy. AI Max không phải một loại chiến dịch mới, mà là một bộ tính năng bạn bật bên trong một chiến dịch Search bình thường. Cách nghĩ then chốt: bạn không giao luôn tay lái. Bạn đang đưa cho một phi công phụ nhanh nhẹn những luật rõ ràng để làm theo.\n\nTính năng thứ nhất là khớp cụm từ tìm kiếm, nhìn xa hơn những từ khoá chính xác bạn đã gõ. Nó dùng đối sánh rộng và công nghệ không cần từ khoá để đọc quảng cáo và website của bạn, rồi hiện quảng cáo cho những lượt tìm kiếm cùng ý nghĩa. Ví dụ, một tiệm bánh đặt từ khoá \"bánh sinh nhật\" có thể hiện ra với người gõ \"đặt bánh cho con gái ở đâu kịp ngày mai\". Nó còn tiếp cận người dùng theo mối quan tâm của họ tới một điểm đến, như một người ở Hà Nội đang lên kế hoạch đi Đà Nẵng. Bạn có thể tắt tính năng này cho riêng một nhóm quảng cáo nếu cần kiểm soát chặt.\n\nTính năng thứ hai nói về chính mẫu quảng cáo. Tính năng tuỳ biến chữ sẽ viết những dòng quảng cáo mới từ quảng cáo hiện có, trang đích và các tài sản khác của bạn. Mở rộng URL cuối cùng đưa mỗi người xem tới trang trên website khớp nhất với lượt tìm kiếm. Cả hai đều bật sẵn, và bạn có thể bật tắt riêng từng cái ở cấp chiến dịch. Có một lưu ý quan trọng: nếu bật mở rộng URL cuối cùng, những dòng bạn đã ghim cố định có thể không được giữ đúng vị trí.\n\nVậy làm sao để con robot cư xử đàng hoàng? Lời khuyên của Google là đừng tắt AI Max, mà hãy dùng các công cụ kiểm soát xung quanh nó. Loại trừ thương hiệu ngăn quảng cáo của bạn hiện ra với những thương hiệu bạn không muốn bị gắn tên. Hướng dẫn về chữ cho phép bạn chặn từ ngữ và đặt luật cho thông điệp, như không bao giờ hứa \"giá rẻ nhất\". Từ khoá phủ định chặn những lượt tìm kiếm không liên quan tới bạn, như chữ \"miễn phí\" cho một khoá học có thu phí. Bạn cũng có thể xoá bất kỳ tài sản quảng cáo nào bạn không thích.\n\nAI cũng cần dữ liệu tốt để học. Trang hướng dẫn nhắc bạn kiểm tra việc theo dõi đo lường vẫn chạy với trang đích động, dùng đúng dạng thẻ lpurl được khuyến nghị, nếu không khách có thể vào phải một trang không tồn tại. Trang cũng cảnh báo rằng chiến dịch bị giới hạn ngân sách sẽ không được lợi nhiều. Báo cáo cụm từ tìm kiếm giờ hiện AI Max như một kiểu khớp riêng, và báo cáo trang đích cho biết hệ thống đã chọn trang nào. Hãy đọc các báo cáo này mỗi tuần, vì chúng là cửa sổ để bạn thấy cỗ máy đã làm gì, vốn thường tự điều chỉnh theo thời gian thực.\n\nĐây là một thói quen hằng tuần đơn giản cho người mới. Thứ Hai: đọc các cụm từ tìm kiếm và thêm từ khoá phủ định cho những gì lạ. Thứ Tư: xem các dòng chữ mới hệ thống đã viết và xoá những dòng không giống giọng của bạn. Thứ Sáu: so sánh chi phí và doanh số với tuần trước. AI lo phần đoán nhanh, còn bạn vẫn là người biên tập, quyết định điều gì đại diện cho doanh nghiệp của mình.",
+   "words": [
+    {
+     "term": "co-pilot",
+     "pos": "noun",
+     "ipa": "/ˈkoʊˌpaɪlət/",
+     "level": "B2",
+     "def_en": "a helper who works beside you while you stay in charge",
+     "meaning_vi": "phi công phụ",
+     "meaning_zh": "副驾驶",
+     "meaning_es": "copiloto"
+    },
+    {
+     "term": "broad match",
+     "pos": "noun phrase",
+     "ipa": "/ˌbrɔd ˈmætʃ/",
+     "level": "C1",
+     "def_en": "an ad setting that shows ads for searches with related meaning, not only exact words",
+     "meaning_vi": "đối sánh rộng",
+     "meaning_zh": "广泛匹配",
+     "meaning_es": "concordancia amplia"
+    },
+    {
+     "term": "destination",
+     "pos": "noun",
+     "ipa": "/ˌdɛstəˈneɪʃən/",
+     "level": "B1",
+     "def_en": "the place where someone is going or wants to travel",
+     "meaning_vi": "điểm đến",
+     "meaning_zh": "目的地",
+     "meaning_es": "destino"
+    },
+    {
+     "term": "customization",
+     "pos": "noun",
+     "ipa": "/ˌkʌstəməˈzeɪʃən/",
+     "level": "B2",
+     "def_en": "changing something so it fits a particular person or need",
+     "meaning_vi": "tuỳ biến",
+     "meaning_zh": "定制",
+     "meaning_es": "personalización"
+    },
+    {
+     "term": "toggle",
+     "pos": "verb",
+     "ipa": "/ˈtɑɡəl/",
+     "level": "C1",
+     "def_en": "to switch a setting on or off",
+     "meaning_vi": "bật tắt",
+     "meaning_zh": "切换开关",
+     "meaning_es": "activar o desactivar"
+    },
+    {
+     "term": "exclusion",
+     "pos": "noun",
+     "ipa": "/ɪkˈskluʒən/",
+     "level": "C1",
+     "def_en": "a rule that keeps something out on purpose",
+     "meaning_vi": "loại trừ",
+     "meaning_zh": "排除",
+     "meaning_es": "exclusión"
+    },
+    {
+     "term": "messaging",
+     "pos": "noun",
+     "ipa": "/ˈmɛsɪdʒɪŋ/",
+     "level": "B2",
+     "def_en": "the main ideas and words a company uses to talk to customers",
+     "meaning_vi": "thông điệp",
+     "meaning_zh": "宣传信息",
+     "meaning_es": "mensajes"
+    },
+    {
+     "term": "irrelevant",
+     "pos": "adjective",
+     "ipa": "/ɪˈrɛləvənt/",
+     "level": "B2",
+     "def_en": "not connected with what you need or are talking about",
+     "meaning_vi": "không liên quan",
+     "meaning_zh": "无关的",
+     "meaning_es": "irrelevante"
+    },
+    {
+     "term": "tracking",
+     "pos": "noun",
+     "ipa": "/ˈtrækɪŋ/",
+     "level": "B2",
+     "def_en": "recording what visitors do so you can measure results",
+     "meaning_vi": "theo dõi đo lường",
+     "meaning_zh": "跟踪统计",
+     "meaning_es": "seguimiento"
+    },
+    {
+     "term": "real time",
+     "pos": "noun phrase",
+     "ipa": "/ˈril ˌtaɪm/",
+     "level": "B2",
+     "def_en": "the actual moment when something is happening, with no delay",
+     "meaning_vi": "thời gian thực",
+     "meaning_zh": "实时",
+     "meaning_es": "tiempo real"
+    }
+   ]
+  },
+  {
+   "id": "h3_03",
+   "section": "c2",
+   "title": "A custom web page in fifteen minutes, with no code",
+   "titleVi": "Một trang web riêng trong 15 phút, không cần biết code",
+   "sources": [
+    {
+     "title": "Create a custom webpage",
+     "publisher": "Claude Academy",
+     "url": "https://academy.claude.com/use-cases/create-a-custom-webpage"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Use case Claude Academy khoảng 15 phút: tạo trang portfolio HTML, tải lên CV, 3-5 mô tả dự án, ảnh mẫu thiết kế",
+     "url": "https://academy.claude.com/use-cases/create-a-custom-webpage"
+    },
+    {
+     "claim": "Hướng thiết kế: tinh tế kiểu editorial như agency cao cấp; tránh layout chung chung, gradient kiểu AI, quá đối xứng; kết quả mẫu dùng cặp font serif và sans, hiệu ứng băng dính, animation khi cuộn",
+     "url": "https://academy.claude.com/use-cases/create-a-custom-webpage"
+    },
+    {
+     "claim": "Prompt tiếp: dùng Netlify connector để deploy; thêm hiệu ứng hover; mở rộng thành case study; mẹo: nêu chuẩn chất lượng, đóng vai senior designer, tự chấm và sửa, nói rõ điều cần tránh, tạo Skill chứa chuẩn thiết kế",
+     "url": "https://academy.claude.com/use-cases/create-a-custom-webpage"
+    }
+   ],
+   "marked": "A landing page is a single web page with one job, such as getting visitors to book a call or join a waiting list. In the past, you needed a designer and a developer to build one. Claude Academy, the learning site from Anthropic, now has a short use case that shows how a person with no coding skills can create a custom web page in about fifteen minutes. The example is a personal [portfolio] page, but you could reuse the same steps for a product page or a video studio page.\n\nThe first step is to describe the task clearly. You ask Claude for a complete page in HTML, the basic language of websites, and you explain who it is for. Then you upload real context: a resume, three to five project descriptions and a few screenshots of designs you like. These screenshots act as [inspiration], so Claude can copy the feeling rather than guess it. The use case also asks Claude for publishing steps written for someone who has never put a website online.\n\nThe most interesting part is how the use case talks about style. It asks for a page that feels sophisticated and [editorial], like the work of a high end creative agency, not a corporate template. It also says what to avoid, including generic layouts, too much symmetry, and any color [gradient] that looks made by AI. In the example result, Claude paired a serif font with a sans serif font, which shows careful [typography]. It also added small tape effects on the project cards and gentle animations as you scroll.\n\nOnce the page looks right, you do not need to learn about servers. A follow up prompt asks Claude to use the Netlify connector to create a project and [deploy] the page, which means putting it online with a real address. Claude then explains how to update the site later. Further prompts can add a [hover] effect, so a card moves slightly when the mouse passes over it. Another prompt can turn one project into a full [write-up] with the problem, the process, the results and the lessons learned.\n\nThe tips section is pure harness thinking. If the design feels [generic], name a quality level such as a premium software product, or ask Claude to approach the page as a senior designer would. You can even ask it to grade its own work, write a short [critique] and then improve the page. Say clearly what you do not want, for example no default corporate blue. Finally, if you build pages often, save your colors, fonts and examples in a skill, so you never have to explain your brand twice.\n\nFor a small business, this turns a website into a weekend task. Write down the one action you want visitors to take, collect your logo, your photos and a few pages you admire, and let Claude draft the first version. Then review it on your phone, because most visitors will arrive from a mobile ad. Treat the first draft as a sketch, not a finished product, and improve it one clear request at a time.",
+   "vi": {
+    "portfolio": "Ví dụ trong bài là một trang hồ sơ năng lực cá nhân, nhưng bạn có thể dùng lại các bước y hệt cho trang sản phẩm hay trang giới thiệu xưởng video.",
+    "inspiration": "Những ảnh chụp này đóng vai trò cảm hứng tham khảo, để Claude bắt chước được cảm giác thay vì phải đoán.",
+    "editorial": "Nó yêu cầu một trang mang cảm giác tinh tế, theo phong cách tạp chí, như sản phẩm của một agency sáng tạo cao cấp, chứ không phải mẫu công ty rập khuôn.",
+    "gradient": "Nó cũng nói rõ điều cần tránh, gồm bố cục chung chung, quá nhiều sự đối xứng, và bất kỳ dải màu chuyển nào trông như AI làm.",
+    "typography": "Trong kết quả mẫu, Claude ghép một font có chân với một font không chân, cho thấy nghệ thuật chữ được chăm chút.",
+    "deploy": "Một prompt tiếp theo yêu cầu Claude dùng kết nối Netlify để tạo dự án và đưa trang lên mạng, tức là đặt nó trực tuyến với một địa chỉ thật.",
+    "hover": "Các prompt sau có thể thêm hiệu ứng khi di chuột qua, để thẻ dự án dịch nhẹ khi con trỏ lướt qua.",
+    "write-up": "Một prompt khác có thể biến một dự án thành một bài viết tổng kết đầy đủ, gồm vấn đề, quy trình, kết quả và bài học rút ra.",
+    "generic": "Nếu thiết kế trông chung chung, hãy nêu một mức chất lượng như một sản phẩm phần mềm cao cấp, hoặc bảo Claude làm như một nhà thiết kế lâu năm.",
+    "critique": "Bạn còn có thể bảo nó tự chấm bài, viết một đoạn nhận xét phê bình ngắn rồi cải thiện trang."
+   },
+   "translation": "Landing page (trang đích) là một trang web duy nhất với một nhiệm vụ, như mời khách đặt lịch gọi hoặc đăng ký danh sách chờ. Ngày trước, bạn cần một nhà thiết kế và một lập trình viên mới làm được. Claude Academy, trang học tập của Anthropic, giờ có một bài hướng dẫn ngắn cho thấy người không biết code vẫn tạo được một trang web riêng trong khoảng mười lăm phút. Ví dụ trong bài là một trang hồ sơ năng lực cá nhân, nhưng bạn có thể dùng lại các bước y hệt cho trang sản phẩm hay trang giới thiệu xưởng video.\n\nBước đầu tiên là mô tả việc thật rõ. Bạn nhờ Claude làm một trang hoàn chỉnh bằng HTML, ngôn ngữ cơ bản của website, và giải thích trang dành cho ai. Rồi bạn tải lên bối cảnh thật: một bản CV, ba tới năm đoạn mô tả dự án, và vài ảnh chụp những thiết kế bạn thích. Những ảnh chụp này đóng vai trò cảm hứng tham khảo, để Claude bắt chước được cảm giác thay vì phải đoán. Bài hướng dẫn còn nhờ Claude viết các bước đưa web lên mạng cho người chưa từng làm việc này.\n\nPhần thú vị nhất là cách bài nói về phong cách. Nó yêu cầu một trang mang cảm giác tinh tế, theo phong cách tạp chí, như sản phẩm của một agency sáng tạo cao cấp, chứ không phải mẫu công ty rập khuôn. Nó cũng nói rõ điều cần tránh, gồm bố cục chung chung, quá nhiều sự đối xứng, và bất kỳ dải màu chuyển nào trông như AI làm. Trong kết quả mẫu, Claude ghép một font có chân với một font không chân, cho thấy nghệ thuật chữ được chăm chút. Nó còn thêm hiệu ứng \"băng dính\" nho nhỏ trên thẻ dự án và chuyển động nhẹ khi bạn cuộn trang.\n\nKhi trang đã ưng ý, bạn không cần học gì về máy chủ. Một prompt tiếp theo yêu cầu Claude dùng kết nối Netlify để tạo dự án và đưa trang lên mạng, tức là đặt nó trực tuyến với một địa chỉ thật. Sau đó Claude giải thích cách cập nhật trang về sau. Các prompt sau có thể thêm hiệu ứng khi di chuột qua, để thẻ dự án dịch nhẹ khi con trỏ lướt qua. Một prompt khác có thể biến một dự án thành một bài viết tổng kết đầy đủ, gồm vấn đề, quy trình, kết quả và bài học rút ra.\n\nPhần mẹo chính là cách nghĩ harness. Nếu thiết kế trông chung chung, hãy nêu một mức chất lượng như một sản phẩm phần mềm cao cấp, hoặc bảo Claude làm như một nhà thiết kế lâu năm. Bạn còn có thể bảo nó tự chấm bài, viết một đoạn nhận xét phê bình ngắn rồi cải thiện trang. Nói rõ điều bạn không muốn, ví dụ \"không dùng màu xanh công sở mặc định\". Cuối cùng, nếu bạn hay làm trang web, hãy lưu màu sắc, font chữ và ví dụ vào một skill, để không bao giờ phải giải thích thương hiệu của mình hai lần.\n\nVới doanh nghiệp nhỏ, việc này biến chuyện làm website thành việc của một ngày cuối tuần. Viết ra một hành động duy nhất bạn muốn khách làm, gom logo, ảnh và vài trang web bạn thích, rồi để Claude làm bản nháp đầu. Sau đó xem lại trên điện thoại, vì phần lớn khách sẽ tới từ quảng cáo trên di động. Hãy coi bản nháp đầu là bản phác thảo, chưa phải thành phẩm, và cải thiện nó từng yêu cầu rõ ràng một.",
+   "words": [
+    {
+     "term": "portfolio",
+     "pos": "noun",
+     "ipa": "/pɔrtˈfoʊlioʊ/",
+     "level": "B2",
+     "def_en": "a collection of your best work that shows what you can do",
+     "meaning_vi": "hồ sơ năng lực",
+     "meaning_zh": "作品集",
+     "meaning_es": "portafolio"
+    },
+    {
+     "term": "inspiration",
+     "pos": "noun",
+     "ipa": "/ˌɪnspəˈreɪʃən/",
+     "level": "B2",
+     "def_en": "examples or ideas that give you a feeling of what to create",
+     "meaning_vi": "cảm hứng tham khảo",
+     "meaning_zh": "灵感参考",
+     "meaning_es": "inspiración"
+    },
+    {
+     "term": "editorial",
+     "pos": "adjective",
+     "ipa": "/ˌɛdɪˈtɔriəl/",
+     "level": "C1",
+     "def_en": "styled like a high quality magazine, with careful layout and strong pictures",
+     "meaning_vi": "phong cách tạp chí",
+     "meaning_zh": "杂志风格的",
+     "meaning_es": "de estilo revista"
+    },
+    {
+     "term": "gradient",
+     "pos": "noun",
+     "ipa": "/ˈɡreɪdiənt/",
+     "level": "C1",
+     "def_en": "a smooth change from one color into another",
+     "meaning_vi": "dải màu chuyển",
+     "meaning_zh": "渐变色",
+     "meaning_es": "degradado"
+    },
+    {
+     "term": "typography",
+     "pos": "noun",
+     "ipa": "/taɪˈpɑɡrəfi/",
+     "level": "C1",
+     "def_en": "the choice and arrangement of fonts and letters on a page",
+     "meaning_vi": "nghệ thuật chữ",
+     "meaning_zh": "字体排版",
+     "meaning_es": "tipografía"
+    },
+    {
+     "term": "deploy",
+     "pos": "verb",
+     "ipa": "/dɪˈplɔɪ/",
+     "level": "C1",
+     "def_en": "to put a website or program online so people can use it",
+     "meaning_vi": "đưa lên mạng",
+     "meaning_zh": "部署上线",
+     "meaning_es": "desplegar"
+    },
+    {
+     "term": "hover",
+     "pos": "noun",
+     "ipa": "/ˈhʌvɚ/",
+     "level": "B2",
+     "def_en": "the moment when the mouse pointer rests over something on the screen",
+     "meaning_vi": "di chuột qua",
+     "meaning_zh": "悬停",
+     "meaning_es": "pasar el cursor"
+    },
+    {
+     "term": "write-up",
+     "pos": "noun",
+     "ipa": "/ˈraɪtˌʌp/",
+     "level": "C1",
+     "def_en": "a detailed written report about a project or event",
+     "meaning_vi": "bài viết tổng kết",
+     "meaning_zh": "详细报告",
+     "meaning_es": "informe detallado"
+    },
+    {
+     "term": "generic",
+     "pos": "adjective",
+     "ipa": "/dʒəˈnɛrɪk/",
+     "level": "B2",
+     "def_en": "plain and ordinary, without any special or personal style",
+     "meaning_vi": "chung chung",
+     "meaning_zh": "千篇一律的",
+     "meaning_es": "genérico"
+    },
+    {
+     "term": "critique",
+     "pos": "noun",
+     "ipa": "/krɪˈtik/",
+     "level": "C1",
+     "def_en": "a careful judgment of the good and bad points of a piece of work",
+     "meaning_vi": "nhận xét phê bình",
+     "meaning_zh": "评析",
+     "meaning_es": "crítica"
+    }
+   ]
+  },
+  {
+   "id": "h3_04",
+   "section": "c3",
+   "title": "Five tips for making short videos with Flow and Veo",
+   "titleVi": "Năm mẹo làm video ngắn với Flow và Veo",
+   "sources": [
+    {
+     "title": "5 tips for getting started with Flow",
+     "publisher": "Google Blog",
+     "url": "https://blog.google/technology/ai/flow-video-tips/"
+    },
+    {
+     "title": "Veo prompt guide",
+     "publisher": "Google DeepMind",
+     "url": "https://deepmind.google/models/veo/prompt-guide/"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Elias Roman, Senior Director Product Management, Google Labs, 25/6/2025: 5 mẹo dùng Flow",
+     "url": "https://blog.google/technology/ai/flow-video-tips/"
+    },
+    {
+     "claim": "Prompt chi tiết, nhờ Gemini mở rộng; Ingredients (tối đa 3 mỗi prompt, tạo bằng Imagen hoặc ảnh tải lên); Ingredients to Video; Frames to Video; Scenebuilder với Jump To và Extend; vài tính năng lúc viết bài chỉ chạy với Veo 2",
+     "url": "https://blog.google/technology/ai/flow-video-tips/"
+    },
+    {
+     "claim": "Hướng dẫn prompt Veo: khung hình và chuyển động máy quay, phong cách, ánh sáng, nhân vật, địa điểm, hành động, lời thoại, âm thanh; bắt đầu bằng câu chuyện đời thường",
+     "url": "https://deepmind.google/models/veo/prompt-guide/"
+    }
+   ],
+   "marked": "Imagine you own a small video studio and a client wants a thirty second ad by Friday. A few years ago, you would need actors, a camera team and many days of editing. Today, tools like Flow from Google Labs, built on the Veo video models, can turn written prompts into short clips with sound. In June 2025, Elias Roman, a product director at Google Labs, shared five tips for getting started, and the Veo prompt guide from Google DeepMind adds more detail. Together they read like a training plan for a beginner [filmmaker].\n\nThe first tip is to write a detailed prompt, and you can ask Gemini to help you expand a short idea. A good prompt names the subject and its action, the place, the light and the visual style, such as clay animation or a film noir look. It also describes the shot [framing], for example a medium shot, a low angle view or a camera that slowly pans across the scene. The prompt guide adds that you can describe sounds and even write lines of [dialogue] for each character.\n\nThe second and third tips solve the biggest problem in AI video, which is that a character can look different in every clip. In Flow, you first create an [ingredient], a reusable picture of a character, an object or a style. You can make it from a text prompt or upload your own image, and you can use up to three in one prompt. The Ingredients to Video feature then uses these pictures as a fixed [reference], so your mascot keeps the same face and clothes across many scenes. This is how a studio keeps a brand [consistent] from one ad to the next.\n\nThe fourth tip, Frames to Video, lets you choose the first frame yourself. You can upload a photo of a real product or reuse the last frame of an earlier clip. This gives you control over the composition and helps each [transition] feel smooth instead of jumpy.\n\nThe fifth tip is Scenebuilder, a [storyboard] inside Flow where you arrange clips in order to tell a story. Two tools live there. The first, called Jump To, moves a character to a new place while keeping the same look. The second tool lets you [extend] a clip, continuing the action from its final frames. When the blog post was written, some of these features worked only with the older Veo 2 model, so always check what your version supports.\n\nHow can a studio harness this in real work? First, write a short brief with the goal, the audience and the feeling of the ad. Second, build your ingredients once and save them like props in a storeroom. Third, generate several short clips, choose the best ones, and put them in order on the storyboard. Finally, let a human check every frame for wrong logos, strange hands or claims you cannot prove. The guide gives simple advice for beginners, which is to start with everyday stories, keep descriptions clear, and [experiment] often.",
+   "vi": {
+    "filmmaker": "Gộp lại, chúng giống như một kế hoạch tập luyện cho một nhà làm phim mới vào nghề.",
+    "framing": "Nó cũng mô tả khung hình máy quay, ví dụ cảnh trung, góc máy thấp, hay máy quay lia chậm qua khung cảnh.",
+    "dialogue": "Hướng dẫn prompt còn nói bạn có thể mô tả âm thanh và thậm chí viết lời thoại cho từng nhân vật.",
+    "ingredient": "Trong Flow, trước hết bạn tạo một thành phần dựng sẵn, tức một hình có thể dùng lại của nhân vật, đồ vật hay phong cách.",
+    "reference": "Tính năng Ingredients to Video sau đó dùng các hình này làm hình mẫu tham chiếu cố định, để linh vật của bạn giữ nguyên khuôn mặt và quần áo qua nhiều cảnh.",
+    "consistent": "Đây là cách một xưởng phim giữ thương hiệu nhất quán từ quảng cáo này sang quảng cáo khác.",
+    "transition": "Cách này giúp bạn kiểm soát bố cục và làm mỗi lần chuyển cảnh mượt mà thay vì bị giật.",
+    "storyboard": "Mẹo thứ năm là Scenebuilder, một bảng phân cảnh trong Flow để bạn xếp các đoạn clip theo thứ tự kể chuyện.",
+    "extend": "Công cụ thứ hai cho phép bạn kéo dài một đoạn clip, tiếp tục hành động từ những khung hình cuối.",
+    "experiment": "Hướng dẫn đưa ra lời khuyên đơn giản cho người mới: bắt đầu từ chuyện đời thường, mô tả rõ ràng, và thử nghiệm thường xuyên."
+   },
+   "translation": "Hãy tưởng tượng bạn có một xưởng video nhỏ và một khách hàng muốn một quảng cáo ba mươi giây trước thứ Sáu. Vài năm trước, bạn sẽ cần diễn viên, đội quay phim và nhiều ngày dựng hình. Bây giờ, những công cụ như Flow của Google Labs, chạy trên các mô hình video Veo, có thể biến prompt viết bằng chữ thành những đoạn clip ngắn có cả âm thanh. Tháng 6 năm 2025, Elias Roman, một giám đốc sản phẩm ở Google Labs, chia sẻ năm mẹo để bắt đầu, và bản hướng dẫn prompt Veo của Google DeepMind bổ sung thêm chi tiết. Gộp lại, chúng giống như một kế hoạch tập luyện cho một nhà làm phim mới vào nghề.\n\nMẹo thứ nhất là viết prompt thật chi tiết, và bạn có thể nhờ Gemini mở rộng một ý tưởng ngắn. Một prompt tốt nêu chủ thể và hành động của nó, địa điểm, ánh sáng và phong cách hình ảnh, như hoạt hình đất sét hay phong cách phim noir đen trắng u tối. Nó cũng mô tả khung hình máy quay, ví dụ cảnh trung, góc máy thấp, hay máy quay lia chậm qua khung cảnh. Hướng dẫn prompt còn nói bạn có thể mô tả âm thanh và thậm chí viết lời thoại cho từng nhân vật.\n\nMẹo thứ hai và thứ ba giải quyết vấn đề lớn nhất của video AI: nhân vật có thể trông khác nhau ở mỗi đoạn clip. Trong Flow, trước hết bạn tạo một thành phần dựng sẵn, tức một hình có thể dùng lại của nhân vật, đồ vật hay phong cách. Bạn có thể tạo nó từ prompt chữ hoặc tải ảnh của mình lên, và dùng tối đa ba thành phần trong một prompt. Tính năng Ingredients to Video sau đó dùng các hình này làm hình mẫu tham chiếu cố định, để linh vật của bạn giữ nguyên khuôn mặt và quần áo qua nhiều cảnh. Đây là cách một xưởng phim giữ thương hiệu nhất quán từ quảng cáo này sang quảng cáo khác.\n\nMẹo thứ tư, Frames to Video, cho bạn tự chọn khung hình đầu tiên. Bạn có thể tải lên ảnh một sản phẩm thật hoặc dùng lại khung hình cuối của một clip trước. Cách này giúp bạn kiểm soát bố cục và làm mỗi lần chuyển cảnh mượt mà thay vì bị giật.\n\nMẹo thứ năm là Scenebuilder, một bảng phân cảnh trong Flow để bạn xếp các đoạn clip theo thứ tự kể chuyện. Ở đó có hai công cụ. Công cụ thứ nhất, Jump To, đưa nhân vật tới một nơi mới mà vẫn giữ nguyên ngoại hình. Công cụ thứ hai cho phép bạn kéo dài một đoạn clip, tiếp tục hành động từ những khung hình cuối. Lúc bài blog được viết, vài tính năng này chỉ chạy với mô hình Veo 2 đời cũ hơn, nên luôn kiểm tra xem phiên bản của bạn hỗ trợ gì.\n\nMột xưởng phim có thể áp dụng vào việc thật như thế nào? Thứ nhất, viết một bản tóm tắt ngắn gồm mục tiêu, khán giả và cảm xúc của quảng cáo. Thứ hai, dựng các thành phần một lần rồi cất như đạo cụ trong kho. Thứ ba, tạo nhiều clip ngắn, chọn những cái tốt nhất và xếp thứ tự trên bảng phân cảnh. Cuối cùng, để một người kiểm tra từng khung hình, tìm logo sai, bàn tay kỳ lạ hay những lời hứa bạn không chứng minh được. Hướng dẫn đưa ra lời khuyên đơn giản cho người mới: bắt đầu từ chuyện đời thường, mô tả rõ ràng, và thử nghiệm thường xuyên.",
+   "words": [
+    {
+     "term": "filmmaker",
+     "pos": "noun",
+     "ipa": "/ˈfɪlmˌmeɪkɚ/",
+     "level": "B2",
+     "def_en": "a person who plans and creates films or videos",
+     "meaning_vi": "nhà làm phim",
+     "meaning_zh": "电影制作人",
+     "meaning_es": "cineasta"
+    },
+    {
+     "term": "framing",
+     "pos": "noun",
+     "ipa": "/ˈfreɪmɪŋ/",
+     "level": "C1",
+     "def_en": "how the camera shows a scene, such as close, wide or from below",
+     "meaning_vi": "khung hình máy quay",
+     "meaning_zh": "取景构图",
+     "meaning_es": "encuadre"
+    },
+    {
+     "term": "dialogue",
+     "pos": "noun",
+     "ipa": "/ˈdaɪəˌlɔɡ/",
+     "level": "B1",
+     "def_en": "the words that characters speak to each other in a film",
+     "meaning_vi": "lời thoại",
+     "meaning_zh": "对白",
+     "meaning_es": "diálogo"
+    },
+    {
+     "term": "ingredient",
+     "pos": "noun",
+     "ipa": "/ɪnˈɡridiənt/",
+     "level": "B2",
+     "def_en": "one saved part, like a character or object, that you combine with others to make a clip",
+     "meaning_vi": "thành phần dựng sẵn",
+     "meaning_zh": "素材元素",
+     "meaning_es": "ingrediente"
+    },
+    {
+     "term": "reference",
+     "pos": "noun",
+     "ipa": "/ˈrɛfərəns/",
+     "level": "B2",
+     "def_en": "a picture or example used to guide how something should look",
+     "meaning_vi": "hình mẫu tham chiếu",
+     "meaning_zh": "参考图",
+     "meaning_es": "referencia"
+    },
+    {
+     "term": "consistent",
+     "pos": "adjective",
+     "ipa": "/kənˈsɪstənt/",
+     "level": "B2",
+     "def_en": "staying the same in look or quality every time",
+     "meaning_vi": "nhất quán",
+     "meaning_zh": "一致的",
+     "meaning_es": "coherente"
+    },
+    {
+     "term": "transition",
+     "pos": "noun",
+     "ipa": "/trænˈzɪʃən/",
+     "level": "B2",
+     "def_en": "the change from one scene or shot to the next",
+     "meaning_vi": "chuyển cảnh",
+     "meaning_zh": "转场",
+     "meaning_es": "transición"
+    },
+    {
+     "term": "storyboard",
+     "pos": "noun",
+     "ipa": "/ˈstɔriˌbɔrd/",
+     "level": "C1",
+     "def_en": "a set of pictures or clips in order that plans a story",
+     "meaning_vi": "bảng phân cảnh",
+     "meaning_zh": "故事板",
+     "meaning_es": "guion gráfico"
+    },
+    {
+     "term": "extend",
+     "pos": "verb",
+     "ipa": "/ɪkˈstɛnd/",
+     "level": "B2",
+     "def_en": "to make something longer in time or size",
+     "meaning_vi": "kéo dài",
+     "meaning_zh": "延长",
+     "meaning_es": "alargar"
+    },
+    {
+     "term": "experiment",
+     "pos": "verb",
+     "ipa": "/ɪkˈspɛrəˌmɛnt/",
+     "level": "B2",
+     "def_en": "to try new ideas or methods to see what works",
+     "meaning_vi": "thử nghiệm",
+     "meaning_zh": "尝试",
+     "meaning_es": "experimentar"
+    }
+   ]
+  },
+  {
+   "id": "h3_05",
+   "section": "c4",
+   "title": "Ask your data a question: the Data Science Agent in Colab",
+   "titleVi": "Hỏi dữ liệu bằng lời: Data Science Agent trong Colab",
+   "sources": [
+    {
+     "title": "Data Science Agent in Colab: The future of data analysis with Gemini",
+     "publisher": "Google for Developers Blog",
+     "url": "https://developers.googleblog.com/en/data-science-agent-in-colab-with-gemini"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Jane Fine, Mahi Kolla, Ilai Soloducho (Google Labs), 3/3/2025: Data Science Agent tạo notebook Colab hoàn chỉnh từ mô tả bằng lời",
+     "url": "https://developers.googleblog.com/en/data-science-agent-in-colab-with-gemini"
+    },
+    {
+     "claim": "Cách dùng: mở notebook trống, tải dữ liệu lên, mô tả mục tiêu trong khung Gemini bên cạnh; ví dụ: trực quan hoá xu hướng, điền giá trị thiếu, tương quan Pearson/Spearman/Kendall trên dữ liệu Iris, random forest trên dữ liệu Glass",
+     "url": "https://developers.googleblog.com/en/data-science-agent-in-colab-with-gemini"
+    },
+    {
+     "claim": "Đứng hạng 4 bảng DABStep trên Hugging Face; bài nói agent có thể sai",
+     "url": "https://developers.googleblog.com/en/data-science-agent-in-colab-with-gemini"
+    }
+   ],
+   "marked": "Many office workers have a spreadsheet they never fully understand. It might be a year of sales, a list of customers or the results of a survey. Learning a programming language to analyze it can take months. In March 2025, Google introduced the Data Science Agent in Colab, a free online tool for writing and running Python code in a notebook. The authors, Jane Fine, Mahi Kolla and Ilai Soloducho from Google Labs, describe an agent that builds a complete, working notebook from a simple description of your goal.\n\nThe steps are short. Open a blank Colab notebook and upload your [dataset], for example a file of monthly sales. Then describe what you want in the Gemini [side panel], such as find which products grow fastest. The agent writes the imports, loads the data and produces the [boilerplate] code that analysts usually type by hand every time. Because everything appears as normal code cells, you can read, edit and share the notebook like any other.\n\nThe blog post lists tasks that match the daily life of a data analyst. You can ask the agent to [visualize] trends over time with a clear chart. You can also ask it to fill in each [missing value] in a messy column. For a survey about programming languages, it can draw a chart of the most popular languages in seconds.\n\nIt also reaches into the world of the data scientist. On a classic flower dataset, the authors asked it to calculate the Pearson, Spearman and Kendall [correlation] between measurements and show them visually. On a dataset about types of glass, they asked it to train a random forest [classifier], a model that learns to sort items into groups. Google reported that the agent placed fourth on DABStep, a public [scoreboard] on Hugging Face for agents that solve data problems in many steps.\n\nThe post is also honest that the agent may make mistakes. That is why the harness mindset matters. Before you trust a chart, do a quick [sanity check] and ask whether the total matches the number you already know from the accounting system. Look for any [outlier], such as one sale of ten million that is probably a typing error, and ask the agent to explain how it treated that value. Keep the notebook, because it is a written record of every step, and your manager can run it again next month with new data.\n\nA simple routine for beginners is to work in three rounds. In round one, ask only for a summary of the columns and their problems. In round two, ask for two or three charts that answer one business question. In round three, ask the agent to write a short report in plain words, with each claim linked to the cell that produced it. You become the analyst who asks good questions, and the agent becomes the fast pair of hands.",
+   "vi": {
+    "dataset": "Mở một notebook Colab trống và tải bộ dữ liệu của bạn lên, ví dụ một file doanh số hằng tháng.",
+    "side panel": "Sau đó mô tả điều bạn muốn trong khung bên cạnh của Gemini, như tìm sản phẩm nào tăng trưởng nhanh nhất.",
+    "boilerplate": "Agent tự viết phần nhập thư viện, nạp dữ liệu và tạo đoạn mã mẫu lặp lại mà người phân tích thường phải gõ tay mỗi lần.",
+    "visualize": "Bạn có thể nhờ agent trực quan hoá xu hướng theo thời gian bằng một biểu đồ rõ ràng.",
+    "missing value": "Bạn cũng có thể nhờ nó điền từng giá trị bị thiếu trong một cột dữ liệu lộn xộn.",
+    "correlation": "Trên một bộ dữ liệu hoa kinh điển, các tác giả nhờ nó tính tương quan Pearson, Spearman và Kendall giữa các số đo rồi vẽ ra.",
+    "classifier": "Trên một bộ dữ liệu về các loại thuỷ tinh, họ nhờ nó huấn luyện một bộ phân loại random forest, tức một mô hình học cách xếp đồ vật vào các nhóm.",
+    "scoreboard": "Google cho biết agent đứng hạng tư trên DABStep, một bảng điểm công khai ở Hugging Face cho các agent giải bài toán dữ liệu nhiều bước.",
+    "sanity check": "Trước khi tin một biểu đồ, hãy kiểm tra nhanh xem có hợp lý không, ví dụ tổng có khớp với con số bạn đã biết từ hệ thống kế toán không.",
+    "outlier": "Hãy tìm giá trị bất thường, như một đơn bán mười triệu có lẽ do gõ nhầm, và nhờ agent giải thích nó đã xử lý giá trị đó thế nào."
+   },
+   "translation": "Nhiều nhân viên văn phòng có một bảng tính mà họ chưa bao giờ hiểu hết. Đó có thể là doanh số cả năm, danh sách khách hàng hay kết quả một cuộc khảo sát. Học một ngôn ngữ lập trình để phân tích nó có thể mất hàng tháng. Tháng 3 năm 2025, Google giới thiệu Data Science Agent trong Colab, một công cụ trực tuyến miễn phí để viết và chạy code Python trong một cuốn notebook. Các tác giả Jane Fine, Mahi Kolla và Ilai Soloducho của Google Labs mô tả một agent tự dựng nguyên một notebook chạy được, chỉ từ một câu mô tả đơn giản về mục tiêu của bạn.\n\nCác bước rất ngắn. Mở một notebook Colab trống và tải bộ dữ liệu của bạn lên, ví dụ một file doanh số hằng tháng. Sau đó mô tả điều bạn muốn trong khung bên cạnh của Gemini, như \"tìm sản phẩm nào tăng trưởng nhanh nhất\". Agent tự viết phần nhập thư viện, nạp dữ liệu và tạo đoạn mã mẫu lặp lại mà người phân tích thường phải gõ tay mỗi lần. Vì mọi thứ hiện ra dưới dạng các ô code bình thường, bạn có thể đọc, sửa và chia sẻ notebook như mọi notebook khác.\n\nBài blog liệt kê những việc rất giống công việc hằng ngày của một data analyst. Bạn có thể nhờ agent trực quan hoá xu hướng theo thời gian bằng một biểu đồ rõ ràng. Bạn cũng có thể nhờ nó điền từng giá trị bị thiếu trong một cột dữ liệu lộn xộn. Với một khảo sát về ngôn ngữ lập trình, nó vẽ được biểu đồ các ngôn ngữ phổ biến nhất trong vài giây.\n\nNó còn với tới thế giới của data scientist. Trên một bộ dữ liệu hoa kinh điển, các tác giả nhờ nó tính tương quan Pearson, Spearman và Kendall giữa các số đo rồi vẽ ra. Trên một bộ dữ liệu về các loại thuỷ tinh, họ nhờ nó huấn luyện một bộ phân loại random forest, tức một mô hình học cách xếp đồ vật vào các nhóm. Google cho biết agent đứng hạng tư trên DABStep, một bảng điểm công khai ở Hugging Face cho các agent giải bài toán dữ liệu nhiều bước.\n\nBài viết cũng thật thà nói rằng agent có thể sai. Vì vậy cách nghĩ harness rất quan trọng. Trước khi tin một biểu đồ, hãy kiểm tra nhanh xem có hợp lý không, ví dụ tổng có khớp với con số bạn đã biết từ hệ thống kế toán không. Hãy tìm giá trị bất thường, như một đơn bán mười triệu có lẽ do gõ nhầm, và nhờ agent giải thích nó đã xử lý giá trị đó thế nào. Hãy giữ lại notebook, vì đó là bản ghi bằng chữ của từng bước, và tháng sau sếp bạn có thể chạy lại với dữ liệu mới.\n\nMột thói quen đơn giản cho người mới là làm theo ba vòng. Vòng một: chỉ hỏi bản tóm tắt các cột và những vấn đề của chúng. Vòng hai: hỏi hai ba biểu đồ trả lời đúng một câu hỏi kinh doanh. Vòng ba: nhờ agent viết một báo cáo ngắn bằng lời dễ hiểu, mỗi nhận định đều gắn với ô code đã tạo ra nó. Bạn trở thành người phân tích biết đặt câu hỏi hay, còn agent trở thành đôi tay làm việc thật nhanh.",
+   "words": [
+    {
+     "term": "dataset",
+     "pos": "noun",
+     "ipa": "/ˈdeɪtəˌsɛt/",
+     "level": "B2",
+     "def_en": "a collection of related data, usually arranged in a table",
+     "meaning_vi": "bộ dữ liệu",
+     "meaning_zh": "数据集",
+     "meaning_es": "conjunto de datos"
+    },
+    {
+     "term": "side panel",
+     "pos": "noun phrase",
+     "ipa": "/ˈsaɪd ˌpænəl/",
+     "level": "B2",
+     "def_en": "a narrow area at the edge of a screen with extra tools",
+     "meaning_vi": "khung bên cạnh",
+     "meaning_zh": "侧边栏",
+     "meaning_es": "panel lateral"
+    },
+    {
+     "term": "boilerplate",
+     "pos": "noun",
+     "ipa": "/ˈbɔɪlɚˌpleɪt/",
+     "level": "C1",
+     "def_en": "standard text or code that is repeated with very little change",
+     "meaning_vi": "đoạn mã mẫu lặp lại",
+     "meaning_zh": "样板代码",
+     "meaning_es": "código repetitivo"
+    },
+    {
+     "term": "visualize",
+     "pos": "verb",
+     "ipa": "/ˈvɪʒuəˌlaɪz/",
+     "level": "B2",
+     "def_en": "to show data as a picture, such as a chart or graph",
+     "meaning_vi": "trực quan hoá",
+     "meaning_zh": "可视化",
+     "meaning_es": "visualizar"
+    },
+    {
+     "term": "missing value",
+     "pos": "noun phrase",
+     "ipa": "/ˌmɪsɪŋ ˈvælju/",
+     "level": "C1",
+     "def_en": "an empty place in a table where data should be",
+     "meaning_vi": "giá trị bị thiếu",
+     "meaning_zh": "缺失值",
+     "meaning_es": "valor faltante"
+    },
+    {
+     "term": "correlation",
+     "pos": "noun",
+     "ipa": "/ˌkɔrəˈleɪʃən/",
+     "level": "C1",
+     "def_en": "a measure of how two things change together",
+     "meaning_vi": "tương quan",
+     "meaning_zh": "相关性",
+     "meaning_es": "correlación"
+    },
+    {
+     "term": "classifier",
+     "pos": "noun",
+     "ipa": "/ˈklæsəˌfaɪɚ/",
+     "level": "C1",
+     "def_en": "a model that sorts items into groups or categories",
+     "meaning_vi": "bộ phân loại",
+     "meaning_zh": "分类器",
+     "meaning_es": "clasificador"
+    },
+    {
+     "term": "scoreboard",
+     "pos": "noun",
+     "ipa": "/ˈskɔrˌbɔrd/",
+     "level": "B1",
+     "def_en": "a board or list that shows the scores in a competition",
+     "meaning_vi": "bảng điểm",
+     "meaning_zh": "记分榜",
+     "meaning_es": "marcador"
+    },
+    {
+     "term": "sanity check",
+     "pos": "noun phrase",
+     "ipa": "/ˈsænəti ˌtʃɛk/",
+     "level": "C1",
+     "def_en": "a quick test to see whether a result makes basic sense",
+     "meaning_vi": "kiểm tra nhanh độ hợp lý",
+     "meaning_zh": "合理性检查",
+     "meaning_es": "comprobación rápida"
+    },
+    {
+     "term": "outlier",
+     "pos": "noun",
+     "ipa": "/ˈaʊtˌlaɪɚ/",
+     "level": "C1",
+     "def_en": "a value that is very different from the others in a group",
+     "meaning_vi": "giá trị bất thường",
+     "meaning_zh": "异常值",
+     "meaning_es": "valor atípico"
+    }
+   ]
+  },
+  {
+   "id": "h3_06",
+   "section": "c5",
+   "title": "Planning and costing with an AI inside the spreadsheet",
+   "titleVi": "Lập kế hoạch và tính chi phí với AI ngay trong bảng tính",
+   "sources": [
+    {
+     "title": "Copilot in Excel, built for the era of frontier finance",
+     "publisher": "Microsoft 365 Blog",
+     "url": "https://microsoft.com/en-us/microsoft-365/blog/2026/06/25/copilot-in-excel-built-for-the-era-of-frontier-finance"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Brian Jones, Excel Product Group, Microsoft, 25/6/2026: Copilot in Excel cho công việc tài chính",
+     "url": "https://microsoft.com/en-us/microsoft-365/blog/2026/06/25/copilot-in-excel-built-for-the-era-of-frontier-finance"
+    },
+    {
+     "claim": "Skills lặp lại (file SKILL.md lưu trên OneDrive), kỹ năng mẫu: variance-analysis, model-update, comps-analysis; workbook rules lưu cấu trúc, cách đặt tên, quy ước công thức",
+     "url": "https://microsoft.com/en-us/microsoft-365/blog/2026/06/25/copilot-in-excel-built-for-the-era-of-frontier-finance"
+    },
+    {
+     "claim": "Plan with Copilot nêu vùng, sheet, công thức, giả định sẽ đổi và hỏi lại trước khi làm; Show Changes ghi thay đổi do Copilot; connector FactSet, Morningstar, S&P Global, kết quả có trích dẫn; truy vết giúp đội tài chính dành thời gian cho phán đoán",
+     "url": "https://microsoft.com/en-us/microsoft-365/blog/2026/06/25/copilot-in-excel-built-for-the-era-of-frontier-finance"
+    }
+   ],
+   "marked": "Every month, planning and costing teams do the same tiring dance. They export numbers, copy them into a big spreadsheet, compare them with the budget and explain why costs went up. In June 2026, Brian Jones, who leads the Excel product group at Microsoft, described how Copilot in Excel is being rebuilt for this kind of finance work. The ideas are useful even if you use a different tool, because they show how to harness an AI inside a spreadsheet safely.\n\nThe first idea is skills, which are repeatable recipes saved in a simple text file that the whole team can share. Microsoft offers sample finance skills and example tasks for common jobs. One example task helps you [close the books] at the end of each month. That job usually compares the [actuals], meaning the real results, with the plan. A sample skill then runs a [variance analysis], which explains the gap between what you expected and what really happened. Another sample skill, called model update, can refresh the forecast, much like a [rolling forecast] where last month's model becomes this month's starting point.\n\nThe second idea is to ask before acting. With a feature called Plan with Copilot, the AI first lists each [worksheet], range, formula and assumption it intends to change. It may ask a [clarifying question], such as whether shipping costs should grow with sales or stay fixed. Only after you agree does it edit the file. This mirrors how a careful junior analyst works with a manager.\n\nThe third idea is memory inside the file. Workbook rules store the naming style, structure and formula habits of a [workbook], so every new sheet follows the same conventions. Financial data connectors can pull market numbers from providers such as FactSet, Morningstar and S&P Global, and some of them return results with sources attached. This matters when you build a [valuation], because every number about a company should have a clear source.\n\nThe fourth idea is visibility. Every edit made by the AI links back to the cells it touched, and it appears in a Show Changes pane marked as the work of Copilot. Finance teams call this kind of record an [audit trail], and auditors love it. The post says this kind of traceability frees finance teams to spend more time applying judgment to decisions.\n\nHow could a costing analyst use this tomorrow? Start with one painful monthly report. Write the steps as a short skill, including where the data comes from and which checks must pass. Ask the AI to plan first, read the plan, and then let it build. Afterwards, change one input, such as the price of raw materials, and watch how profit moves, which is a simple [sensitivity] test. Keep the final approval with a person, because the spreadsheet will be used to make real decisions about money.",
+   "vi": {
+    "close the books": "Một việc mẫu giúp bạn khoá sổ kế toán vào cuối mỗi tháng.",
+    "actuals": "Việc đó thường so sánh số liệu thực tế, tức kết quả thật, với kế hoạch.",
+    "variance analysis": "Sau đó một skill mẫu chạy phân tích chênh lệch, giải thích khoảng cách giữa điều bạn dự tính và điều thật sự xảy ra.",
+    "rolling forecast": "Một skill mẫu khác tên model update có thể làm mới dự báo, giống như một bản dự báo cuốn chiếu, nơi mô hình của tháng trước trở thành điểm xuất phát của tháng này.",
+    "worksheet": "Với tính năng Plan with Copilot, AI trước hết liệt kê từng trang tính, vùng ô, công thức và giả định mà nó định thay đổi.",
+    "clarifying question": "Nó có thể đặt một câu hỏi làm rõ, như chi phí vận chuyển nên tăng theo doanh số hay giữ cố định.",
+    "workbook": "Luật của tệp bảng tính lưu kiểu đặt tên, cấu trúc và thói quen viết công thức của tệp đó, để mọi trang tính mới đều theo cùng quy ước.",
+    "valuation": "Điều này quan trọng khi bạn làm định giá, vì mọi con số về một công ty đều nên có nguồn rõ ràng.",
+    "audit trail": "Các nhóm tài chính gọi loại bản ghi này là dấu vết kiểm toán, và kiểm toán viên rất thích nó.",
+    "sensitivity": "Sau đó, đổi một đầu vào, như giá nguyên vật liệu, rồi xem lợi nhuận thay đổi thế nào, đó là một phép thử độ nhạy đơn giản."
+   },
+   "translation": "Mỗi tháng, các nhóm lập kế hoạch và tính chi phí lại nhảy cùng một điệu nhảy mệt mỏi. Họ xuất số liệu, chép vào một bảng tính to, so với ngân sách và giải thích vì sao chi phí tăng. Tháng 6 năm 2026, Brian Jones, người phụ trách nhóm sản phẩm Excel ở Microsoft, mô tả cách Copilot trong Excel đang được làm lại cho đúng kiểu công việc tài chính này. Các ý tưởng vẫn hữu ích dù bạn dùng công cụ khác, vì chúng chỉ ra cách dùng AI trong bảng tính một cách an toàn.\n\nÝ thứ nhất là skill, tức những \"công thức làm việc\" lặp lại được, lưu trong một file chữ đơn giản mà cả nhóm cùng dùng. Microsoft cung cấp các skill tài chính mẫu và các việc mẫu cho những công việc thường gặp. Một việc mẫu giúp bạn khoá sổ kế toán vào cuối mỗi tháng. Việc đó thường so sánh số liệu thực tế, tức kết quả thật, với kế hoạch. Sau đó một skill mẫu chạy phân tích chênh lệch, giải thích khoảng cách giữa điều bạn dự tính và điều thật sự xảy ra. Một skill mẫu khác tên model update có thể làm mới dự báo, giống như một bản dự báo cuốn chiếu, nơi mô hình của tháng trước trở thành điểm xuất phát của tháng này.\n\nÝ thứ hai là hỏi trước khi làm. Với tính năng Plan with Copilot, AI trước hết liệt kê từng trang tính, vùng ô, công thức và giả định mà nó định thay đổi. Nó có thể đặt một câu hỏi làm rõ, như chi phí vận chuyển nên tăng theo doanh số hay giữ cố định. Chỉ khi bạn đồng ý nó mới sửa file. Cách này giống hệt một chuyên viên phân tích mới vào nghề mà cẩn thận làm việc với sếp.\n\nÝ thứ ba là trí nhớ nằm ngay trong file. Luật của tệp bảng tính lưu kiểu đặt tên, cấu trúc và thói quen viết công thức của tệp đó, để mọi trang tính mới đều theo cùng quy ước. Các kết nối dữ liệu tài chính có thể kéo số liệu thị trường từ những nhà cung cấp như FactSet, Morningstar và S&P Global, và vài kết nối trả kết quả kèm nguồn. Điều này quan trọng khi bạn làm định giá, vì mọi con số về một công ty đều nên có nguồn rõ ràng.\n\nÝ thứ tư là nhìn thấy được. Mọi chỉnh sửa do AI làm đều liên kết ngược tới các ô nó đã đụng vào, và hiện trong khung Show Changes, ghi rõ là việc của Copilot. Các nhóm tài chính gọi loại bản ghi này là dấu vết kiểm toán, và kiểm toán viên rất thích nó. Bài viết nói khả năng truy vết này giúp các nhóm tài chính có thêm thời gian dùng phán đoán của mình cho các quyết định.\n\nMột chuyên viên tính chi phí có thể dùng điều này ngay ngày mai thế nào? Bắt đầu với một báo cáo hằng tháng \"đau đầu\" nhất. Viết các bước thành một skill ngắn, gồm dữ liệu lấy từ đâu và những bước kiểm tra nào bắt buộc phải đạt. Bảo AI lập kế hoạch trước, đọc kế hoạch, rồi mới cho nó làm. Sau đó, đổi một đầu vào, như giá nguyên vật liệu, rồi xem lợi nhuận thay đổi thế nào, đó là một phép thử độ nhạy đơn giản. Giữ quyền duyệt cuối cùng cho con người, vì bảng tính này sẽ được dùng để ra quyết định thật về tiền bạc.",
+   "words": [
+    {
+     "term": "close the books",
+     "pos": "idiom",
+     "ipa": "/ˌkloʊz ðə ˈbʊks/",
+     "level": "C1",
+     "def_en": "to finish recording all money activity for a period, such as a month",
+     "meaning_vi": "khoá sổ kế toán",
+     "meaning_zh": "结账",
+     "meaning_es": "hacer el cierre contable"
+    },
+    {
+     "term": "actuals",
+     "pos": "noun",
+     "ipa": "/ˈæktʃuəlz/",
+     "level": "C1",
+     "def_en": "the real results that happened, compared with what was planned",
+     "meaning_vi": "số liệu thực tế",
+     "meaning_zh": "实际数",
+     "meaning_es": "cifras reales"
+    },
+    {
+     "term": "variance analysis",
+     "pos": "noun phrase",
+     "ipa": "/ˈvɛriəns əˌnæləsɪs/",
+     "level": "C1",
+     "def_en": "a study of why real results differ from the budget or plan",
+     "meaning_vi": "phân tích chênh lệch",
+     "meaning_zh": "差异分析",
+     "meaning_es": "análisis de desviaciones"
+    },
+    {
+     "term": "rolling forecast",
+     "pos": "noun phrase",
+     "ipa": "/ˌroʊlɪŋ ˈfɔrˌkæst/",
+     "level": "C1",
+     "def_en": "a prediction that is updated regularly, adding a new period as each one ends",
+     "meaning_vi": "dự báo cuốn chiếu",
+     "meaning_zh": "滚动预测",
+     "meaning_es": "previsión continua"
+    },
+    {
+     "term": "worksheet",
+     "pos": "noun",
+     "ipa": "/ˈwɝkˌʃit/",
+     "level": "B2",
+     "def_en": "one page or tab inside a spreadsheet file",
+     "meaning_vi": "trang tính",
+     "meaning_zh": "工作表",
+     "meaning_es": "hoja de cálculo"
+    },
+    {
+     "term": "clarifying question",
+     "pos": "noun phrase",
+     "ipa": "/ˈklɛrəˌfaɪɪŋ ˈkwɛstʃən/",
+     "level": "B2",
+     "def_en": "a question asked to understand a request better before acting",
+     "meaning_vi": "câu hỏi làm rõ",
+     "meaning_zh": "澄清性问题",
+     "meaning_es": "pregunta aclaratoria"
+    },
+    {
+     "term": "workbook",
+     "pos": "noun",
+     "ipa": "/ˈwɝkˌbʊk/",
+     "level": "B2",
+     "def_en": "one spreadsheet file that can hold many sheets",
+     "meaning_vi": "tệp bảng tính",
+     "meaning_zh": "工作簿",
+     "meaning_es": "libro de trabajo"
+    },
+    {
+     "term": "valuation",
+     "pos": "noun",
+     "ipa": "/ˌvæljuˈeɪʃən/",
+     "level": "C1",
+     "def_en": "a calculation of how much a company or asset is worth",
+     "meaning_vi": "định giá",
+     "meaning_zh": "估值",
+     "meaning_es": "valoración"
+    },
+    {
+     "term": "audit trail",
+     "pos": "noun phrase",
+     "ipa": "/ˈɔdɪt ˌtreɪl/",
+     "level": "C1",
+     "def_en": "a record that shows every change, who made it and when",
+     "meaning_vi": "dấu vết kiểm toán",
+     "meaning_zh": "审计追踪",
+     "meaning_es": "registro de auditoría"
+    },
+    {
+     "term": "sensitivity",
+     "pos": "noun",
+     "ipa": "/ˌsɛnsəˈtɪvəti/",
+     "level": "C1",
+     "def_en": "how much a result changes when one input changes",
+     "meaning_vi": "độ nhạy",
+     "meaning_zh": "敏感性",
+     "meaning_es": "sensibilidad"
+    }
+   ]
+  },
+  {
+   "id": "h3_07",
+   "section": "c6",
+   "title": "AI in compensation and incentives: start small, fix the data first",
+   "titleVi": "AI trong lương thưởng và incentive: bắt đầu nhỏ, sửa dữ liệu trước",
+   "sources": [
+    {
+     "title": "Why momentum doesn't yet equal transformation",
+     "publisher": "WTW",
+     "url": "https://www.wtwco.com/en-us/insights/2026/09/why-momentum-doesnt-yet-equal-transformation"
+    },
+    {
+     "title": "AI is the future of total rewards",
+     "publisher": "Mercer",
+     "url": "https://www.mercer.com/en-us/insights/total-rewards/total-rewards-strategy/ai-is-the-future-of-total-rewards/"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Damian Yu (WTW) và Krista McBeth (ServiceTitan), 2/9/2026; khảo sát nhanh 96 người làm lương thưởng ở Canada: 82% dùng hoặc đang thử AI, 68% tăng dùng trong năm qua, 0 người nói AI đã gắn khắp quy trình, gần 3/4 vẫn chuẩn bị dữ liệu hoàn toàn bằng tay",
+     "url": "https://www.wtwco.com/en-us/insights/2026/09/why-momentum-doesnt-yet-equal-transformation"
+    },
+    {
+     "claim": "Soạn thảo và tài liệu là ứng dụng phổ biến nhất, hài lòng nhất; khuyên chưa đưa AI vào quyết định lương rủi ro cao ở giai đoạn soạn thảo; benchmarking, job matching, pay equity cần nền tảng dữ liệu và quản trị",
+     "url": "https://www.wtwco.com/en-us/insights/2026/09/why-momentum-doesnt-yet-equal-transformation"
+    },
+    {
+     "claim": "Mercer (Gord Frost, Stephan Pieronczyk): AI xếp job architecture, gợi ý tăng lương theo thành tích, gom dữ liệu incentive của nhóm so sánh; 3 bước dữ liệu, rủi ro, kế hoạch; AI và tự động hoá có thể thay 52% khối lượng việc của nhóm rewards; dữ liệu cũ có thể mang thiên lệch",
+     "url": "https://www.mercer.com/en-us/insights/total-rewards/total-rewards-strategy/ai-is-the-future-of-total-rewards/"
+    }
+   ],
+   "marked": "Compensation work is full of spreadsheets, rules and sensitive feelings. People who design salaries, bonuses and sales commissions must be fair, follow the law and keep the budget under control. In September 2026, Damian Yu from the consulting firm WTW and Krista McBeth from ServiceTitan wrote about how [total rewards] teams are really using AI. Their title says it all, because they argue that momentum does not yet equal [transformation].\n\nIn a pulse survey of ninety six compensation professionals in Canada, eighty two percent said they use or are exploring AI. Sixty eight percent said their use grew in the past year. Yet not a single respondent said AI was built into all of their compensation workflows. Nearly three quarters still prepare compensation data completely by hand. In other words, there is a lot of enthusiasm, but the hard plumbing is still missing.\n\nSo where should a team begin? The authors found that drafting and documentation is the most common use, and it brings the strongest satisfaction. Writing a policy summary, a bonus letter or a list of answers for managers is a safe [stepping stone], because a person reads every word before it goes out. The authors advise against putting AI straight into high stakes pay decisions while a team is still at this drafting stage.\n\nThe higher value uses come next, but they need strong foundations. One is market [benchmarking], which compares your pay with what other companies pay for similar jobs. Mercer, another consulting firm, notes that AI can also sort roles into a clear [job architecture], a map of job families and levels. Some firms already use AI to suggest a [merit increase] for each employee from performance data and pay guidelines, while managers still make the final call. For executives, AI can gather peer data on bonus targets and each [payout] to suggest changes to an incentive plan.\n\nThe biggest risk is that AI copies old unfairness. If your history contains a gap between groups, for example between men and women, a model trained on it may repeat that gap. That is why Mercer says the first step is clean, connected data and a check for [pay equity] before building any AI tool. The second step is to bring HR, legal and IT together to set rules, and the third step is a roadmap of use cases. Mercer also cites research suggesting that AI and automation could take over more than half of the [workload] of a rewards team, which makes good rules even more urgent.\n\nIf your job touches compensation and incentives, you can start tomorrow with a low risk routine. Ask AI to turn a long incentive policy into a one page summary for sales staff, then check every number yourself. Ask it to build a simple calculator in a spreadsheet that shows how a sales [commission] changes when a target is reached at eighty, one hundred or one hundred twenty percent. Never paste real names and salaries into a public chatbot, and keep the final decision with people who can explain it.",
+   "vi": {
+    "total rewards": "Tháng 9 năm 2026, Damian Yu của công ty tư vấn WTW và Krista McBeth của ServiceTitan viết về cách các nhóm tổng đãi ngộ thật sự đang dùng AI.",
+    "transformation": "Tiêu đề bài đã nói lên tất cả, vì họ cho rằng đà phát triển chưa đồng nghĩa với chuyển đổi thật sự.",
+    "stepping stone": "Viết bản tóm tắt chính sách, thư thông báo thưởng hay danh sách câu trả lời cho quản lý là một bước đệm an toàn, vì có người đọc từng chữ trước khi gửi đi.",
+    "benchmarking": "Một là so sánh đối chuẩn với thị trường, tức so lương của bạn với mức các công ty khác trả cho công việc tương tự.",
+    "job architecture": "Mercer, một công ty tư vấn khác, cho biết AI cũng có thể xếp các vị trí vào một khung cấp bậc công việc rõ ràng, tức bản đồ các nhóm nghề và cấp bậc.",
+    "merit increase": "Vài công ty đã dùng AI để gợi ý mức tăng lương theo thành tích cho từng nhân viên dựa trên dữ liệu hiệu suất và hướng dẫn lương, trong khi quản lý vẫn quyết định cuối cùng.",
+    "payout": "Với cấp lãnh đạo, AI có thể gom dữ liệu của nhóm công ty so sánh về chỉ tiêu thưởng và từng khoản chi trả thưởng để gợi ý thay đổi cho chương trình incentive.",
+    "pay equity": "Vì vậy Mercer nói bước đầu tiên là dữ liệu sạch, được kết nối, và kiểm tra công bằng lương trước khi xây bất kỳ công cụ AI nào.",
+    "workload": "Mercer còn dẫn nghiên cứu cho rằng AI và tự động hoá có thể đảm nhận hơn một nửa khối lượng công việc của một nhóm đãi ngộ, nên luật chơi tốt càng cấp bách.",
+    "commission": "Nhờ nó làm một máy tính đơn giản trong bảng tính, cho thấy hoa hồng bán hàng thay đổi thế nào khi đạt chỉ tiêu ở mức tám mươi, một trăm hay một trăm hai mươi phần trăm."
+   },
+   "translation": "Công việc lương thưởng đầy bảng tính, quy định và cả những cảm xúc nhạy cảm. Người thiết kế lương, thưởng và hoa hồng bán hàng phải công bằng, đúng luật và giữ ngân sách trong tầm kiểm soát. Tháng 9 năm 2026, Damian Yu của công ty tư vấn WTW và Krista McBeth của ServiceTitan viết về cách các nhóm tổng đãi ngộ thật sự đang dùng AI. Tiêu đề bài đã nói lên tất cả, vì họ cho rằng đà phát triển chưa đồng nghĩa với chuyển đổi thật sự.\n\nTrong một khảo sát nhanh với chín mươi sáu người làm lương thưởng ở Canada, tám mươi hai phần trăm nói họ đang dùng hoặc đang tìm hiểu AI. Sáu mươi tám phần trăm nói mức sử dụng của họ tăng trong năm qua. Thế nhưng không một ai nói AI đã được gắn vào toàn bộ quy trình lương thưởng của họ. Gần ba phần tư vẫn chuẩn bị dữ liệu lương thưởng hoàn toàn bằng tay. Nói cách khác, mọi người rất hào hứng, nhưng \"đường ống\" nền tảng vẫn còn thiếu.\n\nVậy một nhóm nên bắt đầu từ đâu? Các tác giả thấy soạn thảo và làm tài liệu là ứng dụng phổ biến nhất và mang lại sự hài lòng cao nhất. Viết bản tóm tắt chính sách, thư thông báo thưởng hay danh sách câu trả lời cho quản lý là một bước đệm an toàn, vì có người đọc từng chữ trước khi gửi đi. Các tác giả khuyên đừng đưa AI thẳng vào những quyết định lương có rủi ro cao khi nhóm còn đang ở giai đoạn soạn thảo này.\n\nNhững ứng dụng giá trị cao hơn đến sau, nhưng cần nền móng vững. Một là so sánh đối chuẩn với thị trường, tức so lương của bạn với mức các công ty khác trả cho công việc tương tự. Mercer, một công ty tư vấn khác, cho biết AI cũng có thể xếp các vị trí vào một khung cấp bậc công việc rõ ràng, tức bản đồ các nhóm nghề và cấp bậc. Vài công ty đã dùng AI để gợi ý mức tăng lương theo thành tích cho từng nhân viên dựa trên dữ liệu hiệu suất và hướng dẫn lương, trong khi quản lý vẫn quyết định cuối cùng. Với cấp lãnh đạo, AI có thể gom dữ liệu của nhóm công ty so sánh về chỉ tiêu thưởng và từng khoản chi trả thưởng để gợi ý thay đổi cho chương trình incentive.\n\nRủi ro lớn nhất là AI sao chép sự bất công cũ. Nếu lịch sử lương của bạn có khoảng cách giữa các nhóm, ví dụ giữa nam và nữ, một mô hình học từ đó có thể lặp lại khoảng cách ấy. Vì vậy Mercer nói bước đầu tiên là dữ liệu sạch, được kết nối, và kiểm tra công bằng lương trước khi xây bất kỳ công cụ AI nào. Bước thứ hai là đưa nhân sự, pháp lý và IT ngồi chung để đặt luật, và bước thứ ba là một lộ trình các trường hợp sử dụng. Mercer còn dẫn nghiên cứu cho rằng AI và tự động hoá có thể đảm nhận hơn một nửa khối lượng công việc của một nhóm đãi ngộ, nên luật chơi tốt càng cấp bách.\n\nNếu công việc của bạn đụng tới lương thưởng và incentive, bạn có thể bắt đầu ngay ngày mai với một thói quen ít rủi ro. Nhờ AI biến một chính sách thưởng dài thành bản tóm tắt một trang cho nhân viên bán hàng, rồi tự kiểm từng con số. Nhờ nó làm một máy tính đơn giản trong bảng tính, cho thấy hoa hồng bán hàng thay đổi thế nào khi đạt chỉ tiêu ở mức tám mươi, một trăm hay một trăm hai mươi phần trăm. Đừng bao giờ dán tên thật và mức lương thật vào một chatbot công cộng, và giữ quyết định cuối cùng cho những người giải thích được nó.",
+   "words": [
+    {
+     "term": "total rewards",
+     "pos": "noun phrase",
+     "ipa": "/ˌtoʊtəl rɪˈwɔrdz/",
+     "level": "C1",
+     "def_en": "everything a company gives workers, including pay, bonus, benefits and growth",
+     "meaning_vi": "tổng đãi ngộ",
+     "meaning_zh": "全面薪酬",
+     "meaning_es": "recompensa total"
+    },
+    {
+     "term": "transformation",
+     "pos": "noun",
+     "ipa": "/ˌtrænsfɚˈmeɪʃən/",
+     "level": "B2",
+     "def_en": "a complete change in the way something works",
+     "meaning_vi": "chuyển đổi thật sự",
+     "meaning_zh": "转型",
+     "meaning_es": "transformación"
+    },
+    {
+     "term": "stepping stone",
+     "pos": "noun phrase",
+     "ipa": "/ˈstɛpɪŋ ˌstoʊn/",
+     "level": "C1",
+     "def_en": "a first step that helps you move toward a bigger goal",
+     "meaning_vi": "bước đệm",
+     "meaning_zh": "垫脚石",
+     "meaning_es": "trampolín"
+    },
+    {
+     "term": "benchmarking",
+     "pos": "noun",
+     "ipa": "/ˈbɛntʃˌmɑrkɪŋ/",
+     "level": "C1",
+     "def_en": "comparing your numbers with those of other companies",
+     "meaning_vi": "so sánh đối chuẩn",
+     "meaning_zh": "对标",
+     "meaning_es": "comparación con el mercado"
+    },
+    {
+     "term": "job architecture",
+     "pos": "noun phrase",
+     "ipa": "/ˈdʒɑb ˌɑrkəˌtɛktʃɚ/",
+     "level": "C1",
+     "def_en": "the structure of job families and levels inside a company",
+     "meaning_vi": "khung cấp bậc công việc",
+     "meaning_zh": "职位架构",
+     "meaning_es": "arquitectura de puestos"
+    },
+    {
+     "term": "merit increase",
+     "pos": "noun phrase",
+     "ipa": "/ˈmɛrɪt ˌɪnkris/",
+     "level": "C1",
+     "def_en": "a pay rise given because of good performance",
+     "meaning_vi": "tăng lương theo thành tích",
+     "meaning_zh": "绩效加薪",
+     "meaning_es": "aumento por mérito"
+    },
+    {
+     "term": "payout",
+     "pos": "noun",
+     "ipa": "/ˈpeɪˌaʊt/",
+     "level": "C1",
+     "def_en": "the amount of money actually paid from a bonus or reward plan",
+     "meaning_vi": "khoản chi trả thưởng",
+     "meaning_zh": "支付金额",
+     "meaning_es": "pago"
+    },
+    {
+     "term": "pay equity",
+     "pos": "noun phrase",
+     "ipa": "/ˈpeɪ ˌɛkwəti/",
+     "level": "C1",
+     "def_en": "fair pay for people doing work of the same value",
+     "meaning_vi": "công bằng lương",
+     "meaning_zh": "薪酬公平",
+     "meaning_es": "equidad salarial"
+    },
+    {
+     "term": "workload",
+     "pos": "noun",
+     "ipa": "/ˈwɝkˌloʊd/",
+     "level": "B2",
+     "def_en": "the amount of work a person or team has to do",
+     "meaning_vi": "khối lượng công việc",
+     "meaning_zh": "工作量",
+     "meaning_es": "carga de trabajo"
+    },
+    {
+     "term": "commission",
+     "pos": "noun",
+     "ipa": "/kəˈmɪʃən/",
+     "level": "B2",
+     "def_en": "money a salesperson earns as a share of the sales they make",
+     "meaning_vi": "hoa hồng",
+     "meaning_zh": "佣金",
+     "meaning_es": "comisión"
+    }
+   ]
+  },
+  {
+   "id": "h3_08",
+   "section": "c7",
+   "title": "Using AI in US tax work: what the IRS expects",
+   "titleVi": "Dùng AI khi làm thuế Mỹ: IRS yêu cầu những gì",
+   "sources": [
+    {
+     "title": "IRS outlines AI risks, Circular 230 duties for tax practitioners",
+     "publisher": "Journal of Accountancy",
+     "url": "https://www.journalofaccountancy.com/news/2026/jun/irs-outlines-ai-risks-circular-230-duties-for-tax-practitioners/"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Martha Waggoner, Journal of Accountancy, 26/6/2026: IRS Office of Professional Responsibility ra bulletin, Circular 230 áp dụng cho việc dùng AI; AI hỗ trợ chứ không thay phán đoán chuyên môn",
+     "url": "https://www.journalofaccountancy.com/news/2026/jun/irs-outlines-ai-risks-circular-230-duties-for-tax-practitioners/"
+    },
+    {
+     "claim": "Due diligence: tự chịu trách nhiệm, kiểm mọi sự kiện, trích dẫn, phép tính; kết quả AI là điểm khởi đầu; competence; confidentiality: chỉ dùng AI an toàn được doanh nghiệp phê duyệt cho dữ liệu khách",
+     "url": "https://www.journalofaccountancy.com/news/2026/jun/irs-outlines-ai-risks-circular-230-duties-for-tax-practitioners/"
+    },
+    {
+     "claim": "Tính phí cho thời gian không làm có thể là phí bất hợp lý (unconscionable fee); lãnh đạo công ty phải có quy trình đào tạo, xử lý dữ liệu an toàn, kiểm độ chính xác, thẩm tra công cụ bên thứ ba, lưu tài liệu",
+     "url": "https://www.journalofaccountancy.com/news/2026/jun/irs-outlines-ai-risks-circular-230-duties-for-tax-practitioners/"
+    }
+   ],
+   "marked": "If you dream of doing US tax work, one government notice from 2026 deserves a place on your wall. In June 2026, the Journal of Accountancy reported that the IRS Office of Professional Responsibility had published a bulletin about artificial intelligence. Its message is short, because the old rules of Treasury Circular 230 already apply when a tax [practitioner] uses AI. The bulletin puts it simply, saying that technology is a powerful tool, not a substitute for professional judgment.\n\nIn other words, AI should [augment] your professional judgment, not replace it. The first duty is [due diligence], which means you stay fully responsible for every fact, citation and calculation, even if a machine wrote the first draft. The bulletin calls AI output a starting point, not a finished product. This matters because AI tools sometimes invent things, and the article mentions court cases where lawyers were punished for [fabricated] legal citations.\n\nThe second duty is [competence], which means having the right knowledge and skill for the job. A practitioner must understand both the tax law and the AI tool, including where it tends to make errors or show bias. The bulletin warns that a lack of technical skill could lead to wrong advice or flawed tax filings. The third duty is [confidentiality], because tax return information is protected by law and leaking it can bring civil and criminal penalties. So client data should only go into a secure, [enterprise-approved] AI system, never into a free public chatbot.\n\nThe bulletin also talks about money. If AI makes a job faster, you should not bill the client for hours you did not really work. Charging for time that was never spent could raise concerns about an [unconscionable] fee. Instead, the savings from AI should be passed on to clients.\n\nFirm leaders have duties too. They should write procedures for staff training, the safe handling of data, regular checks on accuracy and the choice of outside tools. In practice, they must [vet] every third party AI product before staff are allowed to use it, and they must keep documents that prove they did so. Every AI assisted [deliverable], such as a return, a memo or a letter to a client, still needs human review and editing.\n\nHere is a simple harness for a future enrolled agent, because enrolled agents are covered by these same rules. Use AI to explain a confusing section of the tax code in plain words, then read the official source yourself. Ask it to list the questions you should ask a client, but fill in the answers from real documents. When AI drafts a letter, check every number against the return before it leaves your desk. Keep a short log of which tool you used and what you checked, because that log is your proof of careful work. Finally, remember that the signature on the return is yours, not the machine's, so the responsibility is yours as well.",
+   "vi": {
+    "practitioner": "Thông điệp rất ngắn gọn, vì các quy định cũ của Circular 230 thuộc Bộ Tài chính Mỹ đã áp dụng sẵn khi một người hành nghề thuế dùng AI.",
+    "augment": "Nói cách khác, AI nên tăng cường phán đoán chuyên môn của bạn, chứ không thay thế nó.",
+    "due diligence": "Nghĩa vụ đầu tiên là thẩm định cẩn trọng, nghĩa là bạn vẫn chịu trách nhiệm hoàn toàn cho từng sự kiện, trích dẫn và phép tính, kể cả khi máy viết bản nháp đầu.",
+    "fabricated": "Điều này quan trọng vì công cụ AI đôi khi bịa ra thông tin, và bài báo nhắc tới các vụ toà án phạt luật sư vì dẫn chứng pháp lý bịa đặt.",
+    "competence": "Nghĩa vụ thứ hai là năng lực chuyên môn, tức có đúng kiến thức và kỹ năng cho công việc.",
+    "confidentiality": "Nghĩa vụ thứ ba là bảo mật thông tin, vì thông tin tờ khai thuế được pháp luật bảo vệ và làm lộ có thể bị phạt dân sự lẫn hình sự.",
+    "enterprise-approved": "Vì vậy dữ liệu của khách chỉ nên đưa vào một hệ thống AI an toàn, được tổ chức phê duyệt, không bao giờ đưa vào một chatbot công cộng miễn phí.",
+    "unconscionable": "Tính phí cho thời gian chưa hề bỏ ra có thể gây lo ngại về một mức phí bất hợp lý quá đáng.",
+    "vet": "Trên thực tế, họ phải thẩm tra mọi sản phẩm AI của bên thứ ba trước khi cho nhân viên dùng, và phải lưu tài liệu chứng minh mình đã làm vậy.",
+    "deliverable": "Mọi sản phẩm bàn giao có dùng AI, như tờ khai, bản ghi nhớ hay thư gửi khách, vẫn cần con người xem lại và chỉnh sửa."
+   },
+   "translation": "Nếu bạn mơ làm nghề thuế Mỹ, có một thông báo của chính phủ năm 2026 đáng được dán lên tường. Tháng 6 năm 2026, tạp chí Journal of Accountancy đưa tin Văn phòng Trách nhiệm Nghề nghiệp của IRS (sở thuế Mỹ) đã ra một bản tin về trí tuệ nhân tạo. Thông điệp rất ngắn gọn, vì các quy định cũ của Circular 230 thuộc Bộ Tài chính Mỹ đã áp dụng sẵn khi một người hành nghề thuế dùng AI. Bản tin nói đơn giản: công nghệ là một công cụ mạnh, không phải thứ thay thế cho phán đoán chuyên môn.\n\nNói cách khác, AI nên tăng cường phán đoán chuyên môn của bạn, chứ không thay thế nó. Nghĩa vụ đầu tiên là thẩm định cẩn trọng, nghĩa là bạn vẫn chịu trách nhiệm hoàn toàn cho từng sự kiện, trích dẫn và phép tính, kể cả khi máy viết bản nháp đầu. Bản tin gọi kết quả của AI là \"điểm khởi đầu, không phải thành phẩm\". Điều này quan trọng vì công cụ AI đôi khi bịa ra thông tin, và bài báo nhắc tới các vụ toà án phạt luật sư vì dẫn chứng pháp lý bịa đặt.\n\nNghĩa vụ thứ hai là năng lực chuyên môn, tức có đúng kiến thức và kỹ năng cho công việc. Người hành nghề phải hiểu cả luật thuế lẫn công cụ AI, kể cả chỗ nào nó hay sai hoặc thiên lệch. Bản tin cảnh báo rằng thiếu kỹ năng công nghệ có thể dẫn tới tư vấn sai hoặc hồ sơ thuế lỗi. Nghĩa vụ thứ ba là bảo mật thông tin, vì thông tin tờ khai thuế được pháp luật bảo vệ và làm lộ có thể bị phạt dân sự lẫn hình sự. Vì vậy dữ liệu của khách chỉ nên đưa vào một hệ thống AI an toàn, được tổ chức phê duyệt, không bao giờ đưa vào một chatbot công cộng miễn phí.\n\nBản tin còn nói về chuyện tiền. Nếu AI giúp làm việc nhanh hơn, bạn không nên tính tiền khách cho những giờ mình không thật sự làm. Tính phí cho thời gian chưa hề bỏ ra có thể gây lo ngại về một mức phí bất hợp lý quá đáng. Thay vào đó, phần tiết kiệm nhờ AI nên được chuyển lại cho khách.\n\nLãnh đạo công ty cũng có nghĩa vụ. Họ nên viết quy trình cho việc đào tạo nhân viên, xử lý dữ liệu an toàn, kiểm tra độ chính xác định kỳ và chọn công cụ bên ngoài. Trên thực tế, họ phải thẩm tra mọi sản phẩm AI của bên thứ ba trước khi cho nhân viên dùng, và phải lưu tài liệu chứng minh mình đã làm vậy. Mọi sản phẩm bàn giao có dùng AI, như tờ khai, bản ghi nhớ hay thư gửi khách, vẫn cần con người xem lại và chỉnh sửa.\n\nĐây là một \"harness\" đơn giản cho một Enrolled Agent tương lai, vì Enrolled Agent cũng chịu đúng những quy định này. Dùng AI để giải thích một đoạn khó hiểu trong luật thuế bằng lời dễ hiểu, rồi tự đọc nguồn chính thức. Nhờ nó liệt kê những câu cần hỏi khách hàng, nhưng điền câu trả lời từ giấy tờ thật. Khi AI soạn một lá thư, hãy đối chiếu từng con số với tờ khai trước khi gửi đi. Giữ một cuốn nhật ký ngắn ghi đã dùng công cụ nào và đã kiểm những gì, vì nhật ký đó là bằng chứng bạn làm việc cẩn thận. Cuối cùng, nhớ rằng chữ ký trên tờ khai là của bạn, không phải của máy, nên trách nhiệm cũng là của bạn.",
+   "words": [
+    {
+     "term": "practitioner",
+     "pos": "noun",
+     "ipa": "/prækˈtɪʃənɚ/",
+     "level": "C1",
+     "def_en": "a trained professional who works in a field such as tax or law",
+     "meaning_vi": "người hành nghề",
+     "meaning_zh": "执业人员",
+     "meaning_es": "profesional ejerciente"
+    },
+    {
+     "term": "augment",
+     "pos": "verb",
+     "ipa": "/ɔɡˈmɛnt/",
+     "level": "C1",
+     "def_en": "to make something stronger or bigger by adding to it",
+     "meaning_vi": "tăng cường",
+     "meaning_zh": "增强",
+     "meaning_es": "potenciar"
+    },
+    {
+     "term": "due diligence",
+     "pos": "noun phrase",
+     "ipa": "/ˌdu ˈdɪlədʒəns/",
+     "level": "C1",
+     "def_en": "the careful checking a professional must do before giving advice or filing",
+     "meaning_vi": "thẩm định cẩn trọng",
+     "meaning_zh": "尽职调查",
+     "meaning_es": "debida diligencia"
+    },
+    {
+     "term": "fabricated",
+     "pos": "adjective",
+     "ipa": "/ˈfæbrɪˌkeɪtɪd/",
+     "level": "C1",
+     "def_en": "made up and false, but presented as real",
+     "meaning_vi": "bịa đặt",
+     "meaning_zh": "捏造的",
+     "meaning_es": "inventado"
+    },
+    {
+     "term": "competence",
+     "pos": "noun",
+     "ipa": "/ˈkɑmpətəns/",
+     "level": "C1",
+     "def_en": "the knowledge and skill needed to do a job well",
+     "meaning_vi": "năng lực chuyên môn",
+     "meaning_zh": "专业能力",
+     "meaning_es": "competencia"
+    },
+    {
+     "term": "confidentiality",
+     "pos": "noun",
+     "ipa": "/ˌkɑnfɪˌdɛnʃiˈæləti/",
+     "level": "C1",
+     "def_en": "the duty to keep private information secret",
+     "meaning_vi": "bảo mật thông tin",
+     "meaning_zh": "保密义务",
+     "meaning_es": "confidencialidad"
+    },
+    {
+     "term": "enterprise-approved",
+     "pos": "adjective",
+     "ipa": "/ˈɛntɚˌpraɪz əˈpruvd/",
+     "level": "C1",
+     "def_en": "checked and allowed by an organization for official business use",
+     "meaning_vi": "được tổ chức phê duyệt",
+     "meaning_zh": "经企业批准的",
+     "meaning_es": "aprobado por la empresa"
+    },
+    {
+     "term": "unconscionable",
+     "pos": "adjective",
+     "ipa": "/ʌnˈkɑnʃənəbəl/",
+     "level": "C2",
+     "def_en": "so unfair or unreasonable that it is morally wrong",
+     "meaning_vi": "bất hợp lý quá đáng",
+     "meaning_zh": "极不合理的",
+     "meaning_es": "abusivo"
+    },
+    {
+     "term": "vet",
+     "pos": "verb",
+     "ipa": "/vɛt/",
+     "level": "C1",
+     "def_en": "to check something carefully before you accept or use it",
+     "meaning_vi": "thẩm tra",
+     "meaning_zh": "审查",
+     "meaning_es": "examinar a fondo"
+    },
+    {
+     "term": "deliverable",
+     "pos": "noun",
+     "ipa": "/dɪˈlɪvərəbəl/",
+     "level": "C1",
+     "def_en": "a finished piece of work that you hand to a client",
+     "meaning_vi": "sản phẩm bàn giao",
+     "meaning_zh": "交付成果",
+     "meaning_es": "entregable"
+    }
+   ]
+  },
+  {
+   "id": "h3_09",
+   "section": "c7",
+   "title": "When the auditor meets AI: the new AICPA practice aid",
+   "titleVi": "Khi kiểm toán viên gặp AI: tài liệu hướng dẫn mới của AICPA",
+   "sources": [
+    {
+     "title": "AI and the audit: AICPA publishes practice aid to assist auditors",
+     "publisher": "Journal of Accountancy",
+     "url": "https://www.journalofaccountancy.com/news/2026/oct/ai-and-the-audit-aicpa-publishes-practice-aid-to-assist-auditors/"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Bryan Strickland, Journal of Accountancy, 13/10/2026: AICPA ra practice aid Artificial Intelligence (AI) Considerations for Financial Statement Auditors",
+     "url": "https://www.journalofaccountancy.com/news/2026/oct/ai-and-the-audit-aicpa-publishes-practice-aid-to-assist-auditors/"
+    },
+    {
+     "claim": "Phần 1: doanh nghiệp dùng AI trong lập báo cáo tài chính ảnh hưởng cuộc kiểm toán; phần 2: công ty kiểm toán dùng AI, quản lý chất lượng, giám sát, xét duyệt, phán đoán và thái độ hoài nghi nghề nghiệp",
+     "url": "https://www.journalofaccountancy.com/news/2026/oct/ai-and-the-audit-aicpa-publishes-practice-aid-to-assist-auditors/"
+    },
+    {
+     "claim": "Kiểm toán viên vẫn chịu trách nhiệm cho cuộc kiểm toán và ý kiến kiểm toán; có tài liệu liên quan về AI của tổ chức dịch vụ với SOC 1, SOC 2 và bài AI through an ethics lens; hướng dẫn sau sẽ bàn rủi ro sai sót trọng yếu và bằng chứng",
+     "url": "https://www.journalofaccountancy.com/news/2026/oct/ai-and-the-audit-aicpa-publishes-practice-aid-to-assist-auditors/"
+    }
+   ],
+   "marked": "Auditors check whether the numbers of a company tell the truth. Now many companies use AI to prepare those numbers, and many audit firms use AI to test them. In October 2026, the Journal of Accountancy reported that the AICPA, the main professional body for American accountants, had released a [practice aid] on this topic. It is called Artificial Intelligence (AI) Considerations for Financial Statement Auditors, and it is practical guidance rather than a new law.\n\nThe guide has two halves. The first looks at the client side, meaning what happens when a company uses AI inside its own reporting process. Imagine a model that reads invoices and suggests entries for the [financial statement] of a chain of shops. If the model is wrong, it could create a material [misstatement], an error big enough to change the decision of a reader. So the auditor must understand how the company controls the tool, who reviews its output and what happens when it fails. Those checks are part of the company's [internal control] system.\n\nThe second half looks at the auditor's own tools. An audit firm may use AI to read thousands of contracts, match payments or [flag] unusual transactions for a client. The practice aid gives guidance on [quality management], on proper supervision and review of the work, and on professional judgment. Above all, it reminds auditors to keep their [professional skepticism], the habit of questioning evidence instead of simply accepting it.\n\nOne sentence in the article sums up the whole idea. The auditor remains responsible for the audit and for the final [audit opinion]. A tool can help collect and test evidence, but it cannot sign the report or carry the blame. The article names Amy Pawlicki, a vice president at the AICPA, and Jennifer Burns, its chief auditor, as leaders connected with this work.\n\nThe AICPA also points to related help. One resource explains how the AI used by a [service organization], such as a payroll company that processes data for many clients, can affect the reports known as SOC 1 and SOC 2. Another looks at AI through the lens of professional [ethics]. The article adds that future guidance will go deeper into how auditors assess risk and judge evidence when a company relies on AI.\n\nFor a beginner in accounting, the lesson matches everything in this notebook. When you use AI on financial work, write down what the tool did and keep a person who reviews every important output. Test a sample by hand, even when the machine seems confident. Ask the AI to show the source document behind each number it reports. If you cannot explain a result to your supervisor, do not put it in the file. In audit, as in every other job here, the human keeps the final responsibility.",
+   "vi": {
+    "practice aid": "Tháng 10 năm 2026, tạp chí Journal of Accountancy đưa tin AICPA, hiệp hội nghề nghiệp chính của kế toán viên Mỹ, đã phát hành một tài liệu hướng dẫn thực hành về chủ đề này.",
+    "financial statement": "Hãy tưởng tượng một mô hình đọc hoá đơn và gợi ý các bút toán cho báo cáo tài chính của một chuỗi cửa hàng.",
+    "misstatement": "Nếu mô hình sai, nó có thể tạo ra một sai sót trọng yếu, tức một lỗi đủ lớn để làm thay đổi quyết định của người đọc báo cáo.",
+    "internal control": "Những bước kiểm tra đó là một phần của hệ thống kiểm soát nội bộ của công ty.",
+    "flag": "Một công ty kiểm toán có thể dùng AI để đọc hàng nghìn hợp đồng, đối chiếu các khoản thanh toán hay đánh dấu cảnh báo những giao dịch bất thường cho khách hàng.",
+    "quality management": "Tài liệu đưa ra hướng dẫn về quản lý chất lượng, về việc giám sát và xét duyệt công việc đúng cách, và về phán đoán chuyên môn.",
+    "professional skepticism": "Trên hết, nó nhắc kiểm toán viên giữ thái độ hoài nghi nghề nghiệp, tức thói quen đặt câu hỏi về bằng chứng thay vì cứ thế chấp nhận.",
+    "audit opinion": "Kiểm toán viên vẫn chịu trách nhiệm cho cuộc kiểm toán và cho ý kiến kiểm toán cuối cùng.",
+    "service organization": "Một tài liệu giải thích AI mà một tổ chức cung cấp dịch vụ sử dụng, như công ty tính lương xử lý dữ liệu cho nhiều khách hàng, có thể ảnh hưởng tới các báo cáo SOC 1 và SOC 2 thế nào.",
+    "ethics": "Một tài liệu khác nhìn AI qua lăng kính đạo đức nghề nghiệp."
+   },
+   "translation": "Kiểm toán viên kiểm tra xem các con số của một công ty có nói thật không. Giờ nhiều công ty dùng AI để lập ra những con số đó, và nhiều công ty kiểm toán cũng dùng AI để kiểm tra chúng. Tháng 10 năm 2026, tạp chí Journal of Accountancy đưa tin AICPA, hiệp hội nghề nghiệp chính của kế toán viên Mỹ, đã phát hành một tài liệu hướng dẫn thực hành về chủ đề này. Tài liệu tên là \"Artificial Intelligence Considerations for Financial Statement Auditors\" (Những điều cần cân nhắc về AI dành cho kiểm toán viên báo cáo tài chính), và đây là hướng dẫn thực hành chứ không phải luật mới.\n\nTài liệu có hai nửa. Nửa đầu nhìn từ phía khách hàng, tức chuyện gì xảy ra khi một công ty dùng AI ngay trong quy trình lập báo cáo của mình. Hãy tưởng tượng một mô hình đọc hoá đơn và gợi ý các bút toán cho báo cáo tài chính của một chuỗi cửa hàng. Nếu mô hình sai, nó có thể tạo ra một sai sót trọng yếu, tức một lỗi đủ lớn để làm thay đổi quyết định của người đọc báo cáo. Vì vậy kiểm toán viên phải hiểu công ty kiểm soát công cụ đó ra sao, ai duyệt kết quả của nó và chuyện gì xảy ra khi nó hỏng. Những bước kiểm tra đó là một phần của hệ thống kiểm soát nội bộ của công ty.\n\nNửa sau nói về công cụ của chính kiểm toán viên. Một công ty kiểm toán có thể dùng AI để đọc hàng nghìn hợp đồng, đối chiếu các khoản thanh toán hay đánh dấu cảnh báo những giao dịch bất thường cho khách hàng. Tài liệu đưa ra hướng dẫn về quản lý chất lượng, về việc giám sát và xét duyệt công việc đúng cách, và về phán đoán chuyên môn. Trên hết, nó nhắc kiểm toán viên giữ thái độ hoài nghi nghề nghiệp, tức thói quen đặt câu hỏi về bằng chứng thay vì cứ thế chấp nhận.\n\nCó một câu trong bài tóm gọn toàn bộ ý tưởng. Kiểm toán viên vẫn chịu trách nhiệm cho cuộc kiểm toán và cho ý kiến kiểm toán cuối cùng. Công cụ có thể giúp thu thập và kiểm tra bằng chứng, nhưng không thể ký báo cáo hay gánh trách nhiệm. Bài báo nêu tên Amy Pawlicki, một phó chủ tịch của AICPA, và Jennifer Burns, kiểm toán trưởng của AICPA, là những người gắn với công việc này.\n\nAICPA còn chỉ tới các tài liệu liên quan. Một tài liệu giải thích AI mà một tổ chức cung cấp dịch vụ sử dụng, như công ty tính lương xử lý dữ liệu cho nhiều khách hàng, có thể ảnh hưởng tới các báo cáo SOC 1 và SOC 2 thế nào. Một tài liệu khác nhìn AI qua lăng kính đạo đức nghề nghiệp. Bài báo cho biết các hướng dẫn sau sẽ đi sâu hơn vào cách kiểm toán viên đánh giá rủi ro và nhận định bằng chứng khi công ty dựa vào AI.\n\nVới người mới học kế toán, bài học này khớp với mọi bài trong notebook này. Khi dùng AI cho việc tài chính, hãy ghi lại công cụ đã làm gì và luôn có người xem lại mọi kết quả quan trọng. Hãy tự kiểm tay một mẫu, kể cả khi cỗ máy có vẻ rất tự tin. Nhờ AI chỉ ra chứng từ gốc đứng sau từng con số nó báo cáo. Nếu bạn không giải thích được một kết quả cho cấp trên, đừng đưa nó vào hồ sơ. Trong kiểm toán, cũng như mọi công việc khác ở đây, con người giữ trách nhiệm cuối cùng.",
+   "words": [
+    {
+     "term": "practice aid",
+     "pos": "noun phrase",
+     "ipa": "/ˈpræktɪs ˌeɪd/",
+     "level": "C1",
+     "def_en": "a practical guide that helps professionals apply rules in their daily work",
+     "meaning_vi": "tài liệu hướng dẫn thực hành",
+     "meaning_zh": "实务指南",
+     "meaning_es": "guía práctica"
+    },
+    {
+     "term": "financial statement",
+     "pos": "noun phrase",
+     "ipa": "/faɪˈnænʃəl ˈsteɪtmənt/",
+     "level": "B2",
+     "def_en": "a formal report of the money of a company, such as profits, assets and debts",
+     "meaning_vi": "báo cáo tài chính",
+     "meaning_zh": "财务报表",
+     "meaning_es": "estado financiero"
+    },
+    {
+     "term": "misstatement",
+     "pos": "noun",
+     "ipa": "/mɪsˈsteɪtmənt/",
+     "level": "C1",
+     "def_en": "a wrong amount or fact in a report that could mislead readers",
+     "meaning_vi": "sai sót trên báo cáo",
+     "meaning_zh": "错报",
+     "meaning_es": "incorrección"
+    },
+    {
+     "term": "internal control",
+     "pos": "noun phrase",
+     "ipa": "/ɪnˌtɝnəl kənˈtroʊl/",
+     "level": "C1",
+     "def_en": "a process a company uses to prevent and catch errors or fraud",
+     "meaning_vi": "kiểm soát nội bộ",
+     "meaning_zh": "内部控制",
+     "meaning_es": "control interno"
+    },
+    {
+     "term": "flag",
+     "pos": "verb",
+     "ipa": "/flæɡ/",
+     "level": "B2",
+     "def_en": "to mark something so that people notice it needs attention",
+     "meaning_vi": "đánh dấu cảnh báo",
+     "meaning_zh": "标记",
+     "meaning_es": "señalar"
+    },
+    {
+     "term": "quality management",
+     "pos": "noun phrase",
+     "ipa": "/ˈkwɑləti ˈmænɪdʒmənt/",
+     "level": "C1",
+     "def_en": "the system a firm uses to make sure its work meets professional standards",
+     "meaning_vi": "quản lý chất lượng",
+     "meaning_zh": "质量管理",
+     "meaning_es": "gestión de la calidad"
+    },
+    {
+     "term": "professional skepticism",
+     "pos": "noun phrase",
+     "ipa": "/prəˈfɛʃənəl ˈskɛptɪˌsɪzəm/",
+     "level": "C1",
+     "def_en": "an attitude of questioning and doubting until there is enough proof",
+     "meaning_vi": "thái độ hoài nghi nghề nghiệp",
+     "meaning_zh": "职业怀疑",
+     "meaning_es": "escepticismo profesional"
+    },
+    {
+     "term": "audit opinion",
+     "pos": "noun phrase",
+     "ipa": "/ˈɔdɪt əˌpɪnjən/",
+     "level": "C1",
+     "def_en": "the formal conclusion of an auditor about whether financial reports are fair",
+     "meaning_vi": "ý kiến kiểm toán",
+     "meaning_zh": "审计意见",
+     "meaning_es": "opinión de auditoría"
+    },
+    {
+     "term": "service organization",
+     "pos": "noun phrase",
+     "ipa": "/ˈsɝvɪs ˌɔrɡənəˈzeɪʃən/",
+     "level": "C1",
+     "def_en": "a company that does work, such as payroll, for many other companies",
+     "meaning_vi": "tổ chức cung cấp dịch vụ",
+     "meaning_zh": "服务机构",
+     "meaning_es": "organización de servicios"
+    },
+    {
+     "term": "ethics",
+     "pos": "noun",
+     "ipa": "/ˈɛθɪks/",
+     "level": "B2",
+     "def_en": "moral rules about what is right and wrong in work",
+     "meaning_vi": "đạo đức nghề nghiệp",
+     "meaning_zh": "职业道德",
+     "meaning_es": "ética"
+    }
+   ]
+  }
+ ]
+}
