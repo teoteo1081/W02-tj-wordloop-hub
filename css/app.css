@@ -1706,7 +1706,7 @@ textarea:focus{border-color:var(--blue);}
   .mobile-only{display:flex;}
   .brand-text{display:none;}
   .uname{max-width:70px;}
-  .workspace{padding:.8rem .8rem 5rem;}
+  .workspace{padding:.8rem .8rem 5rem;overflow-x:hidden;}
   .card{padding:.75rem;}   /* thẻ bài tập (Nghĩa/Từng câu...) bớt viền trắng thừa, vừa màn hình hơn */
 
   /* height thay vì bottom:0: bottom:0 phải TÍNH LẠI mỗi lần thanh địa chỉ
@@ -1733,8 +1733,14 @@ textarea:focus{border-color:var(--blue);}
      (flex-wrap), tuyệt đối không để bị cuộn/co khuất mất chữ. */
   .dt-long{display:none;}
   .detail-tabs{flex-wrap:wrap;}
-  .dtabs-scroll{overflow-x:visible;flex:1 1 100%;}
-  .dtab{flex:1;padding:.42rem .12rem;font-size:.68rem;white-space:nowrap;}
+  /* 2026-12-26 (TJ: điện thoại "méo", bị cắt mất bên trái): 7 tab không
+     vừa 1 hàng mà dải tab lại không cuộn (overflow visible) -> tab cuối thò
+     ra ngoài, #workspace bị cuộn ngang theo, cả trang lệch sang trái.
+     Giờ tab tự xuống hàng (thấy hết 7 tab, không phải kéo), và #workspace
+     không cho cuộn ngang nữa (chặn luôn các phần tử tràn khác). */
+  .dtabs-scroll{overflow-x:visible;flex:1 1 100%;flex-wrap:wrap;row-gap:.25rem;}
+  .dtab{flex:0 0 auto;padding:.42rem .45rem;font-size:.68rem;white-space:nowrap;}
+  .detail-tabs .tab-scroll-btn{display:none;}
   .detail-tabs .bn-pos{margin-left:0;flex:1 1 100%;padding-left:0;padding-top:.15rem;}
 
   /* thanh công cụ nghe: các nút giãn đều, không rớt lộn xộn */
