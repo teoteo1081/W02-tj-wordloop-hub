@@ -24,6 +24,7 @@ for (const f of process.argv.slice(2)) {
     const plain = C.build(L.marked).plain.trim(), wc = plain.split(/\s+/).length; n += wc; if (wc < 450 || wc > 620) e(`bài ${wc} chữ (cần 450-620)`);
     if (L.marked.trim().split(/\n\s*\n/).length < 3) e('cần ít nhất 3 đoạn, ngăn bằng dòng trống');
     if (L.viFull && (L.viFull.length !== L.marked.trim().split(/\n\s*\n/).length || L.viFull.some(x => !String(x).trim()))) e('viFull phải có đúng 1 bản dịch cho mỗi đoạn');
+    if (L.vi) { const vv = Object.values(L.vi); if (new Set(vv).size !== vv.length) e('vi: hai từ dùng chung một câu dịch (mỗi từ phải là câu của chính nó)'); if (L.viFull) { const full = L.viFull.join(' '); for (const [k, v] of Object.entries(L.vi)) if (!full.includes(v)) e('vi[' + k + '] không nằm trong viFull'); } }
     const seen = {};
     for (const g of gaps) { const s = g.text; if (seen[s.replace('{{GAP}}', g.term)]) e(`2 từ trong 1 câu: ${g.term}`); seen[s.replace('{{GAP}}', g.term)] = 1;
       if (s.split(/\s+/).length < 7) e(`câu chứa "${g.term}" bị cụt (chữ viết tắt/số thập phân có dấu chấm?): ${s}`);
