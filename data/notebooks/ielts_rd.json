@@ -1,0 +1,8 @@
+{
+ "id": "ielts_rd",
+ "name": "IELTS Reading · Đọc mỗi ngày (BBC)",
+ "hub_id": "hub_toeic_hub",
+ "sort": 10,
+ "icon": "📰",
+ "note": "Notebook mẹ. Con: ielts_rd_1 (12/2026), ielts_rd_2 (11/2026), ielts_rd_3 (Speaking). Bài tự viết lại theo chủ đề 6 Minute English của BBC Learning English, không chép nguyên văn BBC. Thêm bài mới: tạo ielts_rd_<n>.json, chạy check.js rồi nested_sql.js."
+}
