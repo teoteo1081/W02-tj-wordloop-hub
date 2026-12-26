@@ -1,0 +1,824 @@
+{
+ "id": "ea27_2b",
+ "name": "EA 2027 · Part II Businesses (bài bổ sung)",
+ "hub_id": "hub_toeic_hub",
+ "sort": 2,
+ "sections": [
+  {
+   "id": "s1",
+   "name": "Entities & deductions"
+  },
+  {
+   "id": "s2",
+   "name": "Partnerships, corporations & others"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "ea2_09",
+   "section": "s1",
+   "title": "When Money Counts: Cash, Accrual and the Tax Year",
+   "titleVi": "Khi nào tiền được tính: tiền mặt, dồn tích và năm thuế",
+   "sources": [
+    {
+     "title": "Publication 538, Accounting Periods and Methods",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p538"
+    }
+   ],
+   "marked": "Two bakeries can earn exactly the same profit and still report different income for the same year. The difference lies not in what happened but in when the tax law counts it. Every business must choose a period for measuring results and a method for deciding which year each sale and expense belongs to. Those choices sound technical, yet they shape cash flow, planning and sometimes the size of a penalty.\n\nStart with the period. A [calendar year] runs from January 1 to December 31, while a fiscal year is any run of twelve months that ends on the last day of a month other than December. A ski shop might prefer a year ending in April, after the busy season, so its books close when the work is done. Individuals almost always use the calendar year, but many businesses and estates are free to pick a [fiscal year] that matches their natural rhythm.\n\nThen comes the method. Under the cash method, income is generally reported in the year it is received and expenses in the year they are paid. Its great [advantage] is simplicity, since the bank statement nearly tells the story. Cash basis does not mean a business can hide a check in a drawer, though. Income is [constructively] received when it is credited to an account or made available without restriction, even if the owner has not touched it yet.\n\nThe accrual method looks at rights and duties rather than money moving. Income is generally reported when it is earned, and the test asks whether all the events fixing the right to it have taken place and whether the amount can be figured with reasonable accuracy. Expenses follow a parallel rule, with an added requirement that economic [performance] has occurred, meaning the goods or services have actually been provided. A caterer who signs a December contract for a January wedding usually has no accrued income until the work is done.\n\nNot everyone may choose freely. Corporations other than S corporations, certain partnerships and tax shelters generally must use accrual. An important [exception] covers firms whose average yearly gross receipts for the three prior years stay under a limit that began at $26 million and is adjusted for inflation. Smaller taxpayers that pass this test may also skip keeping a formal inventory, provided their method clearly reflects income. That relief is one reason many family restaurants stay on cash basis for decades.\n\nSwitching later is not a matter of simply doing things differently next year. A business that wants to change its accounting method generally needs [approval] from the IRS, usually by filing Form 3115. The reason is that a change can make some income [vanish] between two systems or count it twice. For a new client, the preparer's first task is to confirm which method was used before, because [consistency] matters more than elegance. The second task is to warn the owner that an informal switch can create a problem that [surfaces] only during an audit years later.",
+   "viFull": [
+    "Hai tiệm bánh có thể kiếm đúng cùng một khoản lời mà vẫn khai thu nhập khác nhau cho cùng một năm. Khác biệt không nằm ở chuyện gì đã xảy ra mà ở thời điểm luật thuế tính nó. Doanh nghiệp nào cũng phải chọn một kỳ để đo kết quả và một phương pháp để quyết định mỗi khoản bán và chi phí thuộc về năm nào. Những lựa chọn này nghe có vẻ kỹ thuật, nhưng chúng ảnh hưởng tới dòng tiền, việc lập kế hoạch và đôi khi cả mức tiền phạt.",
+    "Bắt đầu với kỳ kế toán. Năm dương lịch chạy từ ngày 1 tháng 1 tới ngày 31 tháng 12, còn năm tài chính là bất kỳ chuỗi mười hai tháng nào kết thúc vào ngày cuối của một tháng không phải tháng Mười Hai. Một cửa hàng đồ trượt tuyết có thể thích năm kết thúc vào tháng Tư, sau mùa cao điểm, để sổ sách khóa lại khi việc đã xong. Cá nhân hầu như luôn dùng năm dương lịch, nhưng nhiều doanh nghiệp và di sản được tự do chọn một năm tài chính khớp với nhịp tự nhiên của họ.",
+    "Tiếp theo là phương pháp. Theo phương pháp tiền mặt, thu nhập nói chung được khai vào năm nhận tiền và chi phí vào năm trả tiền. Ưu điểm lớn của nó là đơn giản, vì bản sao kê ngân hàng gần như kể hết câu chuyện. Tuy vậy, dùng phương pháp tiền mặt không có nghĩa là doanh nghiệp được giấu tấm séc trong ngăn kéo. Thu nhập được xem là đã nhận về mặt pháp lý khi nó được ghi có vào tài khoản hoặc được đưa ra sẵn mà không bị hạn chế, dù chủ chưa động tới.",
+    "Phương pháp dồn tích nhìn vào quyền và nghĩa vụ thay vì dòng tiền. Thu nhập nói chung được khai khi đã kiếm được, và phép thử hỏi xem mọi sự kiện xác lập quyền nhận nó đã xảy ra chưa và số tiền có tính được khá chính xác không. Chi phí theo một quy tắc song song, cộng thêm điều kiện là việc thực hiện về kinh tế đã diễn ra, tức hàng hóa hay dịch vụ đã thật sự được cung cấp. Một người nấu tiệc ký hợp đồng tháng Mười Hai cho đám cưới tháng Một thường chưa có thu nhập dồn tích cho tới khi làm xong việc.",
+    "Không phải ai cũng được tự do chọn. Các công ty không phải S corporation, một số công ty hợp danh và các cơ cấu tránh thuế nói chung phải dùng phương pháp dồn tích. Một ngoại lệ quan trọng dành cho những doanh nghiệp có doanh thu bình quân hằng năm của ba năm trước nằm dưới một giới hạn khởi đầu là 26 triệu đô la và được điều chỉnh theo lạm phát. Những người nộp thuế nhỏ qua được phép thử này cũng có thể khỏi giữ sổ hàng tồn kho chính thức, miễn là phương pháp của họ phản ánh đúng thu nhập. Sự nới lỏng đó là một lý do khiến nhiều nhà hàng gia đình dùng phương pháp tiền mặt suốt hàng chục năm.",
+    "Đổi phương pháp về sau không chỉ đơn giản là năm sau làm khác đi. Doanh nghiệp muốn đổi phương pháp kế toán nói chung cần sự chấp thuận của IRS, thường bằng cách nộp Form 3115. Lý do là việc đổi có thể khiến một phần thu nhập biến mất giữa hai hệ thống hoặc bị tính hai lần. Với khách mới, việc đầu tiên của người soạn thuế là xác nhận trước đây đã dùng phương pháp nào, vì sự nhất quán quan trọng hơn sự đẹp đẽ. Việc thứ hai là cảnh báo chủ doanh nghiệp rằng tự ý đổi có thể tạo ra một vấn đề chỉ lộ ra trong một cuộc kiểm tra nhiều năm sau."
+   ],
+   "vi": {
+    "calendar year": "Năm dương lịch chạy từ ngày 1 tháng 1 tới ngày 31 tháng 12, còn năm tài chính là bất kỳ chuỗi mười hai tháng nào kết thúc vào ngày cuối của một tháng không phải tháng Mười Hai.",
+    "fiscal year": "Cá nhân hầu như luôn dùng năm dương lịch, nhưng nhiều doanh nghiệp và di sản được tự do chọn một năm tài chính khớp với nhịp tự nhiên của họ.",
+    "advantage": "Ưu điểm lớn của nó là đơn giản, vì bản sao kê ngân hàng gần như kể hết câu chuyện.",
+    "constructively": "Thu nhập được xem là đã nhận về mặt pháp lý khi nó được ghi có vào tài khoản hoặc được đưa ra sẵn mà không bị hạn chế, dù chủ chưa động tới.",
+    "performance": "Chi phí theo một quy tắc song song, cộng thêm điều kiện là việc thực hiện về kinh tế đã diễn ra, tức hàng hóa hay dịch vụ đã thật sự được cung cấp.",
+    "exception": "Một ngoại lệ quan trọng dành cho những doanh nghiệp có doanh thu bình quân hằng năm của ba năm trước nằm dưới một giới hạn khởi đầu là 26 triệu đô la và được điều chỉnh theo lạm phát.",
+    "approval": "Doanh nghiệp muốn đổi phương pháp kế toán nói chung cần sự chấp thuận của IRS, thường bằng cách nộp Form 3115.",
+    "vanish": "Lý do là việc đổi có thể khiến một phần thu nhập biến mất giữa hai hệ thống hoặc bị tính hai lần.",
+    "consistency": "Với khách mới, việc đầu tiên của người soạn thuế là xác nhận trước đây đã dùng phương pháp nào, vì sự nhất quán quan trọng hơn sự đẹp đẽ.",
+    "surfaces": "Việc thứ hai là cảnh báo chủ doanh nghiệp rằng tự ý đổi có thể tạo ra một vấn đề chỉ lộ ra trong một cuộc kiểm tra nhiều năm sau."
+   },
+   "facts": [
+    {
+     "claim": "Calendar year is 12 months Jan 1 to Dec 31; fiscal year is 12 consecutive months ending on the last day of any month except December",
+     "url": "https://www.irs.gov/publications/p538"
+    },
+    {
+     "claim": "Cash method reports income when received and expenses when paid; constructive receipt when credited or made available without restriction",
+     "url": "https://www.irs.gov/publications/p538"
+    },
+    {
+     "claim": "Accrual: all-events test and economic performance",
+     "url": "https://www.irs.gov/publications/p538"
+    },
+    {
+     "claim": "C corporations, certain partnerships and tax shelters generally cannot use cash method; exception for average annual gross receipts of $26 million or less (indexed); small business taxpayers can choose not to keep inventory",
+     "url": "https://www.irs.gov/publications/p538"
+    },
+    {
+     "claim": "Changing accounting method generally needs IRS approval; Form 3115",
+     "url": "https://www.irs.gov/publications/p538"
+    }
+   ],
+   "words": [
+    {
+     "term": "calendar year",
+     "pos": "phrase",
+     "ipa": "/ˈkæləndər jɪr/",
+     "level": "B2",
+     "def_en": "the twelve months from January 1 to December 31",
+     "meaning_vi": "năm dương lịch",
+     "meaning_zh": "公历年",
+     "meaning_es": "año natural"
+    },
+    {
+     "term": "fiscal year",
+     "pos": "phrase",
+     "ipa": "/ˈfɪskəl jɪr/",
+     "level": "C1",
+     "def_en": "a twelve month accounting period that may end in a month other than December",
+     "meaning_vi": "năm tài chính",
+     "meaning_zh": "财政年度",
+     "meaning_es": "año fiscal"
+    },
+    {
+     "term": "advantage",
+     "pos": "noun",
+     "ipa": "/ədˈvæntɪdʒ/",
+     "level": "B2",
+     "def_en": "a feature that makes one choice better than another",
+     "meaning_vi": "ưu điểm",
+     "meaning_zh": "优点",
+     "meaning_es": "ventaja"
+    },
+    {
+     "term": "constructively",
+     "pos": "adverb",
+     "ipa": "/kənˈstrʌktɪvli/",
+     "level": "C2",
+     "def_en": "treated by law as having happened even though it did not physically happen",
+     "meaning_vi": "về mặt pháp lý",
+     "meaning_zh": "推定地",
+     "meaning_es": "de forma implícita"
+    },
+    {
+     "term": "performance",
+     "pos": "noun",
+     "ipa": "/pərˈfɔːrməns/",
+     "level": "C1",
+     "def_en": "the actual delivery of goods or services that a deal requires",
+     "meaning_vi": "việc thực hiện",
+     "meaning_zh": "履行",
+     "meaning_es": "cumplimiento"
+    },
+    {
+     "term": "exception",
+     "pos": "noun",
+     "ipa": "/ɪkˈsepʃən/",
+     "level": "B2",
+     "def_en": "a case that a general rule does not cover",
+     "meaning_vi": "ngoại lệ",
+     "meaning_zh": "例外",
+     "meaning_es": "excepción"
+    },
+    {
+     "term": "approval",
+     "pos": "noun",
+     "ipa": "/əˈpruːvəl/",
+     "level": "B2",
+     "def_en": "official permission to do something",
+     "meaning_vi": "sự chấp thuận",
+     "meaning_zh": "核准",
+     "meaning_es": "autorización previa"
+    },
+    {
+     "term": "vanish",
+     "pos": "verb",
+     "ipa": "/ˈvænɪʃ/",
+     "level": "B2",
+     "def_en": "to disappear completely",
+     "meaning_vi": "biến mất",
+     "meaning_zh": "消失",
+     "meaning_es": "desaparecer"
+    },
+    {
+     "term": "consistency",
+     "pos": "noun",
+     "ipa": "/kənˈsɪstənsi/",
+     "level": "C1",
+     "def_en": "doing things the same way over time",
+     "meaning_vi": "sự nhất quán",
+     "meaning_zh": "一致性",
+     "meaning_es": "coherencia"
+    },
+    {
+     "term": "surfaces",
+     "pos": "verb",
+     "ipa": "/ˈsɜːrfəsɪz/",
+     "level": "C1",
+     "def_en": "becomes known after being hidden",
+     "meaning_vi": "lộ ra",
+     "meaning_zh": "浮现",
+     "meaning_es": "sale a la luz"
+    }
+   ]
+  },
+  {
+   "id": "ea2_10",
+   "section": "s1",
+   "title": "Selling the Old Truck, the Old Building and Trading Land",
+   "titleVi": "Bán xe tải cũ, bán tòa nhà cũ và đổi đất",
+   "sources": [
+    {
+     "title": "Instructions for Form 4797",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/instructions/i4797"
+    },
+    {
+     "title": "26 U.S. Code § 1231",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1231"
+    },
+    {
+     "title": "26 U.S. Code § 1245",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1245"
+    },
+    {
+     "title": "26 U.S. Code § 1031",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1031"
+    },
+    {
+     "title": "Topic no. 409, Capital gains and losses",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/taxtopics/tc409"
+    }
+   ],
+   "marked": "A landscaping company owned by Minh is upgrading. It sells a delivery truck, sells the small warehouse it has used for a decade, and wants to swap a vacant lot for a bigger yard across town. Each sale seems like a simple matter of price minus basis. In fact the tax code sorts business property into several bins, and the bin decides whether a gain is taxed like wages or like an investment.\n\nThe main bin is section 1231. It holds real or depreciable property used in a trade or business and held for more than one year. The rule is famously [lopsided] in the owner's favor. If all such gains for the year exceed all such losses, the net result is treated as long-term capital gain, taxed at lower rates. If losses win, they are not treated as capital losses, so they can reduce ordinary income in full. A [lookback] spoils the fun for repeat sellers, because net losses from the five previous years turn later gains into ordinary income until those losses have been matched.\n\nDepreciation complicates the picture. Minh's truck cost $60,000 and has been depreciated down to $10,000. If it sells for $35,000, the gain is $25,000, but every dollar of it came from deductions taken earlier. Section 1245 demands that this gain be [recaptured] as ordinary income, up to the depreciation previously allowed. The idea is fairness, since deductions that saved tax at ordinary rates should not come back at capital gain rates. Only gain above the original cost could still qualify for the better treatment.\n\nBuildings follow gentler but different rules. When the warehouse sells, the part of the gain that reflects earlier straight line depreciation is called [unrecaptured] section 1250 gain. It is taxed at a maximum rate of 25 percent rather than the ordinary scale. The remaining gain, if the price rose above the original cost, is regular long-term gain under section 1231. All of these results are figured on Form 4797 and then carried to the right lines of the return.\n\nThe land swap uses a separate tool. Under section 1031, no gain or loss is recognized when real property held for business or investment is exchanged solely for real property of a [like-kind] held for the same purposes. Since 2018 the rule covers only real estate, so trucks and equipment no longer qualify. Property held mainly for sale, such as lots a developer flips, is excluded, and land in the United States is not like-kind to land abroad. Any cash or other [sweetener] Minh receives on the side is taxed up to the amount of his gain.\n\nThe calendar is [strict] in a deferred exchange. The replacement property must be [identified] within 45 days after the old lot is transferred. It must be received within 180 days, or by the due date of the return with extensions if that comes earlier. Missing either window turns the exchange into an ordinary taxable sale. A careful preparer reviews the closing papers early and asks about every payment. A small [overlooked] check can quietly make part of the deal taxable. Worse, a missed deadline can [undo] the entire deferral.",
+   "viFull": [
+    "Công ty làm cảnh quan của Minh đang nâng cấp. Công ty bán một chiếc xe tải giao hàng, bán kho hàng nhỏ đã dùng mười năm, và muốn đổi một lô đất trống lấy một bãi lớn hơn ở đầu kia thành phố. Mỗi vụ bán có vẻ chỉ đơn giản là giá bán trừ giá vốn. Thật ra luật thuế xếp tài sản kinh doanh vào nhiều ngăn, và ngăn đó quyết định khoản lời bị đánh thuế như tiền lương hay như tiền đầu tư.",
+    "Ngăn chính là section 1231. Nó chứa bất động sản hoặc tài sản được khấu hao dùng trong kinh doanh và giữ hơn một năm. Quy tắc này nổi tiếng là lệch hẳn về phía có lợi cho chủ. Nếu tổng lời loại này trong năm lớn hơn tổng lỗ, kết quả ròng được coi là lãi vốn dài hạn, chịu thuế suất thấp hơn. Nếu lỗ nhiều hơn, chúng không bị coi là lỗ vốn, nên có thể trừ toàn bộ vào thu nhập thông thường. Một quy tắc nhìn lại làm mất vui với người bán nhiều lần, vì lỗ ròng của năm năm trước biến khoản lời về sau thành thu nhập thông thường cho tới khi bù hết các khoản lỗ đó.",
+    "Khấu hao làm bức tranh phức tạp hơn. Chiếc xe tải của Minh giá 60.000 đô la và đã khấu hao xuống còn 10.000 đô la. Nếu bán được 35.000 đô la, khoản lời là 25.000 đô la, nhưng từng đô la trong đó đến từ các khoản khấu trừ đã nhận trước. Section 1245 đòi khoản lời này phải bị thu hồi thành thu nhập thông thường, tới mức khấu hao đã được nhận trước đó. Ý tưởng là sự công bằng, vì các khoản khấu trừ đã tiết kiệm thuế theo thuế suất thông thường thì không nên quay lại theo thuế suất lãi vốn. Chỉ phần lời vượt trên giá gốc mới còn có thể được đối xử tốt hơn.",
+    "Nhà xưởng theo các quy tắc nhẹ hơn nhưng khác. Khi bán kho, phần lời phản ánh khấu hao đường thẳng trước đây gọi là lãi section 1250 chưa bị thu hồi. Nó chịu thuế suất tối đa 25 phần trăm thay vì thang thuế thông thường. Phần lời còn lại, nếu giá tăng cao hơn giá gốc, là lãi dài hạn bình thường theo section 1231. Tất cả các kết quả này được tính trên Form 4797 rồi chuyển vào đúng các dòng của tờ khai.",
+    "Vụ đổi đất dùng một công cụ riêng. Theo section 1031, không ghi nhận lời hay lỗ khi bất động sản giữ để kinh doanh hoặc đầu tư được đổi chỉ lấy bất động sản cùng loại giữ cho cùng mục đích. Từ năm 2018, quy tắc chỉ áp cho bất động sản, nên xe tải và thiết bị không còn đủ điều kiện. Tài sản giữ chủ yếu để bán, như các lô đất nhà phát triển mua đi bán lại, bị loại ra, và đất ở Hoa Kỳ không được coi là cùng loại với đất ở nước ngoài. Bất kỳ tiền mặt hay tài sản kèm thêm nào Minh nhận được đều bị đánh thuế tới mức khoản lời của anh.",
+    "Lịch trình trong một vụ đổi trì hoãn rất nghiêm ngặt. Tài sản thay thế phải được chỉ định trong vòng 45 ngày sau khi chuyển giao lô đất cũ. Nó phải được nhận trong vòng 180 ngày, hoặc trước hạn nộp tờ khai kể cả gia hạn nếu hạn đó tới sớm hơn. Lỡ một trong hai mốc thì vụ đổi trở thành một vụ bán chịu thuế bình thường. Người soạn thuế cẩn thận xem giấy tờ giao dịch từ sớm và hỏi về mọi khoản thanh toán. Một tấm séc nhỏ bị bỏ sót có thể lặng lẽ khiến một phần giao dịch phải chịu thuế. Tệ hơn, lỡ một hạn chót có thể phá hỏng toàn bộ khoản hoãn thuế."
+   ],
+   "vi": {
+    "lopsided": "Quy tắc này nổi tiếng là lệch hẳn về phía có lợi cho chủ.",
+    "lookback": "Một quy tắc nhìn lại làm mất vui với người bán nhiều lần, vì lỗ ròng của năm năm trước biến khoản lời về sau thành thu nhập thông thường cho tới khi bù hết các khoản lỗ đó.",
+    "recaptured": "Section 1245 đòi khoản lời này phải bị thu hồi thành thu nhập thông thường, tới mức khấu hao đã được nhận trước đó.",
+    "unrecaptured": "Khi bán kho, phần lời phản ánh khấu hao đường thẳng trước đây gọi là lãi section 1250 chưa bị thu hồi.",
+    "like-kind": "Theo section 1031, không ghi nhận lời hay lỗ khi bất động sản giữ để kinh doanh hoặc đầu tư được đổi chỉ lấy bất động sản cùng loại giữ cho cùng mục đích.",
+    "sweetener": "Bất kỳ tiền mặt hay tài sản kèm thêm nào Minh nhận được đều bị đánh thuế tới mức khoản lời của anh.",
+    "identified": "Tài sản thay thế phải được chỉ định trong vòng 45 ngày sau khi chuyển giao lô đất cũ.",
+    "strict": "Lịch trình trong một vụ đổi trì hoãn rất nghiêm ngặt.",
+    "overlooked": "Một tấm séc nhỏ bị bỏ sót có thể lặng lẽ khiến một phần giao dịch phải chịu thuế.",
+    "undo": "Tệ hơn, lỡ một hạn chót có thể phá hỏng toàn bộ khoản hoãn thuế."
+   },
+   "facts": [
+    {
+     "claim": "Section 1231 transactions include sales of real or depreciable property used in a trade or business held more than 1 year; net 1231 gain goes to Schedule D as long-term gain unless prior nonrecaptured losses",
+     "url": "https://www.irs.gov/instructions/i4797"
+    },
+    {
+     "claim": "If 1231 gains exceed losses they are long-term capital gains; otherwise not treated as capital; net gain is ordinary to the extent of non-recaptured net 1231 losses of the 5 most recent preceding years",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1231"
+    },
+    {
+     "claim": "Section 1245 gain is ordinary income to the extent the lower of recomputed basis (adjusted basis plus depreciation) or amount realized exceeds adjusted basis",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1245"
+    },
+    {
+     "claim": "Unrecaptured section 1250 gain is taxed at a maximum 25% rate",
+     "url": "https://www.irs.gov/taxtopics/tc409"
+    },
+    {
+     "claim": "Section 1031: real property held for business or investment exchanged solely for like-kind real property; not real property held primarily for sale; identify within 45 days; receive by earlier of 180 days or return due date with extensions; US and foreign real property not like-kind",
+     "url": "https://www.law.cornell.edu/uscode/text/26/1031"
+    }
+   ],
+   "words": [
+    {
+     "term": "lopsided",
+     "pos": "adjective",
+     "ipa": "/ˌlɑːpˈsaɪdɪd/",
+     "level": "C1",
+     "def_en": "unequal because one side gets much more than the other",
+     "meaning_vi": "lệch hẳn",
+     "meaning_zh": "一边倒的",
+     "meaning_es": "desequilibrado"
+    },
+    {
+     "term": "lookback",
+     "pos": "noun",
+     "ipa": "/ˈlʊkˌbæk/",
+     "level": "C2",
+     "def_en": "a rule that checks results from earlier years before deciding the current one",
+     "meaning_vi": "quy tắc nhìn lại",
+     "meaning_zh": "回溯规则",
+     "meaning_es": "revisión retroactiva"
+    },
+    {
+     "term": "recaptured",
+     "pos": "verb",
+     "ipa": "/riːˈkæptʃərd/",
+     "level": "C1",
+     "def_en": "taken back as taxable income after earlier deductions",
+     "meaning_vi": "bị thu hồi",
+     "meaning_zh": "被追征",
+     "meaning_es": "recuperado"
+    },
+    {
+     "term": "unrecaptured",
+     "pos": "adjective",
+     "ipa": "/ˌʌnriːˈkæptʃərd/",
+     "level": "C2",
+     "def_en": "describing gain from building depreciation that is taxed at a special capped rate",
+     "meaning_vi": "chưa bị thu hồi",
+     "meaning_zh": "未追征的",
+     "meaning_es": "no recuperado"
+    },
+    {
+     "term": "like-kind",
+     "pos": "adjective",
+     "ipa": "/ˌlaɪkˈkaɪnd/",
+     "level": "C1",
+     "def_en": "of the same nature or character for exchange purposes",
+     "meaning_vi": "cùng loại",
+     "meaning_zh": "同类的",
+     "meaning_es": "de igual naturaleza"
+    },
+    {
+     "term": "sweetener",
+     "pos": "noun",
+     "ipa": "/ˈswiːtənər/",
+     "level": "C1",
+     "def_en": "an extra payment added to make a deal more attractive",
+     "meaning_vi": "khoản kèm thêm",
+     "meaning_zh": "额外甜头",
+     "meaning_es": "incentivo adicional"
+    },
+    {
+     "term": "identified",
+     "pos": "verb",
+     "ipa": "/aɪˈdentəˌfaɪd/",
+     "level": "B2",
+     "def_en": "formally named or pointed out in writing",
+     "meaning_vi": "được chỉ định",
+     "meaning_zh": "被指明",
+     "meaning_es": "identificado"
+    },
+    {
+     "term": "strict",
+     "pos": "adjective",
+     "ipa": "/strɪkt/",
+     "level": "B2",
+     "def_en": "demanding that rules are followed exactly",
+     "meaning_vi": "nghiêm ngặt",
+     "meaning_zh": "严格的",
+     "meaning_es": "estricto"
+    },
+    {
+     "term": "overlooked",
+     "pos": "adjective",
+     "ipa": "/ˌoʊvərˈlʊkt/",
+     "level": "B2",
+     "def_en": "not noticed or not paid attention to",
+     "meaning_vi": "bị bỏ sót",
+     "meaning_zh": "被忽视的",
+     "meaning_es": "pasado por alto"
+    },
+    {
+     "term": "undo",
+     "pos": "verb",
+     "ipa": "/ʌnˈduː/",
+     "level": "B2",
+     "def_en": "to cancel the effect of something",
+     "meaning_vi": "phá hỏng",
+     "meaning_zh": "使前功尽弃",
+     "meaning_es": "deshacer"
+    }
+   ]
+  },
+  {
+   "id": "ea2_11",
+   "section": "s2",
+   "title": "Walking Away From a Partnership",
+   "titleVi": "Rời khỏi một công ty hợp danh",
+   "sources": [
+    {
+     "title": "Publication 541, Partnerships",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/publications/p541"
+    },
+    {
+     "title": "26 U.S. Code § 751",
+     "publisher": "Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/uscode/text/26/751"
+    }
+   ],
+   "marked": "After eight years, Thao wants out of the design studio she runs with two friends. There are two common ways to leave. She can sell her interest to an [outsider] or to the remaining partners, or the partnership itself can pay her and close her account. The amount of money may be identical, yet the tax result can differ. A preparer who understands both paths can help her choose before the papers are signed.\n\nA sale is the simpler story at first glance. The sale of a partnership interest usually produces capital gain or loss, as if she had sold shares of stock. Her gain is the amount realized minus her outside basis. That amount realized includes more than the check, though. If the buyer takes over her share of the studio's debts, the [relief] from those liabilities counts as money she received. Clients who forget this often expect a loss and discover a gain.\n\nThe capital treatment has an important [carve-out]. Part of what Thao receives may really be payment for items that would have produced ordinary income inside the business. Section 751 calls these unrealized [receivables] and inventory items. The studio has unpaid client invoices that it never reported because it uses the cash method. The portion of her price that reflects those invoices is treated as received for property other than a capital asset. That slice is taxed as ordinary income, even though the rest of the sale enjoys capital gain rates.\n\nThe other path is a [liquidating] distribution, where the partnership itself pays her off. Here the rules are more forgiving at the moment of payment. A partner generally recognizes gain only when the money received exceeds her basis in the interest. Loss is even harder to claim. It is allowed only when her entire interest is liquidated, the payment is less than her basis, and she receives nothing but money, receivables and inventory. If she takes a laptop or a car instead, no loss is recognized, and the [unused] basis moves into the property.\n\nThat shift of basis is the heart of the matter. In a complete liquidation, property she receives takes a basis equal to her remaining basis in the partnership, minus any money paid in the same transaction. The gain or loss is not erased. It is [postponed] until she later sells the property. The partnership, meanwhile, may [opt] for an optional adjustment to the basis of its own assets so that the remaining partners are not taxed twice on the same value.\n\nChoosing between the two paths depends on facts that only a careful interview can bring out. A preparer should ask about unpaid invoices, debts, equipment and the partnership agreement before offering any estimate. Numbers built on a [hasty] reading of the last Schedule K-1 can mislead the client badly. The [aim] is not the lowest tax this year at any cost. It is a clean exit whose consequences Thao fully understands.",
+   "viFull": [
+    "Sau tám năm, Thảo muốn rút khỏi studio thiết kế cô điều hành cùng hai người bạn. Có hai cách rời đi phổ biến. Cô có thể bán phần góp vốn của mình cho người ngoài hoặc cho các thành viên còn lại, hoặc chính công ty hợp danh trả tiền cho cô và đóng tài khoản vốn của cô. Số tiền có thể y hệt nhau, nhưng kết quả thuế có thể khác. Người soạn thuế hiểu cả hai con đường có thể giúp cô chọn trước khi ký giấy tờ.",
+    "Thoạt nhìn, bán là câu chuyện đơn giản hơn. Bán phần góp vốn trong công ty hợp danh thường tạo ra lãi hoặc lỗ vốn, như thể cô bán cổ phiếu. Khoản lời của cô là số tiền thực nhận trừ giá vốn bên ngoài của cô. Tuy vậy, số tiền thực nhận không chỉ là tấm séc. Nếu người mua nhận thay phần nợ của studio thuộc về cô, việc cô được giải thoát khỏi các khoản nợ đó được tính như tiền cô đã nhận. Những khách quên điều này thường tưởng mình lỗ rồi phát hiện ra mình có lời.",
+    "Cách xử lý theo lãi vốn có một ngoại lệ quan trọng được tách ra. Một phần số tiền Thảo nhận có thể thật ra là trả cho những thứ lẽ ra tạo ra thu nhập thông thường bên trong doanh nghiệp. Section 751 gọi chúng là các khoản phải thu chưa thực hiện và hàng tồn kho. Studio có các hóa đơn khách chưa trả mà nó chưa bao giờ khai vì dùng phương pháp tiền mặt. Phần giá bán phản ánh các hóa đơn đó được coi như nhận được cho tài sản không phải tài sản vốn. Phần đó chịu thuế như thu nhập thông thường, dù phần còn lại của vụ bán được hưởng thuế suất lãi vốn.",
+    "Con đường kia là khoản phân phối thanh lý, khi chính công ty hợp danh trả dứt điểm cho cô. Ở đây quy tắc dễ chịu hơn vào lúc trả tiền. Thành viên nói chung chỉ ghi nhận lời khi số tiền nhận được vượt quá giá vốn của phần góp vốn. Lỗ thì còn khó nhận hơn. Lỗ chỉ được chấp nhận khi toàn bộ phần góp vốn của cô được thanh lý, khoản trả nhỏ hơn giá vốn của cô, và cô không nhận gì ngoài tiền, khoản phải thu và hàng tồn kho. Nếu cô lấy một chiếc laptop hay một chiếc xe, không có lỗ nào được ghi nhận, và phần giá vốn chưa dùng tới chuyển vào tài sản đó.",
+    "Việc dời giá vốn đó là cốt lõi của vấn đề. Trong một vụ thanh lý toàn bộ, tài sản cô nhận có giá vốn bằng giá vốn còn lại của cô trong công ty hợp danh, trừ đi tiền mặt trả trong cùng giao dịch. Khoản lời hay lỗ không bị xóa đi. Nó được hoãn lại cho tới khi cô bán tài sản đó sau này. Trong khi đó, công ty hợp danh có thể chọn điều chỉnh giá vốn tài sản của chính nó để các thành viên còn lại không bị đánh thuế hai lần trên cùng một giá trị.",
+    "Chọn giữa hai con đường phụ thuộc vào những sự thật mà chỉ một buổi phỏng vấn cẩn thận mới làm lộ ra. Người soạn thuế nên hỏi về hóa đơn chưa thu, nợ, thiết bị và hợp đồng hợp danh trước khi đưa ra bất kỳ ước tính nào. Những con số dựa trên việc đọc vội Schedule K-1 năm trước có thể làm khách hiểu sai nghiêm trọng. Mục tiêu không phải là mức thuế thấp nhất năm nay bằng mọi giá. Đó là một lối ra gọn gàng mà Thảo hiểu trọn hậu quả."
+   ],
+   "vi": {
+    "outsider": "Cô có thể bán phần góp vốn của mình cho người ngoài hoặc cho các thành viên còn lại, hoặc chính công ty hợp danh trả tiền cho cô và đóng tài khoản vốn của cô.",
+    "relief": "Nếu người mua nhận thay phần nợ của studio thuộc về cô, việc cô được giải thoát khỏi các khoản nợ đó được tính như tiền cô đã nhận.",
+    "carve-out": "Cách xử lý theo lãi vốn có một ngoại lệ quan trọng được tách ra.",
+    "receivables": "Section 751 gọi chúng là các khoản phải thu chưa thực hiện và hàng tồn kho.",
+    "liquidating": "Con đường kia là khoản phân phối thanh lý, khi chính công ty hợp danh trả dứt điểm cho cô.",
+    "unused": "Nếu cô lấy một chiếc laptop hay một chiếc xe, không có lỗ nào được ghi nhận, và phần giá vốn chưa dùng tới chuyển vào tài sản đó.",
+    "postponed": "Nó được hoãn lại cho tới khi cô bán tài sản đó sau này.",
+    "opt": "Trong khi đó, công ty hợp danh có thể chọn điều chỉnh giá vốn tài sản của chính nó để các thành viên còn lại không bị đánh thuế hai lần trên cùng một giá trị.",
+    "hasty": "Những con số dựa trên việc đọc vội Schedule K-1 năm trước có thể làm khách hiểu sai nghiêm trọng.",
+    "aim": "Mục tiêu không phải là mức thuế thấp nhất năm nay bằng mọi giá."
+   },
+   "facts": [
+    {
+     "claim": "Sale of a partnership interest usually results in capital gain or loss; payments for unrealized receivables and inventory items produce ordinary income; liability relief is part of amount realized; partnership can elect an optional basis adjustment in the year of transfer",
+     "url": "https://www.irs.gov/publications/p541"
+    },
+    {
+     "claim": "Section 751(a): amounts attributable to unrealized receivables or inventory are treated as realized from sale of property other than a capital asset",
+     "url": "https://www.law.cornell.edu/uscode/text/26/751"
+    },
+    {
+     "claim": "Partner recognizes gain on a distribution only if money exceeds basis; loss only if entire interest liquidated, distribution less than basis, and only money, unrealized receivables or inventory received; distributed property in complete liquidation takes remaining basis reduced by money",
+     "url": "https://www.irs.gov/publications/p541"
+    }
+   ],
+   "words": [
+    {
+     "term": "outsider",
+     "pos": "noun",
+     "ipa": "/ˌaʊtˈsaɪdər/",
+     "level": "B2",
+     "def_en": "a person who is not part of a group or business",
+     "meaning_vi": "người ngoài",
+     "meaning_zh": "局外人",
+     "meaning_es": "persona ajena"
+    },
+    {
+     "term": "relief",
+     "pos": "noun",
+     "ipa": "/rɪˈliːf/",
+     "level": "C1",
+     "def_en": "being freed from a debt or duty that someone else takes over",
+     "meaning_vi": "sự giải thoát khỏi nợ",
+     "meaning_zh": "免除",
+     "meaning_es": "liberación"
+    },
+    {
+     "term": "carve-out",
+     "pos": "noun",
+     "ipa": "/ˈkɑːrv ˌaʊt/",
+     "level": "C2",
+     "def_en": "a part that is cut out of a general rule and treated differently",
+     "meaning_vi": "ngoại lệ tách riêng",
+     "meaning_zh": "例外排除",
+     "meaning_es": "excepción específica"
+    },
+    {
+     "term": "receivables",
+     "pos": "noun",
+     "ipa": "/rɪˈsiːvəbəlz/",
+     "level": "C1",
+     "def_en": "money that customers owe a business for work already done",
+     "meaning_vi": "khoản phải thu",
+     "meaning_zh": "应收账款",
+     "meaning_es": "cuentas por cobrar"
+    },
+    {
+     "term": "liquidating",
+     "pos": "adjective",
+     "ipa": "/ˈlɪkwəˌdeɪtɪŋ/",
+     "level": "C1",
+     "def_en": "paying out to close an owner's interest completely",
+     "meaning_vi": "thanh lý",
+     "meaning_zh": "清算的",
+     "meaning_es": "de liquidación"
+    },
+    {
+     "term": "unused",
+     "pos": "adjective",
+     "ipa": "/ʌnˈjuːzd/",
+     "level": "B2",
+     "def_en": "not yet used up or applied",
+     "meaning_vi": "chưa dùng tới",
+     "meaning_zh": "未使用的",
+     "meaning_es": "no utilizado"
+    },
+    {
+     "term": "postponed",
+     "pos": "verb",
+     "ipa": "/poʊstˈpoʊnd/",
+     "level": "B2",
+     "def_en": "moved to a later time",
+     "meaning_vi": "được hoãn lại",
+     "meaning_zh": "被推迟",
+     "meaning_es": "aplazado"
+    },
+    {
+     "term": "opt",
+     "pos": "verb",
+     "ipa": "/ɑːpt/",
+     "level": "B2",
+     "def_en": "to make a choice between possibilities",
+     "meaning_vi": "lựa chọn",
+     "meaning_zh": "选择",
+     "meaning_es": "decidirse"
+    },
+    {
+     "term": "hasty",
+     "pos": "adjective",
+     "ipa": "/ˈheɪsti/",
+     "level": "B2",
+     "def_en": "done too quickly without enough care",
+     "meaning_vi": "vội vàng",
+     "meaning_zh": "仓促的",
+     "meaning_es": "apresurado"
+    },
+    {
+     "term": "aim",
+     "pos": "noun",
+     "ipa": "/eɪm/",
+     "level": "B2",
+     "def_en": "the result that someone is trying to reach",
+     "meaning_vi": "mục tiêu",
+     "meaning_zh": "目标",
+     "meaning_es": "objetivo"
+    }
+   ]
+  },
+  {
+   "id": "ea2_12",
+   "section": "s2",
+   "title": "The Return a Trust Files for Itself",
+   "titleVi": "Tờ khai mà một quỹ tín thác tự nộp",
+   "sources": [
+    {
+     "title": "Instructions for Form 1041 and Schedules A, B, G, J, and K-1",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/instructions/i1041"
+    },
+    {
+     "title": "Revenue Procedure 2025-32",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    }
+   ],
+   "marked": "When a client dies, the tax work does not stop with the final Form 1040. The estate that collects the person's property often becomes a taxpayer of its own, and so does any trust that keeps money for children or grandchildren. Both report on Form 1041. A preparer who handles family returns will meet this form sooner or later, usually in a phone call from a grieving relative who has never heard of it.\n\nThe filing [trigger] is set surprisingly low for both kinds of entity. An estate must file if it has gross income of $600 or more for the year, or if any beneficiary is a nonresident alien. A domestic trust must file under the same two tests and also whenever it has any taxable income at all. The person who signs is the [fiduciary], meaning the executor of an estate or the trustee of a trust. Calendar year returns are due on April 15, and an estate or trust may instead choose a fiscal year that ends in another month.\n\nThe central idea of Form 1041 is a split of income. Money the entity keeps is taxed to the entity, while money it passes to [beneficiaries] is generally taxed to them. To make that work, the trust takes a deduction for amounts distributed. The deduction cannot exceed distributable net income, a figure computed on Schedule B that acts as a [lid] on how much income can shift out. The same number also tells each beneficiary how much of what they received is taxable.\n\nEach beneficiary then gets a Schedule K-1 showing their share. A daughter who received $15,000 from her father's trust may find that only part of it is taxable, depending on how much income the trust earned. The rest may be a return of the trust's [corpus], meaning the original property placed in it, which is not income to her. This is why relatives should never guess from the size of a check. The K-1 tells the true story.\n\nWhy does the split matter so much? The rate schedule for trusts and estates is [compressed]. For 2026, capital gains of a trust leave the 0 percent rate after just $3,300 of taxable income, while a single person keeps that rate up to $49,450. Ordinary income climbs through the brackets just as quickly. Keeping income inside a trust is therefore often expensive. Trustees may choose to [distribute] income when the trust document allows it.\n\nA special case appears when the person who created the trust keeps certain powers over it. In such a grantor trust, the [grantor] is treated as the owner of the trust's assets for income tax purposes, and the income usually lands on that person's own return. Living trusts used to avoid probate often fall into this group while the creator is alive. A preparer must read the trust document, not just its name, before deciding which [regime] applies. Getting this step wrong can [misplace] income for years.",
+   "viFull": [
+    "Khi một khách hàng qua đời, việc thuế không dừng lại ở Form 1040 cuối cùng. Di sản gom tài sản của người đó thường trở thành một người nộp thuế riêng, và bất kỳ quỹ tín thác nào giữ tiền cho con cháu cũng vậy. Cả hai đều khai trên Form 1041. Người soạn thuế làm tờ khai gia đình sớm muộn sẽ gặp mẫu này, thường là qua cuộc gọi của một người thân đang đau buồn chưa từng nghe tới nó.",
+    "Ngưỡng kích hoạt việc phải nộp tờ khai được đặt thấp tới bất ngờ cho cả hai loại thực thể. Di sản phải nộp nếu có tổng thu nhập từ 600 đô la trở lên trong năm, hoặc nếu có người thụ hưởng là người nước ngoài không cư trú. Quỹ tín thác trong nước phải nộp theo cùng hai phép thử đó và cả khi nó có bất kỳ thu nhập chịu thuế nào. Người ký là người được ủy thác quản lý, tức người thi hành di chúc của di sản hoặc người quản lý của quỹ tín thác. Tờ khai theo năm dương lịch đến hạn ngày 15 tháng 4, và di sản hay quỹ tín thác có thể chọn một năm tài chính kết thúc vào tháng khác.",
+    "Ý tưởng trung tâm của Form 1041 là chia thu nhập. Tiền mà thực thể giữ lại bị đánh thuế ở thực thể, còn tiền nó chuyển cho người thụ hưởng nói chung bị đánh thuế ở họ. Để làm được điều đó, quỹ tín thác được trừ các khoản đã phân phối. Khoản trừ không được vượt quá thu nhập ròng có thể phân phối, một con số tính trên Schedule B đóng vai cái nắp chặn lượng thu nhập có thể chuyển ra ngoài. Cũng chính con số đó cho mỗi người thụ hưởng biết phần nào họ nhận là chịu thuế.",
+    "Sau đó mỗi người thụ hưởng nhận một Schedule K-1 ghi phần của mình. Một người con gái nhận 15.000 đô la từ quỹ tín thác của cha có thể thấy chỉ một phần là chịu thuế, tùy quỹ đã kiếm được bao nhiêu thu nhập. Phần còn lại có thể là hoàn trả vốn gốc của quỹ, tức tài sản ban đầu được đặt vào quỹ, không phải thu nhập của cô. Vì vậy người thân đừng bao giờ đoán dựa trên độ lớn của tấm séc. Phiếu K-1 mới kể đúng câu chuyện.",
+    "Vì sao việc chia lại quan trọng đến vậy? Biểu thuế của quỹ tín thác và di sản bị nén rất chặt. Năm 2026, lãi vốn của quỹ tín thác ra khỏi mức thuế 0 phần trăm chỉ sau 3.300 đô la thu nhập chịu thuế, trong khi người độc thân giữ mức đó tới 49.450 đô la. Thu nhập thông thường cũng leo qua các bậc thuế nhanh như vậy. Vì thế giữ thu nhập trong quỹ tín thác thường rất tốn kém. Người quản lý có thể chọn phân phối thu nhập khi văn bản lập quỹ cho phép.",
+    "Có một trường hợp đặc biệt khi người lập quỹ giữ lại một số quyền đối với nó. Trong quỹ tín thác của người lập như vậy, người lập quỹ được coi là chủ sở hữu tài sản của quỹ về mặt thuế thu nhập, và thu nhập thường được ghi lên tờ khai của chính người đó. Các quỹ tín thác lúc sống dùng để tránh thủ tục chứng thực di chúc thường thuộc nhóm này khi người lập còn sống. Người soạn thuế phải đọc văn bản lập quỹ, không chỉ cái tên của nó, trước khi quyết định chế độ nào áp dụng. Làm sai bước này có thể đặt nhầm chỗ thu nhập trong nhiều năm."
+   ],
+   "vi": {
+    "trigger": "Ngưỡng kích hoạt việc phải nộp tờ khai được đặt thấp tới bất ngờ cho cả hai loại thực thể.",
+    "fiduciary": "Người ký là người được ủy thác quản lý, tức người thi hành di chúc của di sản hoặc người quản lý của quỹ tín thác.",
+    "beneficiaries": "Tiền mà thực thể giữ lại bị đánh thuế ở thực thể, còn tiền nó chuyển cho người thụ hưởng nói chung bị đánh thuế ở họ.",
+    "lid": "Khoản trừ không được vượt quá thu nhập ròng có thể phân phối, một con số tính trên Schedule B đóng vai cái nắp chặn lượng thu nhập có thể chuyển ra ngoài.",
+    "corpus": "Phần còn lại có thể là hoàn trả vốn gốc của quỹ, tức tài sản ban đầu được đặt vào quỹ, không phải thu nhập của cô.",
+    "compressed": "Biểu thuế của quỹ tín thác và di sản bị nén rất chặt.",
+    "distribute": "Người quản lý có thể chọn phân phối thu nhập khi văn bản lập quỹ cho phép.",
+    "grantor": "Trong quỹ tín thác của người lập như vậy, người lập quỹ được coi là chủ sở hữu tài sản của quỹ về mặt thuế thu nhập, và thu nhập thường được ghi lên tờ khai của chính người đó.",
+    "regime": "Người soạn thuế phải đọc văn bản lập quỹ, không chỉ cái tên của nó, trước khi quyết định chế độ nào áp dụng.",
+    "misplace": "Làm sai bước này có thể đặt nhầm chỗ thu nhập trong nhiều năm."
+   },
+   "facts": [
+    {
+     "claim": "An estate files Form 1041 with gross income of $600 or more or a nonresident alien beneficiary; a domestic trust files with any taxable income, gross income of $600 or more, or a nonresident alien beneficiary",
+     "url": "https://www.irs.gov/instructions/i1041"
+    },
+    {
+     "claim": "Distribution deduction limited to distributable net income (Schedule B); DNI determines taxable portion to beneficiaries; Schedule K-1; grantor treated as owner in grantor type trusts; calendar year returns due April 15; estates and trusts can use a fiscal year",
+     "url": "https://www.irs.gov/instructions/i1041"
+    },
+    {
+     "claim": "2026 estates and trusts 0% capital gains rate up to $3,300; single filers up to $49,450",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    }
+   ],
+   "words": [
+    {
+     "term": "trigger",
+     "pos": "noun",
+     "ipa": "/ˈtrɪɡər/",
+     "level": "B2",
+     "def_en": "the event or level that makes a rule start to apply",
+     "meaning_vi": "ngưỡng kích hoạt",
+     "meaning_zh": "触发条件",
+     "meaning_es": "detonante"
+    },
+    {
+     "term": "fiduciary",
+     "pos": "noun",
+     "ipa": "/fɪˈduːʃiˌeri/",
+     "level": "C2",
+     "def_en": "a person legally trusted to manage property for others",
+     "meaning_vi": "người được ủy thác quản lý",
+     "meaning_zh": "受托人",
+     "meaning_es": "fiduciario"
+    },
+    {
+     "term": "beneficiaries",
+     "pos": "noun",
+     "ipa": "/ˌbenəˈfɪʃiˌeriz/",
+     "level": "C1",
+     "def_en": "people who receive money or property from a trust or will",
+     "meaning_vi": "người thụ hưởng",
+     "meaning_zh": "受益人",
+     "meaning_es": "beneficiarios"
+    },
+    {
+     "term": "lid",
+     "pos": "noun",
+     "ipa": "/lɪd/",
+     "level": "C1",
+     "def_en": "a limit that stops an amount from rising further",
+     "meaning_vi": "cái nắp chặn",
+     "meaning_zh": "封顶",
+     "meaning_es": "tope máximo"
+    },
+    {
+     "term": "corpus",
+     "pos": "noun",
+     "ipa": "/ˈkɔːrpəs/",
+     "level": "C2",
+     "def_en": "the main property held in a trust, apart from the income it earns",
+     "meaning_vi": "vốn gốc của quỹ",
+     "meaning_zh": "信托本金",
+     "meaning_es": "patrimonio del fideicomiso"
+    },
+    {
+     "term": "compressed",
+     "pos": "adjective",
+     "ipa": "/kəmˈprest/",
+     "level": "C1",
+     "def_en": "squeezed into a much smaller range",
+     "meaning_vi": "bị nén chặt",
+     "meaning_zh": "压缩的",
+     "meaning_es": "comprimido"
+    },
+    {
+     "term": "distribute",
+     "pos": "verb",
+     "ipa": "/dɪˈstrɪbjuːt/",
+     "level": "B2",
+     "def_en": "to pay out or share among several people",
+     "meaning_vi": "phân phối",
+     "meaning_zh": "分发",
+     "meaning_es": "repartir"
+    },
+    {
+     "term": "grantor",
+     "pos": "noun",
+     "ipa": "/ˈɡræntər/",
+     "level": "C2",
+     "def_en": "the person who creates a trust and puts property into it",
+     "meaning_vi": "người lập quỹ",
+     "meaning_zh": "设立人",
+     "meaning_es": "fideicomitente"
+    },
+    {
+     "term": "regime",
+     "pos": "noun",
+     "ipa": "/reɪˈʒiːm/",
+     "level": "C1",
+     "def_en": "a set of rules that governs how something is treated",
+     "meaning_vi": "chế độ",
+     "meaning_zh": "制度",
+     "meaning_es": "régimen"
+    },
+    {
+     "term": "misplace",
+     "pos": "verb",
+     "ipa": "/mɪsˈpleɪs/",
+     "level": "B2",
+     "def_en": "to put something in the wrong place",
+     "meaning_vi": "đặt nhầm chỗ",
+     "meaning_zh": "放错位置",
+     "meaning_es": "extraviar"
+    }
+   ]
+  },
+  {
+   "id": "ea2_13",
+   "section": "s2",
+   "title": "Three Retirement Plans for a Small Shop",
+   "titleVi": "Ba kế hoạch hưu trí cho một cửa hàng nhỏ",
+   "sources": [
+    {
+     "title": "Simplified Employee Pension Plan (SEP)",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/retirement-plans/plan-sponsor/simplified-employee-pension-plan-sep"
+    },
+    {
+     "title": "401(k) limit increases to $24,500 for 2026, IRA limit increases to $7,500",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+    },
+    {
+     "title": "Notice 2025-67",
+     "publisher": "Internal Revenue Service",
+     "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf"
+    }
+   ],
+   "marked": "Duc owns a busy print shop with four employees. His accountant at the bank keeps asking about retirement savings, and he wants a plan that lowers his taxes without burying him in paperwork. Three designs come up again and again for small employers. Each one trades simplicity against flexibility in a different way, and an enrolled agent should be able to explain the trade in plain words.\n\nThe simplest is the simplified employee pension, usually called a SEP. Only the employer [contributes], so employees put in nothing from their own pay. The contribution can reach 25 percent of each eligible worker's pay, within an overall limit of $72,000 per person for 2026. For Duc himself, compensation means his net earnings from the business minus half of his self-employment tax and his own SEP contribution. The plan is attractive because it usually requires no annual Form 5500 and can even be [established] as late as the due date of the business return, extensions included.\n\nA SEP has one feature that surprises owners. Every employee who is at least 21, has worked for Duc in three of the last five years, and earned at least $800 in 2026 must be covered. Duc cannot give himself 25 percent and his staff nothing. The same [percentage] must apply to everyone eligible. In a shop with several long-time workers, that [obligation] can make a SEP more expensive than it first appears.\n\nThe second design, the SIMPLE IRA, shifts part of the saving to employees. Workers may defer up to $17,000 of their own pay for 2026, plus $4,000 more if they are 50 or older. The employer then adds either a [matching] contribution or a small fixed contribution for everyone. Costs are more predictable than with a generous SEP, and employees feel they own part of the decision. The plan suits a shop that wants to reward staff without a large fixed bill.\n\nThe third option is a 401(k) plan, which offers the most room and the most rules. Employees may defer up to $24,500 for 2026, with a catch-up of $8,000 from age 50. Workers aged 60 through 63 receive an even higher catch-up of $11,250. Total additions to one person's account, from both sides, cannot exceed $72,000 before catch-ups. The price of that [flexibility] is administration, testing and, for most plans, an annual information return.\n\nNo single plan is best for every business. A one-person firm with high profits may lean toward a 401(k) built for a sole owner. A shop with loyal staff and tight [margins] may prefer a SIMPLE IRA. A preparer's role is to show the numbers for each design before the client [commits]. Those numbers must include what the owner will have to [fund] for employees every year. Changing course later is possible, but the first choice tends to [linger] for years.",
+   "viFull": [
+    "Đức làm chủ một tiệm in đông khách với bốn nhân viên. Nhân viên tư vấn ở ngân hàng cứ hỏi anh về tiết kiệm hưu trí, và anh muốn một kế hoạch giảm thuế mà không bắt anh chìm trong giấy tờ. Có ba kiểu kế hoạch được nhắc tới nhiều lần với chủ nhỏ. Mỗi kiểu đánh đổi sự đơn giản với sự linh hoạt theo một cách khác, và một enrolled agent nên giải thích được sự đánh đổi đó bằng lời dễ hiểu.",
+    "Đơn giản nhất là kế hoạch hưu trí đơn giản hóa cho nhân viên, thường gọi là SEP. Chỉ chủ đóng góp, nên nhân viên không bỏ gì từ tiền lương của mình. Khoản đóng có thể tới 25 phần trăm tiền lương của mỗi nhân viên đủ điều kiện, trong giới hạn chung 72.000 đô la mỗi người cho năm 2026. Với chính Đức, tiền công nghĩa là thu nhập ròng từ kinh doanh trừ một nửa thuế tự doanh và khoản đóng SEP của chính anh. Kế hoạch hấp dẫn vì thường không cần nộp Form 5500 hằng năm và thậm chí có thể được lập muộn tới hạn nộp tờ khai của doanh nghiệp, kể cả gia hạn.",
+    "SEP có một điểm khiến chủ ngạc nhiên. Mọi nhân viên từ 21 tuổi trở lên, đã làm cho Đức ba trong năm năm gần nhất, và kiếm ít nhất 800 đô la trong năm 2026 đều phải được tham gia. Đức không thể tự đóng cho mình 25 phần trăm mà không đóng gì cho nhân viên. Cùng một tỷ lệ phần trăm phải áp cho mọi người đủ điều kiện. Ở một tiệm có nhiều nhân viên lâu năm, nghĩa vụ đó có thể khiến SEP tốn kém hơn lúc đầu tưởng.",
+    "Kiểu thứ hai, SIMPLE IRA, chuyển một phần việc tiết kiệm sang nhân viên. Nhân viên có thể trích tối đa 17.000 đô la tiền lương của mình cho năm 2026, cộng thêm 4.000 đô la nếu từ 50 tuổi trở lên. Sau đó chủ thêm vào hoặc một khoản đóng theo tương ứng hoặc một khoản cố định nhỏ cho mọi người. Chi phí dễ đoán hơn so với một SEP hào phóng, và nhân viên cảm thấy mình cũng góp phần quyết định. Kế hoạch này hợp với một tiệm muốn thưởng cho nhân viên mà không gánh một hóa đơn cố định lớn.",
+    "Lựa chọn thứ ba là kế hoạch 401(k), cho nhiều chỗ nhất và cũng nhiều quy tắc nhất. Nhân viên có thể trích tối đa 24.500 đô la cho năm 2026, với khoản đóng bù 8.000 đô la từ 50 tuổi. Người từ 60 tới 63 tuổi được khoản đóng bù còn cao hơn, 11.250 đô la. Tổng số tiền vào tài khoản của một người, từ cả hai phía, không được vượt 72.000 đô la trước các khoản đóng bù. Cái giá của sự linh hoạt đó là việc quản lý, các phép kiểm tra và, với hầu hết các kế hoạch, một tờ khai thông tin hằng năm.",
+    "Không có kế hoạch nào tốt nhất cho mọi doanh nghiệp. Một công ty một người có lời cao có thể nghiêng về 401(k) thiết kế cho chủ duy nhất. Một tiệm có nhân viên gắn bó và biên lợi nhuận mỏng có thể thích SIMPLE IRA hơn. Vai trò của người soạn thuế là đưa ra con số cho từng kiểu trước khi khách cam kết. Các con số đó phải gồm cả số tiền chủ sẽ phải bỏ ra cho nhân viên mỗi năm. Đổi hướng sau này là có thể, nhưng lựa chọn đầu tiên thường còn đeo bám nhiều năm."
+   ],
+   "vi": {
+    "contributes": "Chỉ chủ đóng góp, nên nhân viên không bỏ gì từ tiền lương của mình.",
+    "established": "Kế hoạch hấp dẫn vì thường không cần nộp Form 5500 hằng năm và thậm chí có thể được lập muộn tới hạn nộp tờ khai của doanh nghiệp, kể cả gia hạn.",
+    "percentage": "Cùng một tỷ lệ phần trăm phải áp cho mọi người đủ điều kiện.",
+    "obligation": "Ở một tiệm có nhiều nhân viên lâu năm, nghĩa vụ đó có thể khiến SEP tốn kém hơn lúc đầu tưởng.",
+    "matching": "Sau đó chủ thêm vào hoặc một khoản đóng theo tương ứng hoặc một khoản cố định nhỏ cho mọi người.",
+    "flexibility": "Cái giá của sự linh hoạt đó là việc quản lý, các phép kiểm tra và, với hầu hết các kế hoạch, một tờ khai thông tin hằng năm.",
+    "margins": "Một tiệm có nhân viên gắn bó và biên lợi nhuận mỏng có thể thích SIMPLE IRA hơn.",
+    "fund": "Các con số đó phải gồm cả số tiền chủ sẽ phải bỏ ra cho nhân viên mỗi năm.",
+    "commits": "Vai trò của người soạn thuế là đưa ra con số cho từng kiểu trước khi khách cam kết.",
+    "linger": "Đổi hướng sau này là có thể, nhưng lựa chọn đầu tiên thường còn đeo bám nhiều năm."
+   },
+   "facts": [
+    {
+     "claim": "SEP: employer contributions only, up to 25% of pay; self-employed compensation is net earnings minus half SE tax and own contribution; eligibility age 21, 3 of last 5 years, minimum compensation; can be set up by return due date including extensions; generally no Form 5500",
+     "url": "https://www.irs.gov/retirement-plans/plan-sponsor/simplified-employee-pension-plan-sep"
+    },
+    {
+     "claim": "2026: 415(c) defined contribution limit $72,000; SEP minimum compensation $800",
+     "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf"
+    },
+    {
+     "claim": "2026: 401(k) deferral $24,500, catch-up $8,000, ages 60-63 catch-up $11,250; SIMPLE $17,000, catch-up $4,000",
+     "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+    }
+   ],
+   "words": [
+    {
+     "term": "contributes",
+     "pos": "verb",
+     "ipa": "/kənˈtrɪbjuːts/",
+     "level": "B2",
+     "def_en": "puts money into a shared fund or account",
+     "meaning_vi": "đóng góp",
+     "meaning_zh": "缴款",
+     "meaning_es": "aporta"
+    },
+    {
+     "term": "established",
+     "pos": "verb",
+     "ipa": "/ɪˈstæblɪʃt/",
+     "level": "B2",
+     "def_en": "set up or created officially",
+     "meaning_vi": "được lập",
+     "meaning_zh": "设立",
+     "meaning_es": "establecido"
+    },
+    {
+     "term": "percentage",
+     "pos": "noun",
+     "ipa": "/pərˈsentɪdʒ/",
+     "level": "B2",
+     "def_en": "an amount stated as a share out of one hundred",
+     "meaning_vi": "tỷ lệ phần trăm",
+     "meaning_zh": "百分比",
+     "meaning_es": "porcentaje"
+    },
+    {
+     "term": "obligation",
+     "pos": "noun",
+     "ipa": "/ˌɑːbləˈɡeɪʃən/",
+     "level": "B2",
+     "def_en": "something a person must do because of a rule or promise",
+     "meaning_vi": "nghĩa vụ",
+     "meaning_zh": "义务",
+     "meaning_es": "obligación"
+    },
+    {
+     "term": "matching",
+     "pos": "adjective",
+     "ipa": "/ˈmætʃɪŋ/",
+     "level": "B2",
+     "def_en": "given in an amount linked to what the worker puts in",
+     "meaning_vi": "đóng theo tương ứng",
+     "meaning_zh": "配比的",
+     "meaning_es": "equivalente"
+    },
+    {
+     "term": "flexibility",
+     "pos": "noun",
+     "ipa": "/ˌfleksəˈbɪləti/",
+     "level": "B2",
+     "def_en": "the ability to change or adapt to different needs",
+     "meaning_vi": "sự linh hoạt",
+     "meaning_zh": "灵活性",
+     "meaning_es": "flexibilidad"
+    },
+    {
+     "term": "margins",
+     "pos": "noun",
+     "ipa": "/ˈmɑːrdʒɪnz/",
+     "level": "C1",
+     "def_en": "the difference between what a business earns and what it spends",
+     "meaning_vi": "biên lợi nhuận",
+     "meaning_zh": "利润率",
+     "meaning_es": "márgenes"
+    },
+    {
+     "term": "fund",
+     "pos": "verb",
+     "ipa": "/fʌnd/",
+     "level": "B2",
+     "def_en": "to provide the money needed for something",
+     "meaning_vi": "bỏ tiền",
+     "meaning_zh": "出资",
+     "meaning_es": "financiar"
+    },
+    {
+     "term": "commits",
+     "pos": "verb",
+     "ipa": "/kəˈmɪts/",
+     "level": "B2",
+     "def_en": "makes a firm decision and agrees to it",
+     "meaning_vi": "cam kết",
+     "meaning_zh": "承诺",
+     "meaning_es": "se compromete"
+    },
+    {
+     "term": "linger",
+     "pos": "verb",
+     "ipa": "/ˈlɪŋɡər/",
+     "level": "C1",
+     "def_en": "to stay longer than expected",
+     "meaning_vi": "đeo bám",
+     "meaning_zh": "持续存在",
+     "meaning_es": "perdurar"
+    }
+   ]
+  }
+ ]
+}
