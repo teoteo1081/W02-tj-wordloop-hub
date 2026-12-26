@@ -983,6 +983,9 @@
     fullReading.hidden = !reading;
     w.$("#full-reading-en").textContent = reading ? reading.original : "";
     w.$("#full-reading-vi").textContent = reading ? reading.translation : "";
+    /* hotfix-nội-dung: dòng bản quyền Google ADK chỉ đúng cho bài lấy từ tài liệu ADK, không hiện ở bài song ngữ khác (IELTS, Harness AI 2). */
+    var fullNote = w.$("#full-reading-note");
+    if (fullNote) fullNote.hidden = !(reading && /\bADK\b/.test(reading.original || ""));
     source.textContent = meta.source || "";
     if (/^https:\/\/[^\s]+$/i.test(meta.officialUrl || "")) {
       if (reading) fullReading.before(source);
