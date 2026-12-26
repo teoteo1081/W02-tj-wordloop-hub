@@ -130,3 +130,6 @@ Khắc phục triệt để 6 lỗi UI, PWA offline và lỗi console đã đư�
 ## Hotfix nội dung 2026-12-23 (nhánh `content/ielts-2026-12`, commit 178a0d9)
 * `learn/ielts/ielts-lr.js`: trang Reading/Listening không đọc `?test=` nên mọi nút "Vào Test N" đều mở Test 1. Đã sửa vì chặn việc thêm Test 3–4.
 * `learn/ielts/ielts-lr.css`: hết tràn ngang trên điện thoại (Chrome + WebKit 390px).
+
+## Hotfix nội dung 2026-12-26 (IELTS Reading · BBC)
+* `index.html` + `js/detail.js` (v55): khung song ngữ (`meta.fullReading`) luôn hiện dòng cố định "Nguồn Google ADK · Copyright Google 2026", sai nguồn cho bài IELTS và Harness AI 2. Giờ dòng đó (`#full-reading-note`) chỉ hiện khi bản gốc có chữ ADK. Ghi chú: khi có fullReading thì bài đọc tương tác (tô từ, chạm tra từ) bị ẩn theo CSS `.full-reading:not([hidden]) ~ .passage`; muốn có cả hai thì làn D xử lý sau.
