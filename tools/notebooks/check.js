@@ -1,7 +1,7 @@
 /* Kiểm Notebook bài đọc + từ vựng (data/notebooks/*.json) trước khi nạp lên Supabase.
    node tools/notebooks/check.js data/notebooks/ai_1.json [...]
    Khuôn: {id, name, hub_id, sort, sections:[{id,name}], lessons:[{id, section, title, titleVi, sources:[{title,publisher,url}],
-     marked:"bài đọc tiếng Anh, 10 từ bọc [ngoặc]", vi:{"term chữ thường":"bản dịch cả câu chứa từ"}, facts:[{claim,url}],
+     marked:"bài đọc tiếng Anh, 10 từ bọc [ngoặc]", viFull:["(tuỳ chọn) bản dịch tiếng Việt từng đoạn"], vi:{"term chữ thường":"bản dịch cả câu chứa từ"}, facts:[{claim,url}],
      words:[{term,pos,ipa,level,def_en,meaning_vi,meaning_zh,meaning_es}]}]} */
 const fs = require('fs'), path = require('path');
 global.window = global; window.esc = s => String(s); window.APP_CONFIG = {}; if (!global.localStorage) global.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
@@ -23,6 +23,7 @@ for (const f of process.argv.slice(2)) {
     for (const t of gt) if (!wt.includes(t)) e(`[${t}] không có trong words`);
     const plain = C.build(L.marked).plain.trim(), wc = plain.split(/\s+/).length; n += wc; if (wc < 450 || wc > 620) e(`bài ${wc} chữ (cần 450-620)`);
     if (L.marked.trim().split(/\n\s*\n/).length < 3) e('cần ít nhất 3 đoạn, ngăn bằng dòng trống');
+    if (L.viFull && (L.viFull.length !== L.marked.trim().split(/\n\s*\n/).length || L.viFull.some(x => !String(x).trim()))) e('viFull phải có đúng 1 bản dịch cho mỗi đoạn');
     const seen = {};
     for (const g of gaps) { const s = g.text; if (seen[s.replace('{{GAP}}', g.term)]) e(`2 từ trong 1 câu: ${g.term}`); seen[s.replace('{{GAP}}', g.term)] = 1;
       if (s.split(/\s+/).length < 7) e(`câu chứa "${g.term}" bị cụt (chữ viết tắt/số thập phân có dấu chấm?): ${s}`);
