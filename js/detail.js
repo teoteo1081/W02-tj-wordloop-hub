@@ -989,12 +989,14 @@
     source.textContent = meta.source || "";
     if (/^https:\/\/[^\s]+$/i.test(meta.officialUrl || "")) {
       if (reading) fullReading.before(source);
+      else if (/\.pdf$/i.test(meta.officialUrl)) w.$("#passage").before(source);
       else w.$("#passage").after(source);
       var sourceLink = document.createElement("a");
       sourceLink.href = meta.officialUrl;
       sourceLink.target = "_blank";
       sourceLink.rel = "noopener noreferrer";
-      sourceLink.textContent = reading ? "Đọc toàn văn trên website chính thức ↗" : "Trích đoạn nguyên văn · Đọc toàn văn tại nguồn ↗";
+      /* hotfix-nội-dung: Notebook "PDF file" trỏ thẳng tới file PDF gốc trên kệ Bảng, không phải trang nguồn. */
+      sourceLink.textContent = /\.pdf$/i.test(meta.officialUrl) ? "📄 Mở file PDF gốc ↗" : reading ? "Đọc toàn văn trên website chính thức ↗" : "Trích đoạn nguyên văn · Đọc toàn văn tại nguồn ↗";
       if (meta.source === meta.officialUrl) source.textContent = "";
       else if (meta.source) source.appendChild(document.createTextNode(" · "));
       source.appendChild(sourceLink);
