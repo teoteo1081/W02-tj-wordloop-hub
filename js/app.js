@@ -1029,16 +1029,20 @@
 
   /* Page chỉ chứa đúng 1 file PDF (1 Block, không có từ, officialUrl đuôi .pdf) -> mở thẳng PDF,
      không bắt đi qua danh sách Block (TJ 2026-12-27). Đang ở Game / Bảng thì giữ nguyên danh sách. */
+  function pdfBlockOfPage(pageId) {
+    var list = [];
+    batchesOfPage(pageId).forEach(function (bt) { list = list.concat(App.blocksOf(bt.id)); });
+    if (list.length !== 1 || App.wordsOf(list[0].id).length) return null;
+    var url = w.Context.parseMeta(list[0].context_passage || "").officialUrl || "";
+    return /^https:[/][/][^\s]+[.]pdf$/i.test(url) ? list[0] : null;
+  }
   App.openPdfPage = function () {
     var cls = document.body.classList;
     if (!w.Detail || !S.pageId || w.$("#screen-blocks").hidden || cls.contains("game-on") || cls.contains("board-skin")) return;
-    var list = [];
-    batchesOfPage(S.pageId).forEach(function (bt) { list = list.concat(App.blocksOf(bt.id)); });
-    if (list.length !== 1 || App.wordsOf(list[0].id).length) return;
-    var url = w.Context.parseMeta(list[0].context_passage || "").officialUrl || "";
-    if (!/^https:[/][/][^\s]+[.]pdf$/i.test(url)) return;
-    S.batchId = list[0].batch_id;
-    w.Detail.open(list[0].id, "study");
+    var b = pdfBlockOfPage(S.pageId);
+    if (!b) return;
+    S.batchId = b.batch_id;
+    w.Detail.open(b.id, "study");
   };
 
   App.renderBlocks = function () {
@@ -4427,6 +4431,13 @@
       var bts = batchesOfPage(S.pageId);
       S.batchId = bts.length ? bts[0].id : null;
       saveSel(); renderCrumb(); renderPages(); renderBatches(); App.renderBlocks(); closeDrawers();
+      /* Page PDF bấm từ Trang chủ / Journey: đóng màn đó để thấy file ngay. */
+      if (pdfBlockOfPage(S.pageId)) {
+        if (w.Home && !w.$("#screen-home").hidden) w.Home.close();
+        else if (w.Journey && !w.$("#screen-journey").hidden) w.Journey.close();
+        else return;
+        App.openPdfPage();
+      }
     }
     w.$("#page-list").onclick = onPageItemActivate;
     w.$("#page-list").addEventListener("keydown", function (e) {
