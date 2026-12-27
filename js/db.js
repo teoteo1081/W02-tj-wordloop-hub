@@ -360,18 +360,37 @@
        cột "id" (khoá chính là cặp user_id+block_id/word_id), truyền
        "block_id" khi gọi cho bảng đó, không thì PostgREST báo lỗi
        "column ... does not exist". */
-    var PAGE = 1000, out = [];
-    function loop(offset) {
+    var PAGE = 1000, WAVE = 6;
+    /* Trang đầu tải 1 mình (bảng nhỏ chỉ tốn 1 lượt); còn nữa thì tải mỗi đợt 6 trang CÙNG LÚC,
+       ghép đúng thứ tự — trước đây nối đuôi từng trang nên chờ lâu. */
+    function one(offset) {
       var q = DB.sb.from(table).select("*").range(offset, offset + PAGE - 1).order(orderCol || "id");
       if (build) q = build(q);
       return q.then(function (r) {
         if (r.error) throw r.error;
-        var rows = r.data || [];
-        out = out.concat(rows);
-        return rows.length === PAGE ? loop(offset + PAGE) : out;
+        return r.data || [];
       });
     }
-    return loop(0);
+    function wave(from, out) {
+      var offs = [];
+      for (var i = 0; i < WAVE; i++) offs.push(from + i * PAGE);
+      return Promise.all(offs.map(one)).then(function (pages) {
+        for (var j = 0; j < pages.length; j++) {
+          out = out.concat(pages[j]);
+          if (pages[j].length < PAGE) return out;
+        }
+        return wave(from + WAVE * PAGE, out);
+      });
+    }
+    return one(0).then(function (rows) { return rows.length === PAGE ? wave(PAGE, rows) : rows; });
+  }
+
+  /* Chia ids thành phần `size`, chạy fn(phần) tối đa 6 phần cùng lúc; trả kết quả theo đúng thứ tự */
+  async function eachChunk(ids, size, fn) {
+    var parts = [], out = [];
+    for (var i = 0; i < ids.length; i += size) parts.push(ids.slice(i, i + size));
+    for (var j = 0; j < parts.length; j += 6) out = out.concat(await Promise.all(parts.slice(j, j + 6).map(fn)));
+    return out;
   }
 
   /* ══════════════ CÂY TOÀN APP (cho màn Journey > 🌳 Chi tiết) ══════════════
@@ -406,11 +425,8 @@
       };
     }
 
-    var hubs = await sbListAll("hubs");
-    var notebooks = await sbListAll("notebooks");
-    var sections = await sbListAll("sections");
-    var pages = await sbListAll("pages");
-    var batches = await sbListAll("batches");
+    var lv = await Promise.all(["hubs", "notebooks", "sections", "pages", "batches"].map(function (t) { return sbListAll(t); }));
+    var hubs = lv[0], notebooks = lv[1], sections = lv[2], pages = lv[3], batches = lv[4];
     var blocks = await sbListAll("blocks", function (q) { return q.select("id,batch_id,name,global_index,sort"); });
 
     if (userId && progressLocal()) {
@@ -1396,16 +1412,13 @@
     }
     var CHUNK = 200;
     async function fetchAll(table, ids, col) {
-      var out = [];
-      for (var i = 0; i < ids.length; i += CHUNK) {
-        var part = ids.slice(i, i + CHUNK);
-        var rows = await sbList(table, function (q) {
+      var parts = await eachChunk(ids, CHUNK, function (part) {
+        return sbList(table, function (q) {
           q = q.in(col, part);
           return filterUserId ? q.eq("user_id", filterUserId) : q;
         });
-        out = out.concat(rows);
-      }
-      return out;
+      });
+      return [].concat.apply([], parts);
     }
     var bpOut = blockIds.length ? await fetchAll("block_progress", blockIds, "block_id") : [];
     var wpOut = wordIds.length ? await fetchAll("word_progress", wordIds, "word_id") : [];
@@ -1684,10 +1697,10 @@
       var rn = await DB.sb.from("notebooks").select("id,hub_id,parent_notebook_id");
       if (rn.error) throw rn.error;
       (rn.data || []).forEach(function (n) { nbHub[n.id] = hubOfNb(rn.data, n.id); });
-      for (var j = 0; j < ids.length; j += 200) {
-        var part = ids.slice(j, j + 200);
-        var r2 = await DB.sb.from("words")
+      (await eachChunk(ids, 200, function (part) {
+        return DB.sb.from("words")
           .select("*, blocks(name,batch_id,batches(page_id,pages(section_id,sections(notebook_id))))").in("id", part);
+      })).forEach(function (r2) {
         if (r2.error) throw r2.error;
         (r2.data || []).forEach(function (x) {
           var bl = x.blocks, bt = bl && bl.batches, pg = bt && bt.pages, sc = pg && pg.sections;
@@ -1698,7 +1711,7 @@
           delete x.blocks;
           wordsById[x.id] = x;
         });
-      }
+      });
     }
     function withBlock(x) {
       var p = c.byId[x.id];

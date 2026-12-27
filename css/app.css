@@ -2463,7 +2463,10 @@ body.game-on{overflow:hidden;overscroll-behavior:none;}
 /* ══════════════ Hub có trang riêng (js/hubpage.js, 2026-10-03): 🕵️ CIA_Top Secret = trang 1000 câu L00 ══════════════ */
 .hubpage-layer{display:flex;flex-direction:column;}
 .hubpage-layer[hidden]{display:none;}
-.hubpage-bar{display:flex;align-items:center;gap:.5rem;padding:.35rem .7rem;border-bottom:1px solid var(--border);background:var(--bg-card);font-size:.82rem;flex-wrap:wrap;}
+.hubpage-bar{display:flex;align-items:center;gap:.5rem;padding:.35rem .7rem;border-bottom:1px solid var(--border);background:var(--bg-card);font-size:.82rem;}
+.hubpage-bar b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hubpage-bar .btn-ghost{flex:none;white-space:nowrap;text-decoration:none;color:var(--text);}
+@media (max-width:600px){.hubpage-bar .btn-ghost{padding:.42rem .55rem;}}
 .hubpage-sp{flex:1;}
 .hubpage-layer iframe{flex:1;width:100%;border:0;display:block;min-height:0;}
 

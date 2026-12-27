@@ -392,7 +392,8 @@
     return t.replace(/[。.!！?？…]+\s*$/, "").replace(/\s+/g, " ").trim();
   }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function fmt(ms) { ms = Math.max(0, ms); var s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function fmt(ms) { ms = Math.max(0, ms); var s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;   /* từ 1 tiếng: 14:50:29, không để "890:29" */
+    return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s % 60).padStart(2, "0"); }
   function label(p) { return p ? esc(p.name) + (p.no > 1 ? ' <span class="g-no">#' + p.no + "</span>" : "") : "?"; }
   function plain(p) { return p ? p.name + (p.no > 1 ? " #" + p.no : "") : "?"; }
   function avatar(a, cls) { return a && /^https?:/.test(a) ? '<img class="g-av ' + (cls || "") + '" src="' + esc(a) + '" alt="">' : '<span class="g-av ' + (cls || "") + '">' + esc(a || "🐣") + "</span>"; }
@@ -431,6 +432,13 @@
   function tgt() { return each() && G.myTgt ? G.myTgt : roomTgt(); }
   function poolTgt() { return each() ? "en" : tgt(); }
   function ansOf(q) { var mw = mixSay(q); if (mw) return mw.w; return q && q.tt && each() ? q.tt[tgt()] || q.ans : q && q.ans; }   /* đáp án theo tiếng máy này đang học */
+  /* chữ đáp án để HIỆN trong câu báo Đúng/Sai (không dùng để chấm): Từ→Nghĩa và Nghe chọn nghĩa có nút là NGHĨA,
+     nên báo đúng nghĩa ghi trên nút, không lặp lại từ đang hỏi (TJ 2026-12-27) */
+  function ansShow(q) {
+    var a = zhA(ansOf(q)); if (!q || (q.type !== "en2m" && q.type !== "listen")) return a;
+    var ot = q.optTexts || {}, k = Object.keys(ot).find(function (o) { return norm(o) === norm(q.ans); }), m = k ? ot[k] : {}, t = m[effLang(G.myLang, G.st, "en2m")] || m.en || m.vi;
+    return !t ? a : q.type === "listen" ? t + " (" + a + ")" : t;
+  }
   function sayOf(q) { if (q && q.lmode === "dictv" && !(q.revealed || q.done || q._shown)) return myText(q); return q && q.tt && each() ? baseTerm(q.tt[tgt()] || q.ans) : q && q.say; }
   /* 🌐 ĐẤU KHÁC TIẾNG trong Sảnh (TJ 2026-12-07): cùng 1 từ, mỗi người chọn đáp án bằng TIẾNG MÌNH HỌC.
      Nút đáp án giữ data-opt = từ gốc (khoá chấm điểm, không đổi cách chấm); chỉ CHỮ HIỂN THỊ đổi theo tiếng người xem (q.ot[từ][tiếng]). */
@@ -1519,7 +1527,13 @@
     if (!on) { el.textContent = ""; el.classList.remove("g-dim"); return; }
     if (!el.textContent) el.textContent = "Đang tải từ vựng…"; else el.classList.add("g-dim");
   }
+  function paintEmpty() {   /* chủ đề không có từ nào: nói ngay cạnh nút Bắt đầu, khỏi bấm rồi mới báo */
+    var el = $("#l-empty"); if (!el) return;
+    var on = !!(G.st && G.st.scope && G.st.scope.length && G.st.qtype !== "toeic" && !(G.pool || []).length), lv = Object.keys(G.lvCount || {}).some(function (k) { return G.lvCount[k] > 0; });
+    el.hidden = !on; el.textContent = !on ? "" : lv ? "⚠ Không có từ nào ở cấp độ đang chọn. Bấm thêm cấp độ khác bên dưới." : "⚠ Chủ đề này chưa có từ vựng. Bấm 📓 Notebook hoặc 📄 Pages bên dưới để chọn bài khác.";
+  }
   function paintPoolInfo() {
+    paintEmpty();
     $("#l-pool").classList.remove("g-dim");
     paintLevels(); paintAutoTime(); paintQtypes(); G.dcKey = null; try { paintDCards(); } catch (e) {}
     if (G.st && G.st.scope && G.st.scope.length && chunkMode()) {
@@ -5162,6 +5176,9 @@
     }
   }
 
+  function markMsg(ok) {   /* tô xanh/đỏ câu báo + ô gõ, giống các dạng nghe chép; câu mới tự xoá */
+    [$("#p-msg"), $("#p-typein")].forEach(function (x) { x.classList.remove("ok", "bad"); if (ok != null) x.classList.add(ok ? "ok" : "bad"); });
+  }
   function lockAll(msg) {
     var ae = document.activeElement; if (ae && ae.classList && ae.classList.contains("g-opt")) ae.blur();   /* không để ô vừa bấm giữ focus sang câu sau */
     $$(".g-opt, .g-sel, #p-sheetgo, .g-tile, #p-ordreset").forEach(function (x) { x.disabled = true; });
@@ -5214,12 +5231,12 @@
     var ok = G.myChoice != null && (q.type === "recall" ? (q.oks && G.me ? q.oks.indexOf(G.me.id) >= 0 : typedOk(G.myChoice, ansOf(q))) : norm(G.myChoice) === norm(q.ans));   /* Gõ từ: tin kết quả host chấm (audit) */
     speakQ(q, "ans");
     var mine = (s.scores || {})[G.me.id] || {};
-    var qa = ansOf(q), msg = !iPlay() ? T("answer", { a: zhA(qa) }) : G.myChoice == null ? T(untimed(s) ? "answer" : "timeout", { a: zhA(qa) }) : ok ? T("right") + gainTail(mine.g) : T("wrong", { a: zhA(qa) });
+    var qa = ansShow(q), msg = !iPlay() ? T("answer", { a: qa }) : G.myChoice == null ? T(untimed(s) ? "answer" : "timeout", { a: qa }) : ok ? T("right") + gainTail(mine.g) : T("wrong", { a: qa });
     if (q.type === "recall") msg += "  ·  " + T("n_right", { n: (q.oks || []).length }) + " " + (q.oks || []).map(function (pid) { var p = (s.roster || {})[pid]; return p ? p.avatar && !/^https?:/.test(p.avatar) ? p.avatar : "👤" : ""; }).join("");
     var fast = q.fast ? (s.roster || {})[q.fast] : null;
     if (fast) msg += "  ·  " + T("fastest", { n: plain(fast) });
     if (!G.isHost) msg += "  ·  " + T(s.hostpace || (isDictQ(s.qtype) && dHoldMs(s) >= DHOLD_WAIT) ? "wait_nextq" : "auto_nextq");   /* WL-QA-03: ván tự chuyển thì không bảo "chờ host" */
-    $("#p-msg").textContent = msg;
+    $("#p-msg").textContent = msg; markMsg(!iPlay() || (G.myChoice == null && untimed(s)) ? null : ok);
     if (q.type === "recall") { $("#p-typein").value = G.myChoice || ""; $("#p-res").innerHTML = Object.keys(q.picks || {}).length > 1 ? recallRows(q, s) : q.listen && G.myChoice != null ? wordBox(q, ansOf(q), tgt(), G.myChoice, ok) : ""; }   /* 1 mình: ô gõ đã tô xanh/đỏ, khỏi lặp */   /* ai đúng ai sai, gõ gì (TJ 2026-11-22) */
     logQ(q, G.myChoice, ok);
     if (iPlay()) recordMyProgress(q.wid, ok);   /* bỏ lỡ (chưa chọn) = sai -> vào ❌ Fix lỗi sai + xét chu kỳ */
@@ -6146,7 +6163,7 @@
     lockAll();
     $$(".g-opt").forEach(function (x) { if (norm(x.dataset.opt) === norm(q.ans)) x.classList.add("ok"); });
     if (!ok && btn) btn.classList.add("bad");
-    $("#p-msg").textContent = ok ? T("right") + gainTail(Math.round(POINTS * hintMul(hintUsed(q)) * speedFactor(Date.now() - G.myQStart, FREE_MS.q))) : T("wrong", { a: zhA(ansOf(q)) });
+    $("#p-msg").textContent = ok ? T("right") + gainTail(Math.round(POINTS * hintMul(hintUsed(q)) * speedFactor(Date.now() - G.myQStart, FREE_MS.q))) : T("wrong", { a: ansShow(q) }); markMsg(ok);
     if (q.listen) $("#p-res").innerHTML = wordBox(q, ansOf(q), tgt(), choice, ok);   /* vẽ trước khi ghi Xem lại (audit agy) */
     logQ(q, choice, ok);
     speakQ(q, "ans");

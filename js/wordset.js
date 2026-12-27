@@ -204,6 +204,8 @@
 
   WS.load = async function () {
     var u = w.Auth.user;
+    /* thẻ vừa bấm sáng NGAY, không đợi tải xong mới đổi */
+    w.$$("#ws-tabs [data-ws]").forEach(function (b) { b.classList.toggle("active", b.dataset.ws === WS.tab); });
     w.$("#ws-body").innerHTML = '<div class="muted ws-empty">⏳ Đang tải…</div>';
     try {
       WS.data = await w.DB.loadWordSets(u && u.id);

@@ -21,8 +21,8 @@
   function build(id) {
     var cfg = HUB_PAGES[id];
     layer.innerHTML = '<div class="hubpage-bar"><b>' + w.esc(cfg.title) + '</b><span class="hubpage-sp"></span>' +
-      '<button type="button" class="btn btn-sm hubpage-study" title="Notebook trong WordLoop: ôn theo Block, ⭐ Ôn riêng, chọn chủ đề chơi game">📒 Học &amp; chơi game</button>' +
-      '<a class="btn btn-sm" href="' + w.esc(cfg.url) + '" target="_blank" rel="noopener" title="Mở trang gốc ở tab mới">↗ Tab mới</a></div>' +
+      '<button type="button" class="btn-ghost hubpage-study" title="Notebook trong WordLoop: ôn theo Block, ⭐ Ôn riêng, chọn chủ đề chơi game">📒 Học &amp; chơi game</button>' +
+      '<a class="btn-ghost hubpage-tab" href="' + w.esc(cfg.url) + '" target="_blank" rel="noopener" title="Mở trang gốc ở tab mới">↗ Tab mới</a></div>' +
       '<iframe title="' + w.esc(cfg.title) + '" allow="autoplay; clipboard-write" src="' + w.esc(cfg.url) + '"></iframe>';
     layer.querySelector(".hubpage-study").addEventListener("click", close);
     cur = id;
