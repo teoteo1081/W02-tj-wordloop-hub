@@ -2609,7 +2609,8 @@ body.nb-loading #page-list::before{content:"⏳";display:block;text-align:center
 @media(max-height:500px) and (max-width:960px){ body.game-on .mobile-nav{display:none !important} body.game-on .game-layer,body.game-on .game-layer.board-fit{bottom:0 !important} }
 
 /* Notebook "PDF file" (2026-12-27, detail.js renderPdfInline): Block là 1 file PDF gốc -> chỉ hiện trang PDF, ẩn phần học từ vựng */
-body.pdf-doc #detail-tabs .dtab:not([data-tab="study"]),
+body.pdf-doc #detail-tabs,
+body.pdf-doc #btn-back,
 body.pdf-doc #study-summary,
 body.pdf-doc #pane-study > .card:has(#vocab-fill-badge),
 body.pdf-doc #pane-study .card-title-row:has(#btn-toggle-passage),
@@ -2630,6 +2631,5 @@ body.pdf-doc #passage { max-height: none !important; overflow: visible !importan
 #passage .pdf-status { padding: 12px 0; }
 body.pdf-doc #passage-content-block { padding: 4px 0 0; border: 0; }
 body.pdf-doc:has(#screen-detail:not([hidden])) #crumb,
-body.pdf-doc:has(#screen-detail:not([hidden])) .batches-bar,
-body.pdf-doc #detail-tabs { position: static !important; }
+body.pdf-doc:has(#screen-detail:not([hidden])) .batches-bar { position: static !important; }
 @media (max-width: 600px) { body.pdf-doc #pane-study > .card { padding-left: 6px; padding-right: 6px; } }

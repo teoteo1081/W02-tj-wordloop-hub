@@ -1027,6 +1027,20 @@
       '<button class="btn-soft' + (c.wrong ? " ws-bad" : "") + '" type="button" data-ws-open="wrong" data-ws-kind="batch" data-ws-id="' + w.esc(S.batchId) + '" title="Từ đang làm sai của cả Batch này — bấm để sửa">❌ Fix lỗi sai ' + c.wrong + "</button>";
   };
 
+  /* Page chỉ chứa đúng 1 file PDF (1 Block, không có từ, officialUrl đuôi .pdf) -> mở thẳng PDF,
+     không bắt đi qua danh sách Block (TJ 2026-12-27). Đang ở Game / Bảng thì giữ nguyên danh sách. */
+  App.openPdfPage = function () {
+    var cls = document.body.classList;
+    if (!w.Detail || !S.pageId || w.$("#screen-blocks").hidden || cls.contains("game-on") || cls.contains("board-skin")) return;
+    var list = [];
+    batchesOfPage(S.pageId).forEach(function (bt) { list = list.concat(App.blocksOf(bt.id)); });
+    if (list.length !== 1 || App.wordsOf(list[0].id).length) return;
+    var url = w.Context.parseMeta(list[0].context_passage || "").officialUrl || "";
+    if (!/^https:[/][/][^\s]+[.]pdf$/i.test(url)) return;
+    S.batchId = list[0].batch_id;
+    w.Detail.open(list[0].id, "study");
+  };
+
   App.renderBlocks = function () {
     var batch = S.batches.find(function (b) { return b.id === S.batchId; });
     var list = S.batchId ? App.blocksOf(S.batchId) : [];
@@ -1098,6 +1112,7 @@
     box.innerHTML = list.map(function (b, idx) { return blockCardHtml(b, idx, blockPathHtml(b), canDeleteWord, ""); }).join("");
 
     renderAlert();
+    App.openPdfPage();
   };
 
   /* THẺ BLOCK dùng chung: màn Learning (renderBlocks) VÀ danh sách Block trong phòng chờ Game (App.blockCardsHtml) — cùng 1 đoạn mã, không chép lại (TJ 2026-10-15: "bê nguyên từ Learning qua"). */
@@ -1373,6 +1388,7 @@
     } else {
       w.$("#screen-detail").hidden = true;
       w.$("#screen-blocks").hidden = false;
+      App.openPdfPage();
     }
   };
 
