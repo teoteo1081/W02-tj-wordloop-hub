@@ -229,14 +229,21 @@
     var el = document.activeElement;
     return el && (el.id === "q-input" || el.id === "dc-input") && !el.disabled ? el : null;
   }
+  /* Chrome iPhone: bàn phím mở thì innerHeight cũng co theo visualViewport (hiệu = 0) -> so với chiều cao LỚN NHẤT từng thấy ở bề rộng này (xoay máy = bề rộng khác, đo lại) */
+  var fullH = 0, fullW = 0;
+  function fullHeight() {
+    if (w.innerWidth !== fullW) { fullW = w.innerWidth; fullH = 0; }
+    fullH = Math.max(fullH, w.innerHeight);
+    return fullH;
+  }
   function pinToView() {
     document.body.style.setProperty("--vv-top", vv.offsetTop + "px");
     document.body.style.setProperty("--vv-h", vv.height + "px");
   }
   D.fitTyping = function () {
     if (!vv) return;
-    var el = typingBox();
-    var open = !!el && w.innerHeight - vv.height * vv.scale > 120;
+    var el = typingBox(), full = fullHeight();
+    var open = !!el && full - vv.height * vv.scale > 120;
     document.body.classList.toggle("kb-open", open);
     if (!open) return;
     pinToView();
@@ -245,6 +252,7 @@
     if (ask && ws) ws.scrollTop += ask.getBoundingClientRect().top - ws.getBoundingClientRect().top - 8;
   };
   if (vv) {
+    fullHeight();
     vv.addEventListener("resize", D.fitTyping);
     vv.addEventListener("scroll", function () { if (document.body.classList.contains("kb-open")) pinToView(); });
     document.addEventListener("focusout", function () { setTimeout(function () { if (!typingBox()) document.body.classList.remove("kb-open"); }, 60); });

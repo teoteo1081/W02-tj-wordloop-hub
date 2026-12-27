@@ -1795,7 +1795,9 @@
   /* ══════════════ MODAL NGƯỜI HỌC ══════════════ */
   function renderUserList() {
     var cur = w.Auth.user;
-    w.$("#user-list").innerHTML = w.Auth.listLocal().map(function (u) {
+    /* đang đăng nhập tài khoản Cloud: hiện chính tài khoản đó trên cùng (trước đây chỉ có hồ sơ trên máy, tưởng như bị đăng xuất) */
+    var me = cur && cur.cloud ? '<div class="user-row active" style="cursor:default"><span class="avatar">' + w.esc(cur.emoji || "🐣") + "</span><span>" + w.esc(cur.name) + '</span><span class="muted" style="margin-left:auto">Tài khoản Cloud</span></div>' : "";
+    w.$("#user-list").innerHTML = me + w.Auth.listLocal().map(function (u) {
       return '<div class="user-row' + (cur && u.id === cur.id ? " active" : "") + '" data-uid="' + u.id + '">' +
                '<span class="avatar">' + u.emoji + "</span><span>" + w.esc(u.name) + "</span>" +
                '<button class="del" data-del="' + u.id + '" title="Xoá">✕</button>' +

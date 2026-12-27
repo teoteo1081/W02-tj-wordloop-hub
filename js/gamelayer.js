@@ -227,6 +227,8 @@
     var on = !!e.data.on, doc = !!e.data.doc;
     if (on) seenOn = true;
     if (!on && boardMode) { if (seenOn) close(); return; }   /* khung game báo bảng đã đóng -> thoát chế độ bảng (trước khi bảng từng mở thì bỏ qua) */
+    /* mở Bảng từ nút BÊN TRONG game: cũng phải đóng Fix lỗi sai / Journey / Trang chủ đang mở phía sau (như enterBoard), không thì màn đó nằm đè trên bảng. isOpen(): máy khác mở Bảng lúc mình đang làm Fix lỗi sai (Game đã đóng) thì KHÔNG được đóng ngang */
+    if (on && !doc && !boardOnState && isOpen()) { try { if (w.App && w.App.showBlockList) w.App.showBlockList(); } catch (er) {} }
     setBoardState(on, doc);
     if (on && doc && e.data.bid) followBoard(e.data.bid, e.data.at);
   });
