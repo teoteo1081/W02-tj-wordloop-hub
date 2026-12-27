@@ -1,0 +1,300 @@
+#21|🏫|Secondary School|Trường cấp hai, cấp ba|classmates,subjects,uniform
+1 Where did you go to secondary school? | Bạn học cấp hai, cấp ba ở đâu?
+1 What was your favourite subject at secondary school? | Môn học yêu thích của bạn ở cấp hai, cấp ba là gì?
+1 Do you still keep in touch with your old classmates? | Bạn còn giữ liên lạc với bạn học cũ không?
+1 Did you have to wear a school uniform? | Bạn có phải mặc đồng phục không?
+2 Describe a memorable event from your secondary school days. | Hãy mô tả một sự kiện đáng nhớ thời cấp hai, cấp ba của bạn.
+- what the event was | đó là sự kiện gì
+- when it happened | nó diễn ra khi nào
+- who was involved | những ai tham gia
++ and explain why it was memorable | và giải thích vì sao nó đáng nhớ
+3 What are the most important skills students should learn at secondary school? | Học sinh cấp hai, cấp ba nên học những kỹ năng quan trọng nào nhất?
+3 Do students in your country have too much homework? | Học sinh ở nước bạn có quá nhiều bài tập về nhà không?
+3 Should schools focus more on exams or on practical skills? | Trường học nên tập trung vào thi cử hay kỹ năng thực tế?
+3 How is school life today different from when your parents were students? | Đời sống học đường ngày nay khác thời bố mẹ bạn đi học như thế nào?
+v keep in touch | phrase | giữ liên lạc | I still keep in touch with my best friend from school.
+v extra classes | phrase | học thêm | Most students take extra classes after school.
+v strict | adj | nghiêm khắc | Our head teacher was very strict.
+v school trip | phrase | chuyến đi dã ngoại của trường | Our school trip to Vũng Tàu was so much fun.
+v peer pressure | phrase | áp lực từ bạn bè | Peer pressure is strong at that age.
+v memorise | v | học thuộc lòng | We had to memorise long poems.
+v critical thinking | phrase | tư duy phản biện | Schools should teach critical thinking.
+v unforgettable | adj | không thể quên | Graduation day was unforgettable.
+s2 {o:I'd like to talk about} our class trip to Đà Lạt in the final year of high school. | Mình muốn kể về chuyến đi Đà Lạt của lớp vào năm cuối cấp ba.
+s2 {l:It happened} just after our final exams, {l:so} everyone was relaxed and excited, {f:and, you know,} a little emotional too. | Nó diễn ra ngay sau kỳ thi cuối, nên ai cũng thoải mái và háo hức, và bạn biết đó, cũng hơi xúc động nữa.
+s2 {l:The whole class went,} forty students and our homeroom teacher, {l:and} we spent three days camping, singing {l:and} cooking together. | Cả lớp đều đi, bốn mươi học sinh cùng cô chủ nhiệm, và tụi mình cắm trại, hát hò và nấu ăn cùng nhau suốt ba ngày.
+s2 {l:It was memorable because} on the last night we all wrote letters to our future selves, {l:and} I realised our school days were really ending. | Nó đáng nhớ vì đêm cuối cả lớp viết thư cho chính mình trong tương lai, và mình nhận ra những ngày đi học thật sự sắp kết thúc.
+q3 3
+s3 {o:Well, I think} schools should find a better balance, but practical skills deserve more attention. | Mình nghĩ trường học nên cân bằng hơn, nhưng kỹ năng thực tế xứng đáng được chú ý nhiều hơn.
+s3 {l:The main reason is that} employers today care about communication and problem solving, {l:whereas} exams mostly test memory. | Lý do chính là nhà tuyển dụng ngày nay quan tâm đến giao tiếp và giải quyết vấn đề, trong khi thi cử chủ yếu kiểm tra trí nhớ.
+s3 {l:For example,} {f:to be honest,} I got high marks at school, but I didn't know how to give a presentation until my first job. | Ví dụ, nói thật là mình đạt điểm cao ở trường, nhưng tới khi đi làm mới biết cách thuyết trình.
+#22|👩‍🏫|Teachers|Thầy cô giáo|inspire,lesson,patient
+1 Do you remember your first teacher? | Bạn có nhớ cô giáo đầu tiên của mình không?
+1 What makes a good teacher, in your opinion? | Theo bạn, điều gì làm nên một giáo viên giỏi?
+1 Would you like to be a teacher? | Bạn có muốn làm giáo viên không?
+1 Do you still contact any of your former teachers? | Bạn còn liên lạc với thầy cô cũ nào không?
+2 Describe a teacher who has influenced you. | Hãy mô tả một giáo viên đã ảnh hưởng đến bạn.
+- who this teacher is | thầy cô đó là ai
+- what subject they taught | thầy cô dạy môn gì
+- what they were like | thầy cô là người như thế nào
++ and explain how they influenced you | và giải thích thầy cô đã ảnh hưởng đến bạn ra sao
+3 Is teaching a respected job in your country? | Nghề giáo có được tôn trọng ở nước bạn không?
+3 Can online lessons replace teachers in classrooms? | Bài học trực tuyến có thể thay thế giáo viên trên lớp không?
+3 Should teachers be paid more? | Giáo viên có nên được trả lương cao hơn không?
+3 What is the difference between a teacher and a mentor? | Giáo viên và người cố vấn khác nhau như thế nào?
+v inspire | v | truyền cảm hứng | She inspired me to study abroad.
+v passionate | adj | đam mê, nhiệt huyết | He was passionate about literature.
+v encourage | v | khuyến khích | My teacher encouraged me to speak up.
+v explain clearly | phrase | giải thích rõ ràng | A good teacher explains clearly.
+v role model | phrase | hình mẫu | My teacher was my role model.
+v mentor | n | người cố vấn, dẫn dắt | I found a mentor at my first company.
+v believe in someone | phrase | tin tưởng vào ai | She believed in me when I didn't.
+v make a difference | phrase | tạo nên sự khác biệt | Good teachers really make a difference.
+s2 {o:The teacher I'd like to describe is} Ms Hạnh, my English teacher in grade ten. | Giáo viên mình muốn kể là cô Hạnh, cô dạy tiếng Anh của mình năm lớp mười.
+s2 {l:She taught} English, {l:of course,} {l:but} she also ran the school drama club, {l:which} is where I got to know her better. | Cô dạy tiếng Anh, dĩ nhiên, nhưng cô còn phụ trách câu lạc bộ kịch của trường, đó là nơi mình hiểu cô hơn.
+s2 {l:She was} patient, funny {l:and} incredibly passionate, {f:I mean,} she would act out stories just to help us remember new words. | Cô kiên nhẫn, vui tính và cực kỳ nhiệt huyết, ý mình là cô diễn cả câu chuyện chỉ để tụi mình nhớ từ mới.
+s2 {l:She influenced me because} I used to be too shy to speak, {l:but} she believed in me {l:and} gave me a main role in a play, {l:so} I finally found my voice. | Cô ảnh hưởng đến mình vì trước đây mình quá nhút nhát không dám nói, nhưng cô tin mình và giao vai chính trong vở kịch, nhờ vậy mình cuối cùng cũng dám cất tiếng.
+q3 2
+s3 {o:I don't think so, at least not completely.} | Mình không nghĩ vậy, ít nhất là không hoàn toàn.
+s3 {l:Online lessons are great for} flexibility, {l:but} a real teacher can notice when a student is confused or unmotivated {l:and} react immediately. | Học online rất tốt về sự linh hoạt, nhưng giáo viên thật có thể nhận ra khi học sinh bối rối hay mất động lực và phản ứng ngay.
+s3 {l:For example,} {f:honestly,} I tried a self-study app for months, but I only improved fast when a tutor started correcting my speaking every week. | Ví dụ, nói thật, mình dùng app tự học mấy tháng, nhưng chỉ tiến bộ nhanh khi có gia sư sửa phần nói cho mình mỗi tuần.
+#23|🛠️|Learning New Skills|Học kỹ năng mới|practice,tutorial,improve
+1 What new skill would you like to learn? | Bạn muốn học kỹ năng mới nào?
+1 Do you prefer learning by yourself or with a teacher? | Bạn thích tự học hay học với giáo viên?
+1 Have you learnt any new skills recently? | Gần đây bạn có học kỹ năng mới nào không?
+1 Is it easier to learn new things when you are young? | Học điều mới khi còn trẻ có dễ hơn không?
+2 Describe a person who taught you a new skill. | Hãy mô tả một người đã dạy bạn một kỹ năng mới.
+- who this person is | người đó là ai
+- what skill they taught you | họ dạy bạn kỹ năng gì
+- how they taught it | họ dạy như thế nào
++ and explain how you feel about this person | và giải thích bạn cảm thấy thế nào về người này
+3 What skills will be most important in the future job market? | Những kỹ năng nào sẽ quan trọng nhất trên thị trường việc làm tương lai?
+3 Why do some adults stop learning new things? | Vì sao một số người lớn ngừng học điều mới?
+3 Are online tutorials a good way to learn practical skills? | Video hướng dẫn trên mạng có phải cách tốt để học kỹ năng thực tế không?
+3 Should companies pay for their employees to learn new skills? | Công ty có nên trả tiền cho nhân viên học kỹ năng mới không?
+v pick up | phrasal v | học được (một cách tự nhiên) | I picked up some Korean from TV dramas.
+v step by step | phrase | từng bước một | He showed me step by step.
+v trial and error | phrase | thử và sai | I learnt to cook by trial and error.
+v hands-on | adj | thực hành trực tiếp | I prefer hands-on learning.
+v master | v | thành thạo | It takes years to master the piano.
+v lifelong learning | phrase | học tập suốt đời | Lifelong learning keeps your mind young.
+v upskill | v | nâng cao kỹ năng | Many workers need to upskill because of AI.
+v steep learning curve | phrase | khó học lúc đầu | Excel had a steep learning curve for me.
+s2 {o:The person I'd like to talk about is} my older cousin Phong, who taught me how to swim when I was twenty. | Người mình muốn kể là anh họ Phong, người đã dạy mình bơi khi mình hai mươi tuổi.
+s2 {l:Strangely enough,} I never learnt to swim as a child, {l:so} I felt really embarrassed {f:and, well,} a bit scared of water. | Lạ là hồi nhỏ mình chưa từng học bơi, nên mình rất xấu hổ và, ừm, hơi sợ nước.
+s2 {l:He taught me} step by step, {l:first} just floating, {l:then} breathing, {l:and finally} kicking, at a public pool every Saturday morning. | Anh dạy mình từng bước, đầu tiên chỉ là nổi, rồi tập thở và cuối cùng là đạp chân, ở hồ bơi công cộng mỗi sáng thứ Bảy.
+s2 {l:I feel really grateful to him because} he never laughed at me, {l:and} now swimming is my favourite way to relax. | Mình rất biết ơn anh vì anh chưa bao giờ cười mình, và giờ bơi là cách thư giãn yêu thích của mình.
+q3 1
+s3 {o:In my opinion, the most valuable skills will be} adaptability and digital literacy. | Theo mình, kỹ năng giá trị nhất sẽ là khả năng thích nghi và hiểu biết công nghệ số.
+s3 {l:Because} technology changes so fast, the tools we use today might disappear in five years, {l:so} workers must keep learning. | Vì công nghệ thay đổi rất nhanh, công cụ ta dùng hôm nay có thể biến mất sau năm năm, nên người lao động phải không ngừng học.
+s3 {l:For example,} {f:you know,} my accountant friends now use AI tools every day, which nobody had even heard of a few years ago. | Ví dụ, bạn biết đấy, các bạn kế toán của mình giờ ngày nào cũng dùng công cụ AI, thứ mà vài năm trước chưa ai nghe tới.
+#24|🔬|Science|Khoa học|experiment,discovery,research
+1 Did you like science subjects at school? | Hồi đi học bạn có thích các môn khoa học không?
+1 Which science subject do you find the most interesting? | Bạn thấy môn khoa học nào thú vị nhất?
+1 Do you watch science programmes or videos? | Bạn có xem chương trình hay video khoa học không?
+1 How is science useful in your daily life? | Khoa học có ích gì trong cuộc sống hằng ngày của bạn?
+2 Describe a scientific discovery or invention that has changed people's lives. | Hãy mô tả một phát minh hoặc khám phá khoa học đã thay đổi cuộc sống con người.
+- what it is | đó là gì
+- when it was made | nó ra đời khi nào
+- how it is used | nó được dùng thế nào
++ and explain why you think it is important | và giải thích vì sao bạn nghĩ nó quan trọng
+3 Why do fewer students choose science at university? | Vì sao ít sinh viên chọn ngành khoa học ở đại học hơn?
+3 Should governments spend more money on scientific research? | Chính phủ có nên chi nhiều tiền hơn cho nghiên cứu khoa học không?
+3 How can science be made more interesting for children? | Làm sao để khoa học trở nên thú vị hơn với trẻ em?
+3 Do ordinary people trust scientists? | Người bình thường có tin tưởng các nhà khoa học không?
+v breakthrough | n | bước đột phá | The vaccine was a medical breakthrough.
+v experiment | n | thí nghiệm | We did simple experiments in chemistry class.
+v invention | n | phát minh | The internet is the greatest invention of our time.
+v save lives | phrase | cứu sống | Antibiotics have saved millions of lives.
+v research | n | nghiên cứu | Research takes many years and much money.
+v curious | adj | tò mò | Children are naturally curious.
+v evidence | n | bằng chứng | Scientists need evidence before they decide.
+v misinformation | n | thông tin sai lệch | Misinformation spreads fast online.
+s2 {o:I'd like to talk about} vaccines, which I think are one of the most important discoveries in history. | Mình muốn kể về vắc-xin, thứ mà mình nghĩ là một trong những khám phá quan trọng nhất lịch sử.
+s2 {l:The first vaccine was developed} more than two hundred years ago against smallpox, {l:and} since then scientists have created vaccines for many diseases. | Vắc-xin đầu tiên được phát triển hơn hai trăm năm trước để chống bệnh đậu mùa, và từ đó các nhà khoa học tạo ra vắc-xin cho nhiều bệnh khác.
+s2 {l:Today they're used} for babies, children {l:and} adults, {f:and, of course,} we all remember queuing for COVID vaccines a few years ago. | Ngày nay chúng được tiêm cho trẻ sơ sinh, trẻ em và người lớn, và tất nhiên ai cũng nhớ cảnh xếp hàng tiêm vắc-xin COVID vài năm trước.
+s2 {l:I think it's important because} vaccines have saved millions of lives, {l:and} they allow children to grow up {l:without} fear of diseases that used to be deadly. | Mình nghĩ nó quan trọng vì vắc-xin đã cứu hàng triệu người, và giúp trẻ em lớn lên mà không phải sợ những căn bệnh từng gây chết người.
+q3 3
+s3 {o:I think the key is to} let children do things rather than just read about them. | Mình nghĩ điều then chốt là cho trẻ tự làm thay vì chỉ đọc lý thuyết.
+s3 {l:Because} kids are naturally curious, simple experiments with water, magnets or plants make them ask questions, {l:which} is the heart of science. | Vì trẻ con vốn tò mò, các thí nghiệm đơn giản với nước, nam châm hay cây cối khiến các em đặt câu hỏi, đó chính là cốt lõi của khoa học.
+s3 {l:For instance,} {f:well,} my niece fell in love with science after making a small volcano with baking soda at a weekend workshop. | Ví dụ, à, cháu gái mình mê khoa học sau khi làm một núi lửa nhỏ bằng baking soda ở lớp học cuối tuần.
+#25|📜|History|Lịch sử|past,museum,heritage
+1 Did you enjoy history lessons at school? | Bạn có thích giờ học lịch sử không?
+1 Are you interested in the history of your country? | Bạn có quan tâm đến lịch sử đất nước mình không?
+1 Do you like watching historical films? | Bạn có thích xem phim lịch sử không?
+1 Which historical period would you like to know more about? | Bạn muốn tìm hiểu thêm về thời kỳ lịch sử nào?
+2 Describe a person you know who loves history. | Hãy mô tả một người bạn biết rất yêu thích lịch sử.
+- who this person is | người đó là ai
+- how you know them | bạn quen họ như thế nào
+- how they learn about history | họ tìm hiểu lịch sử bằng cách nào
++ and explain why you think they love history so much | và giải thích vì sao bạn nghĩ họ yêu lịch sử đến vậy
+3 Why is it important to learn history? | Vì sao học lịch sử lại quan trọng?
+3 Is history better learnt from books, films or museums? | Học lịch sử qua sách, phim hay bảo tàng thì tốt hơn?
+3 Should old historical sites be protected even if land is needed for development? | Có nên bảo vệ di tích lịch sử ngay cả khi cần đất để phát triển không?
+3 How will people in the future remember our time? | Con người tương lai sẽ nhớ về thời đại của chúng ta như thế nào?
+v historical | adj | thuộc về lịch sử | Huế has many historical sites.
+v heritage | n | di sản | We must protect our cultural heritage.
+v dynasty | n | triều đại | The Nguyễn dynasty was the last in Vietnam.
+v learn from the past | phrase | rút kinh nghiệm từ quá khứ | Countries should learn from the past.
+v fascinated by | phrase | say mê | He's fascinated by ancient wars.
+v ancestor | n | tổ tiên | We honour our ancestors at Tết.
+v bring history to life | phrase | làm lịch sử sống động | Good films bring history to life.
+v preserve | v | bảo tồn | The city tries to preserve old houses.
+s2 {o:The person I've chosen is} my uncle Tâm, who is crazy about Vietnamese history. | Người mình chọn kể là chú Tâm, người cực kỳ mê lịch sử Việt Nam.
+s2 {l:I know him} very well {l:because} he lives near my parents, {l:and} every family meal turns into a history lesson, {f:in a good way.} | Mình biết chú rất rõ vì chú ở gần bố mẹ mình, và bữa cơm gia đình nào cũng thành giờ học lịch sử, theo nghĩa tích cực.
+s2 {l:He learns} by reading old books, visiting historical sites {l:and} even interviewing elderly people in his village about the past. | Chú tìm hiểu bằng cách đọc sách cũ, đi thăm di tích và thậm chí phỏng vấn các cụ già trong làng về chuyện xưa.
+s2 {l:I think he loves it because} his own grandfather fought in the war, {l:so} for him history is personal, {l:not just} dates in a textbook. | Mình nghĩ chú yêu nó vì ông nội của chú từng chiến đấu trong chiến tranh, nên với chú lịch sử là chuyện của chính mình, không chỉ là ngày tháng trong sách giáo khoa.
+q3 1
+s3 {o:I believe} history helps us understand who we are. | Mình tin rằng lịch sử giúp chúng ta hiểu mình là ai.
+s3 {l:Because} by knowing how our country developed, we understand our culture and values, {l:and} we can avoid repeating old mistakes. | Vì khi biết đất nước phát triển ra sao, ta hiểu văn hoá và giá trị của mình, và có thể tránh lặp lại sai lầm cũ.
+s3 {l:For example,} {f:I guess,} learning about past famines helps us see why food security is still taken so seriously in Vietnam. | Ví dụ, mình đoán là học về những nạn đói trong quá khứ giúp ta hiểu vì sao an ninh lương thực vẫn được coi trọng ở Việt Nam.
+#26|🗣️|Languages|Ngôn ngữ|fluent,accent,bilingual
+1 How many languages can you speak? | Bạn nói được mấy ngôn ngữ?
+1 Why are you learning English? | Vì sao bạn học tiếng Anh?
+1 What is the most difficult part of learning English for you? | Phần khó nhất khi học tiếng Anh với bạn là gì?
+1 Would you like to learn another foreign language? | Bạn có muốn học thêm một ngoại ngữ khác không?
+2 Describe a time when you had to use a foreign language. | Hãy mô tả một lần bạn phải dùng ngoại ngữ.
+- where you were | bạn ở đâu
+- who you spoke to | bạn nói chuyện với ai
+- what you talked about | bạn nói về điều gì
++ and explain how you felt about the experience | và giải thích bạn cảm thấy thế nào về trải nghiệm đó
+3 Should children start learning a foreign language at a very young age? | Trẻ em có nên học ngoại ngữ từ rất sớm không?
+3 Will translation apps make learning languages unnecessary? | Ứng dụng dịch có làm việc học ngoại ngữ trở nên không cần thiết không?
+3 Why is English so widely used around the world? | Vì sao tiếng Anh được dùng rộng rãi trên thế giới?
+3 What can be lost when a local language disappears? | Điều gì có thể mất đi khi một ngôn ngữ địa phương biến mất?
+v fluent | adj | lưu loát | I want to be fluent in English.
+v accent | n | giọng, chất giọng | She has a lovely British accent.
+v native speaker | phrase | người bản xứ | I practise with native speakers online.
+v bilingual | adj | song ngữ | Bilingual children often learn faster.
+v mother tongue | phrase | tiếng mẹ đẻ | Vietnamese is my mother tongue.
+v get my message across | idiom | truyền đạt được ý | My English wasn't perfect, but I got my message across.
+v global language | phrase | ngôn ngữ toàn cầu | English is a global language.
+v lose confidence | phrase | mất tự tin | I lose confidence when I make mistakes.
+s2 {o:I'd like to talk about} the first time I really had to use English, at Changi Airport in Singapore. | Mình muốn kể về lần đầu tiên thật sự phải dùng tiếng Anh, ở sân bay Changi tại Singapore.
+s2 {l:I was there} on my way to a work conference, {l:and} my connecting flight was cancelled, {l:so} I had to speak to a staff member at the transfer desk. | Mình ở đó trên đường đi dự hội nghị công việc, và chuyến bay nối chuyến bị huỷ, nên mình phải nói chuyện với nhân viên ở quầy chuyển tiếp.
+s2 {l:We talked about} hotel vouchers, a new flight time {l:and} my luggage, {f:and, honestly,} I had to ask her to repeat several times. | Tụi mình nói về phiếu khách sạn, giờ bay mới và hành lý, và nói thật là mình phải nhờ chị ấy nhắc lại mấy lần.
+s2 {l:At first} I was terrified, {l:but in the end} I got my message across {l:and} solved everything, {l:so} I felt much more confident afterwards. | Lúc đầu mình rất sợ, nhưng cuối cùng mình đã truyền đạt được ý và giải quyết xong mọi thứ, nên sau đó mình tự tin hơn hẳn.
+q3 2
+s3 {o:I don't think so, to be honest.} | Nói thật là mình không nghĩ vậy.
+s3 {l:Translation apps are useful for} simple things like ordering food, {l:but} real conversations need humour, emotion and quick reactions, {l:which} apps still can't handle well. | Ứng dụng dịch có ích cho việc đơn giản như gọi món, nhưng giao tiếp thật cần sự hài hước, cảm xúc và phản xạ nhanh, những thứ app vẫn chưa làm tốt.
+s3 {l:For example,} {f:you know,} in a job interview you can't stop and type every answer into your phone. | Ví dụ, bạn biết đấy, trong buổi phỏng vấn xin việc bạn không thể dừng lại gõ từng câu trả lời vào điện thoại.
+#27|🚪|Opportunities|Cơ hội|chance,risk,career
+1 Have you had any good opportunities recently? | Gần đây bạn có cơ hội tốt nào không?
+1 Do you usually take opportunities when they come? | Bạn có thường nắm bắt cơ hội khi nó đến không?
+1 Who helps you find new opportunities? | Ai giúp bạn tìm cơ hội mới?
+1 Are there more opportunities in cities than in the countryside? | Thành phố có nhiều cơ hội hơn nông thôn không?
+2 Describe an opportunity that you were glad you took. | Hãy mô tả một cơ hội mà bạn vui vì đã nắm bắt.
+- what the opportunity was | cơ hội đó là gì
+- when you got it | bạn có nó khi nào
+- what you did | bạn đã làm gì
++ and explain why you are glad you took it | và giải thích vì sao bạn vui vì đã nắm lấy nó
+3 Do young people today have more opportunities than their parents had? | Người trẻ ngày nay có nhiều cơ hội hơn thế hệ bố mẹ không?
+3 Why do some people miss opportunities? | Vì sao một số người bỏ lỡ cơ hội?
+3 Is luck or hard work more important for success? | May mắn hay chăm chỉ quan trọng hơn để thành công?
+3 How can governments create equal opportunities for everyone? | Chính phủ có thể tạo cơ hội bình đẳng cho mọi người bằng cách nào?
+v seize the opportunity | phrase | nắm bắt cơ hội | I seized the opportunity to work abroad.
+v once-in-a-lifetime | adj | có một không hai trong đời | It was a once-in-a-lifetime chance.
+v take a risk | phrase | chấp nhận rủi ro | Sometimes you have to take a risk.
+v step out of my comfort zone | idiom | bước ra khỏi vùng an toàn | The job helped me step out of my comfort zone.
+v regret | v | hối tiếc | I'd regret it if I said no.
+v open doors | idiom | mở ra cơ hội | English opens doors to better jobs.
+v equal access | phrase | sự tiếp cận bình đẳng | Everyone deserves equal access to education.
+v hesitate | v | do dự | Don't hesitate when a good chance appears.
+s2 {o:I'd like to talk about} an opportunity to work as a volunteer interpreter at an international marathon in Hà Nội. | Mình muốn kể về cơ hội làm tình nguyện viên phiên dịch tại một giải marathon quốc tế ở Hà Nội.
+s2 {l:I got it} about three years ago, {l:when} a friend sent me the application link just two days before the deadline. | Mình có cơ hội đó khoảng ba năm trước, khi một người bạn gửi link đăng ký chỉ hai ngày trước hạn chót.
+s2 {l:I helped} foreign runners with registration, directions {l:and} medical questions, {f:and, oh,} I had to speak English for ten hours straight. | Mình giúp vận động viên nước ngoài làm thủ tục, chỉ đường và các câu hỏi y tế, và ôi, mình phải nói tiếng Anh liền mười tiếng đồng hồ.
+s2 {l:I'm glad I took it because} it pushed me out of my comfort zone, {l:and} one runner I met later offered me a part-time job at his company. | Mình vui vì đã nhận vì nó đẩy mình ra khỏi vùng an toàn, và một vận động viên mình gặp sau đó còn mời mình làm bán thời gian ở công ty anh ấy.
+q3 3
+s3 {o:I'd argue that} hard work matters more, but luck plays a role too. | Mình cho rằng chăm chỉ quan trọng hơn, nhưng may mắn cũng có vai trò.
+s3 {l:The reason is that} luck can give you a chance, {l:but} without skills and effort you can't make the most of it. | Lý do là may mắn có thể cho bạn một cơ hội, nhưng thiếu kỹ năng và nỗ lực thì không tận dụng được nó.
+s3 {l:For instance,} {f:I mean,} my marathon job was partly luck, but I only got it because I had studied English for years. | Ví dụ, ý mình là việc ở giải marathon một phần là may mắn, nhưng mình chỉ có được vì đã học tiếng Anh nhiều năm.
+#28|🤔|Decisions|Quyết định|choose,advice,result
+1 Do you find it easy to make decisions? | Bạn có thấy dễ đưa ra quyết định không?
+1 Who do you ask for advice when you have to make a decision? | Bạn hỏi ý kiến ai khi phải quyết định?
+1 Do you make decisions quickly or slowly? | Bạn quyết định nhanh hay chậm?
+1 What was the last small decision you made? | Quyết định nhỏ gần nhất bạn đưa ra là gì?
+2 Describe a time you made an important decision and were happy with the result. | Hãy mô tả một lần bạn đưa ra quyết định quan trọng và hài lòng với kết quả.
+- what the decision was | quyết định đó là gì
+- when you made it | bạn quyết định khi nào
+- how you made the decision | bạn đã quyết định như thế nào
++ and explain why you were happy with the result | và giải thích vì sao bạn hài lòng với kết quả
+3 Should parents make important decisions for their teenage children? | Cha mẹ có nên quyết định những việc quan trọng thay con tuổi teen không?
+3 Why do some people find it hard to make decisions? | Vì sao một số người thấy khó đưa ra quyết định?
+3 Are decisions made by groups better than those made by individuals? | Quyết định của tập thể có tốt hơn quyết định của cá nhân không?
+3 How has the internet changed the way people make decisions? | Internet đã thay đổi cách mọi người đưa ra quyết định như thế nào?
+v weigh up | phrasal v | cân nhắc | I weighed up the pros and cons.
+v pros and cons | phrase | ưu và nhược điểm | Let's list the pros and cons.
+v make up my mind | idiom | quyết định | It took me weeks to make up my mind.
+v indecisive | adj | thiếu quyết đoán | I'm quite indecisive about small things.
+v gut feeling | phrase | linh cảm | I followed my gut feeling.
+v turning point | phrase | bước ngoặt | That decision was a turning point in my life.
+v consequence | n | hậu quả, kết quả | Every decision has consequences.
+v second-guess | v | nghi ngờ lại quyết định | Stop second-guessing yourself.
+s2 {o:I'd like to talk about} my decision to change my major from engineering to accounting in my second year at university. | Mình muốn kể về quyết định chuyển ngành từ kỹ thuật sang kế toán vào năm hai đại học.
+s2 {l:It was} about eight years ago, {l:when} I realised I was spending all my free time helping friends with their budgets {l:rather than} doing my engineering projects. | Đó là khoảng tám năm trước, khi mình nhận ra mình dành hết thời gian rảnh để giúp bạn bè tính toán chi tiêu thay vì làm đồ án kỹ thuật.
+s2 {l:I made the decision} slowly, {f:to be honest.} {l:First} I weighed up the pros and cons, {l:then} I talked to two accountants {l:and finally} I persuaded my parents. | Nói thật là mình quyết định khá chậm. Đầu tiên mình cân nhắc ưu nhược, sau đó nói chuyện với hai người làm kế toán và cuối cùng thuyết phục bố mẹ.
+s2 {l:I'm happy with the result because} I now enjoy my job every day, {l:and} that experience taught me to trust my gut feeling. | Mình hài lòng với kết quả vì giờ ngày nào mình cũng thích công việc, và trải nghiệm đó dạy mình tin vào linh cảm.
+q3 1
+s3 {o:Hmm, it depends on the decision, but generally,} I think parents should guide, not decide. | Hmm, còn tuỳ quyết định, nhưng nhìn chung mình nghĩ cha mẹ nên định hướng chứ không quyết thay.
+s3 {l:Because} teenagers need to practise making choices, {l:otherwise} they won't know how to handle problems as adults. | Vì tuổi teen cần tập đưa ra lựa chọn, nếu không lớn lên các em sẽ không biết xử lý vấn đề.
+s3 {l:For example,} {f:you know,} my parents let me choose my major, but they asked me hard questions first, which helped me think clearly. | Ví dụ, bạn biết đó, bố mẹ để mình tự chọn ngành, nhưng trước đó hỏi mình nhiều câu khó, điều này giúp mình suy nghĩ rõ ràng.
+#29|🏆|Success & Challenges|Thành công & thử thách|goal,effort,overcome
+1 What does success mean to you? | Thành công có ý nghĩa gì với bạn?
+1 Do you set goals for yourself? | Bạn có đặt mục tiêu cho bản thân không?
+1 What is the most difficult thing you have done recently? | Điều khó nhất bạn làm gần đây là gì?
+1 Do you enjoy challenges? | Bạn có thích thử thách không?
+2 Describe a person you know who did something difficult and was successful. | Hãy mô tả một người bạn biết đã làm một việc khó và thành công.
+- who this person is | người đó là ai
+- what they did | họ đã làm gì
+- why it was difficult | vì sao việc đó khó
++ and explain how you feel about their success | và giải thích bạn cảm thấy thế nào về thành công của họ
+3 Is success mainly about money? | Thành công có chủ yếu là về tiền bạc không?
+3 Why do some people give up when things get difficult? | Vì sao một số người bỏ cuộc khi gặp khó khăn?
+3 Do social media make people feel less successful? | Mạng xã hội có khiến người ta cảm thấy mình kém thành công hơn không?
+3 Should schools teach children how to deal with failure? | Trường học có nên dạy trẻ cách đối mặt với thất bại không?
+v overcome | v | vượt qua | She overcame many obstacles.
+v determined | adj | quyết tâm | He was determined to pass the exam.
+v give up | phrasal v | bỏ cuộc | Never give up on your dreams.
+v setback | n | thất bại tạm thời, trở ngại | Failing once was just a setback.
+v achievement | n | thành tựu | Opening her own shop was a big achievement.
+v against all odds | idiom | bất chấp mọi khó khăn | Against all odds, he finished the race.
+v persistence | n | sự kiên trì | Success needs persistence.
+v proud of | phrase | tự hào về | I'm really proud of my sister.
+s2 {o:The person I'd like to talk about is} my friend Mai, who opened her own bakery during a very difficult time. | Người mình muốn kể là bạn Mai, người đã mở tiệm bánh riêng trong một giai đoạn rất khó khăn.
+s2 {l:She started} selling cakes online from her tiny kitchen, {l:and} two years later she opened a real shop near my office. | Bạn ấy bắt đầu bán bánh online từ căn bếp nhỏ xíu, và hai năm sau mở hẳn một tiệm gần văn phòng mình.
+s2 {l:It was difficult because} she had no business experience, {l:and} at first she lost money every month, {f:so, honestly,} many people told her to give up. | Nó khó vì bạn ấy không có kinh nghiệm kinh doanh, và lúc đầu tháng nào cũng lỗ, nên thật sự là nhiều người khuyên bạn bỏ cuộc.
+s2 {l:I feel really proud of her because} she succeeded through pure persistence, {l:and} her story reminds me that setbacks are not the end. | Mình rất tự hào về bạn ấy vì bạn thành công nhờ sự kiên trì thuần tuý, và câu chuyện của bạn nhắc mình rằng thất bại tạm thời không phải là dấu chấm hết.
+q3 3
+s3 {o:Yes, I'm afraid they often do.} | Có, mình e là thường xuyên như vậy.
+s3 {l:Because} people only post their best moments, {l:so} we compare our ordinary days with other people's highlights {l:and} feel left behind. | Vì người ta chỉ đăng khoảnh khắc đẹp nhất, nên ta so sánh ngày bình thường của mình với điểm sáng của người khác và cảm thấy bị bỏ lại phía sau.
+s3 {l:For instance,} {f:to be honest,} when I see classmates buying cars online, I sometimes forget that I've also achieved a lot in my own way. | Ví dụ, nói thật là khi thấy bạn học khoe mua ô tô trên mạng, đôi khi mình quên rằng mình cũng đã đạt được nhiều điều theo cách riêng.
+#30|🗂️|Organisation & Planning|Sắp xếp & lên kế hoạch|plan,schedule,to-do list
+1 Do you plan your day in advance? | Bạn có lên kế hoạch cho ngày của mình trước không?
+1 Do you use a calendar or a to-do list? | Bạn có dùng lịch hoặc danh sách việc cần làm không?
+1 Is it easy for you to stick to a plan? | Bạn có dễ làm đúng theo kế hoạch không?
+1 Do you prefer to plan holidays carefully or be spontaneous? | Bạn thích lên kế hoạch kỹ cho kỳ nghỉ hay tuỳ hứng?
+2 Describe a person you know who is very organised. | Hãy mô tả một người bạn biết rất ngăn nắp, có tổ chức.
+- who this person is | người đó là ai
+- how you know them | bạn quen họ như thế nào
+- what they do to stay organised | họ làm gì để luôn ngăn nắp
++ and explain how you feel about this person | và giải thích bạn cảm thấy thế nào về người này
+3 Why are some people better at organising than others? | Vì sao một số người giỏi sắp xếp hơn người khác?
+3 Is planning more important for a company or for an individual? | Lên kế hoạch quan trọng với công ty hay cá nhân hơn?
+3 Can too much planning be a bad thing? | Lên kế hoạch quá nhiều có thể là điều không tốt không?
+3 How do digital tools help people stay organised? | Công cụ số giúp con người ngăn nắp như thế nào?
+v organised | adj | có tổ chức, ngăn nắp | She's the most organised person I know.
+v to-do list | phrase | danh sách việc cần làm | I write a to-do list every morning.
+v stick to | phrasal v | bám theo, tuân thủ | It's hard to stick to my plan.
+v spontaneous | adj | tự phát, tuỳ hứng | We took a spontaneous trip to the beach.
+v in advance | phrase | trước | We booked the hotel months in advance.
+v time management | phrase | quản lý thời gian | Good time management reduces stress.
+v last-minute | adj | phút chót | I hate last-minute changes.
+v keep track of | phrase | theo dõi | I use an app to keep track of my spending.
+s2 {o:The most organised person I know is} my manager, Ms Thảo, at the accounting firm where I work. | Người ngăn nắp nhất mình biết là chị Thảo, quản lý của mình ở công ty kế toán nơi mình làm.
+s2 {l:I've known her for} three years, {l:since} she trained me in my first week, {f:and, honestly,} I was amazed by her desk on day one. | Mình biết chị ba năm, từ khi chị đào tạo mình tuần đầu tiên, và nói thật mình đã choáng ngợp trước cái bàn của chị ngay ngày đầu.
+s2 {l:To stay organised,} she colour-codes every client file, plans her week every Sunday evening {l:and} keeps track of every deadline in a shared calendar. | Để luôn ngăn nắp, chị đánh dấu màu từng hồ sơ khách hàng, lên kế hoạch tuần vào mỗi tối Chủ nhật và theo dõi mọi hạn chót trên lịch chung.
+s2 {l:I really admire her because} she never panics, {l:even when} we have last-minute requests, {l:and} she's taught me that planning saves a lot of stress. | Mình rất ngưỡng mộ chị vì chị không bao giờ hoảng, kể cả khi có yêu cầu phút chót, và chị dạy mình rằng lên kế hoạch giúp đỡ căng thẳng rất nhiều.
+q3 3
+s3 {o:Yes, interestingly, I think it can.} | Có, thú vị là mình nghĩ có thể.
+s3 {l:Because} if you plan every minute, you leave no room for surprises, {l:and as a result,} one small change can make you stressed. | Vì nếu lên kế hoạch từng phút, bạn không chừa chỗ cho bất ngờ, và kết quả là một thay đổi nhỏ cũng khiến bạn căng thẳng.
+s3 {l:For example,} {f:I have to admit,} on one trip I planned every hour, and when it rained, I felt the whole holiday was ruined. | Ví dụ, mình phải thừa nhận là có một chuyến đi mình lên lịch từng giờ, và khi trời mưa, mình thấy cả kỳ nghỉ như bị phá hỏng.

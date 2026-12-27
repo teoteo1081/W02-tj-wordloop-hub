@@ -1,0 +1,300 @@
+#51|🍎|Fruit & Vegetables|Trái cây & rau củ|fresh,vitamins,market
+1 What kind of fruit do you like best? | Bạn thích loại trái cây nào nhất?
+1 Do you eat enough vegetables every day? | Bạn có ăn đủ rau mỗi ngày không?
+1 Where do you usually buy fruit and vegetables? | Bạn thường mua rau quả ở đâu?
+1 Did you dislike any vegetables when you were a child? | Hồi nhỏ bạn có ghét loại rau nào không?
+2 Describe a fruit or vegetable that is popular in your country. | Hãy mô tả một loại trái cây hoặc rau củ phổ biến ở nước bạn.
+- what it is | đó là loại gì
+- what it looks and tastes like | nó trông và có vị như thế nào
+- how people eat it | người ta ăn nó như thế nào
++ and explain why it is popular | và giải thích vì sao nó phổ biến
+3 Why don't some children like eating vegetables? | Vì sao một số trẻ không thích ăn rau?
+3 Is organic food worth the higher price? | Thực phẩm hữu cơ có đáng với giá cao hơn không?
+3 Should people grow their own fruit and vegetables? | Mọi người có nên tự trồng rau quả không?
+3 How has the way people buy food changed in your country? | Cách người dân nước bạn mua thực phẩm đã thay đổi thế nào?
+v juicy | adj | mọng nước | Mangoes from the south are so juicy.
+v in season | phrase | đang vào mùa | Lychees are in season in June.
+v organic | adj | hữu cơ | Organic vegetables are more expensive.
+v nutritious | adj | bổ dưỡng | Spinach is very nutritious.
+v pesticide | n | thuốc trừ sâu | I wash vegetables to remove pesticides.
+v wet market | phrase | chợ truyền thống | My mother buys fish at the wet market.
+v balanced diet | phrase | chế độ ăn cân bằng | A balanced diet includes lots of vegetables.
+v picky eater | phrase | người kén ăn | My nephew is a picky eater.
+s2 {o:I'd like to talk about} the mango, which I think is one of Vietnam's favourite fruits. | Mình muốn kể về trái xoài, mình nghĩ đó là một trong những loại trái cây được yêu thích nhất ở Việt Nam.
+s2 {l:A ripe mango is} bright yellow, soft {l:and} incredibly sweet, {l:while} a green one is crunchy and sour. | Xoài chín vàng tươi, mềm và ngọt lịm, trong khi xoài xanh thì giòn và chua.
+s2 {l:People eat it} in many ways: fresh, in smoothies, {f:and, oh,} green mango with chilli salt is a classic snack after school. | Người ta ăn xoài theo nhiều cách: ăn tươi, làm sinh tố, và à, xoài xanh chấm muối ớt là món ăn vặt kinh điển sau giờ học.
+s2 {l:It's popular because} it's cheap and grows all over the south, {l:and} {l:for many people,} it tastes like childhood summers. | Nó phổ biến vì rẻ và trồng khắp miền Nam, và với nhiều người nó mang hương vị của những mùa hè tuổi thơ.
+q3 2
+s3 {o:Hmm, I'd say it depends on your budget.} | Hmm, mình sẽ nói là còn tuỳ ngân sách của bạn.
+s3 {l:Organic food usually has fewer chemicals,} {l:so} it's better for health and the soil, {l:but} it can cost twice as much. | Thực phẩm hữu cơ thường ít hoá chất hơn, nên tốt cho sức khoẻ và đất đai, nhưng có thể đắt gấp đôi.
+s3 {l:For example,} {f:to be honest,} I buy organic vegetables for my parents, but for myself I choose a trusted local seller instead. | Ví dụ, nói thật là mình mua rau hữu cơ cho bố mẹ, còn bản thân thì chọn mua ở một người bán quen đáng tin.
+#52|🍳|Cooking & Home Meals|Nấu ăn & bữa cơm nhà|recipe,family meal,homemade
+1 Do you enjoy cooking? | Bạn có thích nấu ăn không?
+1 Who does most of the cooking in your family? | Ai là người nấu ăn chính trong nhà bạn?
+1 What is the first dish you learnt to cook? | Món đầu tiên bạn học nấu là gì?
+1 Do you prefer eating at home or eating out? | Bạn thích ăn ở nhà hay ăn ngoài?
+2 Describe a meal you cooked for other people. | Hãy mô tả một bữa ăn bạn đã nấu cho người khác.
+- what you cooked | bạn đã nấu món gì
+- who you cooked for | bạn nấu cho ai
+- how you prepared it | bạn chuẩn bị như thế nào
++ and explain how the meal went | và giải thích bữa ăn đã diễn ra thế nào
+3 Are cooking skills less common among young people today? | Kỹ năng nấu ăn có ít phổ biến hơn ở giới trẻ ngày nay không?
+3 Why are family meals important? | Vì sao bữa cơm gia đình quan trọng?
+3 Should cooking be taught at school? | Có nên dạy nấu ăn ở trường không?
+3 How have cooking shows and food videos influenced people? | Các chương trình nấu ăn và video ẩm thực đã ảnh hưởng đến mọi người thế nào?
+v homemade | adj | nhà làm | Nothing beats homemade soup.
+v recipe | n | công thức nấu ăn | I followed my mum's recipe.
+v ingredient | n | nguyên liệu | Fresh ingredients make a big difference.
+v stir-fry | v / n | xào / món xào | I stir-fried some beef with vegetables.
+v simmer | v | ninh nhỏ lửa | Let the broth simmer for two hours.
+v mouth-watering | adj | thơm ngon hấp dẫn | The smell was mouth-watering.
+v follow a recipe | phrase | làm theo công thức | I always follow a recipe exactly.
+v bond | v | gắn kết | Families bond over dinner.
+s2 {o:Let me tell you about} the dinner I cooked for my parents on their thirtieth wedding anniversary. | Để mình kể về bữa tối mình nấu cho bố mẹ nhân kỷ niệm ba mươi năm ngày cưới.
+s2 {l:I cooked} three dishes: caramelised fish in a clay pot, sour soup {l:and} stir-fried morning glory, {l:which} are my parents' favourites. | Mình nấu ba món: cá kho tộ, canh chua và rau muống xào, đều là món bố mẹ thích nhất.
+s2 {l:To prepare,} I called my aunt for her recipe, went to the market at six in the morning {f:and, honestly,} spent the whole afternoon in the kitchen. | Để chuẩn bị, mình gọi dì xin công thức, đi chợ lúc sáu giờ sáng và thật sự là dành cả buổi chiều trong bếp.
+s2 {l:In the end,} the fish was a bit too salty, {l:but} my parents were so touched that my mum cried, {l:so} it was the best meal I've ever made. | Cuối cùng món cá hơi mặn, nhưng bố mẹ cảm động tới mức mẹ khóc, nên đó là bữa ăn tuyệt nhất mình từng nấu.
+q3 2
+s3 {o:Oh, I believe they're really important.} | Ồ, mình tin là chúng rất quan trọng.
+s3 {l:Because} dinner is often the only time a busy family sits together, {l:so} people share news and solve problems {l:without} screens. | Vì bữa tối thường là lúc duy nhất một gia đình bận rộn ngồi cùng nhau, nên mọi người chia sẻ chuyện trong ngày và giải quyết vấn đề mà không có màn hình.
+s3 {l:For example,} {f:I mean,} my family has a rule: no phones at the table, and that's when my parents really listen to us. | Ví dụ, ý mình là nhà mình có quy định không dùng điện thoại trong bữa ăn, và đó là lúc bố mẹ thật sự lắng nghe tụi mình.
+#53|☕|Coffee & Tea|Cà phê & trà|café,caffeine,habit
+1 Do you prefer coffee or tea? | Bạn thích cà phê hay trà?
+1 How many cups of coffee or tea do you drink a day? | Mỗi ngày bạn uống mấy cốc cà phê hoặc trà?
+1 Do you like going to cafés? | Bạn có thích đi quán cà phê không?
+1 When did you first start drinking coffee? | Bạn bắt đầu uống cà phê từ khi nào?
+2 Describe a café you like to go to. | Hãy mô tả một quán cà phê bạn thích đến.
+- where it is | nó ở đâu
+- what it looks like | nó trông như thế nào
+- what you usually order there | bạn thường gọi món gì ở đó
++ and explain why you like going there | và giải thích vì sao bạn thích đến đó
+3 Why is café culture so strong in Vietnam? | Vì sao văn hoá cà phê ở Việt Nam rất mạnh?
+3 Do people go to cafés to work more than before? | Người ta đến quán cà phê để làm việc nhiều hơn trước không?
+3 Is drinking too much coffee bad for health? | Uống quá nhiều cà phê có hại cho sức khoẻ không?
+3 Why do international coffee chains succeed or fail in your country? | Vì sao các chuỗi cà phê quốc tế thành công hoặc thất bại ở nước bạn?
+v caffeine | n | chất caffein | Too much caffeine makes me shaky.
+v strong coffee | phrase | cà phê đậm | Vietnamese people love strong coffee.
+v laid-back | adj | thoải mái, thư thả | The café has a laid-back vibe.
+v chain | n | chuỗi cửa hàng | Big coffee chains are everywhere.
+v hang out | phrasal v | đi chơi, tụ tập | We hang out at cafés after work.
+v work remotely | phrase | làm việc từ xa | Many freelancers work remotely from cafés.
+v addicted to | phrase | nghiện | I'm a little addicted to iced coffee.
+v cosy corner | phrase | góc ấm cúng | I always sit in the cosy corner.
+s2 {o:The café I'd like to describe is} a tiny place on the second floor of an old apartment building in District 1. | Quán cà phê mình muốn kể là một quán nhỏ xíu trên lầu hai của một chung cư cũ ở Quận 1.
+s2 {l:It looks} like a grandmother's living room, with wooden furniture, old radios {l:and} plants hanging from the balcony. | Nó trông như phòng khách của bà ngoại, với bàn ghế gỗ, radio cũ và cây treo từ ban công.
+s2 {l:I usually order} a salted coffee, {l:which} is sweet and a bit salty, {f:and, you know,} surprisingly delicious. | Mình thường gọi cà phê muối, vị ngọt và hơi mặn, và bạn biết không, ngon đến bất ngờ.
+s2 {l:I like going there because} it's quiet and laid-back {l:even though} it's in the busiest part of the city, {l:so} it's perfect for studying English. | Mình thích đến vì nó yên tĩnh và thư thả dù nằm ở khu sầm uất nhất thành phố, nên rất hợp để học tiếng Anh.
+q3 1
+s3 {o:I'd say it's because} cafés are more than places to drink. | Mình sẽ nói là vì quán cà phê không chỉ là nơi để uống.
+s3 {l:They're} cheap meeting places where people chat, do business {l:or} just watch the street, {l:and} there's one on almost every corner. | Đó là nơi gặp gỡ rẻ tiền để trò chuyện, bàn công việc hay chỉ ngắm phố phường, và gần như góc đường nào cũng có một quán.
+s3 {l:For example,} {f:well,} my father has met the same friends at the same pavement café every morning for twenty years. | Ví dụ, à, bố mình gặp cùng nhóm bạn ở cùng một quán cóc vỉa hè mỗi sáng suốt hai mươi năm.
+#54|🍫|Snacks & Sweets|Đồ ăn vặt & đồ ngọt|chocolate,sugar,treat
+1 Do you often eat snacks between meals? | Bạn có hay ăn vặt giữa các bữa không?
+1 What snacks did you love as a child? | Hồi nhỏ bạn mê đồ ăn vặt gì?
+1 Do you have a sweet tooth? | Bạn có hảo ngọt không?
+1 Is chocolate popular in your country? | Sô-cô-la có phổ biến ở nước bạn không?
+2 Describe a snack or sweet food you enjoy. | Hãy mô tả một món ăn vặt hoặc món ngọt bạn thích.
+- what it is | đó là món gì
+- where you can buy it | bạn có thể mua nó ở đâu
+- when you usually eat it | bạn thường ăn nó khi nào
++ and explain why you enjoy it | và giải thích vì sao bạn thích nó
+3 Why are unhealthy snacks so popular? | Vì sao đồ ăn vặt không lành mạnh lại phổ biến?
+3 Should sugary drinks have extra taxes? | Đồ uống có đường có nên bị đánh thêm thuế không?
+3 Should schools stop selling snacks to children? | Trường học có nên ngừng bán đồ ăn vặt cho trẻ không?
+3 How have snacks in your country changed over time? | Đồ ăn vặt ở nước bạn đã thay đổi thế nào theo thời gian?
+v sweet tooth | idiom | người hảo ngọt | I have a real sweet tooth.
+v treat | n | món thưởng, món đãi | Ice cream is my weekend treat.
+v sugary | adj | nhiều đường | Sugary drinks are bad for teeth.
+v street food | phrase | đồ ăn đường phố | Vietnamese street food is famous.
+v crave | v | thèm | I crave chocolate when I'm stressed.
+v in moderation | phrase | ở mức vừa phải | Eat sweets in moderation.
+v guilty pleasure | idiom | thú vui tội lỗi | Bubble tea is my guilty pleasure.
+v sugar tax | phrase | thuế đường | Some countries have a sugar tax.
+s2 {o:A snack I absolutely love is} bánh tráng trộn, which is a mixed rice paper salad. | Một món ăn vặt mình cực kỳ thích là bánh tráng trộn.
+s2 {l:You can buy it} from street vendors near almost every school, {l:especially} in Sài Gòn, {l:and} it costs less than a dollar. | Bạn có thể mua nó ở xe đẩy gần hầu như mọi trường học, nhất là ở Sài Gòn, và giá chưa tới một đô.
+s2 {l:I usually eat it} in the late afternoon when I'm hungry after work, {f:or, to be honest,} whenever I walk past a seller. | Mình thường ăn vào cuối buổi chiều khi đói sau giờ làm, hoặc nói thật là bất cứ khi nào đi ngang qua người bán.
+s2 {l:I enjoy it because} it's sweet, sour, spicy {l:and} crunchy all at once, {l:and} it reminds me of chatting with friends after school. | Mình thích vì nó vừa ngọt, chua, cay vừa giòn cùng lúc, và nó gợi nhớ những lần tán gẫu với bạn sau giờ học.
+q3 2
+s3 {o:Yes, I think a small tax could help.} | Có, mình nghĩ một mức thuế nhỏ có thể có ích.
+s3 {l:Because} when the price goes up, people buy less, {l:and} the money could be spent on health education {l:or} sports facilities. | Vì khi giá tăng, người ta mua ít đi, và tiền thuế có thể dùng cho giáo dục sức khoẻ hoặc cơ sở thể thao.
+s3 {l:However,} {f:to be fair,} a tax alone isn't enough, because people also need to understand why too much sugar is harmful. | Tuy nhiên, công bằng mà nói, chỉ thuế thôi chưa đủ, vì người ta cũng cần hiểu tại sao quá nhiều đường lại có hại.
+#55|💪|Healthy Habits|Thói quen lành mạnh|exercise,diet,routine
+1 Do you think you have a healthy lifestyle? | Bạn có nghĩ mình có lối sống lành mạnh không?
+1 What do you do to stay healthy? | Bạn làm gì để giữ sức khoẻ?
+1 Is there a healthy habit you want to start? | Có thói quen lành mạnh nào bạn muốn bắt đầu không?
+1 Did your parents teach you healthy habits? | Bố mẹ có dạy bạn thói quen lành mạnh không?
+2 Describe a person you know who has healthy habits and a healthy daily routine. | Hãy mô tả một người bạn biết có thói quen và nếp sinh hoạt lành mạnh.
+- who this person is | người đó là ai
+- what their daily routine is like | nếp sinh hoạt hằng ngày của họ thế nào
+- what healthy habits they have | họ có những thói quen lành mạnh gì
++ and explain how they influence you | và giải thích họ ảnh hưởng đến bạn ra sao
+3 Why do people find it hard to keep healthy habits? | Vì sao người ta thấy khó duy trì thói quen lành mạnh?
+3 Should governments encourage people to live healthier lives? | Chính phủ có nên khuyến khích người dân sống lành mạnh hơn không?
+3 Are people today healthier than in the past? | Con người ngày nay có khoẻ mạnh hơn trước không?
+3 How can companies help their staff stay healthy? | Công ty có thể giúp nhân viên giữ sức khoẻ thế nào?
+v stay in shape | phrase | giữ dáng, giữ sức khoẻ | I swim to stay in shape.
+v stick to a routine | phrase | duy trì nề nếp | It's hard to stick to a routine.
+v cut down on sugar | phrase | giảm đường | I'm trying to cut down on sugar.
+v sedentary | adj | ít vận động | Office jobs are sedentary.
+v well-balanced | adj | cân bằng | She eats well-balanced meals.
+v hydrated | adj | đủ nước | Drink water to stay hydrated.
+v build a habit | phrase | xây dựng thói quen | It takes time to build a habit.
+v discipline | n | kỷ luật | Healthy living needs discipline.
+s2 {o:The person I'd like to talk about is} my aunt Hoa, who is sixty but looks about forty-five. | Người mình muốn kể là cô Hoa, năm nay sáu mươi mà trông chỉ khoảng bốn lăm.
+s2 {l:Her routine is} very simple: she wakes up at five, does yoga in the park, {l:and} goes to bed before ten every night. | Nếp sinh hoạt của cô rất đơn giản: dậy lúc năm giờ, tập yoga ở công viên và đi ngủ trước mười giờ mỗi tối.
+s2 {l:As for her habits,} she eats lots of vegetables, drinks two litres of water a day {f:and, believe it or not,} she hasn't drunk a soft drink in twenty years. | Còn thói quen, cô ăn nhiều rau, uống hai lít nước mỗi ngày và tin hay không thì tuỳ, đã hai mươi năm cô không uống nước ngọt.
+s2 {l:She influences me because} she proves that small daily habits really work, {l:so} I've started walking after dinner {l:just like} her. | Cô ảnh hưởng đến mình vì cô chứng minh rằng những thói quen nhỏ hằng ngày thật sự hiệu quả, nên mình đã bắt đầu đi bộ sau bữa tối giống như cô.
+q3 1
+s3 {o:I'd say the main problem is} time and temptation. | Mình sẽ nói vấn đề chính là thời gian và sự cám dỗ.
+s3 {l:Because} people work long hours, they're too tired to exercise, {l:and} fast food is cheap and available everywhere. | Vì người ta làm việc nhiều giờ, họ quá mệt để tập luyện, và đồ ăn nhanh thì rẻ, ở đâu cũng có.
+s3 {l:For instance,} {f:honestly,} I join a gym every January, but by March I usually stop going because of overtime. | Ví dụ, nói thật là tháng Một nào mình cũng đăng ký phòng gym, nhưng tới tháng Ba thường bỏ vì phải tăng ca.
+#56|⚽|Sports & Sportspeople|Thể thao & vận động viên|team,match,athlete
+1 Do you play any sports? | Bạn có chơi môn thể thao nào không?
+1 What sports are popular in your country? | Môn thể thao nào phổ biến ở nước bạn?
+1 Do you like watching sports on TV? | Bạn có thích xem thể thao trên TV không?
+1 Did you play sports at school? | Hồi đi học bạn có chơi thể thao không?
+2 Describe a successful sportsperson you admire. | Hãy mô tả một vận động viên thành công mà bạn ngưỡng mộ.
+- who this person is | người đó là ai
+- what sport they play | họ chơi môn gì
+- what they have achieved | họ đã đạt được những gì
++ and explain why you admire them | và giải thích vì sao bạn ngưỡng mộ họ
+3 Are professional athletes paid too much? | Vận động viên chuyên nghiệp có được trả lương quá cao không?
+3 Why do people enjoy watching sports? | Vì sao mọi người thích xem thể thao?
+3 Should children be pushed to become professional athletes? | Có nên ép trẻ trở thành vận động viên chuyên nghiệp không?
+3 What can a country gain from hosting big sporting events? | Một quốc gia được gì khi tổ chức các sự kiện thể thao lớn?
+v athlete | n | vận động viên | She's a talented athlete.
+v championship | n | giải vô địch | Our team won the championship.
+v train hard | phrase | tập luyện chăm chỉ | Athletes train hard every day.
+v role model | phrase | hình mẫu | He's a role model for kids.
+v competitive | adj | tính cạnh tranh, hiếu thắng | I'm very competitive.
+v team spirit | phrase | tinh thần đồng đội | Football teaches team spirit.
+v cheer on | phrasal v | cổ vũ | We cheered on our national team.
+v break a record | phrase | phá kỷ lục | She broke the national record.
+s2 {o:The sportsperson I admire most is} Nguyễn Thị Oanh, a Vietnamese long-distance runner. | Vận động viên mình ngưỡng mộ nhất là Nguyễn Thị Oanh, vận động viên chạy cự ly dài của Việt Nam.
+s2 {l:She runs} middle- and long-distance races, {l:and} she's famous for being strong and calm {l:even} in very hot weather. | Chị chạy cự ly trung bình và dài, nổi tiếng vì sức bền và sự điềm tĩnh kể cả khi trời rất nóng.
+s2 {l:She has won} many gold medals at the Southeast Asian Games, {f:and, I mean,} she often wins more than one event at the same Games. | Chị đã giành nhiều huy chương vàng tại SEA Games, và ý mình là chị thường thắng nhiều nội dung trong cùng một kỳ đại hội.
+s2 {l:I admire her because} she comes from a simple background {l:and} trained very hard, {l:so} she shows young people that discipline matters {l:more than} money. | Mình ngưỡng mộ chị vì chị xuất thân giản dị và tập luyện rất chăm chỉ, nên chị cho người trẻ thấy kỷ luật quan trọng hơn tiền bạc.
+q3 2
+s3 {o:I think there are two main reasons.} | Mình nghĩ có hai lý do chính.
+s3 {l:Firstly,} sports are exciting because nobody knows the result, {l:and secondly,} supporting a team gives people a sense of belonging. | Thứ nhất, thể thao hấp dẫn vì không ai biết trước kết quả, và thứ hai, ủng hộ một đội cho người ta cảm giác thuộc về một tập thể.
+s3 {l:For example,} {f:you know,} when Vietnam won the regional football cup, millions of people celebrated together in the streets all night. | Ví dụ, bạn biết đấy, khi Việt Nam vô địch giải bóng đá khu vực, hàng triệu người cùng xuống đường ăn mừng suốt đêm.
+#57|🏃|Walking & Running|Đi bộ & chạy bộ|steps,jogging,marathon
+1 Do you walk a lot every day? | Bạn có đi bộ nhiều mỗi ngày không?
+1 Do you enjoy running or jogging? | Bạn có thích chạy bộ không?
+1 Is your city a good place for walking? | Thành phố của bạn có phải nơi tốt để đi bộ không?
+1 Did you walk to school when you were a child? | Hồi nhỏ bạn có đi bộ đến trường không?
+2 Describe a long walk or run that you remember. | Hãy mô tả một chuyến đi bộ hoặc chạy dài mà bạn nhớ.
+- where you went | bạn đã đi đâu
+- who you were with | bạn đi cùng ai
+- what you saw along the way | bạn thấy gì trên đường
++ and explain why you remember it | và giải thích vì sao bạn nhớ nó
+3 Why don't more people walk instead of using vehicles? | Vì sao không nhiều người đi bộ thay vì dùng xe?
+3 How can cities be made more pedestrian-friendly? | Làm sao để thành phố thân thiện hơn với người đi bộ?
+3 Why have running events and marathons become so popular? | Vì sao các giải chạy và marathon trở nên phổ biến?
+3 Is walking enough exercise for adults? | Đi bộ có đủ là một hình thức tập luyện cho người lớn không?
+v pavement | n | vỉa hè | Motorbikes park on the pavement.
+v pedestrian | n | người đi bộ | Pedestrians need safe crossings.
+v jog | v | chạy bộ chậm | I jog around the lake twice a week.
+v step counter | phrase | ứng dụng / thiết bị đếm bước | My step counter says 8,000 steps.
+v clear my head | idiom | làm đầu óc thông thoáng | Walking helps me clear my head.
+v finish line | phrase | vạch đích | I almost cried at the finish line.
+v endurance | n | sức bền | Running builds endurance.
+v pedestrian-friendly | adj | thân thiện với người đi bộ | Hội An's old town is pedestrian-friendly.
+s2 {o:I'd like to talk about} my first half marathon, which I ran in Hà Nội last November. | Mình muốn kể về cuộc chạy bán marathon đầu tiên, ở Hà Nội tháng Mười Một năm ngoái.
+s2 {l:I ran it with} three colleagues {l:who} had persuaded me to sign up, {f:and, honestly,} I regretted it the night before. | Mình chạy cùng ba đồng nghiệp đã rủ mình đăng ký, và nói thật là đêm trước đó mình đã hối hận.
+s2 {l:Along the way,} we ran around Hoàn Kiếm Lake {l:and} through the Old Quarter, {l:while} local people cheered and handed out water. | Trên đường chạy, tụi mình vòng quanh hồ Hoàn Kiếm và xuyên qua Phố Cổ, trong khi người dân cổ vũ và đưa nước.
+s2 {l:I remember it because} at the finish line I felt both exhausted and incredibly proud, {l:and} it proved that I could do far more than I thought. | Mình nhớ vì ở vạch đích mình vừa kiệt sức vừa tự hào vô cùng, và nó chứng minh mình làm được nhiều hơn mình nghĩ.
+q3 2
+s3 {o:Well, I think cities need to give pavements back to pedestrians.} | Mình nghĩ thành phố cần trả lại vỉa hè cho người đi bộ.
+s3 {l:Because} in many Vietnamese cities pavements are full of parked motorbikes and food stalls, {l:so} people have to walk on the road, {l:which} is dangerous. | Vì ở nhiều thành phố Việt Nam vỉa hè đầy xe máy đậu và quán ăn, nên người đi bộ phải xuống lòng đường, rất nguy hiểm.
+s3 {l:On top of that,} {f:I'd say,} more trees and shade would make walking much more pleasant in the hot weather. | Thêm vào đó, mình nghĩ nhiều cây và bóng râm hơn sẽ khiến việc đi bộ dễ chịu hơn nhiều khi trời nóng.
+#58|🏊|Swimming & Water Sports|Bơi lội & thể thao dưới nước|pool,safety,surf
+1 Did you learn to swim as a child? | Bạn có học bơi từ nhỏ không?
+1 Do you prefer swimming in a pool or in the sea? | Bạn thích bơi ở hồ bơi hay ở biển?
+1 How often do you go swimming? | Bạn có hay đi bơi không?
+1 Would you like to try a water sport such as surfing? | Bạn có muốn thử môn thể thao dưới nước như lướt sóng không?
+2 Describe a time when you were in or near water and had a great experience. | Hãy mô tả một lần bạn ở dưới nước hoặc gần nước và có trải nghiệm tuyệt vời.
+- when and where it was | khi nào và ở đâu
+- who you were with | bạn đi cùng ai
+- what you did | bạn đã làm gì
++ and explain why it was a great experience | và giải thích vì sao đó là trải nghiệm tuyệt vời
+3 Should swimming lessons be compulsory for all children? | Học bơi có nên là bắt buộc với mọi trẻ em không?
+3 Why don't many adults in your country know how to swim? | Vì sao nhiều người lớn ở nước bạn không biết bơi?
+3 Are water sports good for tourism? | Thể thao dưới nước có tốt cho du lịch không?
+3 What should people do to stay safe near water? | Mọi người nên làm gì để an toàn khi ở gần nước?
+v drown | v | chết đuối | Every year many children drown.
+v compulsory | adj | bắt buộc | Swimming should be compulsory at school.
+v lifeguard | n | nhân viên cứu hộ | Always swim where there is a lifeguard.
+v snorkelling | n | lặn ống thở | Snorkelling in Phú Quốc was amazing.
+v life jacket | phrase | áo phao | Wear a life jacket on boats.
+v float | v | nổi | I learnt to float first.
+v refreshing | adj | sảng khoái | A swim after work is so refreshing.
+v survival skill | phrase | kỹ năng sinh tồn | Swimming is a survival skill.
+s2 {o:Let me tell you about} the day I went snorkelling for the first time in Phú Quốc. | Để mình kể về ngày mình đi lặn ống thở lần đầu ở Phú Quốc.
+s2 {l:It was} during a holiday two years ago, {l:and} we took a boat to some small islands in the south of the island. | Đó là trong kỳ nghỉ hai năm trước, tụi mình đi tàu ra mấy hòn đảo nhỏ ở phía nam đảo.
+s2 {l:I was with} my best friend, {l:who} is a much stronger swimmer, {f:so, to be honest,} I held her hand for the first ten minutes. | Mình đi với bạn thân, người bơi giỏi hơn mình nhiều, nên nói thật là mười phút đầu mình nắm tay bạn ấy suốt.
+s2 {l:It was a great experience because} I saw colourful coral and fish just under the surface, {l:and} I felt like I'd entered a different world. | Đó là trải nghiệm tuyệt vời vì mình thấy san hô và cá đủ màu ngay dưới mặt nước, và cảm giác như bước vào một thế giới khác.
+q3 1
+s3 {o:Yes, absolutely, I think they should.} | Có, chắc chắn rồi, mình nghĩ nên như vậy.
+s3 {l:The main reason is that} Vietnam has many rivers and a long coastline, {l:so} swimming is a survival skill, {l:not just} a sport. | Lý do chính là Việt Nam có nhiều sông và bờ biển dài, nên bơi là kỹ năng sinh tồn chứ không chỉ là môn thể thao.
+s3 {l:For example,} {f:sadly,} every summer we hear news about children drowning in rivers near their homes. | Ví dụ, buồn là mùa hè nào cũng nghe tin trẻ em đuối nước ở sông gần nhà.
+#59|🍜|Restaurants & Eating Out|Nhà hàng & ăn ngoài|dish,service,menu
+1 How often do you eat out? | Bạn có hay ăn ngoài không?
+1 What kind of restaurants do you like? | Bạn thích kiểu nhà hàng nào?
+1 Do you prefer street food or restaurants? | Bạn thích đồ ăn đường phố hay nhà hàng?
+1 Do you like trying food from other countries? | Bạn có thích thử món ăn nước ngoài không?
+2 Describe a restaurant you enjoyed going to. | Hãy mô tả một nhà hàng mà bạn rất thích đến.
+- where it is | nó ở đâu
+- what kind of food it serves | nó phục vụ món gì
+- who you went with | bạn đi cùng ai
++ and explain why you enjoyed it | và giải thích vì sao bạn thích nó
+3 Why do people eat out more than in the past? | Vì sao ngày nay người ta ăn ngoài nhiều hơn trước?
+3 Is fast food changing the eating habits of young people? | Đồ ăn nhanh có đang thay đổi thói quen ăn uống của giới trẻ không?
+3 Should restaurants show calorie information on menus? | Nhà hàng có nên ghi lượng calo trên thực đơn không?
+3 What makes a restaurant successful? | Điều gì làm một nhà hàng thành công?
+v cuisine | n | ẩm thực | I love Thai cuisine.
+v speciality | n | món đặc trưng | The speciality here is grilled fish.
+v portion | n | khẩu phần | The portions are huge.
+v attentive | adj | chu đáo, để ý khách | The staff were really attentive.
+v reasonably priced | phrase | giá hợp lý | It's reasonably priced for the area.
+v book a table | phrase | đặt bàn | We booked a table for six.
+v ambience | n | không khí, không gian | The ambience was romantic.
+v takeaway | n | đồ mang đi | We ordered a takeaway.
+s2 {o:I'd like to describe} a small Huế-style restaurant near my office. | Mình muốn kể về một quán ăn kiểu Huế nhỏ gần văn phòng.
+s2 {l:It serves} central Vietnamese dishes, {l:especially} spicy beef noodle soup {l:and} tiny steamed rice cakes. | Quán phục vụ các món miền Trung, nhất là bún bò cay và bánh bèo.
+s2 {l:I went there} for the first time with my team to celebrate a colleague's birthday, {f:and, well,} now it's our regular place. | Mình đến lần đầu với cả nhóm để mừng sinh nhật một đồng nghiệp, và giờ đó là quán quen của tụi mình.
+s2 {l:I enjoyed it because} the food tastes exactly like my grandmother's cooking, {l:and} the owner always chats with us, {l:so} it feels warm and personal. | Mình thích vì đồ ăn có vị y như bà mình nấu, và bà chủ luôn trò chuyện với tụi mình, nên cảm giác ấm áp, thân tình.
+q3 4
+s3 {o:In my view, the key is} consistency. | Theo mình, chìa khoá là sự ổn định.
+s3 {l:Because} customers come back when the food tastes the same every time, {l:and} good service makes them recommend it to friends. | Vì khách quay lại khi món ăn lần nào cũng ngon như nhau, và phục vụ tốt khiến họ giới thiệu cho bạn bè.
+s3 {l:For instance,} {f:I mean,} the noodle shop near my house has the same recipe for thirty years, and there's still a queue every morning. | Ví dụ, ý mình là quán bún gần nhà mình giữ cùng một công thức suốt ba mươi năm, và sáng nào vẫn có hàng người chờ.
+#60|🧘|Stress & Relaxation|Căng thẳng & thư giãn|relax,pressure,mindful
+1 What makes you feel stressed? | Điều gì làm bạn căng thẳng?
+1 How do you usually relax after work or study? | Bạn thường thư giãn thế nào sau giờ làm hoặc học?
+1 Do you think you are a calm person? | Bạn có nghĩ mình là người điềm tĩnh không?
+1 Have you ever tried meditation? | Bạn đã bao giờ thử thiền chưa?
+2 Describe a place where you go to relax. | Hãy mô tả một nơi bạn đến để thư giãn.
+- where it is | nó ở đâu
+- how often you go there | bạn đến đó thường xuyên thế nào
+- what you do there | bạn làm gì ở đó
++ and explain why it helps you relax | và giải thích vì sao nó giúp bạn thư giãn
+3 Why do people today seem more stressed than before? | Vì sao người ngày nay có vẻ căng thẳng hơn trước?
+3 Do students face more stress than workers? | Học sinh có chịu nhiều áp lực hơn người đi làm không?
+3 Should companies give employees time for mental health? | Công ty có nên dành thời gian cho sức khoẻ tinh thần của nhân viên không?
+3 Is it better to relax alone or with others? | Thư giãn một mình hay với người khác thì tốt hơn?
+v stressed out | phrasal adj | căng thẳng tột độ | I was stressed out before the exam.
+v unwind | v | xả hơi | I unwind with a hot bath.
+v meditation | n | thiền | Meditation calms my mind.
+v mental health | phrase | sức khoẻ tinh thần | Mental health is as important as physical health.
+v burnout | n | kiệt sức vì làm việc | Too much overtime leads to burnout.
+v take a break | phrase | nghỉ giải lao | I take a break every hour.
+v soothing | adj | dịu nhẹ, làm dịu | The music is soothing.
+v under pressure | phrase | chịu áp lực | I work better under a little pressure.
+s2 {o:The place I go to relax is} a small Buddhist pagoda about ten minutes from my house. | Nơi mình đến để thư giãn là một ngôi chùa nhỏ cách nhà khoảng mười phút.
+s2 {l:I go there} about twice a month, {l:usually} on a Saturday afternoon when the week has been really stressful. | Mình đến khoảng hai lần một tháng, thường vào chiều thứ Bảy khi tuần đó quá căng thẳng.
+s2 {l:There,} I sit in the garden, listen to the monks chanting {f:and, um,} sometimes help sweep the yard. | Ở đó mình ngồi trong vườn, nghe các sư tụng kinh và, ừm, đôi khi phụ quét sân.
+s2 {l:It helps me relax because} there are no phones or traffic, {l:only} birds and soft bells, {l:so} my mind slows down {l:and} I feel lighter afterwards. | Nó giúp mình thư giãn vì không có điện thoại hay xe cộ, chỉ có tiếng chim và chuông nhẹ, nên đầu óc mình chậm lại và sau đó thấy nhẹ nhõm hơn.
+q3 3
+s3 {o:Yes, I strongly believe they should.} | Có, mình tin chắc là nên.
+s3 {l:Because} stressed employees make more mistakes and leave their jobs sooner, {l:so} supporting mental health actually saves companies money. | Vì nhân viên căng thẳng mắc nhiều lỗi hơn và nghỉ việc sớm hơn, nên hỗ trợ sức khoẻ tinh thần thật ra giúp công ty tiết kiệm tiền.
+s3 {l:For example,} {f:you know,} my company started giving one "wellness day" off every quarter, and people seem much happier now. | Ví dụ, bạn biết đó, công ty mình bắt đầu cho một ngày nghỉ "chăm sóc bản thân" mỗi quý, và giờ mọi người có vẻ vui hơn nhiều.

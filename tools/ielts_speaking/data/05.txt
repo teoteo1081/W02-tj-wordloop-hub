@@ -1,0 +1,300 @@
+#41|🌤️|Weather & Seasons|Thời tiết & các mùa|season,climate,forecast
+1 What is the weather like in your hometown? | Thời tiết ở quê bạn thế nào?
+1 Which season do you like the most? | Bạn thích mùa nào nhất?
+1 Does the weather affect your mood? | Thời tiết có ảnh hưởng tâm trạng bạn không?
+1 Do you check the weather forecast every day? | Bạn có xem dự báo thời tiết mỗi ngày không?
+2 Describe a time when the weather changed your plans. | Hãy mô tả một lần thời tiết làm thay đổi kế hoạch của bạn.
+- when it happened | chuyện xảy ra khi nào
+- what you had planned | bạn đã định làm gì
+- what the weather was like | thời tiết lúc đó thế nào
++ and explain what you did instead | và giải thích bạn đã làm gì thay vào đó
+3 How does weather influence the kind of work people do? | Thời tiết ảnh hưởng thế nào đến loại công việc người ta làm?
+3 Are weather forecasts more accurate than in the past? | Dự báo thời tiết có chính xác hơn ngày xưa không?
+3 Why do some people move to countries with a different climate? | Vì sao một số người chuyển đến nước có khí hậu khác?
+3 How is extreme weather affecting your country? | Thời tiết cực đoan đang ảnh hưởng đến nước bạn thế nào?
+v humid | adj | ẩm ướt, oi | Sài Gòn is hot and humid all year.
+v scorching | adj | nóng như thiêu | It was a scorching day in April.
+v chilly | adj | se lạnh | Hà Nội gets chilly in December.
+v weather forecast | phrase | dự báo thời tiết | The weather forecast said it would rain.
+v typhoon | n | bão nhiệt đới | A typhoon hit the central coast.
+v under the weather | idiom | không khoẻ, mệt | I feel under the weather today.
+v extreme weather | phrase | thời tiết cực đoan | Extreme weather is becoming more common.
+v rainy season | phrase | mùa mưa | The rainy season starts in May.
+s2 {o:I'd like to talk about} a weekend last October when a storm cancelled my beach trip to Nha Trang. | Mình muốn kể về một cuối tuần tháng Mười năm ngoái khi cơn bão làm hỏng chuyến đi biển Nha Trang của mình.
+s2 {l:I had planned} to go snorkelling and visit the islands with three friends, {l:and} we had already booked a homestay {l:and} the bus tickets. | Mình đã định đi lặn ngắm san hô và thăm các đảo với ba người bạn, và đã đặt homestay cùng vé xe.
+s2 {l:Then,} two days before, the forecast warned of a typhoon, {f:and, honestly,} the sky turned dark grey with strong wind and heavy rain. | Rồi hai ngày trước đó, dự báo cảnh báo có bão, và nói thật là trời chuyển xám xịt với gió mạnh và mưa to.
+s2 {l:Instead,} we stayed in the city, cooked hotpot together {l:and} played board games all night, {l:which} turned out to be surprisingly fun. | Thay vào đó, tụi mình ở lại thành phố, nấu lẩu cùng nhau và chơi board game cả đêm, hoá ra vui bất ngờ.
+q3 4
+s3 {o:Sadly, I think it's getting worse every year.} | Buồn là mình nghĩ nó ngày càng tệ hơn mỗi năm.
+s3 {l:Because} storms in the centre are stronger {l:and} the Mekong Delta suffers from both floods and droughts, {l:so} farmers lose their crops. | Vì bão ở miền Trung mạnh hơn và đồng bằng sông Cửu Long chịu cả lũ lẫn hạn, nên nông dân mất mùa.
+s3 {l:For example,} {f:you know,} my relatives in Bến Tre told me salt water has damaged their fruit trees several times in recent years. | Ví dụ, bạn biết đấy, họ hàng mình ở Bến Tre kể rằng nước mặn đã làm hư cây ăn trái của họ nhiều lần trong mấy năm gần đây.
+#42|🌌|Outer Space & Stars|Vũ trụ & các vì sao|planet,astronaut,night sky
+1 Do you like looking at the stars? | Bạn có thích ngắm sao không?
+1 Can you see stars clearly where you live? | Nơi bạn sống có nhìn rõ sao không?
+1 Have you ever been to a planetarium? | Bạn đã bao giờ đến cung thiên văn chưa?
+1 Would you like to travel into space? | Bạn có muốn du hành vào vũ trụ không?
+2 Describe a time when you saw something interesting in the sky. | Hãy mô tả một lần bạn thấy điều gì thú vị trên bầu trời.
+- what you saw | bạn đã thấy gì
+- when and where you saw it | bạn thấy nó khi nào và ở đâu
+- who you were with | bạn đi cùng ai
++ and explain why it was interesting | và giải thích vì sao nó thú vị
+3 Is space exploration a good use of money? | Khám phá vũ trụ có phải cách dùng tiền hợp lý không?
+3 Why are children so interested in planets and astronauts? | Vì sao trẻ em rất thích các hành tinh và phi hành gia?
+3 Should private companies be allowed to send tourists into space? | Có nên cho công ty tư nhân đưa khách du lịch vào vũ trụ không?
+3 Do you think humans will live on another planet one day? | Bạn có nghĩ một ngày nào đó con người sẽ sống trên hành tinh khác không?
+v night sky | phrase | bầu trời đêm | The night sky in the mountains is amazing.
+v shooting star | phrase | sao băng | We made a wish on a shooting star.
+v light pollution | phrase | ô nhiễm ánh sáng | Light pollution hides the stars in cities.
+v astronaut | n | phi hành gia | I wanted to be an astronaut as a kid.
+v galaxy | n | thiên hà | Our galaxy contains billions of stars.
+v space exploration | phrase | khám phá vũ trụ | Space exploration is very expensive.
+v breathtaking | adj | đẹp nghẹt thở | The view was breathtaking.
+v telescope | n | kính thiên văn | We looked at the moon through a telescope.
+s2 {o:Let me tell you about} the night I saw a meteor shower in Mộc Châu two years ago. | Để mình kể về đêm mình xem mưa sao băng ở Mộc Châu hai năm trước.
+s2 {l:It was} in mid-December, {l:and} we stayed on a small hill far from the town, {l:so} there was almost no light pollution. | Lúc đó là giữa tháng Mười Hai, và tụi mình ở trên một ngọn đồi nhỏ xa thị trấn, nên gần như không có ô nhiễm ánh sáng.
+s2 {l:I was with} my cousins, {l:and} we lay on blankets in the freezing cold, {f:and, I mean,} we were shivering but nobody wanted to go inside. | Mình đi cùng các anh chị em họ, tụi mình nằm trên chăn giữa trời lạnh cóng, ý mình là ai cũng run nhưng không ai muốn vào nhà.
+s2 {l:It was interesting because} I counted more than thirty shooting stars in an hour, {l:and} it made me feel how tiny we are in the universe. | Nó thú vị vì mình đếm được hơn ba mươi vệt sao băng trong một giờ, và nó khiến mình cảm nhận chúng ta nhỏ bé thế nào trong vũ trụ.
+q3 1
+s3 {o:Well, it's a complex issue, but overall I'd say yes.} | Đây là vấn đề phức tạp, nhưng nhìn chung mình nghĩ là có.
+s3 {l:Because} space research has given us many everyday technologies, such as GPS and weather satellites, {l:so} the money comes back to us. | Vì nghiên cứu vũ trụ đã đem lại nhiều công nghệ thường ngày như GPS và vệ tinh thời tiết, nên tiền bỏ ra rồi cũng quay lại phục vụ ta.
+s3 {l:That said,} {f:I have to admit,} when people are still hungry, it's understandable that some think the money should be spent on Earth first. | Dù vậy, mình phải thừa nhận khi vẫn còn người đói, việc một số người nghĩ nên tiêu tiền cho Trái Đất trước là dễ hiểu.
+#43|♻️|Rubbish & Recycling|Rác thải & tái chế|plastic,waste,sort
+1 Do you recycle at home? | Bạn có tái chế ở nhà không?
+1 Is it easy to recycle where you live? | Ở nơi bạn sống có dễ tái chế không?
+1 Do you try to use less plastic? | Bạn có cố gắng dùng ít nhựa hơn không?
+1 Did you learn about recycling at school? | Bạn có học về tái chế ở trường không?
+2 Describe something you did to help the environment. | Hãy mô tả một việc bạn đã làm để giúp bảo vệ môi trường.
+- what you did | bạn đã làm gì
+- when you did it | bạn làm khi nào
+- who you did it with | bạn làm cùng ai
++ and explain how you felt about it | và giải thích bạn cảm thấy thế nào
+3 Whose responsibility is it to reduce rubbish: individuals or companies? | Giảm rác thải là trách nhiệm của cá nhân hay doanh nghiệp?
+3 Should shops charge customers for plastic bags? | Cửa hàng có nên thu tiền túi nhựa không?
+3 Why don't more people recycle? | Vì sao không nhiều người tái chế hơn?
+3 How can schools teach children to waste less? | Trường học có thể dạy trẻ lãng phí ít hơn bằng cách nào?
+v single-use plastic | phrase | nhựa dùng một lần | We should stop using single-use plastic.
+v sort the rubbish | phrase | phân loại rác | We sort the rubbish into three bins.
+v landfill | n | bãi chôn lấp rác | Most waste ends up in landfill.
+v reusable | adj | có thể tái sử dụng | I carry a reusable water bottle.
+v eco-friendly | adj | thân thiện môi trường | I try to buy eco-friendly products.
+v litter | n / v | rác vứt bừa / xả rác | People shouldn't litter on the beach.
+v reduce, reuse, recycle | phrase | giảm thiểu, tái sử dụng, tái chế | Our school motto was reduce, reuse, recycle.
+v make a difference | phrase | tạo ra khác biệt | Small actions can make a difference.
+s2 {o:I'd like to talk about} a beach clean-up I joined in Vũng Tàu last summer. | Mình muốn kể về một buổi dọn rác bãi biển mình tham gia ở Vũng Tàu hè năm ngoái.
+s2 {l:It was} on a Sunday morning in July, {l:and} it started at five thirty {l:to avoid} the hot sun. | Đó là một sáng Chủ nhật tháng Bảy, bắt đầu lúc năm giờ rưỡi để tránh nắng gắt.
+s2 {l:I went with} about fifty volunteers from a local group, {f:and, you know,} most of us were complete strangers at first. | Mình đi cùng khoảng năm mươi tình nguyện viên của một nhóm địa phương, và bạn biết đó, lúc đầu hầu hết là người lạ với nhau.
+s2 {l:I felt} shocked by how much plastic we found, {l:but at the same time} really proud, {l:because} by eight o'clock the beach looked completely different. | Mình bị sốc vì lượng rác nhựa nhặt được, nhưng đồng thời rất tự hào, vì tới tám giờ bãi biển trông khác hẳn.
+q3 1
+s3 {o:In my opinion, it's both, but companies have the bigger role.} | Theo mình là cả hai, nhưng doanh nghiệp có vai trò lớn hơn.
+s3 {l:Because} individuals can only choose from what companies produce, {l:so} if every product comes in plastic, it's very hard to avoid it. | Vì cá nhân chỉ có thể chọn trong những gì doanh nghiệp sản xuất, nên nếu sản phẩm nào cũng bọc nhựa thì rất khó tránh.
+s3 {l:For example,} {f:honestly,} I try to shop without plastic, but even a bunch of bananas in the supermarket is wrapped in it. | Ví dụ, nói thật là mình cố mua sắm không nhựa, nhưng đến nải chuối trong siêu thị cũng bọc nilon.
+#44|🌸|Plants & Flowers|Cây cối & hoa|garden,grow,bloom
+1 Do you have any plants at home? | Bạn có trồng cây trong nhà không?
+1 What is your favourite flower? | Bạn thích loài hoa nào nhất?
+1 Do people in your country give flowers as gifts? | Người nước bạn có tặng hoa làm quà không?
+1 Did you grow any plants when you were a child? | Hồi nhỏ bạn có trồng cây nào không?
+2 Describe a plant or tree that is important in your country. | Hãy mô tả một loại cây quan trọng ở nước bạn.
+- what it is | đó là cây gì
+- where it grows | nó mọc ở đâu
+- what it is used for | nó được dùng để làm gì
++ and explain why it is important in your country | và giải thích vì sao nó quan trọng ở nước bạn
+3 Why do people like having plants in their homes and offices? | Vì sao người ta thích có cây trong nhà và văn phòng?
+3 Should cities plant more trees along the streets? | Thành phố có nên trồng thêm cây dọc đường không?
+3 Is gardening becoming more or less popular? | Làm vườn đang phổ biến hơn hay kém đi?
+3 How do flowers play a part in celebrations in your culture? | Hoa có vai trò thế nào trong các dịp lễ ở nền văn hoá của bạn?
+v bloom | v | nở hoa | Peach blossoms bloom just before Tết.
+v houseplant | n | cây trồng trong nhà | I have five houseplants in my flat.
+v green fingers | idiom | khéo trồng cây | My mum has green fingers.
+v water | v | tưới nước | I water my plants every morning.
+v symbol | n | biểu tượng | The lotus is a symbol of purity.
+v shade | n | bóng mát | Big trees give shade in summer.
+v fragrant | adj | thơm ngát | Jasmine flowers are very fragrant.
+v wither | v | héo úa | My plants withered while I was away.
+s2 {o:The plant I'd like to describe is} the lotus, which is often called Vietnam's national flower. | Loài cây mình muốn kể là hoa sen, thường được gọi là quốc hoa của Việt Nam.
+s2 {l:It grows} in ponds and lakes all over the country, {l:especially} in the north, {l:and} West Lake in Hà Nội is famous for it in summer. | Nó mọc ở ao hồ khắp cả nước, nhất là miền Bắc, và Hồ Tây ở Hà Nội nổi tiếng với hoa sen vào mùa hè.
+s2 {l:Almost every part of it is used:} the seeds for sweet soup, the leaves for wrapping food {f:and, oh,} the flowers for making lotus tea. | Gần như mọi phần đều được dùng: hạt nấu chè, lá để gói đồ ăn và à, hoa để ướp trà sen.
+s2 {l:It's important because} it represents purity, {l:since} it grows from mud {l:but} stays clean and beautiful, {l:which} is how Vietnamese people like to see themselves. | Nó quan trọng vì tượng trưng cho sự thanh khiết, bởi nó mọc từ bùn mà vẫn sạch và đẹp, đó là cách người Việt muốn nhìn nhận chính mình.
+q3 1
+s3 {o:I think there are two main reasons.} | Mình nghĩ có hai lý do chính.
+s3 {l:Firstly,} plants make a space feel fresh and calm, {l:and secondly,} looking after something living gives people a small sense of achievement. | Thứ nhất, cây làm không gian tươi mát, yên bình, và thứ hai, chăm sóc một sinh vật sống cho người ta cảm giác thành tựu nho nhỏ.
+s3 {l:For example,} {f:well,} during busy weeks, just watering my little basil pot for two minutes helps me relax. | Ví dụ, à, trong những tuần bận rộn, chỉ cần tưới chậu húng quế nhỏ hai phút cũng giúp mình thư giãn.
+#45|🐶|Animals & Pets|Động vật & thú cưng|pet,wildlife,care
+1 Do you have a pet? | Bạn có nuôi thú cưng không?
+1 What is your favourite animal? | Con vật yêu thích của bạn là gì?
+1 Did you have any pets when you were young? | Hồi nhỏ bạn có nuôi con vật nào không?
+1 Are dogs or cats more popular in your country? | Ở nước bạn chó hay mèo được nuôi phổ biến hơn?
+2 Describe an animal you saw that you found interesting. | Hãy mô tả một con vật bạn từng thấy và thấy thú vị.
+- what animal it was | đó là con vật gì
+- where you saw it | bạn thấy nó ở đâu
+- what it was doing | nó đang làm gì
++ and explain why you found it interesting | và giải thích vì sao bạn thấy nó thú vị
+3 Is it right to keep animals in zoos? | Nuôi nhốt động vật trong sở thú có đúng không?
+3 Why do people in cities keep more pets nowadays? | Vì sao ngày nay người thành phố nuôi thú cưng nhiều hơn?
+3 What can be done to protect endangered animals? | Có thể làm gì để bảo vệ động vật có nguy cơ tuyệt chủng?
+3 Should children learn to take care of animals? | Trẻ em có nên học cách chăm sóc động vật không?
+v adopt | v | nhận nuôi | We adopted a cat from a shelter.
+v loyal | adj | trung thành | Dogs are loyal companions.
+v endangered | adj | có nguy cơ tuyệt chủng | Saola are an endangered species.
+v wildlife | n | động vật hoang dã | Cúc Phương has amazing wildlife.
+v habitat | n | môi trường sống | Animals are losing their habitats.
+v companion | n | bạn đồng hành | My dog is my best companion.
+v in captivity | phrase | bị nuôi nhốt | Animals in captivity can be stressed.
+v responsibility | n | trách nhiệm | Owning a pet is a big responsibility.
+s2 {o:I'd like to talk about} a group of langurs I saw on the Sơn Trà peninsula in Đà Nẵng. | Mình muốn kể về một đàn voọc mình thấy ở bán đảo Sơn Trà, Đà Nẵng.
+s2 {l:I saw them} while riding a motorbike up the mountain road with a friend, {l:and} our guide suddenly told us to stop and be quiet. | Mình thấy chúng khi chạy xe máy lên đường núi với bạn, và hướng dẫn viên bỗng bảo tụi mình dừng lại, giữ im lặng.
+s2 {l:They were} eating leaves high in the trees, {f:and, you know,} one mother was carrying a tiny baby on her chest. | Chúng đang ăn lá trên cây cao, và bạn biết đó, một con mẹ đang ôm con nhỏ xíu trước ngực.
+s2 {l:I found it interesting because} their fur has five beautiful colours, {l:and} I'd only seen them in photos, {l:so} seeing them in the wild felt magical. | Mình thấy thú vị vì bộ lông chúng có năm màu rất đẹp, và mình chỉ từng thấy qua ảnh, nên được thấy ngoài tự nhiên cảm giác thật diệu kỳ.
+q3 1
+s3 {o:It depends on the zoo, to be fair.} | Công bằng mà nói, còn tuỳ vào sở thú.
+s3 {l:Good zoos} protect endangered animals and teach children about nature, {l:whereas} small, crowded zoos just make animals suffer. | Sở thú tốt thì bảo vệ động vật quý hiếm và dạy trẻ về thiên nhiên, trong khi sở thú nhỏ, chật chội chỉ khiến con vật khổ sở.
+s3 {l:For example,} {f:I mean,} some animal rescue centres in Vietnam care for injured bears and then return other animals to the wild, which is wonderful. | Ví dụ, ý mình là một số trung tâm cứu hộ ở Việt Nam chăm sóc gấu bị thương và thả các loài khác về tự nhiên, điều đó thật tuyệt vời.
+#46|🏞️|Natural Places|Thắng cảnh thiên nhiên|scenery,hiking,peaceful
+1 Do you prefer the mountains or the beach? | Bạn thích núi hay biển?
+1 How often do you go to the countryside? | Bạn có hay về vùng quê không?
+1 Is there a beautiful natural place near your city? | Gần thành phố bạn có cảnh thiên nhiên đẹp nào không?
+1 What do you like doing in nature? | Bạn thích làm gì khi ở giữa thiên nhiên?
+2 Describe a natural place in or near your city that you enjoy visiting. | Hãy mô tả một nơi thiên nhiên trong hoặc gần thành phố của bạn mà bạn thích đến.
+- where it is | nó ở đâu
+- how you get there | bạn đến đó bằng cách nào
+- what you do there | bạn làm gì ở đó
++ and explain why you enjoy visiting it | và giải thích vì sao bạn thích đến đó
+3 Why do people need to spend time in nature? | Vì sao con người cần dành thời gian cho thiên nhiên?
+3 Does tourism harm natural places? | Du lịch có làm hại các nơi thiên nhiên không?
+3 Should some natural areas be closed to the public? | Có nên đóng cửa một số khu thiên nhiên với công chúng không?
+3 Do children today spend enough time outdoors? | Trẻ em ngày nay có dành đủ thời gian ngoài trời không?
+v scenery | n | phong cảnh | The scenery in Hà Giang is stunning.
+v unspoilt | adj | hoang sơ, chưa bị tác động | It's an unspoilt area.
+v recharge | v | hồi phục năng lượng | Nature helps me recharge.
+v national park | phrase | vườn quốc gia | Cát Tiên is a national park.
+v mangrove forest | phrase | rừng ngập mặn | Cần Giờ has a huge mangrove forest.
+v get away from it all | idiom | thoát khỏi mọi bộn bề | I go there to get away from it all.
+v protect | v | bảo vệ | We must protect these forests.
+v off the beaten track | idiom | ít người lui tới | It's a little off the beaten track.
+s2 {o:A natural place I really enjoy is} the Cần Giờ mangrove forest, about fifty kilometres from Hồ Chí Minh City. | Một nơi thiên nhiên mình rất thích là rừng ngập mặn Cần Giờ, cách Thành phố Hồ Chí Minh khoảng năm mươi cây số.
+s2 {l:To get there,} I ride my motorbike across a small ferry, {l:and} after that the road is green and quiet, {l:which} already feels relaxing. | Để tới đó, mình chạy xe máy qua một chiếc phà nhỏ, sau đó con đường xanh mát và yên tĩnh, điều đó đã đủ thư thái.
+s2 {l:Usually,} I take a small boat through the forest, watch the monkeys {f:and, um,} eat fresh crab at a local restaurant. | Mình thường đi thuyền nhỏ xuyên rừng, xem khỉ và, ừm, ăn cua tươi ở một quán địa phương.
+s2 {l:I enjoy visiting because} it's the easiest way to get away from it all {l:without} a long trip, {l:and} the air is so much fresher than in the city. | Mình thích đến vì đó là cách dễ nhất để thoát khỏi bộn bề mà không cần đi xa, và không khí trong lành hơn thành phố rất nhiều.
+q3 4
+s3 {o:No, I'm afraid they don't.} | Không, mình e là không đủ.
+s3 {l:Because} cities have few safe places to play, {l:and} children spend more time on tablets, {l:so} they miss out on fresh air and exercise. | Vì thành phố có ít chỗ an toàn để chơi, và trẻ dành nhiều thời gian cho máy tính bảng, nên các em bỏ lỡ không khí trong lành và vận động.
+s3 {l:For example,} {f:to be honest,} when I was a kid I played outside every afternoon, but my nephew only goes out at weekends. | Ví dụ, nói thật là hồi nhỏ chiều nào mình cũng chơi ngoài trời, nhưng cháu mình chỉ ra ngoài vào cuối tuần.
+#47|🌊|Rivers, Lakes & the Sea|Sông, hồ & biển|water,coast,boat
+1 Do you live near a river or the sea? | Bạn có sống gần sông hay biển không?
+1 Do you enjoy being near water? | Bạn có thích ở gần nước không?
+1 Can you swim well? | Bạn có bơi giỏi không?
+1 Have you ever been on a boat trip? | Bạn đã bao giờ đi thuyền chưa?
+2 Describe a river, lake or sea that you have visited. | Hãy mô tả một con sông, hồ hoặc vùng biển bạn từng đến.
+- where it is | nó ở đâu
+- when you went there | bạn đến đó khi nào
+- what you did there | bạn đã làm gì ở đó
++ and explain how you felt about this place | và giải thích bạn cảm thấy thế nào về nơi đó
+3 Why have many cities been built near rivers? | Vì sao nhiều thành phố được xây gần sông?
+3 How does water pollution affect people's lives? | Ô nhiễm nguồn nước ảnh hưởng đến đời sống người dân thế nào?
+3 Should building near beaches be limited? | Có nên hạn chế xây dựng gần bãi biển không?
+3 What can individuals do to keep rivers clean? | Cá nhân có thể làm gì để giữ sông sạch?
+v riverside | n | ven sông | We had dinner at a riverside café.
+v coastline | n | đường bờ biển | Vietnam has a long coastline.
+v floating market | phrase | chợ nổi | Cái Răng is a famous floating market.
+v crystal-clear | adj | trong vắt | The water was crystal-clear.
+v polluted | adj | bị ô nhiễm | The canal used to be badly polluted.
+v tranquil | adj | yên ả | The lake was tranquil at dawn.
+v waterway | n | đường thuỷ | Waterways are important in the delta.
+v breeze | n | làn gió nhẹ | I love the sea breeze in the evening.
+s2 {o:I'd like to talk about} the Hậu River in Cần Thơ, where I visited the Cái Răng floating market. | Mình muốn kể về sông Hậu ở Cần Thơ, nơi mình đã ghé chợ nổi Cái Răng.
+s2 {l:It's in} the heart of the Mekong Delta, {l:and} I went there with my family during the summer holiday three years ago. | Nó nằm ở trung tâm đồng bằng sông Cửu Long, và mình đến đó cùng gia đình vào kỳ nghỉ hè ba năm trước.
+s2 {l:We got up} at five, took a small boat {l:and} bought fruit directly from the sellers' boats, {f:and, oh,} we even had noodle soup served on the water. | Tụi mình dậy lúc năm giờ, đi thuyền nhỏ và mua trái cây ngay từ ghe của người bán, và à, còn ăn hủ tiếu được bán ngay trên sông.
+s2 {l:I felt} amazed by how busy and cheerful it was, {l:and} it showed me how important the river is to people's daily lives {l:there.} | Mình rất ngạc nhiên vì nó nhộn nhịp và vui vẻ như vậy, và nó cho mình thấy dòng sông quan trọng thế nào với đời sống hằng ngày của người dân nơi đây.
+q3 1
+s3 {o:I'd say it's mainly for practical reasons.} | Mình sẽ nói chủ yếu vì lý do thực tế.
+s3 {l:In the past,} rivers provided water for drinking and farming, {l:and} they were also the main roads for trade, {l:so} towns naturally grew along them. | Ngày xưa sông cung cấp nước uống và tưới tiêu, đồng thời là con đường buôn bán chính, nên thị trấn tự nhiên mọc lên dọc theo chúng.
+s3 {l:For example,} {f:you know,} both Hà Nội and Sài Gòn started as small trading towns beside big rivers. | Ví dụ, bạn biết đấy, cả Hà Nội lẫn Sài Gòn đều khởi đầu là những thị trấn buôn bán nhỏ bên các con sông lớn.
+#48|🔋|Climate Change & Energy|Biến đổi khí hậu & năng lượng|solar,emissions,save energy
+1 Do you try to save electricity at home? | Bạn có cố tiết kiệm điện ở nhà không?
+1 Do you worry about climate change? | Bạn có lo lắng về biến đổi khí hậu không?
+1 Have you noticed changes in the climate where you live? | Bạn có nhận thấy khí hậu nơi mình sống thay đổi không?
+1 Would you buy an electric car or motorbike? | Bạn có mua ô tô hoặc xe máy điện không?
+2 Describe a time when you saw an example of clean or renewable energy. | Hãy mô tả một lần bạn thấy một ví dụ về năng lượng sạch hoặc tái tạo.
+- what you saw | bạn đã thấy gì
+- where it was | nó ở đâu
+- how it worked | nó hoạt động thế nào
++ and explain what you thought about it | và giải thích bạn nghĩ gì về nó
+3 What can governments do to reduce pollution from energy? | Chính phủ có thể làm gì để giảm ô nhiễm từ năng lượng?
+3 Is it fair to ask poorer countries to reduce their emissions? | Yêu cầu các nước nghèo hơn giảm phát thải có công bằng không?
+3 Will electric vehicles replace petrol vehicles soon? | Xe điện có sớm thay thế xe chạy xăng không?
+3 How can ordinary people help fight climate change? | Người bình thường có thể góp phần chống biến đổi khí hậu thế nào?
+v renewable energy | phrase | năng lượng tái tạo | Renewable energy is cheaper than before.
+v solar panel | phrase | tấm pin mặt trời | My uncle put solar panels on his roof.
+v wind farm | phrase | trang trại điện gió | There are wind farms in Bạc Liêu.
+v carbon emissions | phrase | lượng khí thải carbon | Cars produce carbon emissions.
+v fossil fuels | phrase | nhiên liệu hoá thạch | We still depend on fossil fuels.
+v global warming | phrase | sự nóng lên toàn cầu | Global warming causes rising seas.
+v sustainable | adj | bền vững | We need a more sustainable lifestyle.
+v carbon footprint | phrase | dấu chân carbon | Flying increases your carbon footprint.
+s2 {o:I'd like to talk about} the wind farm I saw in Bạc Liêu on a family trip last year. | Mình muốn kể về trang trại điện gió mình thấy ở Bạc Liêu trong chuyến đi cùng gia đình năm ngoái.
+s2 {l:It's located} along the coast, {l:and} the huge white wind turbines actually stand in the sea, {f:which, honestly,} looks a bit like a science fiction film. | Nó nằm dọc bờ biển, và những tua-bin gió trắng khổng lồ đứng ngay trên biển, mà nói thật trông hơi giống phim khoa học viễn tưởng.
+s2 {l:Basically,} the strong sea wind turns the blades, {l:and} the generators change that movement into electricity {l:for} thousands of homes. | Về cơ bản, gió biển mạnh làm quay cánh quạt, và máy phát biến chuyển động đó thành điện cho hàng ngàn hộ gia đình.
+s2 {l:I thought it was} beautiful and hopeful, {l:because} it showed that Vietnam can produce clean energy {l:instead of} relying only on coal. | Mình thấy nó vừa đẹp vừa đầy hy vọng, vì nó cho thấy Việt Nam có thể sản xuất năng lượng sạch thay vì chỉ dựa vào than.
+q3 4
+s3 {o:I think small daily choices really add up.} | Mình nghĩ những lựa chọn nhỏ hằng ngày cộng lại thật sự có ý nghĩa.
+s3 {l:For instance,} using public transport, eating less meat {l:and} turning off the air conditioner when we leave a room all reduce emissions, {l:especially if} millions of people do them. | Ví dụ, đi phương tiện công cộng, ăn ít thịt và tắt điều hoà khi ra khỏi phòng đều giảm phát thải, nhất là khi hàng triệu người cùng làm.
+s3 {l:On top of that,} {f:I'd say,} people can vote with their money by choosing companies that care about the environment. | Thêm vào đó, mình nghĩ người dân có thể "bỏ phiếu" bằng tiền của mình qua việc chọn các công ty quan tâm đến môi trường.
+#49|🌧️|Rain|Mưa|umbrella,storm,flood
+1 Do you like rainy days? | Bạn có thích ngày mưa không?
+1 What do you usually do when it rains? | Bạn thường làm gì khi trời mưa?
+1 Does it rain a lot in your city? | Thành phố bạn có mưa nhiều không?
+1 Do you always carry an umbrella or a raincoat? | Bạn có luôn mang ô hoặc áo mưa không?
+2 Describe a time when you were caught in the rain. | Hãy mô tả một lần bạn bị mắc mưa.
+- when and where it happened | chuyện xảy ra khi nào và ở đâu
+- what you were doing | lúc đó bạn đang làm gì
+- what you did when it started raining | bạn đã làm gì khi trời bắt đầu mưa
++ and explain how you felt about it | và giải thích bạn cảm thấy thế nào
+3 How does heavy rain affect daily life in cities? | Mưa lớn ảnh hưởng thế nào đến sinh hoạt ở thành phố?
+3 Why do people often feel sad or sleepy on rainy days? | Vì sao người ta hay buồn hoặc buồn ngủ vào ngày mưa?
+3 What can cities do to prevent flooding? | Thành phố có thể làm gì để chống ngập?
+3 How important is rain for farmers in your country? | Mưa quan trọng thế nào với nông dân ở nước bạn?
+v pour down | phrasal v | mưa như trút | It suddenly poured down.
+v soaked | adj | ướt sũng | I was completely soaked.
+v downpour | n | trận mưa lớn | A heavy downpour flooded the street.
+v shelter | v / n | trú / chỗ trú | We sheltered under a shop's roof.
+v flood | v / n | ngập / lũ | The road floods every rainy season.
+v drainage system | phrase | hệ thống thoát nước | The city needs a better drainage system.
+v cosy | adj | ấm cúng | Rainy evenings feel cosy at home.
+v drizzle | n / v | mưa phùn | It drizzles a lot in Hà Nội in spring.
+s2 {o:Let me tell you about} the time I got caught in a huge downpour on my way to a job interview. | Để mình kể về lần mình bị mắc một trận mưa rất lớn trên đường đi phỏng vấn xin việc.
+s2 {l:It happened} in Sài Gòn about four years ago, {l:and} I was riding my motorbike wearing my best white shirt, {f:of all things.} | Chuyện xảy ra ở Sài Gòn khoảng bốn năm trước, và mình đang chạy xe máy mặc chiếc áo sơ mi trắng đẹp nhất, đúng là xui.
+s2 {l:When it started pouring,} I sheltered under a bridge with dozens of other drivers, {l:but} the water rose so fast that my shoes were soaked. | Khi trời bắt đầu trút nước, mình trú dưới gầm cầu với hàng chục người khác, nhưng nước dâng nhanh tới mức giày mình ướt sũng.
+s2 {l:At first} I felt really stressed, {l:but} I called the company, {l:and} they kindly delayed the interview, {l:so} now I laugh about it. | Lúc đầu mình rất căng thẳng, nhưng mình gọi cho công ty và họ đã vui vẻ dời giờ phỏng vấn, nên giờ nghĩ lại mình chỉ thấy buồn cười.
+q3 3
+s3 {o:Well, I think they need both short-term and long-term solutions.} | Mình nghĩ cần cả giải pháp ngắn hạn lẫn dài hạn.
+s3 {l:In the short term,} they should clean drains regularly, {l:while in the long term} they need more green spaces and lakes {l:that} can hold rainwater. | Trước mắt nên nạo vét cống thường xuyên, còn lâu dài cần thêm không gian xanh và hồ chứa có thể giữ nước mưa.
+s3 {l:For example,} {f:you know,} some cities in Asia have built underground tanks under parks, which store water during storms. | Ví dụ, bạn biết đấy, một số thành phố ở châu Á đã xây bể ngầm dưới công viên để trữ nước khi có bão.
+#50|🥾|Outdoor Activities|Hoạt động ngoài trời|camping,hiking,adventure
+1 Do you enjoy outdoor activities? | Bạn có thích hoạt động ngoài trời không?
+1 What outdoor activities are popular in your country? | Hoạt động ngoài trời nào phổ biến ở nước bạn?
+1 Have you ever gone camping? | Bạn đã bao giờ đi cắm trại chưa?
+1 Do you prefer indoor or outdoor activities at the weekend? | Cuối tuần bạn thích hoạt động trong nhà hay ngoài trời?
+2 Describe an outdoor activity you tried for the first time. | Hãy mô tả một hoạt động ngoài trời bạn thử lần đầu.
+- what the activity was | đó là hoạt động gì
+- where you did it | bạn làm nó ở đâu
+- who you did it with | bạn làm cùng ai
++ and explain how you felt about it | và giải thích bạn cảm thấy thế nào
+3 Why are adventure sports becoming popular among young people? | Vì sao các môn thể thao mạo hiểm ngày càng được giới trẻ ưa chuộng?
+3 Should schools organise more outdoor activities for students? | Trường học có nên tổ chức thêm hoạt động ngoài trời cho học sinh không?
+3 What are the risks of outdoor activities? | Hoạt động ngoài trời có những rủi ro gì?
+3 How has technology changed the way people enjoy the outdoors? | Công nghệ đã thay đổi cách mọi người tận hưởng thiên nhiên thế nào?
+v trekking | n | đi bộ đường dài (đường núi) | We went trekking in Sa Pa.
+v campsite | n | khu cắm trại | The campsite was next to a lake.
+v adventurous | adj | ưa mạo hiểm | I'm not very adventurous.
+v adrenaline rush | phrase | cảm giác phấn khích tột độ | Paragliding gave me an adrenaline rush.
+v challenging | adj | đầy thử thách | The trail was challenging.
+v kayaking | n | chèo thuyền kayak | We went kayaking in Hạ Long Bay.
+v safety equipment | phrase | đồ bảo hộ | Always use safety equipment.
+v out of breath | phrase | hụt hơi | I was out of breath at the top.
+s2 {o:I'd like to talk about} kayaking, which I tried for the first time in Lan Hạ Bay last summer. | Mình muốn kể về chèo thuyền kayak, môn mình thử lần đầu ở vịnh Lan Hạ hè năm ngoái.
+s2 {l:It's} a quieter part of the Hạ Long area, {l:and} we paddled between huge limestone islands {l:and} into a small hidden lagoon. | Đó là khu vực yên tĩnh hơn của vùng Hạ Long, và tụi mình chèo giữa những đảo đá vôi khổng lồ rồi vào một đầm nhỏ khuất.
+s2 {l:I did it with} my colleagues on a company trip, {f:and, I have to say,} my partner and I kept going in circles at first. | Mình chèo cùng đồng nghiệp trong chuyến du lịch công ty, và phải nói là lúc đầu mình với bạn chèo chung cứ quay vòng vòng.
+s2 {l:I felt} exhausted but so happy, {l:because} the silence and the scenery were unforgettable, {l:and} we laughed the whole time. | Mình mệt rã rời nhưng rất vui, vì sự yên tĩnh và cảnh sắc thật khó quên, và tụi mình cười suốt cả buổi.
+q3 1
+s3 {o:I think it's mainly because} young people want new experiences to share. | Mình nghĩ chủ yếu vì người trẻ muốn có trải nghiệm mới để chia sẻ.
+s3 {l:Because} life in offices can be repetitive, {l:so} activities like paragliding or rock climbing feel exciting, {l:and} they look amazing on social media. | Vì cuộc sống văn phòng có thể lặp đi lặp lại, nên những hoạt động như dù lượn hay leo núi đá thấy thật thú vị, và lại trông rất ấn tượng trên mạng xã hội.
+s3 {l:For example,} {f:honestly,} half of my friends went paragliding in Mù Cang Chải last year after seeing videos online. | Ví dụ, nói thật là một nửa bạn bè mình đã đi dù lượn ở Mù Cang Chải năm ngoái sau khi xem video trên mạng.

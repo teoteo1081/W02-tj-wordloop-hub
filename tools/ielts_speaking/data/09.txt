@@ -1,0 +1,300 @@
+#81|🛒|Shopping|Mua sắm|mall,bargain,market
+1 Do you enjoy shopping? | Bạn có thích mua sắm không?
+1 Where do you usually go shopping? | Bạn thường đi mua sắm ở đâu?
+1 Do you prefer shopping alone or with friends? | Bạn thích đi mua sắm một mình hay với bạn bè?
+1 Do you often bargain when you shop? | Bạn có hay trả giá khi mua đồ không?
+2 Describe a shop or market you like to visit. | Hãy mô tả một cửa hàng hoặc khu chợ bạn thích ghé.
+- where it is | nó ở đâu
+- what it sells | nó bán gì
+- how often you go there | bạn đến đó thường xuyên thế nào
++ and explain why you like it | và giải thích vì sao bạn thích nó
+3 Why do some people buy things they don't need? | Vì sao một số người mua những thứ không cần?
+3 Are shopping malls replacing traditional markets? | Trung tâm thương mại có đang thay thế chợ truyền thống không?
+3 Do men and women shop differently? | Đàn ông và phụ nữ có mua sắm khác nhau không?
+3 How does shopping affect the environment? | Việc mua sắm ảnh hưởng đến môi trường thế nào?
+v bargain | n / v | món hời / trả giá | It was a real bargain.
+v shopping mall | phrase | trung tâm thương mại | We went to a new shopping mall.
+v window-shopping | n | đi ngắm hàng | I love window-shopping.
+v shopaholic | n | người nghiện mua sắm | My sister is a shopaholic.
+v overpriced | adj | đắt quá mức | Things at the airport are overpriced.
+v consumerism | n | chủ nghĩa tiêu dùng | Consumerism harms the planet.
+v haggle | v | mặc cả | Tourists haggle at the market.
+v splash out | phrasal v | vung tiền | I splashed out on a new bag.
+s2 {o:A place I love to visit is} Bến Thành Market in the heart of Hồ Chí Minh City. | Nơi mình thích ghé là chợ Bến Thành ở trung tâm Thành phố Hồ Chí Minh.
+s2 {l:It sells} almost everything, from fabric and coffee beans to souvenirs and street food, {l:so} it's like a small city inside one building. | Ở đó bán gần như mọi thứ, từ vải vóc, hạt cà phê tới đồ lưu niệm và đồ ăn, nên giống như một thành phố nhỏ trong một toà nhà.
+s2 {l:I go there} about once a month, {l:usually} with foreign friends, {f:because, to be honest,} I love helping them haggle. | Mình đến khoảng mỗi tháng một lần, thường là với bạn nước ngoài, vì nói thật là mình rất thích giúp họ mặc cả.
+s2 {l:I like it because} it's noisy, colourful and full of life, {l:and} it has kept its old atmosphere {l:even though} the city around it has changed so much. | Mình thích vì nó ồn ào, đầy màu sắc và sức sống, và nó vẫn giữ không khí xưa dù thành phố xung quanh đã thay đổi rất nhiều.
+q3 1
+s3 {o:I think there are a few reasons, but mostly it's about emotions.} | Mình nghĩ có vài lý do, nhưng chủ yếu là cảm xúc.
+s3 {l:Because} buying something new gives a quick feeling of happiness, {l:and} advertising makes us believe we need it, {l:especially} during sales. | Vì mua đồ mới mang lại cảm giác vui nhanh chóng, và quảng cáo khiến ta tin là mình cần nó, nhất là trong mùa giảm giá.
+s3 {l:For example,} {f:I have to admit,} I bought three T-shirts on a "buy two get one free" deal, and I've only worn one. | Ví dụ, mình phải thừa nhận đã mua ba áo thun vì chương trình "mua hai tặng một", và mới mặc có một cái.
+#82|👗|Clothes & Fashion|Quần áo & thời trang|style,trend,outfit
+1 What kind of clothes do you usually wear? | Bạn thường mặc kiểu quần áo nào?
+1 Do you care about fashion? | Bạn có quan tâm đến thời trang không?
+1 Do you wear different clothes at work and at home? | Bạn có mặc đồ khác nhau ở chỗ làm và ở nhà không?
+1 What colours do you like to wear? | Bạn thích mặc màu gì?
+2 Describe a piece of clothing that is special to you. | Hãy mô tả một món đồ mặc đặc biệt với bạn.
+- what it is | đó là gì
+- where you got it | bạn có nó từ đâu
+- when you wear it | bạn mặc nó khi nào
++ and explain why it is special to you | và giải thích vì sao nó đặc biệt với bạn
+3 Why do young people follow fashion trends? | Vì sao giới trẻ chạy theo xu hướng thời trang?
+3 Should workers have to wear uniforms? | Người lao động có nên phải mặc đồng phục không?
+3 What are the problems with fast fashion? | Thời trang nhanh có những vấn đề gì?
+3 Is traditional clothing still important in your country? | Trang phục truyền thống có còn quan trọng ở nước bạn không?
+v outfit | n | bộ trang phục | I love your outfit today.
+v trendy | adj | hợp mốt | She always wears trendy clothes.
+v fast fashion | phrase | thời trang nhanh | Fast fashion creates huge waste.
+v áo dài | n | áo dài | I wear an áo dài at Tết.
+v dress code | phrase | quy định trang phục | Our office has a strict dress code.
+v second-hand | adj | đồ cũ, đã qua sử dụng | I buy second-hand jackets.
+v out of fashion | phrase | lỗi mốt | Those jeans are out of fashion.
+v suit someone | phrase | hợp với ai | Blue really suits you.
+s2 {o:A piece of clothing that's special to me is} a white áo dài that my mother had made for me. | Một món đồ đặc biệt với mình là chiếc áo dài trắng mẹ đặt may cho mình.
+s2 {l:She got it} from an old tailor in Huế, {l:who} also made my mother's own áo dài when she was young. | Mẹ đặt nó ở một tiệm may lâu đời tại Huế, nơi cũng từng may áo dài cho mẹ hồi trẻ.
+s2 {l:I wear it} only on special occasions, like my university graduation {l:and} the first day of Tết, {f:so, you know,} it still looks brand new. | Mình chỉ mặc vào dịp đặc biệt như lễ tốt nghiệp đại học và mùng Một Tết, nên bạn biết đó, nó vẫn như mới.
+s2 {l:It's special because} it connects me with my mother's youth, {l:and} whenever I wear it, I feel elegant {l:and} proud of Vietnamese culture. | Nó đặc biệt vì kết nối mình với tuổi trẻ của mẹ, và mỗi lần mặc mình thấy duyên dáng và tự hào về văn hoá Việt.
+q3 3
+s3 {o:I'd say the biggest problem is waste.} | Mình sẽ nói vấn đề lớn nhất là rác thải.
+s3 {l:Because} clothes are so cheap, people wear them a few times {l:and then} throw them away, {l:and} most of them end up in landfill. | Vì quần áo quá rẻ, người ta mặc vài lần rồi bỏ, và phần lớn chúng nằm ở bãi rác.
+s3 {l:On top of that,} {f:sadly,} workers in some factories are paid very little and work in unsafe conditions. | Thêm vào đó, buồn là công nhân ở một số nhà máy bị trả lương rất thấp và làm việc trong điều kiện không an toàn.
+#83|👟|Shoes|Giày dép|sneakers,comfortable,pair
+1 What kind of shoes do you usually wear? | Bạn thường mang loại giày nào?
+1 How many pairs of shoes do you have? | Bạn có bao nhiêu đôi giày?
+1 Do you prefer comfortable shoes or fashionable ones? | Bạn thích giày thoải mái hay giày thời trang?
+1 Do people in your country take off their shoes at home? | Người nước bạn có cởi giày khi vào nhà không?
+2 Describe a pair of shoes you bought that you really liked. | Hãy mô tả một đôi giày bạn mua và rất thích.
+- what the shoes looked like | đôi giày trông như thế nào
+- where you bought them | bạn mua ở đâu
+- when you wear them | bạn mang chúng khi nào
++ and explain why you liked them | và giải thích vì sao bạn thích chúng
+3 Why are some people willing to pay a lot for brand-name shoes? | Vì sao một số người sẵn sàng trả nhiều tiền cho giày hàng hiệu?
+3 Should schools require students to wear a particular kind of shoes? | Trường học có nên quy định học sinh mang một loại giày nhất định không?
+3 How do shoes show a person's personality? | Giày dép thể hiện tính cách con người thế nào?
+3 Why do sneakers have such a big fan culture? | Vì sao giày thể thao lại có văn hoá người hâm mộ lớn như vậy?
+v sneakers | n | giày thể thao | I wear sneakers every day.
+v a pair of | phrase | một đôi | I bought a pair of boots.
+v comfortable | adj | thoải mái | These shoes are so comfortable.
+v brand-name | adj | hàng hiệu | Brand-name shoes are expensive.
+v wear out | phrasal v | mòn, hư | My shoes wore out quickly.
+v sandals | n | dép xăng-đan | I wear sandals in summer.
+v blister | n | vết phồng rộp | New shoes gave me blisters.
+v limited edition | phrase | phiên bản giới hạn | He collects limited edition sneakers.
+s2 {o:I'd like to talk about} a pair of grey running shoes that I bought last year. | Mình muốn kể về đôi giày chạy bộ màu xám mình mua năm ngoái.
+s2 {l:They're} light and simple, with a soft sole {l:and} small orange lines on the side, {f:so, honestly,} they don't look special at all. | Chúng nhẹ và đơn giản, đế mềm, có vài đường cam nhỏ bên hông, nên nói thật là trông không có gì đặc biệt.
+s2 {l:I bought them} at a sports shop near my office {l:after} the staff watched me walk and recommended the right size. | Mình mua ở một cửa hàng thể thao gần văn phòng sau khi nhân viên xem cách mình đi và gợi ý đúng cỡ.
+s2 {l:I liked them because} they're so comfortable that I wear them for running {l:and} travelling, {l:and} I walked twenty thousand steps in Singapore {l:without} a single blister. | Mình thích vì chúng thoải mái tới mức mình mang cả khi chạy bộ lẫn đi du lịch, và mình đã đi hai mươi nghìn bước ở Singapore mà không bị phồng chân lần nào.
+q3 1
+s3 {o:I think it's mostly about image.} | Mình nghĩ chủ yếu là vì hình ảnh.
+s3 {l:Because} a famous logo shows others that you're successful or fashionable, {l:and} some people believe expensive shoes last longer. | Vì logo nổi tiếng cho người khác thấy bạn thành đạt hay sành điệu, và một số người tin giày đắt thì bền hơn.
+s3 {l:For example,} {f:you know,} my cousin saved for three months to buy limited edition sneakers, and he only wears them on special days. | Ví dụ, bạn biết đấy, em họ mình tiết kiệm ba tháng để mua đôi giày phiên bản giới hạn, và chỉ mang vào những ngày đặc biệt.
+#84|⌚|Watches & Time|Đồng hồ & thời gian|punctual,late,schedule
+1 Do you wear a watch? | Bạn có đeo đồng hồ không?
+1 Are you usually on time? | Bạn có thường đúng giờ không?
+1 How do you feel when other people are late? | Bạn cảm thấy thế nào khi người khác trễ hẹn?
+1 Did you have a watch when you were a child? | Hồi nhỏ bạn có đồng hồ không?
+2 Describe a time when you were late for something important. | Hãy mô tả một lần bạn trễ một việc quan trọng.
+- what it was | đó là việc gì
+- why you were late | vì sao bạn trễ
+- what happened as a result | hậu quả là gì
++ and explain how you felt about it | và giải thích bạn cảm thấy thế nào
+3 Is being on time equally important in all cultures? | Đúng giờ có quan trọng như nhau ở mọi nền văn hoá không?
+3 Why do people still buy expensive watches when phones show the time? | Vì sao người ta vẫn mua đồng hồ đắt tiền khi điện thoại đã hiển thị giờ?
+3 Should employees be punished for being late? | Nhân viên có nên bị phạt khi đi trễ không?
+3 Do people today feel that time passes more quickly? | Người ngày nay có cảm thấy thời gian trôi nhanh hơn không?
+v punctual | adj | đúng giờ | My boss is always punctual.
+v run late | phrase | bị trễ | Sorry, I'm running late.
+v on the dot | idiom | đúng giờ chính xác | The meeting started at nine on the dot.
+v oversleep | v | ngủ quên | I overslept and missed the bus.
+v rush | v | vội vã | I rushed to the station.
+v luxury watch | phrase | đồng hồ xa xỉ | A luxury watch can cost a fortune.
+v make a bad impression | phrase | gây ấn tượng xấu | Being late makes a bad impression.
+v time flies | idiom | thời gian trôi nhanh | Time flies when you're busy.
+s2 {o:Let me tell you about} the morning I was late for my best friend's wedding ceremony. | Để mình kể về buổi sáng mình trễ lễ cưới của bạn thân.
+s2 {l:I was late because} I overslept after a late night at work, {l:and then} a sudden rainstorm caused a huge traffic jam. | Mình trễ vì ngủ quên sau một đêm làm việc muộn, rồi một cơn mưa bất chợt gây kẹt xe nghiêm trọng.
+s2 {l:As a result,} I missed the moment when she walked in with her father, {f:which, honestly,} I'd been looking forward to for months. | Kết quả là mình lỡ khoảnh khắc bạn ấy cùng bố bước vào, điều mà nói thật mình đã mong chờ suốt mấy tháng.
+s2 {l:I felt} terrible and embarrassed, {l:but} she just hugged me and laughed, {l:and} since then I always set two alarms {l:before} important days. | Mình thấy rất tệ và xấu hổ, nhưng bạn chỉ ôm mình và cười, và từ đó mình luôn đặt hai báo thức trước những ngày quan trọng.
+q3 1
+s3 {o:No, I don't think so.} | Không, mình không nghĩ vậy.
+s3 {l:In some countries,} like Germany or Japan, arriving even five minutes late is rude, {l:whereas} in other places people are more relaxed about time. | Ở một số nước như Đức hay Nhật, đến trễ năm phút đã là bất lịch sự, trong khi ở nơi khác người ta thoải mái hơn về giờ giấc.
+s3 {l:For example,} {f:to be honest,} in Vietnam a party invitation for seven often means guests arrive around half past seven. | Ví dụ, nói thật là ở Việt Nam thiệp mời tiệc lúc bảy giờ thường có nghĩa khách đến khoảng bảy rưỡi.
+#85|💰|Money & Saving|Tiền bạc & tiết kiệm|budget,save,spend
+1 Do you prefer saving money or spending it? | Bạn thích tiết kiệm hay tiêu tiền?
+1 What do you usually spend most of your money on? | Bạn thường tiêu nhiều tiền nhất vào việc gì?
+1 Did you get pocket money as a child? | Hồi nhỏ bạn có được cho tiền tiêu vặt không?
+1 Do you keep track of what you spend? | Bạn có theo dõi chi tiêu của mình không?
+2 Describe a time when you saved money to buy something special. | Hãy mô tả một lần bạn tiết kiệm tiền để mua thứ gì đó đặc biệt.
+- what you wanted to buy | bạn muốn mua gì
+- how long you saved for it | bạn tiết kiệm bao lâu
+- how you saved the money | bạn tiết kiệm bằng cách nào
++ and explain how you felt when you finally bought it | và giải thích bạn cảm thấy thế nào khi cuối cùng mua được nó
+3 Should schools teach children how to manage money? | Trường học có nên dạy trẻ cách quản lý tiền không?
+3 Why do some young people find it hard to save? | Vì sao một số người trẻ thấy khó tiết kiệm?
+3 Is it a good idea to buy things on credit? | Mua đồ trả góp hoặc bằng tín dụng có phải ý hay không?
+3 Will cash disappear completely in the future? | Tiền mặt có biến mất hoàn toàn trong tương lai không?
+v budget | n / v | ngân sách / lập ngân sách | I budget carefully every month.
+v put aside | phrasal v | để dành | I put aside some money every week.
+v pocket money | phrase | tiền tiêu vặt | I saved my pocket money for a bike.
+v tighten my belt | idiom | thắt lưng buộc bụng | I had to tighten my belt for months.
+v in debt | phrase | mắc nợ | Credit cards can put you in debt.
+v financial literacy | phrase | hiểu biết tài chính | Financial literacy should be taught early.
+v splurge | v | chi mạnh tay | I splurged on a nice dinner.
+v worth every penny | idiom | đáng từng đồng | The laptop was worth every penny.
+s2 {o:I'd like to talk about} the time I saved up to buy my first laptop when I was a university student. | Mình muốn kể về lần mình tiết kiệm để mua chiếc laptop đầu tiên hồi còn sinh viên.
+s2 {l:I saved for} about eight months, {l:because} I needed a good laptop for my accounting software, {l:and} I didn't want to ask my parents. | Mình tiết kiệm khoảng tám tháng, vì cần laptop tốt để chạy phần mềm kế toán, và mình không muốn xin bố mẹ.
+s2 {l:To save money,} I tutored maths in the evenings, cooked at home {f:and, um,} stopped buying bubble tea, {l:which} was the hardest part. | Để tiết kiệm, mình dạy kèm toán buổi tối, nấu ăn ở nhà và, ừm, bỏ uống trà sữa, đó là phần khó nhất.
+s2 {l:When I finally bought it,} I felt incredibly proud, {l:because} it was the first big thing I paid for myself, {l:and} it was worth every penny. | Khi cuối cùng mua được, mình thấy tự hào vô cùng, vì đó là món lớn đầu tiên mình tự trả tiền, và nó đáng từng đồng.
+q3 1
+s3 {o:Yes, absolutely, I think it's one of the most useful lessons.} | Có, chắc chắn, mình nghĩ đó là một trong những bài học hữu ích nhất.
+s3 {l:Because} many adults make money mistakes simply because nobody taught them about budgets, interest {l:or} debt when they were young. | Vì nhiều người lớn mắc sai lầm về tiền chỉ vì hồi nhỏ không ai dạy họ về ngân sách, lãi suất hay nợ.
+s3 {l:For example,} {f:you know,} some of my friends got into credit card debt in their first job because they didn't understand how interest works. | Ví dụ, bạn biết đấy, vài người bạn mình mắc nợ thẻ tín dụng ngay công việc đầu tiên vì không hiểu lãi suất hoạt động thế nào.
+#86|🤝|Good Service|Dịch vụ tốt|customer service,staff,satisfied
+1 Do you often complain when you receive bad service? | Bạn có hay phàn nàn khi nhận dịch vụ kém không?
+1 What makes good customer service, in your opinion? | Theo bạn, thế nào là dịch vụ khách hàng tốt?
+1 Have you ever worked with customers? | Bạn đã từng làm việc với khách hàng chưa?
+1 Do you leave reviews for shops or restaurants? | Bạn có để lại đánh giá cho cửa hàng hay nhà hàng không?
+2 Describe a time when you received good service in a shop or company. | Hãy mô tả một lần bạn nhận được dịch vụ tốt ở một cửa hàng hoặc công ty.
+- where it was | đó là ở đâu
+- what you needed | bạn cần gì
+- what the staff did | nhân viên đã làm gì
++ and explain why you think it was good service | và giải thích vì sao bạn nghĩ đó là dịch vụ tốt
+3 Why do some companies offer much better service than others? | Vì sao một số công ty có dịch vụ tốt hơn hẳn những công ty khác?
+3 Will chatbots replace human customer service staff? | Chatbot có thay thế nhân viên chăm sóc khách hàng không?
+3 Is the customer always right? | Khách hàng có luôn luôn đúng không?
+3 How do online reviews affect businesses? | Đánh giá online ảnh hưởng thế nào đến doanh nghiệp?
+v customer service | phrase | dịch vụ khách hàng | Their customer service is excellent.
+v go the extra mile | idiom | làm hơn mức cần thiết | The staff went the extra mile for me.
+v helpful | adj | nhiệt tình giúp đỡ | The assistant was very helpful.
+v complaint | n | lời phàn nàn | They handled my complaint quickly.
+v exchange | v / n | đổi hàng | They let me exchange the shirt.
+v satisfied | adj | hài lòng | I was completely satisfied.
+v word of mouth | phrase | truyền miệng | Good service spreads by word of mouth.
+v loyal customer | phrase | khách hàng trung thành | Good service creates loyal customers.
+s2 {o:I'd like to describe} the excellent service I received at a small phone repair shop near my flat. | Mình muốn kể về dịch vụ tuyệt vời mình nhận được ở một tiệm sửa điện thoại nhỏ gần nhà.
+s2 {l:I needed} help {l:because} I dropped my phone in water the night before an important trip, {f:and, honestly,} I thought all my photos were gone. | Mình cần giúp vì làm rơi điện thoại xuống nước đúng đêm trước một chuyến đi quan trọng, và nói thật mình tưởng mất hết ảnh rồi.
+s2 {l:The owner} stayed open an extra hour, dried the phone carefully {l:and} saved all my data, {l:but} he only charged me a small fee. | Anh chủ tiệm mở cửa thêm một tiếng, sấy khô máy cẩn thận và cứu toàn bộ dữ liệu, mà chỉ lấy một khoản phí nhỏ.
+s2 {l:I think it was good service because} he went the extra mile {l:and} explained everything honestly, {l:so} now I recommend his shop to everyone I know. | Mình nghĩ đó là dịch vụ tốt vì anh làm hơn mức cần thiết và giải thích mọi thứ trung thực, nên giờ mình giới thiệu tiệm anh cho mọi người quen.
+q3 3
+s3 {o:Hmm, I wouldn't say always.} | Hmm, mình không nói là luôn luôn.
+s3 {l:Because} some customers are rude or make unreasonable demands, {l:and} staff also deserve respect, {l:so} businesses shouldn't accept everything. | Vì có những khách thô lỗ hoặc đòi hỏi vô lý, và nhân viên cũng xứng đáng được tôn trọng, nên doanh nghiệp không nên chấp nhận mọi thứ.
+s3 {l:That said,} {f:in my experience,} listening carefully to a customer usually solves the problem faster than arguing. | Dù vậy, theo kinh nghiệm của mình, lắng nghe khách kỹ lưỡng thường giải quyết vấn đề nhanh hơn là tranh cãi.
+#87|✍️|Paper & Handwriting|Giấy & chữ viết tay|notebook,letter,write by hand
+1 Do you still write by hand? | Bạn còn viết tay không?
+1 Do you prefer taking notes on paper or on a device? | Bạn thích ghi chép trên giấy hay trên thiết bị?
+1 Have you ever written a letter to someone? | Bạn đã bao giờ viết thư cho ai chưa?
+1 Is your handwriting easy to read? | Chữ viết tay của bạn có dễ đọc không?
+2 Describe a letter or card you received that made you happy. | Hãy mô tả một lá thư hoặc tấm thiệp bạn nhận được khiến bạn vui.
+- who sent it | ai gửi nó
+- when you received it | bạn nhận được khi nào
+- what it said | nó viết gì
++ and explain why it made you happy | và giải thích vì sao nó làm bạn vui
+3 Will people stop writing by hand in the future? | Trong tương lai con người có ngừng viết tay không?
+3 Should children still learn handwriting at school? | Trẻ em có nên vẫn học viết chữ ở trường không?
+3 Why do some people still prefer paper books and notebooks? | Vì sao một số người vẫn thích sách và sổ giấy?
+3 Is it important for offices to use less paper? | Văn phòng dùng ít giấy hơn có quan trọng không?
+v handwriting | n | chữ viết tay | My handwriting is terrible.
+v handwritten | adj | viết tay | I love handwritten notes.
+v jot down | phrasal v | ghi nhanh | I jot down ideas in a notebook.
+v stationery | n | văn phòng phẩm | I love buying cute stationery.
+v paperless | adj | không dùng giấy | Our office is going paperless.
+v personal touch | phrase | nét riêng, sự chân thành | A handwritten card has a personal touch.
+v illegible | adj | khó đọc, không đọc được | The doctor's notes were illegible.
+v keepsake | n | vật kỷ niệm | I keep her letter as a keepsake.
+s2 {o:I'd like to talk about} a handwritten card I received from my former student when I tutored English part-time. | Mình muốn kể về tấm thiệp viết tay mình nhận được từ học trò cũ khi mình dạy kèm tiếng Anh bán thời gian.
+s2 {l:She gave it to me} on Teachers' Day two years ago, {l:just} after she passed her high school English exam. | Em tặng mình vào ngày Nhà giáo hai năm trước, ngay sau khi em đỗ kỳ thi tiếng Anh cấp ba.
+s2 {l:In the card,} she wrote in English that I helped her stop being afraid of speaking, {f:and, oh,} she drew a little cartoon of us. | Trong thiệp, em viết bằng tiếng Anh rằng mình đã giúp em hết sợ nói, và à, em còn vẽ một bức hoạt hình nhỏ về hai cô trò.
+s2 {l:It made me happy because} it showed my effort really mattered, {l:and} a handwritten card has a personal touch {l:that} a text message can't match. | Nó làm mình vui vì cho thấy công sức của mình thật sự có ý nghĩa, và thiệp viết tay có sự chân thành mà tin nhắn không thể sánh được.
+q3 2
+s3 {o:Yes, I believe they should, at least for a few years.} | Có, mình tin là nên, ít nhất trong vài năm.
+s3 {l:Because} studies show that writing by hand helps children remember information {l:and} develop fine motor skills, {l:which} typing doesn't do as well. | Vì nhiều nghiên cứu cho thấy viết tay giúp trẻ ghi nhớ và phát triển vận động tinh, điều mà gõ phím không làm tốt bằng.
+s3 {l:For example,} {f:personally,} I still write new English words by hand, because I forget them quickly if I only type them. | Ví dụ, bản thân mình vẫn chép tay từ tiếng Anh mới, vì nếu chỉ gõ thì mình quên rất nhanh.
+#88|🪞|Mirrors & Appearance|Gương & ngoại hình|look,confidence,image
+1 How often do you look in the mirror? | Bạn có hay soi gương không?
+1 Do you have a favourite mirror at home? | Ở nhà bạn có chiếc gương yêu thích nào không?
+1 Is appearance important to you? | Ngoại hình có quan trọng với bạn không?
+1 Have you ever changed your appearance a lot? | Bạn đã bao giờ thay đổi ngoại hình nhiều chưa?
+2 Describe a time when you changed your appearance. | Hãy mô tả một lần bạn thay đổi ngoại hình.
+- what you changed | bạn đã thay đổi điều gì
+- when you did it | bạn làm khi nào
+- why you decided to do it | vì sao bạn quyết định làm vậy
++ and explain how people reacted | và giải thích mọi người đã phản ứng thế nào
+3 Why do people care so much about their appearance today? | Vì sao ngày nay mọi người quan tâm nhiều đến ngoại hình?
+3 Does appearance matter in job interviews? | Ngoại hình có quan trọng trong phỏng vấn xin việc không?
+3 Do social media put pressure on people to look perfect? | Mạng xã hội có tạo áp lực phải trông hoàn hảo không?
+3 Should cosmetic surgery be more strictly controlled? | Phẫu thuật thẩm mỹ có nên bị kiểm soát chặt hơn không?
+v appearance | n | ngoại hình | Don't judge people by their appearance.
+v makeover | n | sự thay đổi diện mạo | She had a complete makeover.
+v self-confidence | n | sự tự tin | A new haircut boosted my self-confidence.
+v look the part | idiom | trông hợp vai, đúng phong thái | Dress well to look the part.
+v cosmetic surgery | phrase | phẫu thuật thẩm mỹ | Cosmetic surgery is common now.
+v beauty standards | phrase | tiêu chuẩn sắc đẹp | Beauty standards keep changing.
+v first impression | phrase | ấn tượng đầu tiên | Looks affect first impressions.
+v hardly recognise | phrase | gần như không nhận ra | My friends hardly recognised me.
+s2 {o:I'd like to talk about} the time I cut my long hair really short last summer. | Mình muốn kể về lần mình cắt phăng mái tóc dài thành tóc ngắn vào hè năm ngoái.
+s2 {l:I did it} the week after I finished a big project, {l:because} I wanted a fresh start {l:and} the hot weather was unbearable. | Mình cắt ngay tuần sau khi xong một dự án lớn, vì muốn bắt đầu mới và thời tiết nóng không chịu nổi.
+s2 {l:To be honest,} I'd had long hair since primary school, {f:so, you know,} I sat in the salon for ten minutes {l:before} I said "go ahead". | Nói thật là mình để tóc dài từ hồi tiểu học, nên bạn biết đó, mình ngồi ở tiệm mười phút mới dám nói "cắt đi".
+s2 {l:People reacted} with surprise: my colleagues hardly recognised me, {l:but} most said it suited me, {l:and} I felt lighter and more confident. | Mọi người bất ngờ: đồng nghiệp gần như không nhận ra mình, nhưng hầu hết nói hợp, và mình thấy nhẹ nhõm, tự tin hơn.
+q3 3
+s3 {o:Yes, I think the pressure is huge, especially for teenagers.} | Có, mình nghĩ áp lực rất lớn, nhất là với tuổi teen.
+s3 {l:Because} people see edited photos all day, {l:so} they start to believe that perfect skin and bodies are normal, {l:even though} they aren't real. | Vì người ta xem ảnh đã chỉnh sửa cả ngày, nên bắt đầu tin làn da và vóc dáng hoàn hảo là bình thường, dù chúng không có thật.
+s3 {l:For example,} {f:sadly,} my young cousin refuses to post any photo without a beauty filter. | Ví dụ, buồn là em họ nhỏ của mình không chịu đăng ảnh nào nếu không có bộ lọc làm đẹp.
+#89|🔑|Losing Things|Đánh mất đồ|keys,wallet,lost property
+1 Do you often lose things? | Bạn có hay làm mất đồ không?
+1 What do you usually carry in your bag? | Bạn thường mang gì trong túi?
+1 What do you do to avoid losing things? | Bạn làm gì để tránh mất đồ?
+1 Have you ever found something that someone else lost? | Bạn đã bao giờ nhặt được đồ người khác đánh rơi chưa?
+2 Describe a time when you lost something important. | Hãy mô tả một lần bạn làm mất thứ gì đó quan trọng.
+- what you lost | bạn làm mất gì
+- where and when you lost it | bạn làm mất ở đâu và khi nào
+- what you did to find it | bạn đã làm gì để tìm
++ and explain how you felt about losing it | và giải thích bạn cảm thấy thế nào khi mất nó
+3 Why are some people more careless than others? | Vì sao một số người đãng trí hơn người khác?
+3 Should people always return things they find? | Mọi người có nên luôn trả lại đồ nhặt được không?
+3 How can technology help people find lost items? | Công nghệ có thể giúp tìm đồ thất lạc như thế nào?
+3 Do people value their belongings less than in the past? | Con người có ít trân trọng đồ đạc của mình hơn trước không?
+v misplace | v | để nhầm chỗ | I misplaced my keys again.
+v absent-minded | adj | đãng trí | I'm quite absent-minded.
+v lost property office | phrase | phòng đồ thất lạc | I asked at the lost property office.
+v retrace my steps | phrase | đi lại con đường đã qua | I retraced my steps to find it.
+v hand in | phrasal v | nộp lại, giao nộp | Someone handed in my wallet.
+v panic | v | hoảng loạn | I panicked when I couldn't find my passport.
+v tracker | n | thiết bị định vị | I put a tracker on my keys.
+v relief | n | sự nhẹ nhõm | It was such a relief to find it.
+s2 {o:Let me tell you about} the time I lost my wallet on a bus in Đà Nẵng. | Để mình kể về lần mình làm mất ví trên xe buýt ở Đà Nẵng.
+s2 {l:It happened} last spring {l:when} I was visiting friends, {l:and} I only noticed it was gone {l:after} I got off near the beach. | Chuyện xảy ra mùa xuân năm ngoái khi mình đi thăm bạn, và mình chỉ phát hiện mất ví sau khi xuống xe gần bãi biển.
+s2 {l:First} I panicked, {l:then} I retraced my steps {l:and} called the bus company, {f:and, believe it or not,} the driver had already found it under a seat. | Đầu tiên mình hoảng, rồi đi lại con đường cũ và gọi cho hãng xe buýt, và tin hay không, bác tài đã tìm thấy nó dưới ghế.
+s2 {l:Losing it made me feel} sick with worry, {l:because} it had my ID card and bank cards, {l:so} getting it back was an enormous relief. | Mất ví khiến mình lo phát ốm, vì trong đó có căn cước và thẻ ngân hàng, nên tìm lại được là nhẹ nhõm vô cùng.
+q3 2
+s3 {o:Yes, I strongly believe they should.} | Có, mình tin chắc là nên.
+s3 {l:Because} you can imagine how worried the owner is, {l:and} if everyone returned lost items, society would be much more trusting. | Vì bạn có thể hình dung chủ nhân lo thế nào, và nếu ai cũng trả lại đồ nhặt được, xã hội sẽ tin tưởng nhau hơn nhiều.
+s3 {l:For example,} {f:you know,} that bus driver in Đà Nẵng made me trust strangers again, so I always hand in things I find now. | Ví dụ, bạn biết đó, bác tài xe buýt ở Đà Nẵng khiến mình tin người lạ trở lại, nên giờ nhặt được gì mình cũng nộp lại.
+#90|⚖️|Rules & Laws|Quy định & luật lệ|rule,fine,obey
+1 Did your school have many rules? | Trường của bạn có nhiều quy định không?
+1 Do you always follow rules? | Bạn có luôn tuân thủ quy định không?
+1 Is there a rule at home that your family follows? | Gia đình bạn có quy định nào ở nhà không?
+1 Have you ever broken a rule? | Bạn đã bao giờ phạm quy chưa?
+2 Describe a rule that you think is important. | Hãy mô tả một quy định mà bạn nghĩ là quan trọng.
+- what the rule is | đó là quy định gì
+- where it applies | nó áp dụng ở đâu
+- what happens if people break it | chuyện gì xảy ra nếu vi phạm
++ and explain why you think it is important | và giải thích vì sao bạn nghĩ nó quan trọng
+3 Why do some people break rules? | Vì sao một số người vi phạm quy định?
+3 Are strict punishments the best way to stop people breaking the law? | Hình phạt nghiêm khắc có phải cách tốt nhất để ngăn vi phạm pháp luật không?
+3 Should children be allowed to help make rules at school? | Có nên cho trẻ em tham gia đặt ra nội quy trường học không?
+3 How have traffic rules in your country changed in recent years? | Luật giao thông ở nước bạn đã thay đổi thế nào trong những năm gần đây?
+v obey | v | tuân thủ | Drivers must obey traffic rules.
+v break the rules | phrase | phạm quy | He was punished for breaking the rules.
+v fine | n / v | tiền phạt / phạt tiền | I got a fine for speeding.
+v strict | adj | nghiêm khắc | The new law is very strict.
+v enforce | v | thực thi | The police enforce the law.
+v helmet | n | mũ bảo hiểm | Wearing a helmet is compulsory.
+v deterrent | n | biện pháp răn đe | Heavy fines are a strong deterrent.
+v common sense | phrase | lẽ thường | Many rules are just common sense.
+s2 {o:A rule I think is really important is} the law that motorbike riders must wear helmets in Vietnam. | Một quy định mình nghĩ rất quan trọng là luật bắt buộc người đi xe máy ở Việt Nam phải đội mũ bảo hiểm.
+s2 {l:It applies} everywhere on public roads, {l:and} it's for both drivers and passengers, {l:including} children. | Nó áp dụng trên mọi tuyến đường công cộng, cho cả người lái lẫn người ngồi sau, kể cả trẻ em.
+s2 {l:If people break it,} they have to pay a fine, {f:and, honestly,} the police are quite strict about it these days. | Nếu vi phạm, người ta phải nộp phạt, và nói thật là dạo này cảnh sát khá nghiêm.
+s2 {l:I think it's important because} millions of people ride motorbikes every day, {l:so} a simple helmet saves countless lives, {l:and} my cousin survived an accident thanks to his. | Mình nghĩ nó quan trọng vì hàng triệu người đi xe máy mỗi ngày, nên một chiếc mũ đơn giản cứu vô số mạng người, và anh họ mình sống sót sau một vụ tai nạn nhờ chiếc mũ.
+q3 4
+s3 {o:Oh, they've become much stricter, I'd say.} | Ồ, mình sẽ nói là đã nghiêm hơn nhiều.
+s3 {l:For example,} the rule about drinking and driving is now zero tolerance, {l:and} fines are much higher, {l:so} many people take taxis after parties. | Ví dụ, quy định về rượu bia khi lái xe giờ là không khoan nhượng, và mức phạt cao hơn nhiều, nên nhiều người đi taxi sau tiệc.
+s3 {l:As a result,} {f:I think,} the roads feel a little safer at night than they did a few years ago. | Kết quả là, mình nghĩ đường sá ban đêm có cảm giác an toàn hơn một chút so với vài năm trước.

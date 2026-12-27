@@ -1,0 +1,300 @@
+#91|👨‍👩‍👧|Family|Gia đình|relatives,close,generation
+1 How many people are there in your family? | Gia đình bạn có bao nhiêu người?
+1 Who are you closest to in your family? | Bạn thân với ai nhất trong gia đình?
+1 How often do you see your relatives? | Bạn có hay gặp họ hàng không?
+1 What do you usually do together as a family? | Cả nhà bạn thường làm gì cùng nhau?
+2 Describe a family member you are proud of. | Hãy mô tả một người thân mà bạn tự hào.
+- who this person is | người đó là ai
+- what they do | họ làm gì
+- what they have achieved | họ đã đạt được gì
++ and explain why you are proud of them | và giải thích vì sao bạn tự hào về họ
+3 Is it good for three generations to live together? | Ba thế hệ sống chung có tốt không?
+3 How have families in your country changed in recent years? | Gia đình ở nước bạn đã thay đổi thế nào trong những năm gần đây?
+3 Who should look after elderly parents? | Ai nên chăm sóc cha mẹ già?
+3 Why do some young couples decide to have fewer children? | Vì sao một số cặp vợ chồng trẻ quyết định sinh ít con hơn?
+v extended family | phrase | đại gia đình | I grew up in an extended family.
+v take after | phrasal v | giống (người thân) | I take after my father.
+v close-knit | adj | gắn bó khăng khít | We're a close-knit family.
+v bring up | phrasal v | nuôi dạy | My grandparents brought me up.
+v sacrifice | n / v | sự hy sinh / hy sinh | My parents made many sacrifices.
+v generation gap | phrase | khoảng cách thế hệ | There's a generation gap at home.
+v look after | phrasal v | chăm sóc | I look after my grandma at weekends.
+v role model | phrase | tấm gương | My mother is my role model.
+s2 {o:The family member I'm most proud of is} my mother, who is a primary school teacher. | Người thân mình tự hào nhất là mẹ, một cô giáo tiểu học.
+s2 {l:She has taught} for almost thirty years in a small school near our hometown, {l:and} she still marks homework every evening {l:after} dinner. | Mẹ đã dạy gần ba mươi năm ở một ngôi trường nhỏ gần quê, và tối nào sau bữa cơm mẹ vẫn chấm bài.
+s2 {l:Last year,} she was recognised as an outstanding teacher of the province, {f:and, you know,} many of her former students came back to thank her. | Năm ngoái mẹ được công nhận là giáo viên tiêu biểu của tỉnh, và bạn biết không, nhiều học trò cũ đã quay về cảm ơn mẹ.
+s2 {l:I'm proud of her because} she brought up three children {l:while} working full-time, {l:and} she never stopped caring about other people's children too. | Mình tự hào về mẹ vì mẹ nuôi ba đứa con trong khi đi làm toàn thời gian, và chưa bao giờ thôi quan tâm đến con của người khác.
+q3 1
+s3 {o:I'd say it has both advantages and disadvantages.} | Mình sẽ nói nó có cả ưu và nhược điểm.
+s3 {l:On the plus side,} grandparents can help with childcare {l:and} children learn family values, {l:but on the other hand,} different generations often disagree about small things. | Về mặt tích cực, ông bà có thể phụ chăm cháu và trẻ học được giá trị gia đình, nhưng mặt khác các thế hệ thường bất đồng về những chuyện nhỏ.
+s3 {l:For example,} {f:to be honest,} my grandmother and my mum still argue about how much rice I should eat. | Ví dụ, nói thật là bà và mẹ mình vẫn còn tranh luận chuyện mình nên ăn bao nhiêu cơm.
+#92|🍻|Friends & Evenings Out|Bạn bè & những buổi tối đi chơi|friendship,hang out,memories
+1 How often do you meet your friends? | Bạn có hay gặp bạn bè không?
+1 Do you have more friends now than when you were younger? | Bây giờ bạn có nhiều bạn hơn hồi nhỏ không?
+1 What do you usually do with your friends? | Bạn thường làm gì cùng bạn bè?
+1 Do you prefer having a few close friends or many friends? | Bạn thích có vài người bạn thân hay nhiều bạn?
+2 Describe an enjoyable evening you had with your friends. | Hãy mô tả một buổi tối vui vẻ bạn có cùng bạn bè.
+- when it was | đó là khi nào
+- where you went | các bạn đã đi đâu
+- what you did | các bạn đã làm gì
++ and explain why it was so enjoyable | và giải thích vì sao nó vui đến vậy
+3 What makes a good friend? | Điều gì làm nên một người bạn tốt?
+3 Is it possible to have real friends online? | Có thể có bạn thật sự qua mạng không?
+3 Why do people lose touch with friends as they get older? | Vì sao người ta mất liên lạc với bạn bè khi lớn tuổi hơn?
+3 Are friends more important than family for young people? | Với người trẻ, bạn bè có quan trọng hơn gia đình không?
+v close friend | phrase | bạn thân | I have three close friends.
+v hang out | phrasal v | đi chơi | We hang out every Friday.
+v lose touch | phrase | mất liên lạc | I lost touch with my school friends.
+v catch up | phrasal v | hàn huyên, cập nhật chuyện | We caught up over dinner.
+v trustworthy | adj | đáng tin | A good friend is trustworthy.
+v have a blast | idiom | vui hết cỡ | We had a blast at the night market.
+v inside joke | phrase | chuyện đùa riêng | We have so many inside jokes.
+v stick by | phrasal v | ở bên, ủng hộ | Real friends stick by you.
+s2 {o:I'd like to talk about} an evening last month when my old university friends and I went to a rooftop barbecue restaurant. | Mình muốn kể về một buổi tối tháng trước khi mình và nhóm bạn đại học cũ đi ăn ở một nhà hàng nướng trên sân thượng.
+s2 {l:We went to} a place in District 7 with a view of the river, {l:because} one friend had just come back from working in Japan. | Tụi mình đến một quán ở Quận 7 nhìn ra sông, vì một người bạn vừa đi làm ở Nhật về.
+s2 {l:We grilled food,} told old stories {l:and} looked at photos from our student days, {f:and, oh,} we laughed so loudly that other tables stared at us. | Tụi mình nướng đồ ăn, kể chuyện cũ và xem ảnh thời sinh viên, và à, cười to tới mức bàn bên nhìn sang.
+s2 {l:It was so enjoyable because} we hadn't all been together for three years, {l:yet} it felt like no time had passed, {l:which} shows how strong real friendship is. | Nó vui như vậy vì cả nhóm đã ba năm không gặp đủ mặt, vậy mà cảm giác như chưa hề xa cách, điều đó cho thấy tình bạn thật bền chặt thế nào.
+q3 3
+s3 {o:I think it's mainly because of time and responsibilities.} | Mình nghĩ chủ yếu là do thời gian và trách nhiệm.
+s3 {l:Because} people get jobs, get married {l:and} move to different cities, {l:so} it becomes harder to meet, {l:even if} they still care about each other. | Vì người ta đi làm, lập gia đình và chuyển đến thành phố khác, nên khó gặp nhau hơn, dù vẫn còn quan tâm.
+s3 {l:For example,} {f:you know,} in my group chat we plan a dinner every month, but usually only half of us can come. | Ví dụ, bạn biết đó, trong nhóm chat tụi mình tháng nào cũng hẹn ăn tối, nhưng thường chỉ một nửa đi được.
+#93|💡|Creative People|Người sáng tạo|idea,imagination,original
+1 When do you feel most creative? | Bạn thấy mình sáng tạo nhất vào lúc nào?
+1 What creative activities do you enjoy? | Bạn thích những hoạt động sáng tạo nào?
+1 Were you creative as a child? | Hồi nhỏ bạn có sáng tạo không?
+1 Do you need creativity in your job or studies? | Công việc hay việc học của bạn có cần sự sáng tạo không?
+2 Describe a friend of yours who is creative. | Hãy mô tả một người bạn của bạn rất sáng tạo.
+- who this friend is | người bạn đó là ai
+- how you met them | bạn quen họ như thế nào
+- what creative things they do | họ làm những điều sáng tạo gì
++ and explain why you think they are creative | và giải thích vì sao bạn nghĩ họ sáng tạo
+3 Can creativity be taught, or are people born with it? | Sự sáng tạo có thể dạy được hay là bẩm sinh?
+3 Why is creativity important in the modern workplace? | Vì sao sự sáng tạo quan trọng ở nơi làm việc hiện đại?
+3 Do schools in your country encourage creativity? | Trường học ở nước bạn có khuyến khích sáng tạo không?
+3 Will AI make people less creative? | AI có khiến con người kém sáng tạo đi không?
+v creative | adj | sáng tạo | She's incredibly creative.
+v think outside the box | idiom | tư duy đột phá | We need to think outside the box.
+v original | adj | độc đáo | His ideas are always original.
+v come up with | phrasal v | nghĩ ra | She came up with a great idea.
+v innovative | adj | đổi mới | It's an innovative design.
+v inspiration | n | nguồn cảm hứng | Nature is her inspiration.
+v resourceful | adj | tháo vát | He's resourceful with little money.
+v artistic | adj | có năng khiếu nghệ thuật | My sister is very artistic.
+s2 {o:The most creative friend I have is} Vy, who works as a graphic designer. | Người bạn sáng tạo nhất của mình là Vy, làm thiết kế đồ hoạ.
+s2 {l:We met} in an English club five years ago, {l:when} she designed funny posters for our events {f:and, well,} everyone wanted to know who made them. | Tụi mình gặp nhau ở một câu lạc bộ tiếng Anh năm năm trước, khi bạn thiết kế những tấm poster vui nhộn cho các sự kiện và, ừm, ai cũng muốn biết ai làm.
+s2 {l:Besides her job,} she turns old clothes into bags, paints murals for cafés {l:and} even makes stop-motion videos with her cat. | Ngoài công việc, bạn biến quần áo cũ thành túi xách, vẽ tranh tường cho quán cà phê và còn làm video hoạt hình tĩnh với con mèo của mình.
+s2 {l:I think she's creative because} she sees possibilities in ordinary things, {l:and} she's never afraid of trying ideas {l:that} might fail. | Mình nghĩ bạn sáng tạo vì bạn thấy khả năng trong những thứ bình thường, và không bao giờ sợ thử những ý tưởng có thể thất bại.
+q3 1
+s3 {o:I believe it's a bit of both, but mostly it can be developed.} | Mình tin là cả hai, nhưng chủ yếu có thể rèn luyện được.
+s3 {l:Because} some people are born curious, {l:but} creativity grows when people are allowed to experiment {l:and} make mistakes without being punished. | Vì có người sinh ra đã tò mò, nhưng sự sáng tạo phát triển khi được phép thử nghiệm và mắc lỗi mà không bị trách phạt.
+s3 {l:For example,} {f:you know,} Vy says she wasn't special at school, but a teacher let her redesign the class board, and that's how she started. | Ví dụ, bạn biết đó, Vy kể hồi đi học bạn không có gì đặc biệt, nhưng một cô giáo cho bạn trang trí lại bảng tin lớp, và bạn bắt đầu từ đó.
+#94|👴|Older People You Admire|Người lớn tuổi bạn ngưỡng mộ|wisdom,experience,respect
+1 Do you spend much time with older people? | Bạn có dành nhiều thời gian với người lớn tuổi không?
+1 What can you learn from older people? | Bạn có thể học được gì từ người lớn tuổi?
+1 Did you spend time with your grandparents as a child? | Hồi nhỏ bạn có hay ở với ông bà không?
+1 Do you enjoy listening to older people's stories? | Bạn có thích nghe người lớn tuổi kể chuyện không?
+2 Describe someone older than you that you admire. | Hãy mô tả một người lớn tuổi hơn bạn mà bạn ngưỡng mộ.
+- who this person is | người đó là ai
+- how you know them | bạn quen họ như thế nào
+- what they are like | họ là người như thế nào
++ and explain why you admire them | và giải thích vì sao bạn ngưỡng mộ họ
+3 Do young people respect older people as much as in the past? | Người trẻ có tôn trọng người lớn tuổi như ngày xưa không?
+3 What problems do elderly people face in modern society? | Người cao tuổi gặp những khó khăn gì trong xã hội hiện đại?
+3 Should retired people continue to work? | Người đã nghỉ hưu có nên tiếp tục làm việc không?
+3 How can younger and older people learn from each other? | Người trẻ và người già có thể học hỏi lẫn nhau thế nào?
+v wisdom | n | sự thông thái | My grandfather is full of wisdom.
+v life experience | phrase | kinh nghiệm sống | She has a lot of life experience.
+v retire | v | nghỉ hưu | He retired at sixty.
+v admire | v | ngưỡng mộ | I really admire her patience.
+v look up to | phrasal v | kính trọng, noi gương | I look up to my grandmother.
+v down-to-earth | adj | giản dị | He's very down-to-earth.
+v stay active | phrase | duy trì năng động | She stays active by gardening.
+v pass on | phrasal v | truyền lại | He passed on his skills to me.
+s2 {o:Someone older than me that I really admire is} Mr Bảo, a retired engineer who lives in my neighbourhood. | Một người lớn tuổi mình rất ngưỡng mộ là chú Bảo, kỹ sư đã nghỉ hưu sống trong khu phố mình.
+s2 {l:I know him} because we walk around the same lake every morning, {l:and} one day he started chatting with me in English, {f:which, honestly,} surprised me a lot. | Mình quen chú vì sáng nào cũng đi bộ quanh cùng một cái hồ, rồi một hôm chú bắt chuyện với mình bằng tiếng Anh, mà nói thật làm mình rất bất ngờ.
+s2 {l:He's} seventy, cheerful {l:and} curious, {l:and} he still reads English news every day {l:and} discusses big ideas with young people like me. | Chú bảy mươi tuổi, vui vẻ và ham hiểu biết, ngày nào vẫn đọc tin tiếng Anh và bàn chuyện lớn với người trẻ như mình.
+s2 {l:I admire him because} he proves that learning never stops, {l:and} our morning walks have become my favourite free English practice. | Mình ngưỡng mộ chú vì chú chứng minh việc học không bao giờ dừng, và những buổi đi bộ sáng đã thành buổi luyện tiếng Anh miễn phí mình thích nhất.
+q3 4
+s3 {o:I think the best way is simply spending time together.} | Mình nghĩ cách tốt nhất đơn giản là dành thời gian bên nhau.
+s3 {l:Because} older people can share life experience and patience, {l:while} young people can help with technology {l:and} new ideas. | Vì người lớn tuổi có thể chia sẻ kinh nghiệm sống và sự kiên nhẫn, trong khi người trẻ có thể giúp về công nghệ và ý tưởng mới.
+s3 {l:For example,} {f:you know,} I taught Mr Bảo how to video call his grandson in Australia, and he taught me how to stay calm during tough times. | Ví dụ, bạn biết đấy, mình dạy chú Bảo gọi video cho cháu ở Úc, còn chú dạy mình cách bình tĩnh lúc khó khăn.
+#95|🌟|Popular People|Người được yêu mến|likeable,charming,influence
+1 Were you popular at school? | Hồi đi học bạn có được nhiều người quý không?
+1 What kind of people do you like spending time with? | Bạn thích dành thời gian với kiểu người nào?
+1 Is it important to you to be liked by others? | Được người khác yêu mến có quan trọng với bạn không?
+1 Who was the most popular person in your class? | Ai là người được yêu mến nhất lớp bạn?
+2 Describe a popular person you know. | Hãy mô tả một người được nhiều người yêu mến mà bạn biết.
+- who this person is | người đó là ai
+- how you know them | bạn quen họ như thế nào
+- what they are like | họ là người như thế nào
++ and explain why you think they are so popular | và giải thích vì sao bạn nghĩ họ được yêu mến như vậy
+3 Why are some people more popular than others? | Vì sao một số người được yêu mến hơn người khác?
+3 Is being popular at school important for teenagers? | Được nổi tiếng ở trường có quan trọng với tuổi teen không?
+3 Do popular people make good leaders? | Người được yêu mến có làm lãnh đạo giỏi không?
+3 Is popularity on social media the same as real popularity? | Nổi tiếng trên mạng xã hội có giống được yêu mến ngoài đời không?
+v outgoing | adj | hướng ngoại | She's outgoing and friendly.
+v likeable | adj | dễ mến | He's a likeable guy.
+v charming | adj | duyên dáng, có sức hút | She's charming with everyone.
+v good listener | phrase | người biết lắng nghe | A good listener is always popular.
+v the life and soul of the party | idiom | linh hồn của bữa tiệc | Nam is the life and soul of the party.
+v approachable | adj | dễ gần | Our manager is very approachable.
+v genuine | adj | chân thành | People like genuine kindness.
+v make people feel at ease | phrase | khiến người khác thoải mái | He makes people feel at ease.
+s2 {o:The most popular person I know is} Nam, a colleague in the sales department. | Người được yêu mến nhất mình biết là Nam, đồng nghiệp ở phòng kinh doanh.
+s2 {l:I know him} from our office football team, {l:where} he's the captain, {f:even though, to be honest,} he isn't the best player. | Mình biết anh qua đội bóng văn phòng, nơi anh làm đội trưởng, dù nói thật anh không phải người đá giỏi nhất.
+s2 {l:He's} outgoing and funny, {l:but} he's also a good listener, {l:and} he remembers small details about everyone, like birthdays or a sick parent. | Anh hướng ngoại và vui tính, nhưng cũng biết lắng nghe, và nhớ những chi tiết nhỏ về mọi người như sinh nhật hay bố mẹ ai đang ốm.
+s2 {l:I think he's so popular because} his kindness is genuine, {l:so} people feel at ease around him, {l:and} he always shares credit with the team. | Mình nghĩ anh được yêu mến vì sự tử tế của anh là thật lòng, nên mọi người thấy thoải mái khi ở cạnh, và anh luôn chia công lao cho cả đội.
+q3 4
+s3 {o:No, I'd say they're quite different.} | Không, mình sẽ nói là khá khác nhau.
+s3 {l:Because} online popularity is about numbers, like followers and likes, {l:whereas} real popularity is about trust {l:and} how you treat people. | Vì nổi tiếng trên mạng là về con số như người theo dõi và lượt thích, còn được yêu mến ngoài đời là về lòng tin và cách bạn đối xử với người khác.
+s3 {l:For example,} {f:I mean,} someone can have a million followers but no friend to call when they're sick. | Ví dụ, ý mình là một người có thể có cả triệu người theo dõi nhưng không có người bạn nào để gọi khi ốm.
+#96|🙌|Helping Others|Giúp đỡ người khác|volunteer,kindness,support
+1 Do you often help other people? | Bạn có hay giúp đỡ người khác không?
+1 Who helped you the most when you were growing up? | Ai giúp bạn nhiều nhất khi bạn lớn lên?
+1 Have you ever done volunteer work? | Bạn đã bao giờ làm tình nguyện chưa?
+1 Is it easy for you to ask for help? | Bạn có dễ nhờ người khác giúp không?
+2 Describe a time when you helped someone. | Hãy mô tả một lần bạn đã giúp đỡ ai đó.
+- who you helped | bạn đã giúp ai
+- why they needed help | vì sao họ cần giúp đỡ
+- how you helped them | bạn đã giúp họ như thế nào
++ and explain how you felt about it | và giải thích bạn cảm thấy thế nào
+3 Why do some people help strangers while others don't? | Vì sao một số người giúp người lạ còn người khác thì không?
+3 Should volunteering be compulsory for students? | Hoạt động tình nguyện có nên bắt buộc với học sinh không?
+3 How can technology help people support each other? | Công nghệ có thể giúp mọi người hỗ trợ nhau thế nào?
+3 Is it better to give money or time to charity? | Đóng góp tiền hay thời gian cho từ thiện thì tốt hơn?
+v volunteer | v / n | tình nguyện / tình nguyện viên | I volunteer at a shelter.
+v lend a helping hand | idiom | giúp một tay | Always lend a helping hand.
+v charity | n | tổ chức từ thiện / từ thiện | We raised money for charity.
+v kind-hearted | adj | tốt bụng | She's a kind-hearted person.
+v donate | v | quyên góp | I donated old clothes.
+v in need | phrase | gặp khó khăn | We help people in need.
+v rewarding | adj | đem lại sự mãn nguyện | Helping others is rewarding.
+v pay it forward | idiom | lan toả lòng tốt | I want to pay it forward.
+s2 {o:I'd like to talk about} the time I helped an elderly woman who was lost at Tân Sơn Nhất airport. | Mình muốn kể về lần mình giúp một cụ bà bị lạc ở sân bay Tân Sơn Nhất.
+s2 {l:She needed help because} it was her first flight, she was going to visit her son in Hà Nội, {f:and, poor thing,} she couldn't read the screens. | Cụ cần giúp vì đó là chuyến bay đầu tiên, cụ đi thăm con trai ở Hà Nội, và tội nghiệp, cụ không đọc được màn hình thông báo.
+s2 {l:I helped her} check in, carried her bag through security {l:and} walked her to the right gate, {l:even though} it made me nearly late for my own flight. | Mình giúp cụ làm thủ tục, xách túi qua cửa an ninh và dẫn tới đúng cửa ra máy bay, dù việc đó khiến mình suýt trễ chuyến của chính mình.
+s2 {l:I felt} really happy, {l:because} she held my hand and said I was like her granddaughter, {l:and} it reminded me that small kindness means a lot. | Mình thấy rất vui, vì cụ nắm tay mình và nói mình như cháu gái của cụ, và nó nhắc mình rằng lòng tốt nhỏ cũng có ý nghĩa lớn.
+q3 4
+s3 {o:Well, I think both are valuable, but in different ways.} | Mình nghĩ cả hai đều quý, nhưng theo cách khác nhau.
+s3 {l:Money is useful because} charities can buy exactly what people need, {l:whereas} time gives personal contact, {l:which} money can't buy. | Tiền hữu ích vì tổ chức từ thiện mua được đúng thứ người ta cần, trong khi thời gian mang lại sự gần gũi, điều tiền không mua được.
+s3 {l:For example,} {f:you know,} children in hospitals love it when volunteers read stories to them, not just when they receive gifts. | Ví dụ, bạn biết đó, trẻ em trong bệnh viện rất thích khi tình nguyện viên đọc truyện cho các em, không chỉ khi được nhận quà.
+#97|🧒|Childhood|Tuổi thơ|memories,playground,grow up
+1 Where did you grow up? | Bạn lớn lên ở đâu?
+1 What did you enjoy doing as a child? | Hồi nhỏ bạn thích làm gì?
+1 Do you think childhood today is different from your childhood? | Bạn có nghĩ tuổi thơ ngày nay khác tuổi thơ của bạn không?
+1 What is one of your happiest childhood memories? | Một trong những kỷ niệm tuổi thơ hạnh phúc nhất của bạn là gì?
+2 Describe a new skill you learned when you were a child. | Hãy mô tả một kỹ năng mới bạn học được khi còn nhỏ.
+- what the skill was | đó là kỹ năng gì
+- who taught you | ai đã dạy bạn
+- how you learnt it | bạn học nó như thế nào
++ and explain how this skill has helped you | và giải thích kỹ năng này đã giúp bạn thế nào
+3 Do children today grow up too fast? | Trẻ em ngày nay có lớn quá nhanh không?
+3 Should children have a lot of after-school classes? | Trẻ có nên học nhiều lớp ngoài giờ không?
+3 What skills are best learnt in childhood? | Những kỹ năng nào nên học từ nhỏ là tốt nhất?
+3 How important is play for children's development? | Vui chơi quan trọng thế nào với sự phát triển của trẻ?
+v carefree | adj | vô tư, không lo nghĩ | My childhood was carefree.
+v grow up | phrasal v | lớn lên | I grew up in the countryside.
+v fond memories | phrase | kỷ niệm đẹp | I have fond memories of summer.
+v ride a bike | phrase | đi xe đạp | I learnt to ride a bike at seven.
+v fall off | phrasal v | ngã khỏi | I fell off many times.
+v independent | adj | tự lập | That skill made me independent.
+v balance | n | thăng bằng | It's all about balance.
+v childhood friend | phrase | bạn thuở nhỏ | She's my childhood friend.
+s2 {o:A skill I learnt as a child was} riding a bicycle, when I was about seven. | Một kỹ năng mình học hồi nhỏ là đi xe đạp, khi khoảng bảy tuổi.
+s2 {l:My grandfather taught me} on the quiet path beside the rice fields near his house, {l:because} there was no traffic {l:there.} | Ông nội dạy mình trên con đường vắng cạnh ruộng lúa gần nhà ông, vì ở đó không có xe cộ.
+s2 {l:At first} he held the back of the seat, {l:then} one day he secretly let go, {f:and, oh my goodness,} I rode alone for twenty metres {l:before} I fell off. | Lúc đầu ông giữ yên sau, rồi một hôm ông lén buông tay, và trời ơi, mình tự đạp được hai mươi mét trước khi ngã.
+s2 {l:It has helped me because} I cycled to school for years, {l:which} made me independent, {l:and} now cycling is still my favourite way to relax. | Nó giúp mình vì mình đạp xe đi học suốt nhiều năm, giúp mình tự lập, và giờ đạp xe vẫn là cách thư giãn mình thích nhất.
+q3 4
+s3 {o:I'd say play is absolutely essential.} | Mình sẽ nói vui chơi là hoàn toàn thiết yếu.
+s3 {l:Because} through play children learn to share, solve problems {l:and} control their emotions, {l:which} they can't really learn from textbooks. | Vì qua vui chơi trẻ học cách chia sẻ, giải quyết vấn đề và kiểm soát cảm xúc, điều không thể học thật sự qua sách.
+s3 {l:For example,} {f:honestly,} the games I played with neighbourhood kids taught me more about teamwork than any lesson at school. | Ví dụ, nói thật là những trò chơi với bọn trẻ trong xóm dạy mình về tinh thần đồng đội nhiều hơn mọi bài học ở trường.
+#98|🧑‍🤝‍🧑|Teamwork|Làm việc nhóm|team,cooperate,leader
+1 Do you prefer working alone or in a team? | Bạn thích làm việc một mình hay theo nhóm?
+1 Did you do group projects at school? | Ở trường bạn có làm dự án nhóm không?
+1 What role do you usually take in a team? | Bạn thường giữ vai trò gì trong nhóm?
+1 Have you ever had a problem working with others? | Bạn đã từng gặp khó khăn khi làm việc với người khác chưa?
+2 Describe a time when you worked in a team to achieve something. | Hãy mô tả một lần bạn làm việc nhóm để đạt được điều gì đó.
+- what the goal was | mục tiêu là gì
+- who was in the team | nhóm gồm những ai
+- what you did | bạn đã làm gì
++ and explain how you felt about the result | và giải thích bạn cảm thấy thế nào về kết quả
+3 What makes a team successful? | Điều gì làm nên một đội nhóm thành công?
+3 Should every team have a leader? | Đội nhóm nào cũng nên có người lãnh đạo không?
+3 Why do conflicts happen in teams? | Vì sao xung đột xảy ra trong nhóm?
+3 Is teamwork more important now than in the past? | Làm việc nhóm ngày nay có quan trọng hơn trước không?
+v cooperate | v | hợp tác | We cooperated well.
+v divide the work | phrase | chia việc | We divided the work fairly.
+v team player | phrase | người làm việc nhóm tốt | She's a great team player.
+v conflict | n | xung đột | We solved the conflict calmly.
+v take the lead | phrase | dẫn dắt | I took the lead on the presentation.
+v pull together | phrasal v | đồng lòng | The team pulled together.
+v deadline | n | hạn chót | We met the deadline.
+v strengths and weaknesses | phrase | điểm mạnh và điểm yếu | We know each other's strengths and weaknesses.
+s2 {o:I'd like to talk about} the time my team organised a charity run for a children's hospital. | Mình muốn kể về lần nhóm mình tổ chức một giải chạy từ thiện cho bệnh viện nhi.
+s2 {l:The team had} six colleagues from different departments, {l:and} {l:to be honest,} some of us had never spoken before. | Nhóm có sáu đồng nghiệp từ các phòng ban khác nhau, và nói thật vài người trong nhóm chưa từng nói chuyện với nhau.
+s2 {l:I was responsible for} the budget and sponsors, {l:while} others handled the route and social media, {f:and, um,} we met every Friday lunchtime. | Mình phụ trách ngân sách và nhà tài trợ, trong khi những người khác lo đường chạy và mạng xã hội, và, ừm, tụi mình họp mỗi trưa thứ Sáu.
+s2 {l:I felt} incredibly proud, {l:because} five hundred people joined {l:and} we raised enough money to buy two new hospital beds. | Mình thấy tự hào vô cùng, vì năm trăm người tham gia và tụi mình quyên đủ tiền mua hai chiếc giường bệnh mới.
+q3 1
+s3 {o:In my opinion, the key is} clear communication. | Theo mình, chìa khoá là giao tiếp rõ ràng.
+s3 {l:Because} when everyone knows the goal and their own role, there's less confusion, {l:and} people trust each other more. | Vì khi ai cũng biết mục tiêu và vai trò của mình thì ít nhầm lẫn hơn, và mọi người tin nhau hơn.
+s3 {l:For example,} {f:you know,} our charity run worked because we kept a shared checklist, so nobody did the same job twice. | Ví dụ, bạn biết đó, giải chạy thành công vì tụi mình có danh sách việc chung, nên không ai làm trùng việc của ai.
+#99|👂|Listening & Conversations|Lắng nghe & trò chuyện|listen,chat,interrupt
+1 Are you a good listener? | Bạn có phải người biết lắng nghe không?
+1 Who do you enjoy talking to the most? | Bạn thích nói chuyện với ai nhất?
+1 Do you prefer talking face to face or by message? | Bạn thích nói chuyện trực tiếp hay nhắn tin?
+1 Do you find it easy to start conversations with strangers? | Bạn có dễ bắt chuyện với người lạ không?
+2 Describe a time when someone talked about something you were not interested in, but you kept listening. | Hãy mô tả một lần ai đó nói về điều bạn không quan tâm nhưng bạn vẫn lắng nghe.
+- who the person was | người đó là ai
+- what they talked about | họ nói về điều gì
+- why you kept listening | vì sao bạn vẫn tiếp tục nghe
++ and explain how you felt about the conversation | và giải thích bạn cảm thấy thế nào về cuộc trò chuyện
+3 Why are good listening skills important at work? | Vì sao kỹ năng lắng nghe quan trọng ở nơi làm việc?
+3 Do people listen to each other less because of phones? | Con người có ít lắng nghe nhau hơn vì điện thoại không?
+3 Is it rude to interrupt someone while they are speaking? | Ngắt lời người khác khi họ đang nói có bất lịch sự không?
+3 How can people become better listeners? | Làm thế nào để trở thành người biết lắng nghe hơn?
+v good listener | phrase | người biết lắng nghe | My sister is a good listener.
+v interrupt | v | ngắt lời | Please don't interrupt me.
+v pay attention | phrase | chú ý | I paid attention to every word.
+v small talk | phrase | chuyện xã giao | I'm not good at small talk.
+v polite | adj | lịch sự | I kept listening to be polite.
+v open up | phrasal v | mở lòng | He opened up about his problems.
+v nod along | phrasal v | gật gù theo | I just nodded along.
+v eye contact | phrase | giao tiếp bằng mắt | Keep eye contact when listening.
+s2 {o:I'd like to talk about} a long train ride when an old man next to me talked about fishing for two hours. | Mình muốn kể về một chuyến tàu dài khi một ông cụ ngồi cạnh nói về câu cá suốt hai tiếng.
+s2 {l:He was} a retired fisherman from Quảng Bình, {l:and} he described different kinds of fish, boats {l:and} weather in incredible detail. | Ông là ngư dân đã nghỉ hưu ở Quảng Bình, và ông kể về các loại cá, thuyền và thời tiết cực kỳ chi tiết.
+s2 {l:Honestly,} I'm not interested in fishing at all, {l:but} I kept listening {l:because} he seemed lonely, {f:and, you know,} his eyes lit up when he talked. | Thật lòng mình không hề quan tâm đến câu cá, nhưng mình vẫn nghe vì ông có vẻ cô đơn, và bạn biết đó, mắt ông sáng lên khi kể chuyện.
+s2 {l:In the end,} I felt glad, {l:because} his stories about storms at sea were actually fascinating, {l:and} he thanked me for being such a good listener. | Cuối cùng mình thấy vui, vì những câu chuyện về bão biển của ông thật ra rất cuốn hút, và ông cảm ơn mình vì đã lắng nghe.
+q3 2
+s3 {o:Yes, I'm afraid they do.} | Có, mình e là vậy.
+s3 {l:Because} even during dinner, people check notifications, {l:so} the other person feels ignored, {l:and} conversations stay on the surface. | Vì kể cả lúc ăn tối người ta cũng xem thông báo, nên người kia thấy bị phớt lờ, và cuộc trò chuyện chỉ hời hợt.
+s3 {l:For example,} {f:to be honest,} I've noticed I remember much less of a conversation when my phone is on the table. | Ví dụ, nói thật là mình để ý thấy mình nhớ cuộc trò chuyện ít hơn hẳn khi điện thoại nằm trên bàn.
+#100|🚀|Future Plans & Dreams|Dự định & ước mơ tương lai|goal,ambition,dream
+1 What are your plans for next year? | Kế hoạch năm sau của bạn là gì?
+1 Do you usually make long-term plans? | Bạn có thường lập kế hoạch dài hạn không?
+1 What did you dream of becoming when you were a child? | Hồi nhỏ bạn mơ ước trở thành gì?
+1 Where do you see yourself in five years? | Năm năm nữa bạn thấy mình ở đâu?
+2 Describe a goal you would like to achieve in the future. | Hãy mô tả một mục tiêu bạn muốn đạt được trong tương lai.
+- what the goal is | mục tiêu đó là gì
+- when you hope to achieve it | bạn mong đạt được khi nào
+- what you are doing to achieve it | bạn đang làm gì để đạt được nó
++ and explain why this goal is important to you | và giải thích vì sao mục tiêu này quan trọng với bạn
+3 Is it important for young people to have clear goals? | Người trẻ có cần có mục tiêu rõ ràng không?
+3 Why do people's dreams change as they get older? | Vì sao ước mơ của con người thay đổi khi họ lớn tuổi hơn?
+3 Should parents choose career goals for their children? | Cha mẹ có nên chọn mục tiêu nghề nghiệp cho con không?
+3 Are young people today more ambitious than their parents? | Người trẻ ngày nay có nhiều tham vọng hơn cha mẹ họ không?
+v ambitious | adj | có hoài bão, tham vọng | She's very ambitious.
+v achieve | v | đạt được | I want to achieve band 7.5.
+v long-term goal | phrase | mục tiêu dài hạn | My long-term goal is to work abroad.
+v work towards | phrasal v | nỗ lực hướng tới | I'm working towards my dream.
+v realistic | adj | thực tế | Make your goals realistic.
+v milestone | n | cột mốc | Passing IELTS is a big milestone.
+v dream come true | idiom | giấc mơ thành hiện thực | Studying abroad would be a dream come true.
+v step by step | phrase | từng bước | I'm improving step by step.
+s2 {o:A goal I'd really like to achieve is} getting an overall band of 7.5 in IELTS. | Một mục tiêu mình rất muốn đạt được là đạt IELTS tổng 7.5.
+s2 {l:I hope to achieve it} by the end of next year, {l:because} I'd like to apply for a master's programme in Australia {l:after that.} | Mình mong đạt được vào cuối năm sau, vì sau đó mình muốn nộp hồ sơ học thạc sĩ ở Úc.
+s2 {l:Right now,} I study for an hour every morning, practise speaking with a partner twice a week {f:and, well,} I use these PDF lessons on my phone during my walks. | Hiện tại mỗi sáng mình học một tiếng, luyện nói với bạn hai lần một tuần và, ừm, dùng các bài PDF này trên điện thoại khi đi bộ.
+s2 {l:This goal is important to me because} it's the first step towards studying abroad, {l:and} it would prove that hard work really pays off. | Mục tiêu này quan trọng với mình vì đó là bước đầu tiên để đi du học, và nó sẽ chứng minh rằng nỗ lực thật sự được đền đáp.
+q3 2
+s3 {o:I think it's natural, because life teaches us what really matters.} | Mình nghĩ điều đó là tự nhiên, vì cuộc sống dạy ta điều gì thật sự quan trọng.
+s3 {l:When we're young,} we dream of being famous or rich, {l:but later} we care more about health, family {l:and} meaningful work. | Khi còn trẻ ta mơ nổi tiếng hay giàu có, nhưng sau này ta quan tâm hơn đến sức khoẻ, gia đình và công việc có ý nghĩa.
+s3 {l:For example,} {f:you know,} I wanted to be a pop star at ten, but now my dream is simply a peaceful life with time to travel. | Ví dụ, bạn biết đấy, mười tuổi mình muốn làm ngôi sao nhạc pop, còn giờ ước mơ chỉ là một cuộc sống bình yên có thời gian đi du lịch.

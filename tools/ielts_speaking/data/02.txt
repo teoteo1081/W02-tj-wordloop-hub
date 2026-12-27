@@ -1,0 +1,300 @@
+#11|🏠|Home & Accommodation|Nhà ở & chỗ ở|flat,room,cosy
+1 Do you live in a house or an apartment? | Bạn sống ở nhà riêng hay căn hộ?
+1 Which room in your home do you like the most? | Bạn thích căn phòng nào nhất trong nhà?
+1 What would you like to change about your home? | Bạn muốn thay đổi điều gì ở ngôi nhà của mình?
+1 Do you plan to live there for a long time? | Bạn có định sống ở đó lâu dài không?
+2 Describe your dream home. | Hãy mô tả ngôi nhà mơ ước của bạn.
+- where it would be | nó sẽ ở đâu
+- what it would look like | nó trông như thế nào
+- who you would live there with | bạn sẽ sống ở đó với ai
++ and explain why this would be your ideal home | và giải thích vì sao đó là ngôi nhà lý tưởng của bạn
+3 Is it better to rent or to buy a home in your country? | Ở nước bạn, thuê nhà hay mua nhà thì tốt hơn?
+3 Why are young people finding it harder to buy a home? | Vì sao giới trẻ ngày càng khó mua nhà?
+3 How are homes today different from homes fifty years ago? | Nhà ngày nay khác nhà năm mươi năm trước như thế nào?
+3 Do you think more people will live in small apartments in the future? | Bạn có nghĩ trong tương lai sẽ có nhiều người sống trong căn hộ nhỏ hơn không?
+v cosy | adj | ấm cúng | My bedroom is small but really cosy.
+v spacious | adj | rộng rãi | I dream of a spacious living room.
+v rent | v / n | thuê / tiền thuê nhà | Rent in the city centre is very high.
+v property prices | phrase | giá nhà đất | Property prices have doubled in ten years.
+v natural light | phrase | ánh sáng tự nhiên | The flat gets lots of natural light.
+v move out | phrasal v | dọn ra ở riêng | I moved out of my parents' house at 25.
+v balcony | n | ban công | I grow herbs on my balcony.
+v open-plan | adj | không gian mở, không chia phòng | Open-plan kitchens are popular in new apartments.
+s2 {o:I'd love to describe} my dream home, which would be a small wooden house near the sea in Phú Yên. | Mình rất muốn kể về ngôi nhà mơ ước, đó là một căn nhà gỗ nhỏ gần biển ở Phú Yên.
+s2 {l:In terms of design,} it would have big windows for natural light, an open-plan kitchen {l:and,} {l:of course,} a balcony facing the sunrise. | Về thiết kế, nó sẽ có cửa sổ lớn đón ánh sáng tự nhiên, bếp mở và dĩ nhiên một ban công hướng về phía mặt trời mọc.
+s2 {l:As for who I'd live with,} I'd share it with my parents, {f:because, well,} they've always wanted a quiet life by the beach. | Còn về người sống cùng, mình sẽ ở với bố mẹ, vì, ừm, bố mẹ luôn muốn một cuộc sống yên tĩnh bên bờ biển.
+s2 {l:It would be ideal because} the city is so noisy and crowded, {l:so} waking up to the sound of waves would give me real peace of mind. | Nó sẽ lý tưởng vì thành phố quá ồn và đông, nên thức dậy với tiếng sóng sẽ cho mình sự bình yên thật sự.
+q3 2
+s3 {o:Well, I think the main problem is that} property prices have risen much faster than salaries. | Mình nghĩ vấn đề chính là giá nhà tăng nhanh hơn lương rất nhiều.
+s3 {l:As a result,} a young office worker might need twenty years of savings for a flat, {l:and on top of that,} bank loans are expensive. | Kết quả là một nhân viên văn phòng trẻ có thể cần tiết kiệm hai mươi năm mới mua được căn hộ, và thêm vào đó vay ngân hàng rất đắt.
+s3 {l:For example,} {f:honestly,} most of my friends in Hồ Chí Minh City still rent or live with their parents, even in their thirties. | Ví dụ, nói thật, hầu hết bạn bè mình ở Thành phố Hồ Chí Minh vẫn thuê nhà hoặc ở với bố mẹ, kể cả khi đã ngoài ba mươi.
+#12|🏡|Hometown|Quê hương|childhood,local,change
+1 Where is your hometown? | Quê bạn ở đâu?
+1 What is your hometown famous for? | Quê bạn nổi tiếng về điều gì?
+1 How often do you go back to your hometown? | Bạn có thường về quê không?
+1 Has your hometown changed much since you were a child? | Quê bạn có thay đổi nhiều so với hồi bạn còn nhỏ không?
+2 Describe a place in your hometown that you would recommend to visitors. | Hãy mô tả một nơi ở quê bạn mà bạn muốn giới thiệu cho du khách.
+- where it is | nó ở đâu
+- what people can do there | mọi người có thể làm gì ở đó
+- when is the best time to visit | lúc nào là thời điểm tốt nhất để đến
++ and explain why you would recommend it | và giải thích vì sao bạn giới thiệu nơi đó
+3 Why do many young people leave their hometowns? | Vì sao nhiều người trẻ rời quê?
+3 What can small towns do to attract more tourists? | Các thị trấn nhỏ có thể làm gì để thu hút thêm du khách?
+3 Is it important to keep old buildings in a town? | Giữ lại các công trình cũ trong thị trấn có quan trọng không?
+3 Would you prefer to grow old in your hometown or in a big city? | Bạn muốn về già ở quê hay ở thành phố lớn?
+v be famous for | phrase | nổi tiếng về | My hometown is famous for its fish sauce.
+v peaceful | adj | yên bình | Life in my hometown is slow and peaceful.
+v local speciality | phrase | đặc sản địa phương | You should try the local speciality, bánh xèo.
+v develop rapidly | phrase | phát triển nhanh chóng | My hometown has developed rapidly in recent years.
+v sense of belonging | phrase | cảm giác thuộc về | I always feel a sense of belonging when I go home.
+v job opportunities | phrase | cơ hội việc làm | Big cities offer more job opportunities.
+v hidden gem | idiom | viên ngọc ẩn, nơi đẹp ít người biết | The old market is a hidden gem.
+v nostalgic | adj | hoài niệm | Old photos of my hometown make me nostalgic.
+s2 {o:If someone visited my hometown, Quy Nhơn, I'd definitely recommend} Kỳ Co beach. | Nếu ai đó đến quê mình là Quy Nhơn, mình chắc chắn sẽ giới thiệu bãi biển Kỳ Co.
+s2 {l:It's located} about twenty kilometres from the city centre, {l:and} you can get there by boat {l:or} by motorbike along the coast. | Nó cách trung tâm khoảng hai mươi cây số, và bạn có thể đến bằng thuyền hoặc xe máy dọc bờ biển.
+s2 {l:There,} visitors can swim in crystal-clear water, go snorkelling {f:and, oh,} eat fresh seafood right on the beach. | Ở đó du khách có thể bơi trong làn nước trong vắt, lặn ngắm san hô và, à, ăn hải sản tươi ngay trên bãi biển.
+s2 {l:I'd recommend it because} it's still a bit of a hidden gem, {l:so} it feels wild and natural, {l:especially} from March to August when the sea is calm. | Mình giới thiệu vì nó vẫn còn khá ít người biết, nên cảm giác hoang sơ, tự nhiên, nhất là từ tháng Ba tới tháng Tám khi biển êm.
+q3 1
+s3 {o:I'd say it mainly comes down to} jobs and education. | Mình sẽ nói chủ yếu là vì việc làm và học hành.
+s3 {l:Because} big cities have better universities and higher salaries, young people feel they have no choice, {l:even though} they love their hometowns. | Vì thành phố lớn có trường đại học tốt hơn và lương cao hơn, người trẻ cảm thấy không có lựa chọn nào khác, dù họ yêu quê mình.
+s3 {l:For instance,} {f:you know,} almost all of my high school friends now work in Hà Nội or Sài Gòn and only go home at Tết. | Ví dụ, bạn biết đấy, gần như mọi bạn cấp ba của mình giờ làm ở Hà Nội hoặc Sài Gòn và chỉ về quê dịp Tết.
+#13|🏘️|The Area You Live In|Khu bạn đang sống|neighbourhood,facilities,convenient
+1 What do you like about the area where you live? | Bạn thích gì ở khu mình đang sống?
+1 Is it a good area for families with children? | Đó có phải khu tốt cho gia đình có con nhỏ không?
+1 What facilities are there near your home? | Gần nhà bạn có những tiện ích gì?
+1 Would you like to move to a different area one day? | Một ngày nào đó bạn có muốn chuyển sang khu khác không?
+2 Describe a small business in your area that you like. | Hãy mô tả một cửa hàng hoặc cơ sở kinh doanh nhỏ trong khu bạn sống mà bạn thích.
+- what kind of business it is | đó là loại hình kinh doanh gì
+- where it is | nó ở đâu
+- how often you go there | bạn đến đó thường xuyên thế nào
++ and explain why you like it | và giải thích vì sao bạn thích nó
+3 What makes a neighbourhood a good place to live? | Điều gì khiến một khu phố trở thành nơi đáng sống?
+3 Why are small local shops closing in many cities? | Vì sao nhiều cửa hàng nhỏ địa phương ở các thành phố đang đóng cửa?
+3 Should local governments spend more money on public facilities? | Chính quyền địa phương có nên chi nhiều tiền hơn cho tiện ích công cộng không?
+3 How do new apartment buildings change a neighbourhood? | Các toà chung cư mới làm thay đổi một khu phố như thế nào?
+v convenient | adj | thuận tiện | My area is convenient because everything is within walking distance.
+v within walking distance | phrase | trong khoảng đi bộ được | The market is within walking distance.
+v facilities | n | tiện ích, cơ sở vật chất | Our area has good sports facilities.
+v family-run | adj | do gia đình tự kinh doanh | I love the family-run bakery on my street.
+v loyal customer | phrase | khách hàng thân thiết | I've been a loyal customer there for years.
+v friendly atmosphere | phrase | bầu không khí thân thiện | The café has a really friendly atmosphere.
+v residential | adj | (khu) dân cư | It's a quiet residential area.
+v up-and-coming | adj | đang phát triển, đang lên | My district is an up-and-coming area for young people.
+s2 {o:The small business I want to talk about is} a family-run noodle shop just around the corner from my apartment. | Cơ sở nhỏ mình muốn kể là một quán phở gia đình ngay góc đường gần căn hộ của mình.
+s2 {l:It's in} a narrow alley, {l:so} it's easy to miss, {f:but, honestly,} the smell of the broth tells you exactly where it is. | Nó nằm trong một con hẻm nhỏ, nên dễ bị bỏ qua, nhưng thật sự thì mùi nước dùng sẽ chỉ bạn đúng chỗ.
+s2 {l:I go there} at least twice a week, usually before work, {l:because} it opens at six and the food comes in about two minutes. | Mình đến đó ít nhất hai lần một tuần, thường trước giờ làm, vì quán mở lúc sáu giờ và đồ ăn ra trong khoảng hai phút.
+s2 {l:The main reason I like it is that} the owners remember my order, {l:and} it feels like eating at a relative's house {l:rather than} in a restaurant. | Lý do chính mình thích là chủ quán nhớ món mình hay gọi, và cảm giác như ăn ở nhà người thân chứ không phải nhà hàng.
+q3 1
+s3 {o:In my view, the most important thing is} a sense of safety and community. | Theo mình, điều quan trọng nhất là cảm giác an toàn và tình làng nghĩa xóm.
+s3 {l:Because} even if an area has great facilities, people won't feel at home {l:unless} they trust their neighbours. | Vì dù một khu có tiện ích tuyệt vời, người ta sẽ không thấy như nhà nếu không tin tưởng hàng xóm.
+s3 {l:For example,} {f:I mean,} in my alley, neighbours watch each other's children and share food, so it feels warm, not just convenient. | Ví dụ, ý mình là trong hẻm nhà mình, hàng xóm trông con giúp nhau và chia sẻ đồ ăn, nên cảm giác ấm áp chứ không chỉ tiện lợi.
+#14|🌆|The City You Live In|Thành phố bạn sống|urban,traffic,lifestyle
+1 Which city do you live in now? | Hiện bạn đang sống ở thành phố nào?
+1 What do you like most about this city? | Bạn thích điều gì nhất ở thành phố này?
+1 Is it easy to get around the city? | Đi lại trong thành phố có dễ không?
+1 What is the best season to visit your city? | Mùa nào là đẹp nhất để đến thành phố của bạn?
+2 Describe a city you would like to live in or visit in the future. | Hãy mô tả một thành phố bạn muốn sống hoặc đến thăm trong tương lai.
+- which city it is | đó là thành phố nào
+- how you know about it | bạn biết về nó qua đâu
+- what you would like to do there | bạn muốn làm gì ở đó
++ and explain why you want to go there | và giải thích vì sao bạn muốn đến đó
+3 What are the biggest problems in big cities today? | Những vấn đề lớn nhất ở các thành phố lớn ngày nay là gì?
+3 How can cities become more liveable? | Làm thế nào để thành phố trở nên đáng sống hơn?
+3 Why do people keep moving to cities even though they are crowded? | Vì sao người ta vẫn đổ về thành phố dù đông đúc?
+3 What will cities look like in fifty years? | Năm mươi năm nữa các thành phố sẽ trông như thế nào?
+v vibrant | adj | sôi động | Hồ Chí Minh City is vibrant day and night.
+v liveable | adj | đáng sống | Copenhagen is often called a liveable city.
+v traffic congestion | phrase | ùn tắc giao thông | Traffic congestion wastes hours every week.
+v cost of living | phrase | chi phí sinh hoạt | The cost of living keeps going up.
+v skyline | n | đường chân trời (toà nhà) | The skyline is beautiful at night.
+v get around | phrasal v | đi lại | It's easy to get around by metro.
+v green space | phrase | không gian xanh | The city needs more green spaces.
+v cosmopolitan | adj | đa văn hoá, mang tính quốc tế | Singapore is a very cosmopolitan city.
+s2 {o:One city I'd really love to visit is} Kyoto in Japan. | Một thành phố mình rất muốn đến là Kyoto ở Nhật Bản.
+s2 {l:I first learnt about it} from a travel documentary, {l:and} since then I've followed several Vietnamese vloggers who live there. | Mình biết đến nó lần đầu qua một phim tài liệu du lịch, và từ đó mình theo dõi vài vlogger Việt sống ở đó.
+s2 {l:If I went,} I'd visit the old temples early in the morning, walk through the bamboo forest {f:and, um,} maybe try a traditional tea ceremony. | Nếu đi, mình sẽ ghé các ngôi chùa cổ vào sáng sớm, đi bộ qua rừng tre và, ừm, có lẽ thử một buổi trà đạo truyền thống.
+s2 {l:The reason I want to go is that} Kyoto mixes history and modern life so gracefully, {l:and} I'm curious how a city can stay so calm {l:despite} millions of tourists. | Lý do mình muốn đi là Kyoto kết hợp lịch sử và đời sống hiện đại rất hài hoà, và mình tò mò làm sao một thành phố giữ được sự yên bình dù có hàng triệu du khách.
+q3 2
+s3 {o:Well, I think the first step is} building more green spaces and better public transport. | Mình nghĩ bước đầu tiên là xây thêm không gian xanh và giao thông công cộng tốt hơn.
+s3 {l:This is because} parks give people a place to relax, {l:while} good metro lines reduce traffic congestion and pollution. | Vì công viên cho người dân chỗ thư giãn, trong khi tuyến metro tốt giảm kẹt xe và ô nhiễm.
+s3 {l:For instance,} {f:you know,} since the first metro line opened in Sài Gòn, my commute has become much less stressful. | Ví dụ, bạn biết đấy, từ khi tuyến metro đầu tiên ở Sài Gòn chạy, việc đi làm của mình đỡ căng thẳng hơn nhiều.
+#15|👋|Neighbours|Hàng xóm|community,help,get along
+1 Do you know your neighbours well? | Bạn có biết rõ hàng xóm của mình không?
+1 How often do you talk to your neighbours? | Bạn có hay nói chuyện với hàng xóm không?
+1 Have your neighbours ever helped you? | Hàng xóm đã bao giờ giúp đỡ bạn chưa?
+1 What makes someone a good neighbour? | Điều gì làm nên một người hàng xóm tốt?
+2 Describe a neighbour who has helped you. | Hãy mô tả một người hàng xóm đã giúp đỡ bạn.
+- who this neighbour is | người hàng xóm đó là ai
+- how long you have known them | bạn quen họ bao lâu
+- how they helped you | họ đã giúp bạn thế nào
++ and explain how you felt about their help | và giải thích bạn cảm thấy thế nào về sự giúp đỡ đó
+3 Are relationships between neighbours weaker in big cities? | Quan hệ hàng xóm ở thành phố lớn có kém gắn bó hơn không?
+3 How can people build a stronger community where they live? | Làm sao để xây dựng cộng đồng gắn kết hơn nơi mình sống?
+3 What problems can happen between neighbours? | Những vấn đề nào có thể xảy ra giữa hàng xóm?
+3 Should apartment buildings have rules about noise and pets? | Các toà chung cư có nên có quy định về tiếng ồn và vật nuôi không?
+v get along with | phrasal v | hoà hợp với | I get along with all my neighbours.
+v keep an eye on | idiom | trông chừng | She keeps an eye on our house when we travel.
+v community spirit | phrase | tinh thần cộng đồng | Our street has a strong community spirit.
+v lend a hand | idiom | giúp một tay | My neighbour lent a hand when I moved in.
+v keep to oneself | phrase | sống khép kín | Most people in my building keep to themselves.
+v dispute | n | tranh chấp | They had a dispute about parking.
+v rely on | phrasal v | dựa vào, tin cậy | I know I can rely on my neighbours.
+v a stone's throw away | idiom | rất gần | My best friend lives a stone's throw away.
+s2 {o:The neighbour I'd like to talk about is} Mr Hùng, a retired engineer who lives in the flat next to mine. | Người hàng xóm mình muốn kể là chú Hùng, một kỹ sư đã nghỉ hưu sống ở căn hộ cạnh nhà mình.
+s2 {l:I've known him for} about four years, {l:ever since} I moved into the building as a nervous fresh graduate. | Mình quen chú khoảng bốn năm, kể từ khi chuyển vào toà nhà khi còn là sinh viên mới ra trường hồi hộp.
+s2 {l:Last year, during a big storm,} my window broke at midnight, {f:and, honestly,} I had no idea what to do, {l:but} he came over with tools and fixed it in an hour. | Năm ngoái trong một cơn bão lớn, cửa sổ nhà mình vỡ lúc nửa đêm, và nói thật mình không biết phải làm gì, nhưng chú mang đồ nghề qua sửa trong một tiếng.
+s2 {l:I felt incredibly grateful, because} living alone can feel lonely, {l:and} knowing someone kind is a stone's throw away makes me feel safe. | Mình vô cùng biết ơn, vì sống một mình đôi khi cô đơn, và biết có người tốt bụng ở ngay bên cạnh khiến mình thấy an toàn.
+q3 1
+s3 {o:Yes, generally speaking,} I think they are weaker. | Có, nhìn chung mình nghĩ là kém gắn bó hơn.
+s3 {l:The reason is that} people in cities are busy and move house often, {l:so} they don't have time to build trust. | Lý do là người thành phố bận rộn và hay chuyển nhà, nên không có thời gian xây dựng lòng tin.
+s3 {l:That said,} {f:to be fair,} many buildings now have group chats where neighbours share news and help each other, which is a modern kind of community. | Dù vậy, công bằng mà nói, nhiều toà nhà giờ có nhóm chat để hàng xóm chia sẻ tin tức và giúp nhau, đó là một kiểu cộng đồng hiện đại.
+#16|🌳|Public Gardens & Parks|Vườn công cộng & công viên|park,fresh air,relax
+1 Is there a park near where you live? | Gần nhà bạn có công viên không?
+1 How often do you go to parks? | Bạn có thường đến công viên không?
+1 What do people usually do in parks in your city? | Người ở thành phố bạn thường làm gì ở công viên?
+1 Did you play in parks when you were a child? | Hồi nhỏ bạn có chơi ở công viên không?
+2 Describe a park or garden you enjoy visiting. | Hãy mô tả một công viên hoặc khu vườn bạn thích đến.
+- where it is | nó ở đâu
+- what it looks like | nó trông như thế nào
+- what you do there | bạn làm gì ở đó
++ and explain why you enjoy going there | và giải thích vì sao bạn thích đến đó
+3 Why are parks important in modern cities? | Vì sao công viên quan trọng trong thành phố hiện đại?
+3 Should land in cities be used for parks or for housing? | Đất ở thành phố nên dùng làm công viên hay xây nhà ở?
+3 How do older and younger people use parks differently? | Người già và người trẻ sử dụng công viên khác nhau như thế nào?
+3 Who should pay to look after public parks? | Ai nên trả tiền để chăm sóc công viên công cộng?
+v fresh air | phrase | không khí trong lành | I go to the park for some fresh air.
+v stroll | n / v | đi dạo | We took a stroll around the lake.
+v shady | adj | có bóng râm | I sit on a shady bench under the trees.
+v well-maintained | adj | được chăm sóc tốt | The gardens are clean and well-maintained.
+v escape from | phrase | thoát khỏi | Parks are an escape from the noisy streets.
+v work out | phrasal v | tập thể dục | Many people work out in the park at dawn.
+v urban planning | phrase | quy hoạch đô thị | Good urban planning includes enough parks.
+v breathing space | phrase | không gian để thở, nghỉ ngơi | The park gives the city some breathing space.
+s2 {o:The place I'd like to describe is} Tao Đàn Park in the centre of Hồ Chí Minh City. | Nơi mình muốn kể là công viên Tao Đàn ở trung tâm Thành phố Hồ Chí Minh.
+s2 {l:It's full of} huge old trees, {l:so} even at noon it's shady and cool, {l:and} there are winding paths and a small café. | Nó đầy cây cổ thụ to, nên kể cả buổi trưa cũng râm mát, và có những lối đi quanh co cùng một quán cà phê nhỏ.
+s2 {l:Usually,} I go there early on Sunday mornings to jog, {f:and sometimes, you know,} I just sit and watch old men with their singing birds. | Mình thường đến vào sáng sớm Chủ nhật để chạy bộ, và đôi khi, bạn biết đó, mình chỉ ngồi ngắm các ông cụ với những chú chim hót.
+s2 {l:I enjoy it because} it's a real escape from traffic, {l:and} after an hour there I feel calm and ready for the week. | Mình thích vì đó là nơi thoát khỏi xe cộ thật sự, và sau một tiếng ở đó mình thấy bình tâm và sẵn sàng cho tuần mới.
+q3 2
+s3 {o:That's a difficult question, but I'd lean towards} keeping land for parks. | Câu hỏi khó đấy, nhưng mình nghiêng về việc giữ đất cho công viên.
+s3 {l:Because} once a park is turned into buildings, it's gone forever, {l:whereas} housing can be built higher or further from the centre. | Vì một khi công viên bị xây nhà thì mất vĩnh viễn, trong khi nhà ở có thể xây cao hơn hoặc xa trung tâm hơn.
+s3 {l:On the other hand,} {f:I have to admit,} people do need affordable homes, so cities should plan both carefully. | Mặt khác, mình phải thừa nhận người dân cũng cần nhà giá phải chăng, nên thành phố phải quy hoạch cả hai cẩn thận.
+#17|🏛️|Public Buildings|Công trình công cộng|library,architecture,community
+1 Do you often visit public buildings such as libraries? | Bạn có thường đến các công trình công cộng như thư viện không?
+1 Which public building in your city is the most beautiful? | Công trình công cộng nào ở thành phố bạn đẹp nhất?
+1 Did you go to a library when you were at school? | Hồi đi học bạn có đến thư viện không?
+1 Do you prefer modern buildings or old ones? | Bạn thích toà nhà hiện đại hay cổ kính?
+2 Describe a public building you enjoy visiting. | Hãy mô tả một công trình công cộng bạn thích ghé thăm.
+- what building it is | đó là công trình gì
+- where it is | nó ở đâu
+- what you do there | bạn làm gì ở đó
++ and explain why you like visiting it | và giải thích vì sao bạn thích đến đó
+3 Why do governments build public libraries and community centres? | Vì sao chính phủ xây thư viện công cộng và nhà văn hoá?
+3 Are libraries still necessary in the internet age? | Thư viện có còn cần thiết trong thời đại internet không?
+3 Should important public buildings be modern or traditional in style? | Các công trình công cộng quan trọng nên có phong cách hiện đại hay truyền thống?
+3 How can public buildings be made more attractive to young people? | Làm sao để công trình công cộng hấp dẫn hơn với giới trẻ?
+v landmark | n | công trình biểu tượng | The Opera House is a famous landmark.
+v architecture | n | kiến trúc | I love the French colonial architecture.
+v free of charge | phrase | miễn phí | Entry to the library is free of charge.
+v quiet atmosphere | phrase | không khí yên tĩnh | The quiet atmosphere helps me concentrate.
+v community centre | phrase | nhà văn hoá, trung tâm cộng đồng | The community centre offers free English classes.
+v renovate | v | cải tạo, tu sửa | The old post office was renovated last year.
+v accessible | adj | dễ tiếp cận | The building is accessible for wheelchair users.
+v state-of-the-art | adj | hiện đại bậc nhất | The new library has state-of-the-art facilities.
+s2 {o:A public building I really enjoy visiting is} the General Sciences Library on Lý Tự Trọng Street. | Một công trình công cộng mình rất thích ghé là Thư viện Khoa học Tổng hợp trên đường Lý Tự Trọng.
+s2 {l:It's located} right in the city centre, {l:and} the old building is surrounded by tall trees, {l:which} makes it surprisingly quiet. | Nó nằm ngay trung tâm thành phố, và toà nhà cũ được bao quanh bởi những hàng cây cao, khiến nơi đây yên tĩnh đến bất ngờ.
+s2 {l:Most of the time,} I go there to study English or read business magazines, {f:and, to be honest,} sometimes I just enjoy the air conditioning. | Phần lớn thời gian mình đến để học tiếng Anh hoặc đọc tạp chí kinh doanh, và nói thật đôi khi chỉ để tận hưởng máy lạnh.
+s2 {l:I like it because} everyone around me is focused, {l:so} I become more motivated, {l:and} it's almost free of charge. | Mình thích vì mọi người xung quanh đều tập trung, nên mình cũng có động lực hơn, và gần như miễn phí.
+q3 2
+s3 {o:Yes, I strongly believe} libraries are still necessary. | Có, mình tin chắc thư viện vẫn cần thiết.
+s3 {l:The main reason is that} not everyone has a quiet room or fast internet at home, {l:so} a library gives equal opportunities to study. | Lý do chính là không phải ai cũng có phòng yên tĩnh hay internet nhanh ở nhà, nên thư viện tạo cơ hội học tập công bằng.
+s3 {l:For example,} {f:well,} many students from the countryside who rent tiny rooms spend whole days at my local library before exams. | Ví dụ, à, nhiều sinh viên từ quê lên thuê phòng trọ chật chội dành cả ngày ở thư viện gần nhà mình trước kỳ thi.
+#18|👥|Crowded Places|Nơi đông người|crowd,rush,festival
+1 Do you mind being in crowded places? | Bạn có ngại ở nơi đông người không?
+1 What is the most crowded place in your city? | Nơi đông nhất ở thành phố bạn là đâu?
+1 When do you try to avoid crowds? | Khi nào bạn cố tránh chỗ đông?
+1 Were you afraid of crowds as a child? | Hồi nhỏ bạn có sợ đám đông không?
+2 Describe a crowded place you went to. | Hãy mô tả một nơi đông đúc bạn từng đến.
+- where it was | đó là đâu
+- when you went there | bạn đến đó khi nào
+- why it was so crowded | vì sao nó đông như vậy
++ and explain how you felt being there | và giải thích bạn cảm thấy thế nào khi ở đó
+3 Why do people enjoy big events like concerts and festivals? | Vì sao mọi người thích những sự kiện lớn như hoà nhạc và lễ hội?
+3 How can cities manage large crowds safely? | Thành phố có thể quản lý đám đông lớn an toàn như thế nào?
+3 Are tourist attractions becoming too crowded? | Các điểm du lịch có đang trở nên quá đông không?
+3 Will people live in even more crowded cities in the future? | Trong tương lai con người có sống ở thành phố còn đông đúc hơn không?
+v packed | adj | chật kín | The night market was packed with tourists.
+v jostle | v | chen lấn | People jostled to get closer to the stage.
+v claustrophobic | adj | sợ / ngột ngạt vì chật chội | Crowded lifts make me feel claustrophobic.
+v overtourism | n | du lịch quá tải | Overtourism is a problem in Hội An.
+v peak season | phrase | mùa cao điểm | Beaches are crowded in peak season.
+v atmosphere | n | không khí | The atmosphere at the festival was electric.
+v crowd control | phrase | kiểm soát đám đông | The police organised crowd control well.
+v avoid the crowds | phrase | tránh đám đông | I go shopping early to avoid the crowds.
+s2 {o:I'd like to talk about} Nguyễn Huệ Walking Street on New Year's Eve last year. | Mình muốn kể về phố đi bộ Nguyễn Huệ vào đêm Giao thừa năm ngoái.
+s2 {l:It happened} on the night of December 31st, {l:when} my friends and I went to watch the fireworks and the countdown. | Chuyện là đêm ba mươi mốt tháng Mười Hai, khi mình và nhóm bạn đi xem pháo hoa và đếm ngược.
+s2 {l:It was so crowded because} there was a free concert, {l:and} it seemed like the whole city came out, {f:so, honestly,} we could barely move. | Nó đông như vậy vì có một buổi hoà nhạc miễn phí, và dường như cả thành phố đổ ra đường, nên thật sự là tụi mình gần như không nhúc nhích được.
+s2 {l:At first} I felt a bit claustrophobic, {l:but then} the atmosphere was so joyful that I forgot about it, {l:and} the fireworks were absolutely worth it. | Lúc đầu mình hơi thấy ngột ngạt, nhưng rồi không khí vui đến mức mình quên luôn, và màn pháo hoa hoàn toàn xứng đáng.
+q3 1
+s3 {o:Well, I think} people enjoy them because of the shared emotion. | Mình nghĩ người ta thích vì cảm xúc được chia sẻ cùng nhau.
+s3 {l:When} thousands of people sing the same song, you feel connected to strangers, {l:which} is something you can't get from a screen. | Khi hàng ngàn người hát cùng một bài, bạn thấy gắn kết với cả người lạ, điều mà màn hình không thể mang lại.
+s3 {l:For example,} {f:you know what,} at a football match last year, everyone hugged each other after the winning goal, even people who had never met. | Ví dụ, bạn biết không, ở một trận bóng năm ngoái, mọi người ôm nhau sau bàn thắng quyết định, kể cả những người chưa từng gặp nhau.
+#19|🔊|Noise & Quiet Places|Tiếng ồn & nơi yên tĩnh|noisy,peaceful,concentrate
+1 Is the place where you live noisy or quiet? | Nơi bạn sống ồn ào hay yên tĩnh?
+1 What kinds of noise do you dislike? | Bạn không thích những loại tiếng ồn nào?
+1 Where do you go when you want some peace and quiet? | Bạn đi đâu khi muốn yên tĩnh?
+1 Can you work or study in a noisy place? | Bạn có thể làm việc hoặc học ở nơi ồn ào không?
+2 Describe a noisy place you have been to. | Hãy mô tả một nơi ồn ào bạn từng đến.
+- where it was | đó là đâu
+- why you went there | vì sao bạn đến đó
+- what made it so noisy | điều gì làm nó ồn như vậy
++ and explain how you felt about the noise | và giải thích bạn cảm thấy thế nào về tiếng ồn
+3 Is noise pollution a serious problem in your country? | Ô nhiễm tiếng ồn có phải vấn đề nghiêm trọng ở nước bạn không?
+3 Should there be laws to control noise at night? | Có nên có luật kiểm soát tiếng ồn ban đêm không?
+3 Why do some people enjoy noisy places like bars and markets? | Vì sao một số người thích những nơi ồn như quán bar và chợ?
+3 How does noise affect people's health? | Tiếng ồn ảnh hưởng đến sức khoẻ con người như thế nào?
+v deafening | adj | điếc tai | The music at the club was deafening.
+v noise pollution | phrase | ô nhiễm tiếng ồn | Noise pollution is worse near the airport.
+v peace and quiet | phrase | sự yên tĩnh | I go to the library for some peace and quiet.
+v construction site | phrase | công trường xây dựng | There's a construction site next to my office.
+v honk | v | bấm còi | Drivers honk all the time in rush hour.
+v drown out | phrasal v | át đi (âm thanh) | My headphones drown out the traffic.
+v lively | adj | náo nhiệt | Bến Thành market is lively and colourful.
+v stressful | adj | gây căng thẳng | Constant noise is really stressful.
+s2 {o:The noisiest place I've ever been to is} a wedding party in my uncle's village last spring. | Nơi ồn nhất mình từng đến là một đám cưới ở làng của chú mình mùa xuân năm ngoái.
+s2 {l:I went there because} my cousin was getting married, {l:and} the whole family was expected to attend. | Mình đến vì em họ cưới vợ, và cả đại gia đình đều phải có mặt.
+s2 {l:It was so noisy because} they set up huge speakers outside, {f:and, oh my goodness,} the karaoke went on from morning until late at night. | Nó ồn vì người ta đặt loa cực lớn ngoài sân, và trời ơi, karaoke kéo dài từ sáng tới khuya.
+s2 {l:Honestly,} I had a headache after a few hours, {l:but at the same time} I understood that the noise is part of the celebration in the countryside. | Thật sự sau vài tiếng mình bị đau đầu, nhưng đồng thời mình hiểu tiếng ồn là một phần của niềm vui ở quê.
+q3 4
+s3 {o:I'd say} noise affects health far more than people realise. | Mình sẽ nói tiếng ồn ảnh hưởng sức khoẻ nhiều hơn người ta nghĩ.
+s3 {l:Because} constant noise raises stress levels {l:and} disturbs sleep, {l:so} over time people may get headaches or high blood pressure. | Vì tiếng ồn liên tục làm tăng căng thẳng và làm phiền giấc ngủ, nên lâu dần người ta có thể bị đau đầu hay cao huyết áp.
+s3 {l:For instance,} {f:to be honest,} when the building next to my flat was under construction, I slept badly for months and felt irritable all the time. | Ví dụ, nói thật, khi toà nhà cạnh căn hộ mình đang xây, mình ngủ không ngon suốt mấy tháng và lúc nào cũng cáu kỉnh.
+#20|🚌|Transport & Daily Trips|Giao thông & những chuyến đi hằng ngày|commute,bus,motorbike
+1 How do you usually travel to work or school? | Bạn thường đi làm hoặc đi học bằng gì?
+1 How long does your daily journey take? | Quãng đường hằng ngày của bạn mất bao lâu?
+1 Do you prefer public transport or your own vehicle? | Bạn thích phương tiện công cộng hay xe riêng?
+1 What do you do while you are travelling? | Bạn làm gì trong lúc di chuyển?
+2 Describe a short trip you often take but do not like. | Hãy mô tả một chuyến đi ngắn bạn thường đi nhưng không thích.
+- where you go | bạn đi đâu
+- how you travel there | bạn đi bằng phương tiện gì
+- why you have to take this trip | vì sao bạn phải đi chuyến đó
++ and explain why you do not like it | và giải thích vì sao bạn không thích nó
+3 How could public transport in your city be improved? | Giao thông công cộng ở thành phố bạn có thể cải thiện như thế nào?
+3 Should cars be banned from city centres? | Có nên cấm ô tô vào trung tâm thành phố không?
+3 Why do many people in Vietnam still prefer motorbikes? | Vì sao nhiều người Việt Nam vẫn thích xe máy?
+3 How will transport change in the next twenty years? | Giao thông sẽ thay đổi thế nào trong hai mươi năm tới?
+v commute | n / v | quãng đường đi làm / đi làm hằng ngày | My commute takes forty minutes.
+v stuck in traffic | phrase | kẹt xe | I was stuck in traffic for an hour.
+v public transport | phrase | giao thông công cộng | Public transport is cheap but slow.
+v ride-hailing app | phrase | ứng dụng gọi xe | I use a ride-hailing app when it rains.
+v exhaust fumes | phrase | khói xe | Exhaust fumes make the air dirty.
+v reliable | adj | đáng tin cậy, đúng giờ | The metro is more reliable than buses.
+v flexible | adj | linh hoạt | Motorbikes are flexible in small alleys.
+v electric vehicle | phrase | xe điện | Electric vehicles are getting cheaper.
+s2 {o:The short trip I'd like to talk about is} my weekly ride to the tax office across the river. | Chuyến đi ngắn mình muốn kể là chuyến chạy xe hằng tuần đến cơ quan thuế bên kia sông.
+s2 {l:I usually travel there} by motorbike, {l:because} there's no direct bus, {l:and} a ride-hailing car would be stuck in traffic even longer. | Mình thường đi bằng xe máy, vì không có xe buýt thẳng, và gọi ô tô thì còn kẹt xe lâu hơn.
+s2 {l:I have to go because} my job involves submitting documents for clients, {f:and, unfortunately,} some papers still have to be handed in person. | Mình phải đi vì công việc có phần nộp hồ sơ cho khách hàng, và không may là một số giấy tờ vẫn phải nộp trực tiếp.
+s2 {l:I don't like it because} the bridge is always jammed, it's hot and full of exhaust fumes, {l:so} a ten-kilometre trip often takes almost an hour. | Mình không thích vì cây cầu lúc nào cũng kẹt, nóng và đầy khói xe, nên chuyến đi mười cây số thường mất gần một tiếng.
+q3 3
+s3 {o:I think it's mainly about} convenience and cost. | Mình nghĩ chủ yếu là do tiện lợi và chi phí.
+s3 {l:Because} motorbikes can go through narrow alleys and park almost anywhere, {l:whereas} buses don't reach many neighbourhoods. | Vì xe máy đi được hẻm nhỏ và đậu gần như mọi nơi, trong khi xe buýt không tới được nhiều khu dân cư.
+s3 {l:For example,} {f:I mean,} my mother can take my nephew to school, buy groceries and get to work on one bike in half an hour. | Ví dụ, ý mình là mẹ mình có thể đưa cháu đi học, đi chợ rồi đi làm chỉ với một chiếc xe trong nửa tiếng.

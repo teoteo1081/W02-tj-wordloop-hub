@@ -1,0 +1,300 @@
+#31|🌐|Websites|Trang web|browse,useful,design
+1 Which websites do you visit most often? | Bạn hay vào những trang web nào nhất?
+1 What kind of websites do you find useful? | Bạn thấy loại trang web nào hữu ích?
+1 Have you ever created a website or a blog? | Bạn đã bao giờ tạo trang web hay blog chưa?
+1 Do you prefer using websites or apps? | Bạn thích dùng trang web hay ứng dụng?
+2 Describe a website that you often use. | Hãy mô tả một trang web bạn hay dùng.
+- what the website is | đó là trang web gì
+- how you found out about it | bạn biết đến nó như thế nào
+- what you use it for | bạn dùng nó để làm gì
++ and explain why you find it useful | và giải thích vì sao bạn thấy nó hữu ích
+3 What makes a website easy to use? | Điều gì làm một trang web dễ sử dụng?
+3 Should websites collect personal information about users? | Các trang web có nên thu thập thông tin cá nhân người dùng không?
+3 How can people tell if information on a website is reliable? | Làm sao biết thông tin trên một trang web có đáng tin không?
+3 Will websites become less important because of AI chatbots? | Trang web có trở nên kém quan trọng hơn vì chatbot AI không?
+v user-friendly | adj | dễ sử dụng | The website is clean and user-friendly.
+v browse | v | lướt xem | I browse news sites on the bus.
+v bookmark | v | đánh dấu trang | I bookmarked the page for later.
+v reliable source | phrase | nguồn đáng tin cậy | Official websites are reliable sources.
+v pop-up ads | phrase | quảng cáo bật lên | Pop-up ads drive me crazy.
+v privacy | n | quyền riêng tư | Users worry about their privacy.
+v load quickly | phrase | tải nhanh | A good website loads quickly.
+v subscribe | v | đăng ký theo dõi | I subscribed to their weekly newsletter.
+s2 {o:The website I'd like to talk about is} the British Council's LearnEnglish site. | Trang web mình muốn kể là trang LearnEnglish của Hội đồng Anh.
+s2 {l:I found out about it} from my IELTS teacher, {l:who} recommended it as a free and reliable source for practice. | Mình biết đến nó qua cô dạy IELTS, người giới thiệu nó là nguồn luyện tập miễn phí và đáng tin cậy.
+s2 {l:I mainly use it for} listening and grammar exercises, {f:and, you know,} the short videos are perfect for my lunch break. | Mình chủ yếu dùng nó cho bài nghe và ngữ pháp, và bạn biết đó, các video ngắn rất hợp giờ nghỉ trưa.
+s2 {l:I find it useful because} everything is organised by level, {l:so} I never feel lost, {l:and} there are no annoying pop-up ads. | Mình thấy nó hữu ích vì mọi thứ được sắp xếp theo trình độ, nên mình không bao giờ bị rối, và không có quảng cáo bật lên phiền phức.
+q3 3
+s3 {o:Well, I think the first thing to check is} who wrote the information. | Mình nghĩ điều đầu tiên cần kiểm tra là ai viết thông tin đó.
+s3 {l:Because} websites from universities, governments or well-known organisations usually check their facts, {l:whereas} anonymous blogs might not. | Vì trang của trường đại học, chính phủ hay tổ chức uy tín thường kiểm chứng thông tin, trong khi blog vô danh có thể không.
+s3 {l:For example,} {f:to be honest,} I once believed a health tip from a random page until I checked and found the opposite on a hospital website. | Ví dụ, nói thật là có lần mình tin một mẹo sức khoẻ trên một trang lạ cho tới khi kiểm tra và thấy điều ngược lại trên trang của bệnh viện.
+#32|📲|Social Media|Mạng xã hội|post,followers,influencer
+1 Which social media apps do you use? | Bạn dùng những ứng dụng mạng xã hội nào?
+1 How much time do you spend on social media each day? | Mỗi ngày bạn dành bao nhiêu thời gian cho mạng xã hội?
+1 Do you often post photos or videos? | Bạn có hay đăng ảnh hoặc video không?
+1 Would you like to spend less time on social media? | Bạn có muốn dành ít thời gian hơn cho mạng xã hội không?
+2 Describe a social media account or channel that you follow. | Hãy mô tả một tài khoản hoặc kênh mạng xã hội bạn theo dõi.
+- what the account is | đó là tài khoản gì
+- what kind of content it posts | nó đăng nội dung gì
+- how you found it | bạn tìm thấy nó như thế nào
++ and explain why you like following it | và giải thích vì sao bạn thích theo dõi nó
+3 Why do influencers have so much power over young people? | Vì sao người có ảnh hưởng trên mạng có sức ảnh hưởng lớn với giới trẻ?
+3 Should there be an age limit for using social media? | Có nên giới hạn độ tuổi dùng mạng xã hội không?
+3 How has social media changed friendships? | Mạng xã hội đã thay đổi tình bạn như thế nào?
+3 Can social media be good for small businesses? | Mạng xã hội có thể tốt cho doanh nghiệp nhỏ không?
+v scroll through | phrasal v | lướt qua | I scroll through TikTok before bed.
+v influencer | n | người có ảnh hưởng | Influencers promote products online.
+v go viral | phrase | lan truyền mạnh | Her cooking video went viral.
+v addictive | adj | gây nghiện | Short videos are very addictive.
+v keep up with | phrasal v | cập nhật, theo kịp | I use Facebook to keep up with old friends.
+v content creator | phrase | người sáng tạo nội dung | He's a full-time content creator.
+v fake news | phrase | tin giả | Fake news spreads quickly on social media.
+v digital detox | phrase | cai nghiện thiết bị số | I tried a one-week digital detox.
+s2 {o:One account I really enjoy following is} a YouTube channel run by a Vietnamese woman who cooks traditional countryside food. | Một tài khoản mình rất thích theo dõi là kênh YouTube của một chị người Việt nấu món ăn quê truyền thống.
+s2 {l:Her content is} very simple: she grows vegetables, cooks with her family {l:and} there's almost no talking, {l:just} natural sounds. | Nội dung của chị rất đơn giản: chị trồng rau, nấu ăn cùng gia đình và gần như không nói gì, chỉ có âm thanh tự nhiên.
+s2 {l:I found it} by accident when one of her videos went viral, {f:and, well,} I ended up watching ten videos that night. | Mình tình cờ tìm thấy khi một video của chị lan truyền mạnh, và, ừm, tối đó mình xem luôn mười video.
+s2 {l:I like following it because} it's so calming {l:compared with} noisy short videos, {l:and} it reminds me of my grandmother's kitchen. | Mình thích theo dõi vì nó rất bình yên so với các video ngắn ồn ào, và nó gợi nhớ căn bếp của bà mình.
+q3 4
+s3 {o:Absolutely, I'd say} it's one of the best tools for small businesses. | Chắc chắn rồi, mình nghĩ đó là một trong những công cụ tốt nhất cho doanh nghiệp nhỏ.
+s3 {l:Because} it's almost free, a tiny shop can reach thousands of customers, {l:and} owners can talk directly to buyers. | Vì gần như miễn phí, một cửa hàng nhỏ có thể tiếp cận hàng ngàn khách, và chủ shop có thể nói chuyện trực tiếp với người mua.
+s3 {l:For instance,} {f:you know,} my aunt sells handmade bags on Facebook and earns more than she did in her old office job. | Ví dụ, bạn biết đấy, dì mình bán túi thủ công trên Facebook và kiếm được nhiều hơn công việc văn phòng cũ.
+#33|📱|Mobile Phones & Apps|Điện thoại & ứng dụng|smartphone,app,notification
+1 How long have you had your current phone? | Bạn dùng chiếc điện thoại hiện tại bao lâu rồi?
+1 What apps do you use every day? | Bạn dùng những ứng dụng nào hằng ngày?
+1 Could you live without your phone for a week? | Bạn có thể sống thiếu điện thoại một tuần không?
+1 Do you remember your first mobile phone? | Bạn có nhớ chiếc điện thoại đầu tiên của mình không?
+2 Describe an app that you find very useful. | Hãy mô tả một ứng dụng bạn thấy rất hữu ích.
+- what the app is | đó là ứng dụng gì
+- how often you use it | bạn dùng nó thường xuyên thế nào
+- what you use it for | bạn dùng nó để làm gì
++ and explain why it is useful for you | và giải thích vì sao nó hữu ích với bạn
+3 At what age should children have their own phone? | Trẻ em nên có điện thoại riêng ở độ tuổi nào?
+3 Are people too dependent on their phones? | Mọi người có quá phụ thuộc vào điện thoại không?
+3 Should phones be banned in schools? | Có nên cấm điện thoại trong trường học không?
+3 How will mobile phones change in the future? | Điện thoại di động sẽ thay đổi thế nào trong tương lai?
+v dependent on | phrase | phụ thuộc vào | We're too dependent on our phones.
+v notification | n | thông báo | I turned off all notifications.
+v download | v | tải về | I downloaded a budgeting app.
+v handy | adj | tiện dụng | This app is really handy for travelling.
+v battery life | phrase | thời lượng pin | My phone's battery life is terrible.
+v upgrade | v | nâng cấp | I upgrade my phone every four years.
+v cashless | adj | không dùng tiền mặt | Vietnam is becoming more cashless.
+v glued to the screen | idiom | dán mắt vào màn hình | Kids are glued to their screens.
+s2 {o:I'd like to talk about} my banking app, which I honestly can't live without. | Mình muốn kể về ứng dụng ngân hàng, thứ mà nói thật mình không thể sống thiếu.
+s2 {l:I use it} several times a day, {l:because} in Vietnam almost every shop and street vendor accepts QR payments now. | Mình dùng nó vài lần một ngày, vì ở Việt Nam giờ gần như cửa hàng và gánh hàng rong nào cũng nhận thanh toán QR.
+s2 {l:Mainly,} I use it to pay for coffee, send money to my parents {l:and} pay bills, {f:and, oh,} it also tracks my spending automatically. | Chủ yếu mình dùng để trả tiền cà phê, gửi tiền cho bố mẹ và đóng hoá đơn, và à, nó còn tự theo dõi chi tiêu của mình.
+s2 {l:It's useful because} I no longer carry cash, {l:and} the monthly report shows exactly where my money goes, {l:so} I save more. | Nó hữu ích vì mình không cần mang tiền mặt nữa, và báo cáo hàng tháng cho thấy chính xác tiền mình đi đâu, nên mình tiết kiệm được nhiều hơn.
+q3 3
+s3 {o:I'm not sure about a total ban, but} I think phones should be collected during lessons. | Mình không chắc về việc cấm hoàn toàn, nhưng mình nghĩ nên thu điện thoại trong giờ học.
+s3 {l:The main reason is that} notifications destroy concentration, {l:and} students may also use phones to cheat in tests. | Lý do chính là thông báo phá hỏng sự tập trung, và học sinh còn có thể dùng điện thoại để gian lận khi kiểm tra.
+s3 {l:On the other hand,} {f:to be fair,} parents want to contact their children after school, so students should still be allowed to bring them. | Mặt khác, công bằng mà nói, phụ huynh muốn liên lạc với con sau giờ học, nên học sinh vẫn nên được mang theo.
+#34|🎧|Headphones|Tai nghe|music,noise-cancelling,commute
+1 Do you often use headphones? | Bạn có hay dùng tai nghe không?
+1 What do you usually listen to with headphones? | Bạn thường nghe gì bằng tai nghe?
+1 Do you prefer wireless headphones or ones with a cable? | Bạn thích tai nghe không dây hay có dây?
+1 Is it polite to wear headphones when talking to someone? | Đeo tai nghe khi nói chuyện với người khác có lịch sự không?
+2 Describe a piece of equipment you use every day. | Hãy mô tả một món thiết bị bạn dùng hằng ngày.
+- what it is | đó là gì
+- when you got it | bạn có nó khi nào
+- how you use it | bạn dùng nó như thế nào
++ and explain why it is important to you | và giải thích vì sao nó quan trọng với bạn
+3 Why do so many young people wear headphones in public? | Vì sao nhiều người trẻ đeo tai nghe nơi công cộng?
+3 Can using headphones for a long time damage your health? | Dùng tai nghe lâu có thể hại sức khoẻ không?
+3 Do headphones make people less social? | Tai nghe có khiến con người kém hoà đồng hơn không?
+3 Should employers allow staff to wear headphones at work? | Người sử dụng lao động có nên cho nhân viên đeo tai nghe khi làm việc không?
+v wireless | adj | không dây | My wireless earbuds are easy to carry.
+v noise-cancelling | adj | chống ồn | Noise-cancelling headphones help me focus.
+v podcast | n | chương trình âm thanh, podcast | I listen to an English podcast every morning.
+v volume | n | âm lượng | Keep the volume low to protect your ears.
+v block out | phrasal v | chặn, ngăn | Headphones block out the office noise.
+v hearing loss | phrase | suy giảm thính lực | Loud music can cause hearing loss.
+v in my own world | idiom | trong thế giới riêng | With headphones I'm in my own world.
+v antisocial | adj | khó gần, không hoà đồng | Wearing headphones all day can seem antisocial.
+s2 {o:The equipment I'd like to describe is} my pair of noise-cancelling headphones. | Thiết bị mình muốn kể là chiếc tai nghe chống ồn của mình.
+s2 {l:I got them} as a birthday present from my sister last year, {l:because} she knew I was always complaining about noise at the office. | Mình được chị tặng dịp sinh nhật năm ngoái, vì chị biết mình luôn than phiền về tiếng ồn ở văn phòng.
+s2 {l:Every day,} I wear them on the bus to listen to English podcasts, {l:and then} at work I use them to block out conversations {f:when, you know,} I have to focus on numbers. | Ngày nào mình cũng đeo trên xe buýt để nghe podcast tiếng Anh, rồi ở công ty mình dùng để chặn tiếng nói chuyện khi, bạn biết đó, mình phải tập trung vào số liệu.
+s2 {l:They're important to me because} they turn a noisy commute into study time, {l:and} I'm far more productive {l:with} them on. | Chúng quan trọng với mình vì biến chuyến đi ồn ào thành thời gian học, và mình làm việc hiệu quả hơn hẳn khi đeo chúng.
+q3 3
+s3 {o:In some ways, yes, I think they do.} | Ở một mức độ nào đó, có, mình nghĩ vậy.
+s3 {l:Because} when everyone is in their own world, people stop chatting with strangers {l:or even} with family at home. | Vì khi ai cũng ở trong thế giới riêng, mọi người ngừng trò chuyện với người lạ hay thậm chí với gia đình ở nhà.
+s3 {l:For example,} {f:honestly,} on long bus rides in the past people talked to each other, but now almost every passenger has earbuds in. | Ví dụ, thật lòng mà nói, ngày xưa trên những chuyến xe dài mọi người nói chuyện với nhau, nhưng giờ hầu như hành khách nào cũng đeo tai nghe.
+#35|💻|Learning to Use Technology|Học dùng công nghệ mới|device,instructions,confusing
+1 Are you good at using new technology? | Bạn có giỏi dùng công nghệ mới không?
+1 What piece of technology do you use most? | Bạn dùng thiết bị công nghệ nào nhiều nhất?
+1 Do you read instructions before using a new device? | Bạn có đọc hướng dẫn trước khi dùng thiết bị mới không?
+1 Who helps you when you have problems with technology? | Ai giúp bạn khi gặp trục trặc về công nghệ?
+2 Describe a piece of technology that you didn't know how to use at first. | Hãy mô tả một thiết bị công nghệ mà lúc đầu bạn không biết cách dùng.
+- what it was | đó là gì
+- when you first used it | bạn dùng nó lần đầu khi nào
+- what problems you had | bạn gặp những khó khăn gì
++ and explain how you learnt to use it | và giải thích bạn đã học cách dùng nó như thế nào
+3 Why do older people often find new technology difficult? | Vì sao người lớn tuổi thường thấy công nghệ mới khó dùng?
+3 Should young people help their grandparents with technology? | Người trẻ có nên giúp ông bà dùng công nghệ không?
+3 Is technology developing too fast? | Công nghệ có đang phát triển quá nhanh không?
+3 What are the dangers for people who cannot use digital services? | Người không biết dùng dịch vụ số gặp những nguy cơ gì?
+v tech-savvy | adj | rành công nghệ | My nephew is very tech-savvy.
+v user manual | phrase | sách hướng dẫn sử dụng | I never read the user manual.
+v set up | phrasal v | cài đặt | It took an hour to set up the printer.
+v figure out | phrasal v | tìm ra cách | I finally figured out how it works.
+v confusing | adj | khó hiểu, gây rối | The menu was really confusing.
+v get the hang of | idiom | quen tay, nắm được cách | After a week, I got the hang of it.
+v digital divide | phrase | khoảng cách số | The digital divide affects poor areas.
+v outdated | adj | lỗi thời | My parents' phone is outdated.
+s2 {o:I'd like to talk about} a smart watch that I bought about two years ago. | Mình muốn kể về chiếc đồng hồ thông minh mình mua khoảng hai năm trước.
+s2 {l:The first time I used it} was the evening I unboxed it, {l:and} I expected it to be as simple as a normal watch, {f:but, well,} it wasn't. | Lần đầu dùng là tối mình mở hộp, và mình tưởng nó đơn giản như đồng hồ thường, nhưng, ừm, hoá ra không phải.
+s2 {l:The main problem was that} it wouldn't connect to my phone, {l:and} the menus were so confusing that I accidentally turned on Chinese as the language. | Vấn đề chính là nó không chịu kết nối với điện thoại, và menu khó hiểu tới mức mình vô tình chuyển ngôn ngữ sang tiếng Trung.
+s2 {l:In the end,} I watched a short YouTube tutorial, {l:and} after a week of practice I got the hang of it, {l:so} now it tracks my sleep and steps every day. | Cuối cùng mình xem một video hướng dẫn ngắn trên YouTube, và sau một tuần tập dùng thì quen tay, nên giờ ngày nào nó cũng theo dõi giấc ngủ và số bước chân của mình.
+q3 4
+s3 {o:I think the biggest danger is} being left out of basic services. | Mình nghĩ nguy cơ lớn nhất là bị bỏ lại khỏi các dịch vụ cơ bản.
+s3 {l:Because} more and more things, such as banking, booking a doctor or paying bills, are only online, {l:so} people without digital skills depend on others. | Vì ngày càng nhiều việc như ngân hàng, đặt lịch khám hay đóng hoá đơn chỉ làm online, nên người thiếu kỹ năng số phải phụ thuộc người khác.
+s3 {l:For example,} {f:you know,} my grandmother once couldn't get a hospital appointment because it had to be booked through an app. | Ví dụ, bạn biết đấy, có lần bà mình không đặt được lịch khám vì phải đặt qua ứng dụng.
+#36|🤖|Artificial Intelligence|Trí tuệ nhân tạo|AI tools,automation,chatbot
+1 Have you ever used an AI tool? | Bạn đã bao giờ dùng công cụ AI chưa?
+1 What do you use AI for in your daily life? | Bạn dùng AI vào việc gì trong cuộc sống hằng ngày?
+1 Do you trust the answers that AI gives you? | Bạn có tin câu trả lời AI đưa ra không?
+1 Would you like a robot to help you at home? | Bạn có muốn một con robot giúp việc nhà không?
+2 Describe a time when technology helped you solve a problem. | Hãy mô tả một lần công nghệ giúp bạn giải quyết vấn đề.
+- what the problem was | vấn đề đó là gì
+- what technology you used | bạn đã dùng công nghệ gì
+- how it helped you | nó đã giúp bạn thế nào
++ and explain how you felt about it | và giải thích bạn cảm thấy thế nào
+3 Which jobs are most likely to be replaced by AI? | Những công việc nào dễ bị AI thay thế nhất?
+3 Should students be allowed to use AI to do homework? | Có nên cho học sinh dùng AI làm bài tập về nhà không?
+3 What are the risks of relying too much on AI? | Phụ thuộc quá nhiều vào AI có những rủi ro gì?
+3 Who should be responsible when AI makes a mistake? | Ai nên chịu trách nhiệm khi AI mắc lỗi?
+v artificial intelligence | phrase | trí tuệ nhân tạo | Artificial intelligence is changing every industry.
+v automate | v | tự động hoá | Many boring tasks can be automated.
+v chatbot | n | chatbot, trợ lý trò chuyện | I asked a chatbot to explain the grammar.
+v accurate | adj | chính xác | AI answers are not always accurate.
+v replace | v | thay thế | Robots may replace some factory workers.
+v double-check | v | kiểm tra lại | Always double-check what AI tells you.
+v ethical | adj | có đạo đức, hợp đạo đức | There are ethical questions about AI.
+v game-changer | n | thứ thay đổi cuộc chơi | AI has been a game-changer for my work.
+s2 {o:I'd like to talk about} a time last spring when an AI chatbot helped me prepare for a job interview in English. | Mình muốn kể về một lần mùa xuân năm ngoái khi chatbot AI giúp mình chuẩn bị phỏng vấn xin việc bằng tiếng Anh.
+s2 {l:The problem was that} the interview was only three days away, {l:and} I had no one to practise speaking with, {f:so, honestly,} I was panicking. | Vấn đề là chỉ còn ba ngày nữa là phỏng vấn, và mình không có ai luyện nói cùng, nên thật sự mình đang hoảng.
+s2 {l:I used} a chatbot on my phone {l:and} asked it to act as an interviewer for an accounting position, {l:then} I answered its questions out loud. | Mình dùng một chatbot trên điện thoại và nhờ nó đóng vai người phỏng vấn cho vị trí kế toán, rồi mình trả lời to các câu hỏi của nó.
+s2 {l:I felt amazed because} it gave me useful feedback on my answers, {l:although} I double-checked everything, {l:and} I went into the interview much calmer. | Mình rất ngạc nhiên vì nó góp ý hữu ích cho câu trả lời, dù mình vẫn kiểm tra lại mọi thứ, và mình bước vào buổi phỏng vấn bình tĩnh hơn nhiều.
+q3 2
+s3 {o:Hmm, I'd say yes, but with clear rules.} | Hmm, mình sẽ nói là có, nhưng phải có quy định rõ ràng.
+s3 {l:Because} AI will be part of every job in the future, {l:so} students should learn to use it wisely {l:rather than} pretend it doesn't exist. | Vì AI sẽ là một phần của mọi công việc trong tương lai, nên học sinh cần học cách dùng nó khôn ngoan thay vì giả vờ nó không tồn tại.
+s3 {l:However,} {f:to be honest,} if students just copy answers, they won't learn anything, so teachers should ask them to explain their work in class. | Tuy nhiên, nói thật, nếu học sinh chỉ chép đáp án thì sẽ không học được gì, nên giáo viên nên yêu cầu các em giải thích bài làm trên lớp.
+#37|📦|Online Shopping|Mua sắm trực tuyến|delivery,discount,review
+1 Do you often shop online? | Bạn có hay mua sắm online không?
+1 What was the last thing you bought online? | Món cuối cùng bạn mua online là gì?
+1 Do you read reviews before buying something online? | Bạn có đọc đánh giá trước khi mua online không?
+1 Have you ever had a bad online shopping experience? | Bạn đã từng có trải nghiệm mua online tệ chưa?
+2 Describe something you bought online that you were happy with. | Hãy mô tả một món bạn mua online mà bạn hài lòng.
+- what it was | đó là gì
+- where you bought it | bạn mua ở đâu
+- how long it took to arrive | mất bao lâu để giao tới
++ and explain why you were happy with it | và giải thích vì sao bạn hài lòng
+3 Why is online shopping so popular in Vietnam? | Vì sao mua sắm online rất phổ biến ở Việt Nam?
+3 Will physical shops disappear in the future? | Cửa hàng truyền thống có biến mất trong tương lai không?
+3 How do online shopping sites encourage people to spend more money? | Các trang mua sắm online khuyến khích người ta tiêu nhiều tiền hơn bằng cách nào?
+3 What impact does fast delivery have on the environment? | Giao hàng nhanh ảnh hưởng thế nào đến môi trường?
+v e-commerce | n | thương mại điện tử | E-commerce has grown fast in Vietnam.
+v flash sale | phrase | đợt giảm giá chớp nhoáng | I bought it during a flash sale.
+v customer review | phrase | đánh giá của khách hàng | I always check customer reviews.
+v free shipping | phrase | miễn phí vận chuyển | The shop offers free shipping.
+v impulse buying | phrase | mua sắm bốc đồng | Flash sales encourage impulse buying.
+v return policy | phrase | chính sách đổi trả | Check the return policy first.
+v packaging | n | bao bì | There was too much plastic packaging.
+v value for money | phrase | đáng đồng tiền | It was great value for money.
+s2 {o:Something I bought online that I'm really happy with is} a small standing desk for my bedroom. | Món mình mua online mà rất hài lòng là một chiếc bàn đứng nhỏ cho phòng ngủ.
+s2 {l:I bought it} on Shopee during a flash sale {l:after} reading lots of customer reviews {l:and} watching an unboxing video. | Mình mua trên Shopee trong một đợt giảm giá chớp nhoáng sau khi đọc nhiều đánh giá và xem một video mở hộp.
+s2 {l:Surprisingly,} it arrived in just two days, {f:and, to be honest,} I was worried about putting it together, {l:but} it was quite easy. | Bất ngờ là nó giao tới chỉ sau hai ngày, và nói thật mình đã lo về việc lắp ráp, nhưng hoá ra khá dễ.
+s2 {l:I'm happy with it because} it was great value for money, {l:and} now I stand while working from home, {l:so} my back pain has almost gone. | Mình hài lòng vì nó rất đáng tiền, và giờ mình đứng khi làm việc ở nhà, nên đau lưng gần như hết.
+q3 3
+s3 {o:Oh, they're very clever about it, actually.} | Ồ, thật ra họ rất khéo trong chuyện này.
+s3 {l:They use} countdown timers, "only two left" messages {l:and} free shipping above a certain amount, {l:so} customers feel they must buy now. | Họ dùng đồng hồ đếm ngược, thông báo "chỉ còn hai sản phẩm" và miễn phí giao hàng khi mua trên một mức nhất định, nên khách cảm thấy phải mua ngay.
+s3 {l:For example,} {f:I have to admit,} I once added two things I didn't need just to get free delivery. | Ví dụ, mình phải thừa nhận có lần mình thêm hai món không cần chỉ để được miễn phí giao hàng.
+#38|📢|Advertisements|Quảng cáo|brand,persuade,commercial
+1 Do you often notice advertisements? | Bạn có hay để ý quảng cáo không?
+1 What kind of advertisements do you like? | Bạn thích kiểu quảng cáo nào?
+1 Have you ever bought something because of an advertisement? | Bạn đã bao giờ mua thứ gì vì quảng cáo chưa?
+1 Do you find online ads annoying? | Bạn có thấy quảng cáo online phiền không?
+2 Describe an advertisement that you remember well. | Hãy mô tả một quảng cáo mà bạn nhớ rõ.
+- what it advertised | nó quảng cáo cho cái gì
+- where you saw it | bạn thấy nó ở đâu
+- what it showed | nó thể hiện điều gì
++ and explain why you remember it | và giải thích vì sao bạn nhớ nó
+3 Should advertising aimed at children be controlled? | Có nên kiểm soát quảng cáo nhắm vào trẻ em không?
+3 Why do companies pay celebrities to advertise their products? | Vì sao các công ty trả tiền cho người nổi tiếng quảng cáo sản phẩm?
+3 Is advertising more effective online or on television? | Quảng cáo online hay trên truyền hình hiệu quả hơn?
+3 Do advertisements give people unrealistic expectations? | Quảng cáo có khiến người ta có kỳ vọng không thực tế không?
+v catchy | adj | dễ nhớ, bắt tai | The jingle was really catchy.
+v commercial | n | quảng cáo truyền hình | I saw the commercial during the football match.
+v persuade | v | thuyết phục | Ads try to persuade us to buy.
+v target audience | phrase | khách hàng mục tiêu | Teenagers are their target audience.
+v brand image | phrase | hình ảnh thương hiệu | The ad improved their brand image.
+v endorse | v | quảng bá, bảo chứng (sản phẩm) | A famous singer endorses the drink.
+v misleading | adj | gây hiểu lầm | Some ads are misleading.
+v emotional | adj | cảm động, chạm cảm xúc | The best ads are emotional.
+s2 {o:One advertisement I remember really well is} a Tết commercial for a milk brand a few years ago. | Một quảng cáo mình nhớ rất rõ là quảng cáo Tết của một hãng sữa cách đây vài năm.
+s2 {l:I first saw it} on YouTube, {l:but later} it was everywhere, on TV, buses {l:and} even in the lifts of my office building. | Mình thấy nó lần đầu trên YouTube, nhưng sau đó nó xuất hiện khắp nơi, trên TV, xe buýt và cả trong thang máy toà văn phòng.
+s2 {l:It showed} a young man working in the city who almost decided not to go home for Tết, {f:and then, you know,} he hears his mother's voice message and rushes to the bus station. | Nó kể về một chàng trai làm việc ở thành phố suýt quyết định không về quê ăn Tết, rồi bạn biết đó, anh nghe tin nhắn thoại của mẹ và vội chạy ra bến xe.
+s2 {l:I remember it because} it was so emotional that I nearly cried, {l:and} {l:actually,} it made me book my ticket home that week. | Mình nhớ vì nó cảm động tới mức mình suýt khóc, và thật ra nó khiến mình đặt vé về quê ngay tuần đó.
+q3 1
+s3 {o:Yes, definitely, I think it should be strictly controlled.} | Có, chắc chắn, mình nghĩ nên kiểm soát chặt chẽ.
+s3 {l:Because} young children can't tell the difference between an advert and real information, {l:so} they're easily persuaded to want unhealthy snacks or expensive toys. | Vì trẻ nhỏ chưa phân biệt được quảng cáo và thông tin thật, nên dễ bị thuyết phục đòi đồ ăn vặt không lành mạnh hay đồ chơi đắt tiền.
+s3 {l:For instance,} {f:well,} my nephew watches cartoons on YouTube, and every few minutes there's an ad for sweets, which he then asks his mum to buy. | Ví dụ, à, cháu mình xem hoạt hình trên YouTube, và cứ vài phút lại có quảng cáo kẹo, rồi cháu đòi mẹ mua.
+#39|📰|News|Tin tức|headline,journalist,update
+1 How do you usually get the news? | Bạn thường cập nhật tin tức bằng cách nào?
+1 What kind of news are you interested in? | Bạn quan tâm đến loại tin tức nào?
+1 Do you prefer local news or international news? | Bạn thích tin trong nước hay tin quốc tế?
+1 Did your family watch the news together when you were young? | Hồi nhỏ gia đình bạn có cùng xem thời sự không?
+2 Describe a piece of good news you heard recently. | Hãy mô tả một tin vui bạn nghe được gần đây.
+- what the news was | tin đó là gì
+- how you heard it | bạn biết tin qua đâu
+- who it was about | nó liên quan đến ai
++ and explain why you think it was good news | và giải thích vì sao bạn nghĩ đó là tin vui
+3 Why do news reports focus so much on bad news? | Vì sao bản tin tập trung nhiều vào tin xấu?
+3 Is it important for young people to follow the news? | Giới trẻ theo dõi tin tức có quan trọng không?
+3 Can we trust the news we read on social media? | Ta có thể tin tin tức đọc trên mạng xã hội không?
+3 Will traditional newspapers disappear completely? | Báo giấy truyền thống có biến mất hoàn toàn không?
+v headline | n | tiêu đề tin | I only read the headlines in the morning.
+v journalist | n | nhà báo | Journalists must check their facts.
+v breaking news | phrase | tin nóng | I saw the breaking news on my phone.
+v biased | adj | thiên vị | Some reports are biased.
+v stay informed | phrase | luôn cập nhật thông tin | It's important to stay informed.
+v clickbait | n | tiêu đề câu view | I hate clickbait headlines.
+v current affairs | phrase | thời sự | I listen to a current affairs podcast.
+v fact-check | v | kiểm chứng thông tin | Always fact-check before sharing.
+s2 {o:A piece of good news I heard recently was that} my younger brother won a scholarship to study in Australia. | Một tin vui mình nghe gần đây là em trai mình giành được học bổng du học Úc.
+s2 {l:I heard it} through a phone call at seven in the morning, {f:and, honestly,} I thought something bad had happened {l:because} he never calls that early. | Mình nghe tin qua một cuộc gọi lúc bảy giờ sáng, và nói thật là mình tưởng có chuyện chẳng lành vì nó không bao giờ gọi sớm vậy.
+s2 {l:The news was about} him, {l:of course,} {l:but} it also meant a lot to my parents, {l:who} had worked so hard to pay for his English classes. | Tin này dĩ nhiên là về em ấy, nhưng nó cũng rất ý nghĩa với bố mẹ, những người đã làm việc vất vả để trả tiền học tiếng Anh cho em.
+s2 {l:I think it was good news because} it proved that his two years of hard work paid off, {l:and} it opens doors to a much brighter future. | Mình nghĩ đó là tin vui vì nó chứng minh hai năm nỗ lực của em đã được đền đáp, và nó mở ra một tương lai tươi sáng hơn nhiều.
+q3 1
+s3 {o:I'd say it's mainly because} bad news attracts more attention. | Mình sẽ nói chủ yếu là vì tin xấu thu hút nhiều sự chú ý hơn.
+s3 {l:Because} humans naturally pay attention to danger, {l:so} shocking stories get more clicks and views, {l:which} brings in more advertising money. | Vì con người vốn chú ý đến nguy hiểm, nên chuyện gây sốc có nhiều lượt bấm và lượt xem hơn, từ đó đem lại nhiều tiền quảng cáo hơn.
+s3 {l:For example,} {f:you know,} a story about a traffic accident spreads much faster online than one about a new school opening. | Ví dụ, bạn biết đấy, tin về một vụ tai nạn giao thông lan nhanh trên mạng hơn nhiều so với tin khánh thành một ngôi trường mới.
+#40|⚡|Saving Time|Tiết kiệm thời gian|efficient,shortcut,convenient
+1 Do you think you use your time well? | Bạn có nghĩ mình sử dụng thời gian hiệu quả không?
+1 What wastes most of your time? | Điều gì làm bạn tốn thời gian nhất?
+1 Do you have any tips for saving time? | Bạn có mẹo nào để tiết kiệm thời gian không?
+1 Do you prefer doing things quickly or carefully? | Bạn thích làm mọi việc nhanh hay cẩn thận?
+2 Describe a change in your life that helps you save a lot of time. | Hãy mô tả một thay đổi trong cuộc sống giúp bạn tiết kiệm nhiều thời gian.
+- what the change was | thay đổi đó là gì
+- when you made it | bạn thay đổi khi nào
+- how it saves time | nó tiết kiệm thời gian như thế nào
++ and explain how you feel about this change | và giải thích bạn cảm thấy thế nào về thay đổi này
+3 Why do people always feel they don't have enough time? | Vì sao người ta luôn thấy không đủ thời gian?
+3 Has technology really saved us time? | Công nghệ có thật sự giúp chúng ta tiết kiệm thời gian không?
+3 Is working from home a good way to save time? | Làm việc tại nhà có phải cách tốt để tiết kiệm thời gian không?
+3 Should people pay for services that save time, such as food delivery? | Có nên trả tiền cho các dịch vụ giúp tiết kiệm thời gian như giao đồ ăn không?
+v time-consuming | adj | tốn thời gian | Cooking every day is time-consuming.
+v efficient | adj | hiệu quả | Online banking is more efficient.
+v shortcut | n | lối tắt | I learnt some keyboard shortcuts.
+v batch | v | gom lại làm một lượt | I batch-cook meals on Sunday.
+v free up time | phrase | giải phóng thời gian | Working from home frees up time.
+v procrastinate | v | trì hoãn | I procrastinate when tasks are boring.
+v cut down on | phrasal v | cắt giảm | I've cut down on social media.
+v routine | n | thói quen, nề nếp | A good routine saves time.
+s2 {o:The change I'd like to talk about is} cooking all my lunches on Sunday afternoon, which people call meal prep. | Thay đổi mình muốn kể là nấu sẵn toàn bộ bữa trưa vào chiều Chủ nhật, mọi người gọi là meal prep.
+s2 {l:I started doing it} about a year ago, {l:when} I realised I was spending almost an hour every day deciding where to eat and queuing for food. | Mình bắt đầu khoảng một năm trước, khi nhận ra ngày nào mình cũng mất gần một tiếng để chọn chỗ ăn và xếp hàng mua đồ.
+s2 {l:Basically,} I cook three dishes in two hours {l:and} put them in boxes, {l:so} each day I just heat one up {f:in, like,} two minutes. | Về cơ bản mình nấu ba món trong hai tiếng và chia vào hộp, nên mỗi ngày chỉ hâm nóng một hộp trong khoảng hai phút.
+s2 {l:I feel great about it because} I save around four hours a week {l:as well as} money, {l:and} I eat much healthier than before. | Mình thấy rất tuyệt vì mỗi tuần tiết kiệm khoảng bốn tiếng cùng với tiền bạc, và ăn uống lành mạnh hơn trước nhiều.
+q3 2
+s3 {o:That's an interesting question. I'd say} yes and no. | Câu hỏi thú vị đấy. Mình sẽ nói vừa có vừa không.
+s3 {l:On one hand,} washing machines and online banking save us hours, {l:but on the other hand,} phones create new ways to waste that time. | Một mặt, máy giặt và ngân hàng online giúp ta tiết kiệm hàng giờ, nhưng mặt khác điện thoại lại tạo ra cách mới để lãng phí thời gian đó.
+s3 {l:For instance,} {f:to be honest,} I pay bills in one minute now, but then I spend thirty minutes watching random videos. | Ví dụ, nói thật là giờ mình đóng hoá đơn chỉ trong một phút, nhưng rồi lại dành ba mươi phút xem video linh tinh.

@@ -1,0 +1,300 @@
+#71|🎵|Music|Âm nhạc|song,genre,concert
+1 What kind of music do you like? | Bạn thích thể loại nhạc nào?
+1 When do you usually listen to music? | Bạn thường nghe nhạc khi nào?
+1 Have you ever been to a live concert? | Bạn đã bao giờ đi xem hoà nhạc trực tiếp chưa?
+1 Has your taste in music changed since you were a teenager? | Gu âm nhạc của bạn có thay đổi từ hồi tuổi teen không?
+2 Describe a song or piece of music that is special to you. | Hãy mô tả một bài hát hoặc bản nhạc đặc biệt với bạn.
+- what it is | đó là bài gì
+- when you first heard it | bạn nghe nó lần đầu khi nào
+- what it is about | nó nói về điều gì
++ and explain why it is special to you | và giải thích vì sao nó đặc biệt với bạn
+3 Why do young and old people like different kinds of music? | Vì sao người trẻ và người già thích những loại nhạc khác nhau?
+3 Should music be a compulsory subject at school? | Âm nhạc có nên là môn bắt buộc ở trường không?
+3 How have streaming apps changed the music industry? | Ứng dụng nghe nhạc trực tuyến đã thay đổi ngành âm nhạc thế nào?
+3 Can music help people work or study better? | Âm nhạc có giúp con người làm việc hoặc học tốt hơn không?
+v genre | n | thể loại | Pop is my favourite genre.
+v catchy tune | phrase | giai điệu dễ nhớ | The song has a catchy tune.
+v lyrics | n | lời bài hát | The lyrics are really meaningful.
+v live performance | phrase | biểu diễn trực tiếp | Live performances are so exciting.
+v streaming | n | phát trực tuyến | I use a streaming app for music.
+v bring back memories | phrase | gợi lại kỷ niệm | This song brings back memories.
+v soundtrack | n | nhạc phim | I love the soundtrack of that film.
+v tone-deaf | adj | mù âm nhạc, hát lạc giọng | I'm totally tone-deaf.
+s2 {o:A song that's really special to me is} "Nối vòng tay lớn" by Trịnh Công Sơn. | Một bài hát rất đặc biệt với mình là "Nối vòng tay lớn" của Trịnh Công Sơn.
+s2 {l:I first heard it} at a summer camp when I was about ten, {l:when} all the children held hands in a big circle and sang together. | Mình nghe lần đầu ở một trại hè khi khoảng mười tuổi, lúc tất cả các bạn nắm tay thành vòng tròn lớn và hát cùng nhau.
+s2 {l:The song is about} people across the country joining hands as one family, {f:so, you know,} it's full of hope and togetherness. | Bài hát nói về mọi người khắp đất nước nắm tay nhau như một gia đình, nên bạn biết đó, nó đầy hy vọng và tình đoàn kết.
+s2 {l:It's special to me because} whenever I hear it, I remember that warm feeling of belonging, {l:and} it still gives me goosebumps {l:even} today. | Nó đặc biệt với mình vì mỗi lần nghe mình lại nhớ cảm giác ấm áp được thuộc về, và tới giờ nó vẫn làm mình nổi da gà.
+q3 4
+s3 {o:It depends on the person and the task, I think.} | Mình nghĩ còn tuỳ người và tuỳ việc.
+s3 {l:For simple tasks,} music can boost energy and mood, {l:but} for reading or writing, songs with lyrics often distract us. | Với việc đơn giản, nhạc có thể tăng năng lượng và tâm trạng, nhưng khi đọc hay viết, bài có lời thường làm ta xao nhãng.
+s3 {l:For example,} {f:personally,} I listen to pop when I clean my flat, but I need silence or soft piano when I do accounting reports. | Ví dụ, riêng mình thì nghe nhạc pop khi dọn nhà, nhưng cần yên lặng hoặc piano nhẹ khi làm báo cáo kế toán.
+#72|🎤|Singing|Ca hát|karaoke,voice,choir
+1 Do you like singing? | Bạn có thích hát không?
+1 Have you ever sung in front of other people? | Bạn đã bao giờ hát trước đám đông chưa?
+1 Is karaoke popular in your country? | Karaoke có phổ biến ở nước bạn không?
+1 Did you learn to sing at school? | Bạn có học hát ở trường không?
+2 Describe a time when you heard someone sing really well. | Hãy mô tả một lần bạn nghe ai đó hát rất hay.
+- who the singer was | người hát là ai
+- where you heard them | bạn nghe họ hát ở đâu
+- what they sang | họ hát bài gì
++ and explain why you think they sang so well | và giải thích vì sao bạn nghĩ họ hát hay như vậy
+3 Why do people like singing together? | Vì sao mọi người thích hát cùng nhau?
+3 Is talent or practice more important for a good singer? | Năng khiếu hay luyện tập quan trọng hơn với một ca sĩ giỏi?
+3 Why are singing competitions on TV so popular? | Vì sao các cuộc thi hát trên truyền hình lại phổ biến?
+3 Should children be encouraged to perform in public? | Có nên khuyến khích trẻ em biểu diễn trước công chúng không?
+v karaoke | n | karaoke | We sing karaoke every Friday.
+v in tune | phrase | đúng tông | She always sings in tune.
+v natural talent | phrase | năng khiếu bẩm sinh | He has a natural talent for singing.
+v stage fright | phrase | sợ sân khấu | I have terrible stage fright.
+v choir | n | dàn hợp xướng | I sang in the school choir.
+v goosebumps | n | nổi da gà | Her voice gave me goosebumps.
+v talent show | phrase | cuộc thi tài năng | She won a talent show at school.
+v let off steam | idiom | xả stress | Karaoke helps me let off steam.
+s2 {o:Let me tell you about} the time I heard my colleague Linh sing at our company's year-end party. | Để mình kể về lần mình nghe đồng nghiệp Linh hát ở tiệc tất niên công ty.
+s2 {l:It was} in a hotel ballroom in front of about two hundred people, {l:and} honestly nobody knew she could sing {l:because} she's usually very quiet. | Đó là trong phòng tiệc khách sạn trước khoảng hai trăm người, và thật sự không ai biết bạn ấy hát được vì bạn thường rất ít nói.
+s2 {l:She sang} an old love song from the nineties, {f:and, I'm not exaggerating,} the whole room went completely silent. | Bạn hát một bản tình ca cũ thập niên chín mươi, và mình không nói quá đâu, cả khán phòng hoàn toàn im lặng.
+s2 {l:I think she sang so well because} she had a natural talent {l:and also} trained in a choir as a child, {l:so} her voice was strong but full of emotion. | Mình nghĩ bạn hát hay vì có năng khiếu bẩm sinh và còn tập trong dàn hợp xướng từ nhỏ, nên giọng vừa khoẻ vừa đầy cảm xúc.
+q3 1
+s3 {o:Oh, I think it's because} singing together makes people feel connected. | Ồ, mình nghĩ vì hát cùng nhau khiến mọi người thấy gắn kết.
+s3 {l:When} a group sings the same song, nobody cares if your voice is perfect, {l:so} it's a safe way to have fun {l:and} let off steam. | Khi cả nhóm hát chung một bài, không ai quan tâm giọng bạn có hoàn hảo không, nên đó là cách an toàn để vui và xả stress.
+s3 {l:For example,} {f:you know,} at Vietnamese parties, even shy uncles grab the microphone after a few songs. | Ví dụ, bạn biết đấy, ở các bữa tiệc Việt, kể cả mấy chú nhút nhát cũng giành micro sau vài bài.
+#73|🎬|Films & Cinema|Phim ảnh & rạp chiếu|movie,actor,plot
+1 How often do you watch films? | Bạn có hay xem phim không?
+1 Do you prefer watching films at home or at the cinema? | Bạn thích xem phim ở nhà hay ở rạp?
+1 What kind of films do you enjoy? | Bạn thích thể loại phim nào?
+1 Who is your favourite actor or actress? | Diễn viên yêu thích của bạn là ai?
+2 Describe a film you did not like. | Hãy mô tả một bộ phim bạn không thích.
+- what the film was | đó là phim gì
+- when and where you watched it | bạn xem nó khi nào và ở đâu
+- what it was about | nó nói về điều gì
++ and explain why you did not like it | và giải thích vì sao bạn không thích nó
+3 Why are superhero and action films so popular? | Vì sao phim siêu anh hùng và hành động lại phổ biến?
+3 Will cinemas survive because of streaming services? | Rạp chiếu phim có tồn tại được trước các dịch vụ xem phim trực tuyến không?
+3 Should films based on true stories be completely accurate? | Phim dựa trên chuyện có thật có nên hoàn toàn chính xác không?
+3 How can a country's films influence how foreigners see it? | Phim của một nước có thể ảnh hưởng thế nào đến cách người nước ngoài nhìn nước đó?
+v plot | n | cốt truyện | The plot was too predictable.
+v predictable | adj | dễ đoán | The ending was predictable.
+v special effects | phrase | kỹ xảo | The special effects were amazing.
+v overrated | adj | được đánh giá quá cao | I think the film is overrated.
+v box office | phrase | doanh thu phòng vé | It was a box office hit.
+v binge-watch | v | xem liền nhiều tập | I binge-watched the whole series.
+v storyline | n | mạch truyện | The storyline was confusing.
+v a waste of time | phrase | phí thời gian | The film was a waste of time.
+s2 {o:I'd like to talk about} a big-budget action film I watched at the cinema last summer, although I won't say the title. | Mình muốn kể về một bộ phim hành động kinh phí lớn mình xem ở rạp hè năm ngoái, dù mình sẽ không nói tên.
+s2 {l:I watched it} with my brother on a Saturday night, {l:and} we were excited {l:because} the trailer looked fantastic. | Mình xem với em trai vào tối thứ Bảy, và tụi mình háo hức vì trailer trông rất hoành tráng.
+s2 {l:The story was about} a team saving the world from an alien attack, {f:but, to be honest,} it was ninety per cent explosions and only ten per cent story. | Phim kể về một đội cứu thế giới khỏi cuộc tấn công của người ngoài hành tinh, nhưng nói thật là chín mươi phần trăm cháy nổ và chỉ mười phần trăm là câu chuyện.
+s2 {l:I didn't like it because} the plot was predictable {l:and} the characters had no personality, {l:so} after three hours I just felt tired, {l:not} entertained. | Mình không thích vì cốt truyện dễ đoán và nhân vật không có cá tính, nên sau ba tiếng mình chỉ thấy mệt chứ không thấy vui.
+q3 2
+s3 {o:I think they will survive, but they'll have to change.} | Mình nghĩ rạp sẽ tồn tại, nhưng phải thay đổi.
+s3 {l:Because} people still want a special night out with big screens and great sound, {l:whereas} streaming is better for everyday watching. | Vì người ta vẫn muốn một buổi tối đặc biệt với màn hình lớn và âm thanh tuyệt vời, còn xem trực tuyến hợp cho việc xem thường ngày.
+s3 {l:For example,} {f:you know,} cinemas in Vietnam now offer reclining seats, food and even beds, so going there feels like an experience. | Ví dụ, bạn biết đấy, rạp ở Việt Nam giờ có ghế ngả, đồ ăn và cả ghế giường, nên đi xem phim như một trải nghiệm.
+#74|📚|Books & Reading|Sách & việc đọc|novel,e-book,author
+1 Do you like reading? | Bạn có thích đọc sách không?
+1 What kind of books do you read? | Bạn đọc loại sách nào?
+1 Do you prefer paper books or e-books? | Bạn thích sách giấy hay sách điện tử?
+1 Did your parents read to you when you were young? | Hồi nhỏ bố mẹ có đọc sách cho bạn nghe không?
+2 Describe a book you enjoyed reading that made you happy. | Hãy mô tả một cuốn sách bạn thích đọc và khiến bạn vui.
+- what the book was | đó là sách gì
+- when you read it | bạn đọc nó khi nào
+- what it was about | nó nói về điều gì
++ and explain why it made you happy | và giải thích vì sao nó khiến bạn vui
+3 Why do fewer young people read books for pleasure? | Vì sao ít người trẻ đọc sách để giải trí hơn?
+3 Should parents limit screen time so children read more? | Cha mẹ có nên giới hạn thời gian dùng màn hình để con đọc sách nhiều hơn không?
+3 Are audiobooks as good as reading? | Sách nói có tốt bằng đọc sách không?
+3 What can a novel teach us that a textbook cannot? | Tiểu thuyết có thể dạy ta điều gì mà sách giáo khoa không làm được?
+v page-turner | n | sách cuốn hút khó dừng đọc | The novel was a real page-turner.
+v bookworm | n | mọt sách | I was a bookworm as a child.
+v e-book | n | sách điện tử | E-books are easy to carry.
+v audiobook | n | sách nói | I listen to audiobooks while driving.
+v heartwarming | adj | ấm lòng | It was a heartwarming story.
+v main character | phrase | nhân vật chính | I loved the main character.
+v imagination | n | trí tưởng tượng | Reading develops imagination.
+v put down | phrasal v | đặt xuống (ngừng đọc) | I couldn't put the book down.
+s2 {o:A book that really made me happy is} "Tôi thấy hoa vàng trên cỏ xanh" by Nguyễn Nhật Ánh. | Một cuốn sách thật sự khiến mình vui là "Tôi thấy hoa vàng trên cỏ xanh" của Nguyễn Nhật Ánh.
+s2 {l:I read it} during a stressful exam period in my second year at university, {l:when} I needed something light. | Mình đọc nó trong đợt thi căng thẳng năm hai đại học, khi mình cần đọc gì đó nhẹ nhàng.
+s2 {l:It's about} two brothers growing up in a poor village in central Vietnam, {f:and, well,} their small adventures, fights and first loves. | Nó kể về hai anh em lớn lên ở một làng quê nghèo miền Trung, và, ừm, những chuyến phiêu lưu nhỏ, cãi vã và mối tình đầu.
+s2 {l:It made me happy because} it reminded me of my own childhood, {l:and} the writing is so funny and gentle {l:that} I forgot about my exams for a while. | Nó làm mình vui vì gợi lại tuổi thơ của chính mình, và lối viết hài hước, dịu dàng tới mức mình quên kỳ thi một lúc.
+q3 4
+s3 {o:I think a novel teaches us about people and feelings.} | Mình nghĩ tiểu thuyết dạy ta về con người và cảm xúc.
+s3 {l:While} a textbook gives facts, a story lets you live inside another person's mind, {l:so} you understand why people act the way they do. | Trong khi sách giáo khoa cho ta kiến thức, câu chuyện cho ta sống trong tâm trí người khác, nên ta hiểu vì sao con người hành động như vậy.
+s3 {l:For example,} {f:honestly,} reading that book helped me understand my older brother much better than any psychology lesson. | Ví dụ, nói thật là đọc cuốn sách đó giúp mình hiểu anh trai hơn bất kỳ bài học tâm lý nào.
+#75|🖌️|Art & Painting|Nghệ thuật & hội hoạ|drawing,gallery,artist
+1 Do you like drawing or painting? | Bạn có thích vẽ không?
+1 Did you have art lessons at school? | Ở trường bạn có học mỹ thuật không?
+1 Do you have any paintings at home? | Nhà bạn có treo tranh không?
+1 What kind of art do you like? | Bạn thích loại hình nghệ thuật nào?
+2 Describe a piece of art you have seen that you liked. | Hãy mô tả một tác phẩm nghệ thuật bạn từng thấy và thích.
+- what it is | đó là tác phẩm gì
+- where you saw it | bạn thấy nó ở đâu
+- what it looks like | nó trông như thế nào
++ and explain why you liked it | và giải thích vì sao bạn thích nó
+3 Is art an important subject at school? | Mỹ thuật có phải môn quan trọng ở trường không?
+3 Should governments spend money on public art? | Chính phủ có nên chi tiền cho nghệ thuật công cộng không?
+3 Can art created by AI be called real art? | Tranh do AI tạo có thể gọi là nghệ thuật thật không?
+3 Why do some paintings sell for millions of dollars? | Vì sao một số bức tranh bán được hàng triệu đô?
+v masterpiece | n | kiệt tác | It's considered a masterpiece.
+v gallery | n | phòng tranh | We visited a small gallery.
+v mural | n | tranh tường | There's a colourful mural on our street.
+v lacquer painting | phrase | tranh sơn mài | Vietnamese lacquer painting is unique.
+v creative | adj | sáng tạo | Art makes children more creative.
+v abstract | adj | trừu tượng | I don't understand abstract art.
+v express yourself | phrase | thể hiện bản thân | Art helps you express yourself.
+v priceless | adj | vô giá | Some paintings are priceless.
+s2 {o:A piece of art I really liked is} a huge lacquer painting I saw at the Vietnam Fine Arts Museum in Hà Nội. | Một tác phẩm mình rất thích là một bức tranh sơn mài lớn mình thấy ở Bảo tàng Mỹ thuật Việt Nam tại Hà Nội.
+s2 {l:I saw it} on a school trip, {l:but} I went back again last year {l:because} I couldn't forget it. | Mình thấy nó trong chuyến tham quan của trường, nhưng năm ngoái mình quay lại xem lần nữa vì không quên được.
+s2 {l:It shows} a village festival with dozens of people in traditional clothes, {f:and, honestly,} the gold and red colours seem to shine when you walk past. | Nó vẽ cảnh hội làng với hàng chục người mặc áo truyền thống, và nói thật là màu vàng, đỏ như phát sáng khi bạn đi ngang qua.
+s2 {l:I liked it because} lacquer takes months to create, {l:so} I could feel the artist's patience, {l:and} it made me proud of Vietnamese craftsmanship. | Mình thích vì tranh sơn mài mất nhiều tháng mới hoàn thành, nên mình cảm nhận được sự kiên nhẫn của hoạ sĩ, và nó khiến mình tự hào về tay nghề của người Việt.
+q3 3
+s3 {o:That's a tricky question. I'd say} it's art, but a different kind. | Câu hỏi khó đấy. Mình sẽ nói đó là nghệ thuật, nhưng là một kiểu khác.
+s3 {l:Because} AI images can be beautiful, {l:but} the machine doesn't have experiences or emotions, {l:so} the meaning mostly comes from the person who wrote the prompt. | Vì ảnh AI có thể đẹp, nhưng máy không có trải nghiệm hay cảm xúc, nên ý nghĩa chủ yếu đến từ người viết câu lệnh.
+s3 {l:For example,} {f:I mean,} a painting by someone who lived through a war feels very different from a picture made in ten seconds. | Ví dụ, ý mình là một bức tranh của người từng trải qua chiến tranh cho cảm giác rất khác so với một bức ảnh tạo trong mười giây.
+#76|📷|Photography|Chụp ảnh|camera,selfie,memories
+1 Do you like taking photos? | Bạn có thích chụp ảnh không?
+1 What do you usually take photos of? | Bạn thường chụp gì?
+1 Do you prefer taking photos with a phone or a camera? | Bạn thích chụp bằng điện thoại hay máy ảnh?
+1 Do you print any of your photos? | Bạn có in ảnh ra không?
+2 Describe a person you know who really likes taking photos. | Hãy mô tả một người bạn biết rất thích chụp ảnh.
+- who this person is | người đó là ai
+- what they like to photograph | họ thích chụp gì
+- how they share their photos | họ chia sẻ ảnh như thế nào
++ and explain why you think they enjoy photography | và giải thích vì sao bạn nghĩ họ thích nhiếp ảnh
+3 Why do people take so many photos today? | Vì sao ngày nay người ta chụp nhiều ảnh như vậy?
+3 Is it rude to take photos of strangers? | Chụp ảnh người lạ có bất lịch sự không?
+3 Do photos on social media show real life? | Ảnh trên mạng xã hội có phản ánh đúng cuộc sống thật không?
+3 Will professional photographers still be needed in the future? | Trong tương lai có còn cần nhiếp ảnh gia chuyên nghiệp không?
+v capture | v | ghi lại (khoảnh khắc) | She captures beautiful moments.
+v selfie | n | ảnh tự chụp | We took a group selfie.
+v photogenic | adj | ăn ảnh | I'm not very photogenic.
+v edit | v | chỉnh sửa | She edits her photos carefully.
+v filter | n | bộ lọc | Too many filters look fake.
+v candid | adj | tự nhiên, không tạo dáng | I prefer candid photos.
+v photo album | phrase | album ảnh | My mum keeps old photo albums.
+v freeze a moment | phrase | lưu giữ khoảnh khắc | Photos freeze a moment forever.
+s2 {o:The person I'd like to talk about is} my friend Quân, who never goes anywhere without his camera. | Người mình muốn kể là bạn Quân, người không bao giờ đi đâu mà thiếu máy ảnh.
+s2 {l:He mainly photographs} street life, like old ladies selling vegetables {l:or} children playing in alleys, {l:rather than} famous places. | Bạn ấy chủ yếu chụp đời sống đường phố, như các cụ bà bán rau hay trẻ con chơi trong hẻm, chứ không chụp địa danh nổi tiếng.
+s2 {l:He shares them} on his Instagram page, {f:and, actually,} last year he held a small exhibition in a café, {l:which} I helped him organise. | Bạn chia sẻ ảnh trên trang Instagram, và thật ra năm ngoái bạn còn làm một triển lãm nhỏ ở quán cà phê, mình đã giúp bạn tổ chức.
+s2 {l:I think he enjoys it because} it makes him notice small beautiful moments, {l:and} he says photography taught him to slow down {l:and} really look at life. | Mình nghĩ bạn thích vì nó giúp bạn để ý những khoảnh khắc đẹp nhỏ bé, và bạn nói nhiếp ảnh dạy bạn sống chậm lại và thật sự nhìn ngắm cuộc sống.
+q3 3
+s3 {o:Not really, in my opinion.} | Theo mình thì không hẳn.
+s3 {l:Because} people usually post their best moments and use filters, {l:so} what we see is a perfect version, {l:not} real everyday life. | Vì người ta thường đăng khoảnh khắc đẹp nhất và dùng bộ lọc, nên điều ta thấy là phiên bản hoàn hảo chứ không phải đời thường thật.
+s3 {l:For example,} {f:to be honest,} I once took thirty selfies before posting one, and nobody knew about the other twenty-nine. | Ví dụ, nói thật là có lần mình chụp ba mươi tấm selfie mới đăng một tấm, và không ai biết về hai mươi chín tấm kia.
+#77|🧶|Handmade Things|Đồ thủ công|craft,DIY,skill
+1 Do you like making things by hand? | Bạn có thích làm đồ thủ công không?
+1 Have you ever given someone a handmade gift? | Bạn đã bao giờ tặng ai món quà tự làm chưa?
+1 Did you make things at school when you were a child? | Hồi nhỏ ở trường bạn có làm đồ thủ công không?
+1 Are handmade products popular in your country? | Đồ thủ công có phổ biến ở nước bạn không?
+2 Describe a person you know who is good at making things by hand. | Hãy mô tả một người bạn biết rất khéo tay.
+- who this person is | người đó là ai
+- what they make | họ làm ra những gì
+- how they learnt this skill | họ học kỹ năng này như thế nào
++ and explain what you think of their work | và giải thích bạn nghĩ gì về sản phẩm của họ
+3 Why are handmade things often more expensive than factory products? | Vì sao đồ thủ công thường đắt hơn hàng sản xuất công nghiệp?
+3 Are traditional crafts in danger of disappearing? | Các nghề thủ công truyền thống có nguy cơ biến mất không?
+3 Should schools teach practical skills like sewing and woodwork? | Trường học có nên dạy kỹ năng thực tế như may vá và làm đồ gỗ không?
+3 Why is DIY becoming popular among young people? | Vì sao tự làm đồ (DIY) ngày càng phổ biến ở giới trẻ?
+v handmade | adj | làm thủ công | I love handmade gifts.
+v craft village | phrase | làng nghề | Bát Tràng is a famous craft village.
+v skilled | adj | lành nghề | He's a skilled carpenter.
+v DIY | n | tự làm | DIY videos are popular online.
+v knit | v | đan | My grandma knitted me a scarf.
+v one of a kind | idiom | độc nhất | Each piece is one of a kind.
+v craftsmanship | n | tay nghề thủ công | The craftsmanship is excellent.
+v mass-produced | adj | sản xuất hàng loạt | Mass-produced items are cheaper.
+s2 {o:The person I'd like to describe is} my grandfather, who makes beautiful bamboo furniture. | Người mình muốn kể là ông nội, người làm đồ nội thất bằng tre rất đẹp.
+s2 {l:He makes} chairs, small tables, baskets {l:and,} {l:every Tết,} lanterns for all the grandchildren. | Ông làm ghế, bàn nhỏ, giỏ và mỗi dịp Tết còn làm đèn lồng cho tất cả các cháu.
+s2 {l:He learnt the skill} from his own father when he was a teenager in a craft village near Hà Nội, {f:so, you know,} it's been in our family for generations. | Ông học nghề từ cha mình hồi thiếu niên ở một làng nghề gần Hà Nội, nên bạn biết đó, nghề này đã có trong gia đình qua nhiều thế hệ.
+s2 {l:I think his work is} amazing, {l:because} every piece is one of a kind, {l:and} the chair he made for me twenty years ago is still in perfect condition. | Mình nghĩ sản phẩm của ông thật tuyệt vời, vì mỗi món là độc nhất, và chiếc ghế ông làm cho mình hai mươi năm trước vẫn còn nguyên vẹn.
+q3 2
+s3 {o:Yes, sadly, I think many of them are.} | Có, buồn là mình nghĩ nhiều nghề đang như vậy.
+s3 {l:Because} young people can earn more in factories or offices, {l:so} fewer of them want to spend years learning a craft {l:that} pays little. | Vì người trẻ kiếm được nhiều hơn ở nhà máy hay văn phòng, nên ít ai muốn bỏ nhiều năm học một nghề thu nhập thấp.
+s3 {l:On the other hand,} {f:on the bright side,} some villages now sell their products online and run workshops for tourists, which brings new life to the crafts. | Mặt khác, nhìn mặt tích cực thì một số làng giờ bán hàng online và mở lớp trải nghiệm cho du khách, giúp nghề sống lại.
+#78|🧩|Games & Puzzles|Trò chơi & câu đố|board game,puzzle,strategy
+1 Do you like playing games? | Bạn có thích chơi trò chơi không?
+1 What games did you play as a child? | Hồi nhỏ bạn chơi những trò gì?
+1 Do you enjoy puzzles such as crosswords or sudoku? | Bạn có thích các câu đố như ô chữ hay sudoku không?
+1 Do you prefer video games or board games? | Bạn thích trò chơi điện tử hay board game?
+2 Describe a game you enjoyed playing when you were younger. | Hãy mô tả một trò chơi bạn thích chơi hồi nhỏ.
+- what the game was | đó là trò chơi gì
+- who you played it with | bạn chơi cùng ai
+- how you played it | bạn chơi như thế nào
++ and explain why you enjoyed it | và giải thích vì sao bạn thích nó
+3 Are video games bad for children? | Trò chơi điện tử có hại cho trẻ em không?
+3 Can games be used to help people learn? | Trò chơi có thể dùng để giúp con người học tập không?
+3 Why are traditional children's games less common today? | Vì sao các trò chơi dân gian ngày nay ít phổ biến hơn?
+3 Should e-sports be considered real sports? | Thể thao điện tử có nên được xem là thể thao thực sự không?
+v board game | phrase | trò chơi trên bàn | We play board games at weekends.
+v brain teaser | phrase | câu đố mẹo | I love brain teasers.
+v strategy | n | chiến thuật | Chess needs good strategy.
+v competitive | adj | cạnh tranh | Online games are very competitive.
+v folk game | phrase | trò chơi dân gian | Tug of war is a folk game.
+v addictive | adj | gây nghiện | Some mobile games are addictive.
+v e-sports | n | thể thao điện tử | E-sports have huge audiences.
+v keep the mind sharp | phrase | giữ đầu óc minh mẫn | Puzzles keep the mind sharp.
+s2 {o:A game I loved as a child was} "ô ăn quan", a traditional Vietnamese board game. | Một trò chơi mình mê hồi nhỏ là "ô ăn quan", trò chơi bàn cờ truyền thống của Việt Nam.
+s2 {l:I played it} with my neighbours almost every afternoon, {l:usually} on the ground in front of my house. | Mình chơi với bọn trẻ hàng xóm gần như mỗi chiều, thường ngay trên nền đất trước nhà.
+s2 {l:Basically,} you draw squares on the ground, put small stones in them {l:and} take turns moving them to win as many stones as possible, {f:so, you know,} it needs quick counting. | Về cơ bản, bạn vẽ các ô trên đất, đặt sỏi vào và lần lượt rải sỏi để ăn được càng nhiều càng tốt, nên bạn biết đó, cần tính nhanh.
+s2 {l:I enjoyed it because} it was completely free {l:and} we laughed a lot, {l:and} I think it actually made me good at maths. | Mình thích vì nó hoàn toàn miễn phí và tụi mình cười rất nhiều, và mình nghĩ nó còn giúp mình giỏi toán.
+q3 2
+s3 {o:Definitely, I think games are a great learning tool.} | Chắc chắn rồi, mình nghĩ trò chơi là công cụ học tập tuyệt vời.
+s3 {l:Because} when learning feels like a game, people stay motivated longer, {l:and} they aren't afraid of making mistakes. | Vì khi việc học giống trò chơi, người ta duy trì động lực lâu hơn và không sợ mắc lỗi.
+s3 {l:For example,} {f:honestly,} I've learnt more English vocabulary from a word game app than from my old textbooks. | Ví dụ, nói thật là mình học được nhiều từ vựng tiếng Anh từ một app trò chơi chữ hơn là từ sách giáo khoa cũ.
+#79|📺|TV & Famous People|Truyền hình & người nổi tiếng|celebrity,interview,show
+1 Do you watch TV often? | Bạn có hay xem TV không?
+1 What TV programmes are popular in your country? | Chương trình TV nào phổ biến ở nước bạn?
+1 Would you like to be famous? | Bạn có muốn nổi tiếng không?
+1 Who is a famous person you like? | Một người nổi tiếng bạn thích là ai?
+2 Describe a time you watched a famous person being interviewed. | Hãy mô tả một lần bạn xem một người nổi tiếng được phỏng vấn.
+- who the person was | người đó là ai
+- where you watched the interview | bạn xem buổi phỏng vấn ở đâu
+- what they talked about | họ nói về điều gì
++ and explain how you felt about the interview | và giải thích bạn cảm thấy thế nào về buổi phỏng vấn
+3 Why do people want to know about celebrities' private lives? | Vì sao mọi người muốn biết đời tư của người nổi tiếng?
+3 Do celebrities have a responsibility to be good role models? | Người nổi tiếng có trách nhiệm làm hình mẫu tốt không?
+3 Is it easier to become famous today than in the past? | Ngày nay trở nên nổi tiếng có dễ hơn trước không?
+3 Is television still important in the age of the internet? | Truyền hình có còn quan trọng trong thời đại internet không?
+v celebrity | n | người nổi tiếng | He became a celebrity overnight.
+v talk show | phrase | chương trình trò chuyện | I love late-night talk shows.
+v private life | phrase | đời tư | Celebrities deserve a private life.
+v down-to-earth | adj | giản dị, khiêm tốn | She seemed very down-to-earth.
+v in the spotlight | idiom | được chú ý | Famous people are always in the spotlight.
+v fame | n | danh tiếng | Fame can be stressful.
+v reality show | phrase | chương trình truyền hình thực tế | Reality shows are popular in Vietnam.
+v inspiring | adj | truyền cảm hứng | The interview was really inspiring.
+s2 {o:I'd like to talk about} an interview I watched with a famous Vietnamese pianist on a YouTube talk show. | Mình muốn kể về một buổi phỏng vấn mình xem với một nghệ sĩ piano nổi tiếng người Việt trên một talk show YouTube.
+s2 {l:I watched it} at home on my laptop one evening, {l:because} a friend sent me the link and said it would inspire me. | Mình xem ở nhà trên laptop vào một buổi tối, vì một người bạn gửi link và bảo nó sẽ truyền cảm hứng cho mình.
+s2 {l:She talked about} how she practised eight hours a day as a child {l:and} how she failed many competitions {f:before, you know,} finally winning an international prize. | Cô kể về việc tập tám tiếng mỗi ngày từ nhỏ và đã thất bại ở nhiều cuộc thi trước khi, bạn biết đó, cuối cùng đoạt một giải quốc tế.
+s2 {l:I felt} really inspired, {l:because} she was so down-to-earth {l:and} honest about her failures, {l:which} made me want to keep studying English every day. | Mình thấy rất được truyền cảm hứng, vì cô rất giản dị và thành thật về những thất bại, điều đó khiến mình muốn tiếp tục học tiếng Anh mỗi ngày.
+q3 3
+s3 {o:In some ways, yes, I'd say it is.} | Ở một số mặt, có, mình sẽ nói vậy.
+s3 {l:Because} anyone can post a video, {l:and} if it goes viral, they can become famous overnight, {l:whereas} in the past you needed TV or a record company. | Vì ai cũng có thể đăng video, và nếu lan truyền mạnh, họ có thể nổi tiếng sau một đêm, trong khi ngày xưa phải có truyền hình hay hãng thu âm.
+s3 {l:However,} {f:to be fair,} staying famous is much harder now, because people forget online stars very quickly. | Tuy nhiên, công bằng mà nói, giữ được danh tiếng giờ khó hơn nhiều, vì mọi người quên các ngôi sao mạng rất nhanh.
+#80|🏅|Hobbies & Collections|Sở thích & sưu tầm|collect,passion,pastime
+1 What hobbies do you have? | Bạn có những sở thích nào?
+1 Have you ever collected anything? | Bạn đã bao giờ sưu tầm thứ gì chưa?
+1 Do you spend a lot of money on your hobbies? | Bạn có chi nhiều tiền cho sở thích không?
+1 Is there a new hobby you would like to start? | Có sở thích mới nào bạn muốn bắt đầu không?
+2 Describe a hobby you have had for a long time. | Hãy mô tả một sở thích bạn đã có từ lâu.
+- what the hobby is | đó là sở thích gì
+- when you started it | bạn bắt đầu khi nào
+- how you do it | bạn theo đuổi nó như thế nào
++ and explain why you still enjoy it | và giải thích vì sao bạn vẫn thích nó
+3 Why is it important for adults to have hobbies? | Vì sao người lớn cần có sở thích?
+3 Do hobbies change as people get older? | Sở thích có thay đổi khi con người già đi không?
+3 Can a hobby become a career? | Một sở thích có thể trở thành sự nghiệp không?
+3 Why do some people collect expensive things? | Vì sao một số người sưu tầm đồ đắt tiền?
+v pastime | n | thú tiêu khiển | Gardening is a relaxing pastime.
+v collection | n | bộ sưu tập | I have a collection of old stamps.
+v take up | phrasal v | bắt đầu (một sở thích) | I took up painting last year.
+v passionate about | phrase | đam mê | He's passionate about cycling.
+v rare | adj | hiếm | Some stamps are very rare.
+v turn a hobby into a job | phrase | biến sở thích thành nghề | She turned her hobby into a job.
+v pick up a hobby | phrase | bắt đầu một sở thích | Picking up a hobby helps with stress.
+v sentimental value | phrase | giá trị tinh thần | These postcards have sentimental value.
+s2 {o:A hobby I've had for a long time is} collecting postcards from different places. | Một sở thích mình có từ lâu là sưu tầm bưu thiếp từ nhiều nơi.
+s2 {l:I started} when I was about nine, {l:after} my aunt sent me a postcard from Paris, {l:and} I kept it on my desk for years. | Mình bắt đầu khi khoảng chín tuổi, sau khi dì gửi cho mình một tấm bưu thiếp từ Paris, và mình để nó trên bàn suốt nhiều năm.
+s2 {l:Now,} I buy one wherever I travel {l:and} ask friends to send me one from their trips, {f:and, um,} I keep them all in three big albums. | Giờ đi đâu mình cũng mua một tấm và nhờ bạn bè gửi từ những chuyến đi của họ, và, ừm, mình giữ tất cả trong ba cuốn album lớn.
+s2 {l:I still enjoy it because} each postcard has sentimental value, {l:and} looking through the albums is like travelling again {l:without} leaving home. | Mình vẫn thích vì mỗi tấm bưu thiếp đều có giá trị tinh thần, và lật xem album giống như được đi du lịch lại mà không cần ra khỏi nhà.
+q3 1
+s3 {o:I'd say hobbies are essential for adults, actually.} | Thật ra mình nghĩ sở thích là điều thiết yếu với người lớn.
+s3 {l:Because} adult life is full of responsibilities, {l:so} a hobby gives us time that belongs only to us, {l:which} reduces stress. | Vì cuộc sống người lớn đầy trách nhiệm, nên sở thích cho ta khoảng thời gian chỉ thuộc về riêng mình, giúp giảm căng thẳng.
+s3 {l:For example,} {f:you know,} my manager plays the guitar every evening, and she says it's the only time she stops thinking about work. | Ví dụ, bạn biết đấy, quản lý của mình chơi guitar mỗi tối, và chị nói đó là lúc duy nhất chị thôi nghĩ về công việc.

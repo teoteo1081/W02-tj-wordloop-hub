@@ -1,0 +1,300 @@
+#1|🪪|Names|Tên gọi|meaning,nickname,tradition
+1 Who gave you your name? | Ai đặt tên cho bạn?
+1 Does your name have any special meaning? | Tên của bạn có ý nghĩa đặc biệt nào không?
+1 Would you like to change your name if you could? | Nếu được, bạn có muốn đổi tên không?
+1 Do people in your country often use nicknames? | Người ở nước bạn có hay dùng biệt danh không?
+2 Describe a person you know who has an unusual or interesting name. | Hãy mô tả một người bạn biết có cái tên lạ hoặc thú vị.
+- who this person is | người đó là ai
+- what their name is and what it means | tên của họ là gì và có nghĩa gì
+- how you got to know them | bạn quen họ như thế nào
++ and explain why you think their name is interesting | và giải thích vì sao bạn thấy tên họ thú vị
+3 How do parents in your country usually choose names for their babies? | Cha mẹ ở nước bạn thường chọn tên cho con như thế nào?
+3 Why do some companies spend a lot of money on choosing a brand name? | Vì sao một số công ty chi nhiều tiền để chọn tên thương hiệu?
+3 Is it a good idea to give children very unusual names? | Đặt cho con những cái tên quá lạ có phải là ý hay không?
+3 Do you think names can influence a person's personality or future? | Bạn có nghĩ tên gọi có thể ảnh hưởng đến tính cách hay tương lai của một người không?
+v meaningful | adj | có ý nghĩa | My grandmother chose a very meaningful name for me.
+v nickname | n | biệt danh | My friends gave me a funny nickname at school.
+v be named after | phrase | được đặt theo tên ai | I was named after my grandfather.
+v pronounce | v | phát âm | Foreigners find my name hard to pronounce.
+v unique | adj | độc nhất, có một không hai | She wanted a unique name for her daughter.
+v carry a wish | phrase | mang một mong ước | Vietnamese names often carry a wish from the parents.
+v stand out | phrasal v | nổi bật | An unusual name really stands out on a CV.
+v first impression | phrase | ấn tượng đầu tiên | A name can shape someone's first impression of you.
+s2 {o:I'd like to talk about} a colleague of mine called Bình Minh, which literally means "sunrise" in Vietnamese. | Mình muốn kể về một đồng nghiệp tên là Bình Minh, nghĩa đen là "bình minh, mặt trời mọc" trong tiếng Việt.
+s2 {l:What's interesting is that} his parents chose it because he was born at exactly six in the morning, {l:so} the name tells a little story about his birth. | Điều thú vị là bố mẹ anh ấy chọn tên này vì anh sinh đúng sáu giờ sáng, nên cái tên kể một câu chuyện nhỏ về lúc anh chào đời.
+s2 {l:As for how we met,} we joined the same company in the same week, {f:and, you know,} we were both nervous new staff, {l:so} we became friends quickly. | Còn về cách quen nhau, tụi mình vào cùng công ty trong cùng một tuần, và bạn biết đó, cả hai đều là nhân viên mới hồi hộp nên thân nhau rất nhanh.
+s2 {l:The reason I find his name so interesting is that} it really matches his personality: he's always cheerful and full of energy, {f:I mean,} he's like a sunrise in our office. | Lý do mình thấy tên anh ấy thú vị là nó rất hợp tính cách: anh lúc nào cũng vui vẻ, tràn năng lượng, ý mình là anh như mặt trời mọc trong văn phòng vậy.
+q3 1
+s3 {o:Well, traditionally,} parents in Vietnam choose a name that carries a wish for the child, such as health, wealth or kindness. | Theo truyền thống, cha mẹ ở Việt Nam chọn tên mang một mong ước cho con, như sức khoẻ, giàu sang hay hiền lành.
+s3 {l:The main reason is that} they believe a good name can bring good luck, {l:and on top of that,} many families ask grandparents for advice. | Lý do chính là họ tin tên đẹp mang lại may mắn, và thêm vào đó, nhiều gia đình còn hỏi ý kiến ông bà.
+s3 {l:For example,} my cousin named her son An, which means "peace", {f:you know,} because she just wants him to have a calm and safe life. | Ví dụ, chị họ mình đặt tên con trai là An, nghĩa là "bình an", vì chị chỉ mong con có cuộc sống êm ả, an toàn.
+#2|💼|Work or Studies|Công việc hoặc việc học|job,major,daily tasks
+1 Do you work or are you a student? | Bạn đang đi làm hay đi học?
+1 What do you like most about your job or your studies? | Bạn thích điều gì nhất ở công việc hoặc việc học của mình?
+1 Is there anything you would like to change about your work or course? | Có điều gì bạn muốn thay đổi trong công việc hoặc khoá học không?
+1 Do you plan to keep doing the same work or study in the future? | Bạn có định tiếp tục làm công việc hoặc học ngành này trong tương lai không?
+2 Describe a time when you had a lot of work or study to do in a short time. | Hãy mô tả một lần bạn có rất nhiều việc hoặc bài phải làm trong thời gian ngắn.
+- when it happened | chuyện xảy ra khi nào
+- what you had to do | bạn phải làm những gì
+- how you managed to finish it | bạn đã xoay xở để hoàn thành như thế nào
++ and explain how you felt about it afterwards | và giải thích sau đó bạn cảm thấy thế nào
+3 What kinds of jobs are most popular with young people in your country? | Ở nước bạn, công việc nào được giới trẻ ưa chuộng nhất?
+3 Is it better to choose a job you love or a job that pays well? | Chọn công việc mình yêu thích hay công việc lương cao thì tốt hơn?
+3 How has the way people work changed in the last twenty years? | Cách mọi người làm việc đã thay đổi thế nào trong hai mươi năm qua?
+3 Should university students do part-time jobs while they study? | Sinh viên đại học có nên làm thêm khi đang học không?
+v deadline | n | hạn chót | I had three deadlines in the same week.
+v workload | n | khối lượng công việc | My workload is much heavier at the end of the year.
+v rewarding | adj | đáng công sức, mang lại sự hài lòng | Helping customers is the most rewarding part of my job.
+v career path | phrase | con đường sự nghiệp | I'm still deciding on my career path.
+v work under pressure | phrase | làm việc dưới áp lực | I can work under pressure if I plan well.
+v prioritise | v | ưu tiên | I always prioritise the most urgent tasks first.
+v job security | phrase | sự ổn định công việc | Many people value job security more than a high salary.
+v hands-on experience | phrase | kinh nghiệm thực tế | Part-time jobs give students hands-on experience.
+s2 {o:Let me tell you about} the last week of December last year, when I had to close all the yearly reports at my company. | Để mình kể về tuần cuối tháng Mười Hai năm ngoái, khi mình phải chốt toàn bộ báo cáo cuối năm ở công ty.
+s2 {l:Basically,} I had to check hundreds of invoices, write a summary for my manager {l:and, on top of that,} prepare slides for a meeting on Friday. | Về cơ bản, mình phải kiểm tra hàng trăm hoá đơn, viết bản tóm tắt cho quản lý và thêm vào đó là chuẩn bị slide cho cuộc họp thứ Sáu.
+s2 {f:To be honest,} at first I panicked, {l:but then} I made a simple list, did the hardest task in the morning {l:and} turned off my phone notifications. | Nói thật là lúc đầu mình hoảng, nhưng sau đó mình lập một danh sách đơn giản, làm việc khó nhất vào buổi sáng và tắt thông báo điện thoại.
+s2 {l:In the end,} I finished everything on time, {l:so} I felt exhausted but really proud, {l:and} I learnt that planning is more powerful than working late. | Cuối cùng mình xong hết đúng hạn, nên vừa kiệt sức vừa rất tự hào, và mình học được rằng lên kế hoạch mạnh hơn nhiều so với thức khuya làm việc.
+q3 2
+s3 {o:Hmm, that's a tough one, but I'd say} a job you love is better in the long run. | Hmm, câu này khó, nhưng mình sẽ nói rằng về lâu dài công việc mình yêu thích tốt hơn.
+s3 {l:The main reason is that} when you enjoy your work, you keep learning and improving, {l:and as a result,} the money often comes later. | Lý do chính là khi thích công việc, bạn sẽ không ngừng học hỏi và tiến bộ, và kết quả là tiền thường sẽ đến sau.
+s3 {l:That said,} {f:you know,} if someone has a family to support, a stable salary is completely understandable. | Dù vậy, bạn biết đấy, nếu ai đó phải lo cho gia đình thì một mức lương ổn định là hoàn toàn dễ hiểu.
+#3|🌅|Morning Time|Buổi sáng|routine,early bird,breakfast
+1 Do you usually get up early in the morning? | Bạn có thường dậy sớm không?
+1 What is the first thing you do after you wake up? | Việc đầu tiên bạn làm sau khi thức dậy là gì?
+1 Is your morning routine different at the weekend? | Thói quen buổi sáng của bạn vào cuối tuần có khác không?
+1 Do you think mornings are the best time to study or work? | Bạn có nghĩ buổi sáng là lúc tốt nhất để học hoặc làm việc không?
+2 Describe a morning that you remember well. | Hãy mô tả một buổi sáng mà bạn nhớ rõ.
+- when it was | đó là khi nào
+- where you were | bạn ở đâu
+- what you did that morning | sáng hôm đó bạn đã làm gì
++ and explain why you still remember it | và giải thích vì sao bạn vẫn nhớ nó
+3 Why do some people find it hard to get up early? | Vì sao một số người thấy khó dậy sớm?
+3 Should schools start later in the morning for teenagers? | Trường học có nên bắt đầu muộn hơn vào buổi sáng cho học sinh tuổi teen không?
+3 How do morning habits affect a person's whole day? | Thói quen buổi sáng ảnh hưởng thế nào đến cả ngày của một người?
+3 Are breakfast habits in your country changing? | Thói quen ăn sáng ở nước bạn có đang thay đổi không?
+v early bird | phrase | người hay dậy sớm | I'm an early bird, so I'm most productive at 6 am.
+v night owl | phrase | cú đêm, người hay thức khuya | My brother is a night owl and hates mornings.
+v hit the snooze button | phrase | bấm nút báo thức lại | I hit the snooze button three times today.
+v refreshed | adj | sảng khoái | I feel refreshed after a cold shower.
+v grab a quick breakfast | phrase | ăn sáng vội | I usually grab a quick breakfast on the way to work.
+v set the tone | phrase | tạo nhịp, định hướng cho | A calm morning sets the tone for the whole day.
+v rush hour | phrase | giờ cao điểm | I leave early to avoid the rush hour.
+v sluggish | adj | uể oải, chậm chạp | Without coffee I feel sluggish all morning.
+s2 {o:The morning I'd like to describe is} the first day of Tết two years ago, at my grandparents' house in the countryside. | Buổi sáng mình muốn kể là mùng Một Tết hai năm trước, ở nhà ông bà dưới quê.
+s2 {l:As for the place,} it's a small house surrounded by rice fields, {l:and} that morning it was cool and a little foggy. | Còn về nơi đó, đó là một ngôi nhà nhỏ giữa đồng lúa, và sáng hôm ấy trời mát, hơi có sương mù.
+s2 {l:First,} we all wore new clothes and wished my grandparents a happy new year, {l:then} we had sticky rice cake together {f:and, well,} we chatted for hours. | Đầu tiên cả nhà mặc đồ mới, chúc Tết ông bà, sau đó cùng ăn bánh chưng và, ừm, trò chuyện hàng giờ liền.
+s2 {l:The reason I still remember it is that} it was the last Tết my grandfather was healthy, {l:so} that peaceful morning is a really precious memory for me. | Lý do mình vẫn nhớ là đó là cái Tết cuối cùng ông còn khoẻ, nên buổi sáng bình yên đó là một kỷ niệm rất quý với mình.
+q3 3
+s3 {o:Oh, I think} morning habits make a huge difference to the rest of the day. | Ồ, mình nghĩ thói quen buổi sáng tạo khác biệt rất lớn cho phần còn lại của ngày.
+s3 {l:This is because} if you start calmly, your mind is clearer, {l:whereas} rushing out of the door makes you stressed before work even begins. | Đó là vì nếu bắt đầu thong thả thì đầu óc minh mẫn hơn, trong khi lao vội ra khỏi nhà khiến bạn căng thẳng trước cả khi bắt đầu làm việc.
+s3 {l:For instance,} {f:I mean,} on days when I stretch for ten minutes and eat properly, I'm far more patient with customers. | Ví dụ, ý mình là những hôm mình giãn cơ mười phút và ăn sáng đàng hoàng, mình kiên nhẫn với khách hơn hẳn.
+#4|😴|Tiredness & Sleep|Mệt mỏi & giấc ngủ|rest,energy,nap
+1 How many hours do you usually sleep at night? | Bạn thường ngủ bao nhiêu tiếng mỗi đêm?
+1 When do you usually feel most tired during the day? | Bạn thường thấy mệt nhất vào lúc nào trong ngày?
+1 What do you do to feel less tired? | Bạn làm gì để bớt mệt?
+1 Do you like taking a nap in the afternoon? | Bạn có thích ngủ trưa không?
+2 Describe a time when you felt very tired but had to keep going. | Hãy mô tả một lần bạn rất mệt nhưng vẫn phải tiếp tục.
+- when and where it was | khi nào và ở đâu
+- why you felt so tired | vì sao bạn mệt như vậy
+- what you had to do | bạn phải làm gì
++ and explain how you managed to keep going | và giải thích bạn đã cố gắng tiếp tục bằng cách nào
+3 Why do so many people today not get enough sleep? | Vì sao ngày nay nhiều người không ngủ đủ giấc?
+3 Should employers care about how tired their staff are? | Người sử dụng lao động có nên quan tâm đến việc nhân viên mệt mỏi thế nào không?
+3 Do young people and old people have different sleep habits? | Người trẻ và người già có thói quen ngủ khác nhau không?
+3 How can technology both help and harm our sleep? | Công nghệ vừa giúp vừa hại giấc ngủ của chúng ta như thế nào?
+v exhausted | adj | kiệt sức | I was completely exhausted after the night shift.
+v worn out | phrasal adj | mệt rã rời | After moving house, we were all worn out.
+v recharge | v | nạp lại năng lượng | I need a quiet weekend to recharge.
+v power nap | phrase | giấc ngủ ngắn hồi sức | A twenty-minute power nap keeps me sharp.
+v sleep-deprived | adj | thiếu ngủ | Many students are sleep-deprived during exams.
+v toss and turn | phrase | trằn trọc | I tossed and turned all night before the interview.
+v burn the midnight oil | idiom | thức khuya làm việc | I burnt the midnight oil to finish my essay.
+v screen time | phrase | thời gian dùng màn hình | Too much screen time before bed ruins my sleep.
+s2 {o:I'd like to talk about} a day last summer when I travelled to Đà Lạt for my best friend's wedding. | Mình muốn kể về một ngày hè năm ngoái khi mình đi Đà Lạt dự đám cưới bạn thân.
+s2 {l:The reason I was so tired was that} my flight was delayed until two in the morning, {l:so} I only slept about three hours. | Lý do mình mệt như vậy là chuyến bay bị hoãn tới hai giờ sáng, nên mình chỉ ngủ được khoảng ba tiếng.
+s2 {f:Unfortunately,} I was the bridesmaid, {l:which meant} I had to get up at five, help with the make-up {l:and then} greet guests all day. | Không may là mình làm phù dâu, nghĩa là phải dậy lúc năm giờ, phụ trang điểm rồi tiếp khách cả ngày.
+s2 {l:To keep going,} I drank lots of water, took a ten-minute power nap after lunch {l:and, honestly,} the happy atmosphere gave me energy. | Để gắng tiếp, mình uống nhiều nước, chợp mắt mười phút sau bữa trưa và nói thật, không khí vui vẻ đã cho mình năng lượng.
+q3 1
+s3 {o:Well, I'd say} the biggest reason is our phones. | Mình sẽ nói lý do lớn nhất là điện thoại.
+s3 {l:Because} we scroll social media late at night, our brains stay active, {l:and on top of that,} many people work longer hours than before. | Vì chúng ta lướt mạng xã hội tới khuya nên não vẫn hoạt động, và thêm vào đó, nhiều người làm việc nhiều giờ hơn trước.
+s3 {l:For example,} {f:to be honest,} I often plan to sleep at eleven, but I end up watching videos until one. | Ví dụ, nói thật, mình hay định ngủ lúc mười một giờ nhưng rốt cuộc xem video tới một giờ sáng.
+#5|🙇|Politeness|Sự lịch sự|manners,respect,courtesy
+1 Do you think you are a polite person? | Bạn có nghĩ mình là người lịch sự không?
+1 Who taught you to be polite when you were young? | Hồi nhỏ ai dạy bạn cách cư xử lịch sự?
+1 How do people show politeness in your culture? | Người trong nền văn hoá của bạn thể hiện sự lịch sự như thế nào?
+1 Have you ever met someone who was rude to you? | Bạn đã bao giờ gặp ai thô lỗ với mình chưa?
+2 Describe a time when someone was very polite to you. | Hãy mô tả một lần ai đó rất lịch sự với bạn.
+- who the person was | người đó là ai
+- where it happened | chuyện xảy ra ở đâu
+- what they did or said | họ đã làm hoặc nói gì
++ and explain how you felt about it | và giải thích bạn cảm thấy thế nào
+3 Are people today less polite than in the past? | Ngày nay mọi người có kém lịch sự hơn ngày xưa không?
+3 Is politeness the same in every culture? | Lịch sự có giống nhau ở mọi nền văn hoá không?
+3 Why is politeness important in the workplace? | Vì sao lịch sự quan trọng ở nơi làm việc?
+3 Should parents or schools be responsible for teaching good manners? | Cha mẹ hay nhà trường nên chịu trách nhiệm dạy phép lịch sự?
+v good manners | phrase | cách cư xử tốt | My parents always insisted on good manners at the table.
+v considerate | adj | chu đáo, biết nghĩ cho người khác | It was very considerate of her to wait for me.
+v rude | adj | thô lỗ | Talking loudly on the phone in a lift is rude.
+v show respect | phrase | thể hiện sự tôn trọng | We bow slightly to show respect to older people.
+v courteous | adj | nhã nhặn | The receptionist was courteous and patient.
+v go out of one's way | idiom | cất công làm gì cho ai | He went out of his way to help me find the address.
+v small gesture | phrase | cử chỉ nhỏ | Holding the door is a small gesture, but it matters.
+v cultural norm | phrase | chuẩn mực văn hoá | Removing shoes indoors is a cultural norm in Vietnam.
+s2 {o:I'd like to describe} an elderly taxi driver I met in Huế when I was lost on a rainy evening. | Mình muốn kể về một bác tài xế taxi lớn tuổi mình gặp ở Huế khi bị lạc vào một tối mưa.
+s2 {l:It happened} near the train station, {l:and} my phone battery had just died, {f:so, you know,} I couldn't open the map. | Chuyện xảy ra gần ga tàu, và điện thoại mình vừa hết pin, nên bạn biết đó, mình không mở bản đồ được.
+s2 {l:Not only did he} drive me to my hotel, {l:but he also} lent me his umbrella and refused to take extra money for waiting while I checked in. | Bác không chỉ chở mình về khách sạn mà còn cho mượn ô và không chịu lấy thêm tiền khi chờ mình nhận phòng.
+s2 {l:To be honest,} I felt so touched, {l:because} I was a stranger, {l:yet} he treated me like his own granddaughter. | Nói thật mình rất cảm động, vì mình là người lạ, vậy mà bác đối xử như cháu ruột vậy.
+q3 1
+s3 {o:Hmm, I wouldn't say} people are less polite, but politeness looks different now. | Hmm, mình không nói là mọi người kém lịch sự hơn, mà là sự lịch sự giờ trông khác đi.
+s3 {l:The reason is that} we communicate online a lot, {l:so} messages are short and can seem rude {l:even though} nobody means it. | Lý do là chúng ta giao tiếp online nhiều, nên tin nhắn ngắn và có thể trông thô lỗ dù không ai cố ý.
+s3 {l:For example,} {f:well,} my grandmother thinks a one-word reply like "ok" is impolite, whereas my friends find it totally normal. | Ví dụ, à, bà mình nghĩ trả lời một chữ "ok" là bất lịch sự, trong khi bạn bè mình thấy hoàn toàn bình thường.
+#6|🧹|Tidiness|Sự gọn gàng|organised,messy,declutter
+1 Are you a tidy person? | Bạn có phải là người gọn gàng không?
+1 How often do you clean your room or home? | Bạn dọn phòng hoặc nhà bao lâu một lần?
+1 Do you prefer a tidy desk or a messy one when you work? | Khi làm việc bạn thích bàn gọn hay bàn bừa bộn?
+1 Were you tidy when you were a child? | Hồi nhỏ bạn có gọn gàng không?
+2 Describe a time when you tidied up or reorganised a space. | Hãy mô tả một lần bạn dọn dẹp hoặc sắp xếp lại một không gian.
+- what place it was | đó là nơi nào
+- why you decided to tidy it | vì sao bạn quyết định dọn nó
+- how you did it | bạn đã làm như thế nào
++ and explain how you felt after you finished | và giải thích bạn cảm thấy thế nào sau khi xong
+3 Why are some people naturally tidier than others? | Vì sao một số người tự nhiên gọn gàng hơn người khác?
+3 Should children be made to do housework? | Có nên bắt trẻ em làm việc nhà không?
+3 Does a tidy workplace improve productivity? | Nơi làm việc gọn gàng có làm tăng năng suất không?
+3 Why is minimalism becoming popular with young people? | Vì sao lối sống tối giản đang được giới trẻ ưa chuộng?
+v declutter | v | dọn bớt đồ thừa | I decluttered my wardrobe and gave away half my clothes.
+v neat and tidy | phrase | ngăn nắp | She keeps her flat neat and tidy.
+v messy | adj | bừa bộn | My desk gets messy during busy weeks.
+v get rid of | phrasal v | bỏ đi, vứt đi | I finally got rid of my old textbooks.
+v clutter | n | đồ đạc bừa bãi | Clutter makes it hard for me to focus.
+v minimalist | adj | tối giản | I prefer a minimalist bedroom with few things.
+v put things away | phrasal v | cất đồ vào chỗ | I put things away as soon as I use them.
+v peace of mind | phrase | sự an tâm, nhẹ nhõm | A clean room gives me peace of mind.
+s2 {o:I'd like to talk about} the time I reorganised my tiny kitchen last spring. | Mình muốn kể về lần mình sắp xếp lại căn bếp nhỏ xíu vào mùa xuân năm ngoái.
+s2 {l:The reason I decided to do it was that} I kept buying spices I already had, {l:simply because} I couldn't find anything in the mess. | Lý do mình quyết định làm là mình cứ mua gia vị mà nhà đã có, chỉ vì không tìm thấy gì trong đống bừa bộn.
+s2 {l:First,} I took everything out of the cupboards, {l:then} I got rid of expired food {f:and, um,} bought some clear boxes with labels. | Đầu tiên mình lấy hết mọi thứ ra khỏi tủ, sau đó bỏ đồ ăn hết hạn và, ừm, mua vài hộp trong suốt có dán nhãn.
+s2 {l:Afterwards,} I felt amazing, {l:because} cooking became faster {l:and,} {f:honestly,} the kitchen looked twice as big. | Sau đó mình thấy cực kỳ dễ chịu, vì nấu ăn nhanh hơn và thật lòng mà nói, căn bếp trông rộng gấp đôi.
+q3 2
+s3 {o:Yes, definitely,} I think children should help with simple housework. | Có, chắc chắn rồi, mình nghĩ trẻ em nên phụ những việc nhà đơn giản.
+s3 {l:This is because} it teaches them responsibility, {l:and what's more,} they learn skills they will need when they live alone. | Bởi vì nó dạy các em tinh thần trách nhiệm, và hơn nữa các em học được kỹ năng cần khi sống một mình.
+s3 {l:For instance,} my nephew has to fold his own clothes, {f:and you know what,} he's now more independent than many teenagers. | Ví dụ, cháu mình phải tự gấp quần áo, và bạn biết không, giờ cháu tự lập hơn nhiều bạn tuổi teen.
+#7|😂|Jokes & Comedy|Đùa vui & hài kịch|humour,laugh,comedian
+1 Do you like telling jokes? | Bạn có thích kể chuyện cười không?
+1 Who is the funniest person in your family? | Ai là người hài hước nhất trong nhà bạn?
+1 What kind of comedy do you enjoy watching? | Bạn thích xem kiểu hài nào?
+1 Is it easy for you to understand jokes in English? | Bạn có dễ hiểu chuyện cười bằng tiếng Anh không?
+2 Describe a time when you laughed a lot with other people. | Hãy mô tả một lần bạn cười rất nhiều cùng người khác.
+- when and where it was | khi nào và ở đâu
+- who you were with | bạn đi cùng ai
+- what made you laugh | điều gì khiến bạn cười
++ and explain why you remember this moment | và giải thích vì sao bạn nhớ khoảnh khắc này
+3 Why do people from different countries find different things funny? | Vì sao người ở các nước khác nhau thấy những điều khác nhau là buồn cười?
+3 Is humour useful at work? | Sự hài hước có ích ở nơi làm việc không?
+3 Should comedians be allowed to joke about any subject? | Có nên cho các diễn viên hài đùa về bất kỳ chủ đề nào không?
+3 Why are funny videos so popular online? | Vì sao video hài lại rất phổ biến trên mạng?
+v sense of humour | phrase | khiếu hài hước | My dad has a great sense of humour.
+v crack a joke | phrase | pha trò, kể chuyện cười | He cracked a joke to break the ice.
+v burst out laughing | phrase | phá lên cười | We burst out laughing at the same moment.
+v hilarious | adj | cực kỳ buồn cười | The ending of the show was hilarious.
+v light-hearted | adj | vui vẻ, nhẹ nhàng | We had a light-hearted chat after the meeting.
+v break the ice | idiom | phá vỡ sự ngại ngùng | A funny story helps to break the ice.
+v get the joke | phrase | hiểu được câu đùa | I didn't get the joke at first.
+v offensive | adj | xúc phạm | Some jokes can be offensive to certain groups.
+s2 {o:Let me tell you about} a karaoke night with my old classmates about six months ago. | Để mình kể về một buổi karaoke với bạn học cũ khoảng sáu tháng trước.
+s2 {l:Basically,} it was in a small karaoke room in District 3, {l:and} there were about eight of us who hadn't met since high school. | Về cơ bản, đó là một phòng karaoke nhỏ ở Quận 3, và có khoảng tám đứa đã không gặp nhau từ hồi cấp ba.
+s2 {l:What made us laugh the most was that} my friend Tuấn chose a love song, {f:but, you know,} the music was actually a children's song, {l:so} he sang it super seriously anyway. | Điều làm tụi mình cười nhiều nhất là bạn Tuấn chọn một bài tình ca, nhưng bạn biết đó, nhạc lại là bài thiếu nhi, vậy mà cậu ấy vẫn hát cực kỳ nghiêm túc.
+s2 {l:I remember it because} we laughed until we cried, {l:and} it felt like we were sixteen again, {l:which} reminded me how precious old friends are. | Mình nhớ vì tụi mình cười ra nước mắt, và cảm giác như mười sáu tuổi lại, điều đó nhắc mình bạn cũ quý giá biết bao.
+q3 2
+s3 {o:Absolutely, I'd say} humour is a powerful tool at work. | Chắc chắn rồi, mình nghĩ hài hước là một công cụ mạnh ở nơi làm việc.
+s3 {l:The main reason is that} a little laughter reduces stress {l:and} helps colleagues feel closer, {l:so} they communicate more openly. | Lý do chính là một chút tiếng cười giúp giảm căng thẳng và đồng nghiệp gần gũi hơn, nên họ giao tiếp cởi mở hơn.
+s3 {l:However,} {f:to be fair,} jokes must be kind, because one offensive joke can damage trust very quickly. | Tuy nhiên, công bằng mà nói, câu đùa phải tử tế, vì một câu đùa xúc phạm có thể phá vỡ lòng tin rất nhanh.
+#8|⏰|Busy Life & Free Time|Bận rộn & thời gian rảnh|schedule,leisure,balance
+1 Are you busy these days? | Dạo này bạn có bận không?
+1 What do you usually do in your free time? | Bạn thường làm gì khi rảnh?
+1 Do you prefer to spend free time alone or with others? | Bạn thích dành thời gian rảnh một mình hay với người khác?
+1 Did you have more free time when you were younger? | Hồi nhỏ bạn có nhiều thời gian rảnh hơn không?
+2 Describe a day when you had nothing to do and enjoyed it. | Hãy mô tả một ngày bạn không có việc gì làm và đã tận hưởng nó.
+- when it was | đó là khi nào
+- where you spent the day | bạn ở đâu ngày hôm đó
+- what you did | bạn đã làm gì
++ and explain why you enjoyed it so much | và giải thích vì sao bạn thích nó đến vậy
+3 Why do people feel busier today than in the past? | Vì sao ngày nay mọi người thấy bận hơn ngày xưa?
+3 Is it important for children to have free time without activities? | Trẻ em có cần thời gian rảnh không có hoạt động sắp xếp sẵn không?
+3 Do people in cities have less free time than people in the countryside? | Người thành phố có ít thời gian rảnh hơn người ở nông thôn không?
+3 How might people spend their free time in the future? | Trong tương lai, con người có thể dùng thời gian rảnh thế nào?
+v hectic | adj | bận rộn, hối hả | My schedule is really hectic this month.
+v unwind | v | thư giãn | I unwind by listening to music.
+v leisure activity | phrase | hoạt động giải trí | Reading is my favourite leisure activity.
+v have time on my hands | idiom | có thời gian rảnh | I had a lot of time on my hands last weekend.
+v recharge my batteries | idiom | nạp lại năng lượng | A lazy Sunday helps me recharge my batteries.
+v packed schedule | phrase | lịch kín mít | With a packed schedule, I rarely see friends.
+v switch off | phrasal v | ngắt kết nối, nghỉ ngơi đầu óc | I find it hard to switch off from work.
+v work-life balance | phrase | cân bằng công việc và cuộc sống | A good work-life balance keeps me healthy.
+s2 {o:The day I'd like to describe is} a rainy Sunday in October, when all my plans were cancelled. | Ngày mình muốn kể là một Chủ nhật mưa vào tháng Mười, khi mọi kế hoạch của mình đều bị huỷ.
+s2 {l:As for where,} I just stayed at home in my small apartment, {f:which, to be honest,} I rarely do at the weekend. | Còn về nơi chốn, mình chỉ ở nhà trong căn hộ nhỏ, mà nói thật thì cuối tuần mình hiếm khi làm vậy.
+s2 {l:First,} I slept in until nine, {l:then} I made a pot of tea, read half a novel {l:and later} cooked a slow, proper lunch for myself. | Đầu tiên mình ngủ nướng tới chín giờ, rồi pha một ấm trà, đọc nửa cuốn tiểu thuyết và sau đó nấu một bữa trưa thong thả, tử tế cho chính mình.
+s2 {l:I enjoyed it so much because} there was no pressure at all, {l:so} I could finally switch off and recharge my batteries. | Mình thích nó vì hoàn toàn không có áp lực, nên cuối cùng mình đã được nghỉ ngơi đầu óc và nạp lại năng lượng.
+q3 1
+s3 {o:I think there are a few reasons, but mainly,} technology keeps us connected all the time. | Mình nghĩ có vài lý do, nhưng chủ yếu là công nghệ khiến ta luôn bị kết nối.
+s3 {l:Because} we can check emails anywhere, work follows us home, {l:and as a result,} our free time feels shorter. | Vì có thể kiểm tra email ở bất cứ đâu, công việc theo ta về tận nhà, và kết quả là thời gian rảnh có cảm giác ngắn đi.
+s3 {l:For example,} {f:I mean,} my mother never brought work home, but I often answer messages from my boss at ten at night. | Ví dụ, ý mình là mẹ mình chưa từng mang việc về nhà, nhưng mình thường trả lời tin nhắn sếp lúc mười giờ tối.
+#9|⌛|Patience & Waiting|Kiên nhẫn & chờ đợi|queue,delay,calm
+1 Would your friends describe you as patient? | Bạn bè có nhận xét bạn là người kiên nhẫn không?
+1 What do you usually do when you have to wait for something? | Bạn thường làm gì khi phải chờ đợi điều gì đó?
+1 What kinds of things make you impatient? | Những điều gì khiến bạn mất kiên nhẫn?
+1 Do you mind waiting in a queue? | Bạn có ngại xếp hàng chờ không?
+2 Describe a time when you had to wait for something for a long time. | Hãy mô tả một lần bạn phải chờ đợi điều gì đó rất lâu.
+- what you were waiting for | bạn chờ điều gì
+- how long you waited | bạn chờ bao lâu
+- what you did while you were waiting | bạn đã làm gì trong lúc chờ
++ and explain how you felt when the wait was over | và giải thích bạn cảm thấy thế nào khi hết phải chờ
+3 Do you think modern technology makes people less patient? | Bạn có nghĩ công nghệ hiện đại khiến con người kém kiên nhẫn hơn không?
+3 In which jobs is patience especially important? | Trong những nghề nào sự kiên nhẫn đặc biệt quan trọng?
+3 How can parents teach children to be patient? | Cha mẹ có thể dạy con kiên nhẫn bằng cách nào?
+3 Are older people generally more patient than younger people? | Người lớn tuổi nhìn chung có kiên nhẫn hơn người trẻ không?
+v impatient | adj | thiếu kiên nhẫn | I get impatient when the internet is slow.
+v queue | n / v | hàng chờ / xếp hàng | We queued for an hour to get tickets.
+v delay | n | sự chậm trễ | There was a two-hour delay at the airport.
+v kill time | idiom | giết thời gian | I played games on my phone to kill time.
+v keep calm | phrase | giữ bình tĩnh | I tried to keep calm while I was waiting.
+v instant gratification | phrase | sự thoả mãn tức thì | Social media trains us to expect instant gratification.
+v worth the wait | phrase | đáng để chờ | The food was delicious, so it was worth the wait.
+v lose my temper | idiom | nổi nóng | I almost lost my temper in the long queue.
+s2 {o:I'd like to talk about} the time I waited for my university entrance exam results about eight years ago. | Mình muốn kể về lần chờ kết quả thi đại học khoảng tám năm trước.
+s2 {l:Officially,} it was only three weeks, {f:but, honestly,} it felt like three months, {l:because} my whole future seemed to depend on it. | Chính thức thì chỉ ba tuần thôi, nhưng thật lòng mà nói cảm giác như ba tháng, vì cả tương lai dường như phụ thuộc vào nó.
+s2 {l:To kill time,} I helped at my aunt's coffee shop, {l:and} I also started learning the guitar, {l:which} kept my mind busy. | Để giết thời gian, mình phụ quán cà phê của dì, và còn bắt đầu học đàn guitar, điều đó giúp đầu óc mình bận rộn.
+s2 {l:When the results finally came out,} I had passed, {l:so} I felt a huge wave of relief {l:and} I realised the wait had taught me to stay calm. | Khi kết quả cuối cùng cũng có, mình đậu, nên mình thấy nhẹ nhõm vô cùng và nhận ra việc chờ đợi đã dạy mình giữ bình tĩnh.
+q3 1
+s3 {o:Yes, I'm fairly sure it does,} at least for my generation. | Có, mình khá chắc là vậy, ít nhất với thế hệ của mình.
+s3 {l:This is because} we can get food, films and answers in seconds, {l:so} waiting even a few minutes now feels annoying. | Bởi vì ta có thể có đồ ăn, phim và câu trả lời chỉ trong vài giây, nên chờ vài phút giờ cũng thấy khó chịu.
+s3 {l:For instance,} {f:you know,} if a video takes five seconds to load, many people just close it, whereas in the past we waited days for a letter. | Ví dụ, bạn biết đấy, nếu video tải mất năm giây là nhiều người tắt luôn, trong khi ngày xưa ta chờ thư cả mấy ngày.
+#10|😊|Happiness|Hạnh phúc|joy,positive,content
+1 What makes you feel happy? | Điều gì khiến bạn thấy hạnh phúc?
+1 Are you happier now than when you were a child? | Bây giờ bạn có hạnh phúc hơn hồi nhỏ không?
+1 Do you think small things can make people happy? | Bạn có nghĩ những điều nhỏ bé có thể khiến người ta hạnh phúc không?
+1 What do you do to cheer yourself up on a bad day? | Bạn làm gì để vui lên vào một ngày tồi tệ?
+2 Describe a happy person you know. | Hãy mô tả một người vui vẻ, hạnh phúc mà bạn biết.
+- who this person is | người đó là ai
+- how you know them | bạn quen họ như thế nào
+- what this person usually does | người đó thường làm gì
++ and explain why you think they are so happy | và giải thích vì sao bạn nghĩ họ hạnh phúc như vậy
+3 Does money make people happier? | Tiền có làm con người hạnh phúc hơn không?
+3 Why do some countries rank higher than others in world happiness reports? | Vì sao một số nước xếp hạng cao hơn các nước khác trong báo cáo hạnh phúc thế giới?
+3 Is it the government's job to make citizens happy? | Làm cho người dân hạnh phúc có phải là trách nhiệm của chính phủ không?
+3 Are people today happier than their grandparents were? | Người ngày nay có hạnh phúc hơn ông bà họ không?
+v content | adj | hài lòng, mãn nguyện | My grandfather is content with a simple life.
+v cheerful | adj | vui vẻ | She's always cheerful, even on Mondays.
+v look on the bright side | idiom | nhìn vào mặt tích cực | He always looks on the bright side.
+v grateful | adj | biết ơn | I feel grateful for my family's support.
+v over the moon | idiom | vui sướng tột độ | I was over the moon when I got the job.
+v well-being | n | sức khoẻ tinh thần và thể chất | Exercise improves my overall well-being.
+v cheer someone up | phrasal v | làm ai vui lên | My friend always cheers me up with silly jokes.
+v sense of purpose | phrase | cảm giác có mục đích sống | Volunteering gives her a strong sense of purpose.
+s2 {o:The happy person I've chosen to describe is} my neighbour, Mrs Lan, who runs a small flower stall at the end of my street. | Người vui vẻ mình chọn kể là cô Lan hàng xóm, người bán một sạp hoa nhỏ ở cuối con đường nhà mình.
+s2 {l:I got to know her} when I moved into the area three years ago, {l:because} she gave me a small pot of jasmine as a welcome gift. | Mình quen cô khi chuyển đến khu này ba năm trước, vì cô tặng mình một chậu hoa nhài nhỏ làm quà chào mừng.
+s2 {l:Every day,} she opens her stall at six, chats with everyone who passes by {f:and, you know,} she remembers everybody's name. | Ngày nào cô cũng mở sạp lúc sáu giờ, trò chuyện với mọi người đi ngang qua và bạn biết không, cô nhớ tên tất cả mọi người.
+s2 {l:I think she's so happy because} she's grateful for small things {l:and,} {l:more importantly,} she enjoys making other people smile. | Mình nghĩ cô hạnh phúc như vậy vì cô biết ơn những điều nhỏ bé và quan trọng hơn, cô thích làm người khác mỉm cười.
+q3 1
+s3 {o:Well, I'd say} money helps, but only up to a point. | Mình sẽ nói là tiền có giúp, nhưng chỉ tới một mức nào đó thôi.
+s3 {l:Because} once people have enough for a home, food and health care, extra money doesn't add much joy, {l:whereas} relationships matter more. | Vì khi người ta đã đủ tiền cho nhà ở, ăn uống và chăm sóc sức khoẻ thì tiền thêm không đem lại nhiều niềm vui, trong khi các mối quan hệ quan trọng hơn.
+s3 {l:For example,} {f:to be honest,} my happiest memories are cheap family dinners, not expensive things I bought. | Ví dụ, nói thật, những kỷ niệm hạnh phúc nhất của mình là các bữa tối gia đình đơn giản, không phải món đồ đắt tiền mình từng mua.

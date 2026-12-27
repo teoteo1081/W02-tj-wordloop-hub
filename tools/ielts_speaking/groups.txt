@@ -1,0 +1,10 @@
+1|🌞|Daily Life & Yourself|Bản thân & đời sống hằng ngày|#ec4899|#fbcfe8
+2|🏙️|Home, Neighbourhood & City|Nhà, khu phố & thành phố|#f97316|#fed7aa
+3|🎓|Study, Work & Growth|Học tập, công việc & phát triển|#8b5cf6|#ddd6fe
+4|📱|Technology & Media|Công nghệ & truyền thông|#0ea5e9|#bae6fd
+5|🌿|Nature & Environment|Thiên nhiên & môi trường|#16a34a|#bbf7d0
+6|🥗|Food, Health & Sport|Ăn uống, sức khoẻ & thể thao|#e11d48|#fecdd3
+7|✈️|Travel & Culture|Du lịch & văn hoá|#0d9488|#99f6e4
+8|🎨|Arts, Entertainment & Hobbies|Nghệ thuật, giải trí & sở thích|#d946ef|#f5d0fe
+9|🛍️|Shopping, Money & Society|Mua sắm, tiền bạc & xã hội|#ca8a04|#fef08a
+10|🤝|People & Relationships|Con người & các mối quan hệ|#db2777|#fbcfe8

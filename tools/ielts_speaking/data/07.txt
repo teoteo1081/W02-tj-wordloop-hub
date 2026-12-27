@@ -1,0 +1,300 @@
+#61|🧳|Travelling|Đi du lịch|trip,destination,backpack
+1 Do you like travelling? | Bạn có thích đi du lịch không?
+1 Who do you usually travel with? | Bạn thường đi du lịch cùng ai?
+1 Do you prefer travelling alone or in a group? | Bạn thích du lịch một mình hay theo nhóm?
+1 Where would you like to travel next? | Nơi tiếp theo bạn muốn đến là đâu?
+2 Describe a trip you took that was longer than you expected. | Hãy mô tả một chuyến đi kéo dài lâu hơn bạn dự tính.
+- where you went | bạn đã đi đâu
+- who you went with | bạn đi cùng ai
+- why the trip took longer | vì sao chuyến đi lâu hơn dự kiến
++ and explain how you felt about it | và giải thích bạn cảm thấy thế nào
+3 Why do people travel more today than in the past? | Vì sao ngày nay người ta đi du lịch nhiều hơn trước?
+3 Is it better to travel in your own country or abroad? | Du lịch trong nước hay nước ngoài thì tốt hơn?
+3 How can travel change a person's way of thinking? | Du lịch có thể thay đổi cách suy nghĩ của một người như thế nào?
+3 Do social media make people travel just to take photos? | Mạng xã hội có khiến người ta đi du lịch chỉ để chụp ảnh không?
+v destination | n | điểm đến | Đà Lạt is a popular destination.
+v itinerary | n | lịch trình | Our itinerary was too packed.
+v backpacking | n | du lịch bụi | I went backpacking around Laos.
+v broaden my horizons | idiom | mở mang tầm mắt | Travel broadens my horizons.
+v off-season | adj | mùa thấp điểm | Hotels are cheap in the off-season.
+v unexpected | adj | bất ngờ | We had an unexpected delay.
+v explore | v | khám phá | I love exploring small towns.
+v travel bug | idiom | đam mê xê dịch | After that trip, I caught the travel bug.
+s2 {o:Let me tell you about} a road trip to Hà Giang that was supposed to take three days but ended up taking five. | Để mình kể về chuyến đi phượt Hà Giang lẽ ra ba ngày mà kéo dài thành năm ngày.
+s2 {l:I went with} two university friends, {l:and} we rented motorbikes with a local driver {l:because} the mountain roads are quite dangerous. | Mình đi với hai người bạn đại học, tụi mình thuê xe máy cùng một tài xế địa phương vì đường núi khá nguy hiểm.
+s2 {l:It took longer because} a landslide blocked the main road, {f:and, honestly,} we had no choice but to wait in a small village for two days. | Nó lâu hơn vì sạt lở chặn đường chính, và nói thật là tụi mình không còn cách nào ngoài chờ ở một bản nhỏ hai ngày.
+s2 {l:At first} I was annoyed, {l:but} the family we stayed with taught us to make corn wine and cook local dishes, {l:so} it became the best part of the trip. | Lúc đầu mình bực, nhưng gia đình nơi tụi mình ở trọ dạy làm rượu ngô và nấu món địa phương, nên đó lại thành phần tuyệt nhất của chuyến đi.
+q3 3
+s3 {o:I think travel opens your mind in a way books can't.} | Mình nghĩ du lịch mở mang đầu óc theo cách sách vở không làm được.
+s3 {l:Because} when you meet people with different lifestyles, you realise your way is not the only way, {l:so} you become more tolerant. | Vì khi gặp những người có lối sống khác, bạn nhận ra cách của mình không phải cách duy nhất, nên bạn trở nên bao dung hơn.
+s3 {l:For example,} {f:to be honest,} after staying with that family in Hà Giang, I stopped complaining about small things in my comfortable city life. | Ví dụ, nói thật là sau khi ở với gia đình đó ở Hà Giang, mình thôi than phiền những chuyện nhỏ nhặt trong cuộc sống thành phố tiện nghi.
+#62|🧧|Holidays & Festivals|Ngày lễ & lễ hội|Tết,tradition,celebrate
+1 What is the most important festival in your country? | Lễ hội quan trọng nhất ở nước bạn là gì?
+1 How do you usually spend public holidays? | Bạn thường làm gì vào những ngày nghỉ lễ?
+1 Do you prefer traditional festivals or modern ones? | Bạn thích lễ hội truyền thống hay hiện đại?
+1 What did you love about festivals as a child? | Hồi nhỏ bạn thích điều gì ở các dịp lễ?
+2 Describe a festival that is important in your country. | Hãy mô tả một lễ hội quan trọng ở nước bạn.
+- what the festival is | đó là lễ hội gì
+- when it takes place | nó diễn ra khi nào
+- what people do during it | mọi người làm gì trong dịp đó
++ and explain why it is important | và giải thích vì sao nó quan trọng
+3 Are traditional festivals losing their meaning? | Các lễ hội truyền thống có đang mất dần ý nghĩa không?
+3 Why do young people enjoy foreign festivals like Halloween? | Vì sao giới trẻ thích các lễ hội nước ngoài như Halloween?
+3 Do festivals bring more benefits or problems to a city? | Lễ hội mang lại nhiều lợi ích hay rắc rối cho thành phố hơn?
+3 Should children learn about festivals from other cultures? | Trẻ em có nên học về lễ hội của các nền văn hoá khác không?
+v Lunar New Year | phrase | Tết Nguyên Đán | Lunar New Year is the biggest holiday.
+v lucky money | phrase | tiền lì xì | Children receive lucky money in red envelopes.
+v reunion | n | sự sum họp | Tết is a time for family reunion.
+v custom | n | phong tục | It's a custom to visit relatives.
+v commercialised | adj | bị thương mại hoá | Some festivals are too commercialised.
+v decorate | v | trang trí | We decorate the house with peach blossoms.
+v festive atmosphere | phrase | không khí lễ hội | I love the festive atmosphere.
+v pass down | phrasal v | truyền lại | Traditions are passed down through generations.
+s2 {o:I'd like to talk about} the Mid-Autumn Festival, which is especially important for children in Vietnam. | Mình muốn kể về Tết Trung thu, dịp đặc biệt quan trọng với trẻ em Việt Nam.
+s2 {l:It takes place} on the fifteenth day of the eighth lunar month, {l:when} the moon is at its fullest and brightest. | Nó diễn ra vào ngày rằm tháng Tám âm lịch, khi trăng tròn và sáng nhất.
+s2 {l:During the festival,} children carry colourful lanterns, watch lion dances {f:and, of course,} everyone eats mooncakes with tea. | Trong dịp này, trẻ em rước đèn lồng nhiều màu, xem múa lân và dĩ nhiên ai cũng ăn bánh trung thu với trà.
+s2 {l:It's important because} parents in the past were busy with the harvest, {l:so} this festival was their way to make it up to their children, {l:and} it still celebrates family love today. | Nó quan trọng vì ngày xưa bố mẹ bận mùa màng, nên lễ hội này là cách bù đắp cho con cái, và ngày nay nó vẫn tôn vinh tình cảm gia đình.
+q3 1
+s3 {o:In some ways, yes, I'm afraid they are.} | Ở một số mặt, có, mình e là vậy.
+s3 {l:Because} people are busier, many families now buy everything ready-made {l:instead of} preparing together, {l:which} was the real meaning of the festival. | Vì mọi người bận hơn, nhiều gia đình giờ mua sẵn mọi thứ thay vì cùng nhau chuẩn bị, đó vốn là ý nghĩa thật của lễ hội.
+s3 {l:That said,} {f:on the bright side,} young people are bringing back some customs, like making traditional lanterns at weekend workshops. | Dù vậy, nhìn mặt tích cực thì giới trẻ đang mang một số phong tục trở lại, như làm đèn lồng truyền thống ở các lớp cuối tuần.
+#63|🏨|Hotels & Places to Stay|Khách sạn & chỗ lưu trú|homestay,booking,check in
+1 Have you ever stayed in a hotel? | Bạn đã bao giờ ở khách sạn chưa?
+1 Do you prefer hotels or homestays? | Bạn thích khách sạn hay homestay?
+1 What is important to you when you choose a place to stay? | Điều gì quan trọng với bạn khi chọn chỗ ở?
+1 Would you like to work in a hotel? | Bạn có muốn làm việc trong khách sạn không?
+2 Describe a place you stayed on holiday that you really liked. | Hãy mô tả một nơi bạn ở trong kỳ nghỉ mà bạn rất thích.
+- where it was | nó ở đâu
+- what kind of place it was | đó là kiểu chỗ ở nào
+- what it was like | nó như thế nào
++ and explain why you liked it | và giải thích vì sao bạn thích nó
+3 How have websites like Airbnb changed tourism? | Các trang như Airbnb đã thay đổi du lịch như thế nào?
+3 Why do people trust online reviews when booking hotels? | Vì sao mọi người tin đánh giá online khi đặt khách sạn?
+3 Should tourists stay in local homes rather than big hotels? | Du khách có nên ở nhà dân thay vì khách sạn lớn không?
+3 What skills do people need to work in the hotel industry? | Người làm trong ngành khách sạn cần những kỹ năng gì?
+v homestay | n | nhà dân cho thuê, homestay | We stayed in a homestay in Sa Pa.
+v check in | phrasal v | nhận phòng | We checked in at two o'clock.
+v hospitality | n | lòng hiếu khách / ngành dịch vụ khách sạn | The hospitality was wonderful.
+v amenities | n | tiện nghi | The hotel has great amenities.
+v sea view | phrase | hướng biển | I booked a room with a sea view.
+v budget | adj | giá rẻ, bình dân | We stayed in a budget hotel.
+v host | n | chủ nhà | Our host cooked breakfast for us.
+v home away from home | idiom | như ngôi nhà thứ hai | The homestay felt like a home away from home.
+s2 {o:The place I'd like to describe is} a homestay in Hội An where I stayed during my last holiday. | Nơi mình muốn kể là một homestay ở Hội An nơi mình ở trong kỳ nghỉ gần nhất.
+s2 {l:It was} a family house with only four rooms, {l:and} it was surrounded by rice fields about ten minutes by bike from the old town. | Đó là một ngôi nhà gia đình chỉ có bốn phòng, giữa đồng lúa, cách phố cổ khoảng mười phút đạp xe.
+s2 {l:The house was} simple but spotless, {l:and} every morning the host cooked a different local breakfast, {f:and, oh,} she lent us bicycles for free. | Ngôi nhà đơn giản nhưng sạch bong, và sáng nào chủ nhà cũng nấu một món sáng địa phương khác nhau, và à, cô cho mượn xe đạp miễn phí.
+s2 {l:I liked it because} it felt like a home away from home, {l:and} I learnt far more about local life {l:than} I would in a big hotel. | Mình thích vì nó như ngôi nhà thứ hai, và mình hiểu về đời sống địa phương nhiều hơn hẳn so với ở khách sạn lớn.
+q3 4
+s3 {o:I'd say the most important skill is} communication. | Mình sẽ nói kỹ năng quan trọng nhất là giao tiếp.
+s3 {l:Because} staff deal with guests from all over the world, {l:so} they need foreign languages, patience {l:and} the ability to stay calm when things go wrong. | Vì nhân viên tiếp xúc với khách khắp thế giới, nên họ cần ngoại ngữ, sự kiên nhẫn và khả năng bình tĩnh khi có sự cố.
+s3 {l:For example,} {f:you know,} a receptionist once solved my booking mistake in five minutes with a smile, and that's why I went back to that hotel. | Ví dụ, bạn biết đấy, có lần một lễ tân giải quyết lỗi đặt phòng của mình trong năm phút với nụ cười, và vì vậy mình quay lại khách sạn đó.
+#64|🗺️|Maps & Getting Lost|Bản đồ & bị lạc|directions,GPS,landmark
+1 Do you use maps on your phone? | Bạn có dùng bản đồ trên điện thoại không?
+1 Are you good at finding your way? | Bạn có giỏi tìm đường không?
+1 Have you ever used a paper map? | Bạn đã bao giờ dùng bản đồ giấy chưa?
+1 What do you do if you get lost? | Bạn làm gì nếu bị lạc?
+2 Describe a time when you got lost. | Hãy mô tả một lần bạn bị lạc đường.
+- where you were | bạn ở đâu
+- how you got lost | bạn bị lạc như thế nào
+- what you did | bạn đã làm gì
++ and explain how you felt about it | và giải thích bạn cảm thấy thế nào
+3 Have GPS apps made people worse at finding their way? | Ứng dụng GPS có làm con người kém tìm đường hơn không?
+3 Why do some people have a better sense of direction than others? | Vì sao một số người có khả năng định hướng tốt hơn người khác?
+3 How should cities help tourists find their way? | Thành phố nên giúp du khách tìm đường như thế nào?
+3 Are maps still useful for children to learn at school? | Học bản đồ ở trường còn có ích cho trẻ em không?
+v sense of direction | phrase | khả năng định hướng | I have no sense of direction.
+v get lost | phrase | bị lạc | I got lost in the old quarter.
+v landmark | n | địa điểm làm mốc | Use the cathedral as a landmark.
+v ask for directions | phrase | hỏi đường | I had to ask for directions.
+v go round in circles | idiom | đi vòng vòng | We went round in circles for an hour.
+v signpost | n | biển chỉ đường | There were no signposts in English.
+v rely on | phrasal v | phụ thuộc vào | I rely on GPS too much.
+v a blessing in disguise | idiom | trong cái rủi có cái may | Getting lost was a blessing in disguise.
+s2 {o:I'd like to talk about} the time I got lost in Bangkok on my first trip abroad. | Mình muốn kể về lần mình bị lạc ở Bangkok trong chuyến đi nước ngoài đầu tiên.
+s2 {l:It happened} because my phone ran out of data, {l:and} I took the wrong exit at a huge train station, {f:so, basically,} I had no idea where I was. | Chuyện xảy ra vì điện thoại hết dữ liệu, và mình đi nhầm lối ra ở một nhà ga khổng lồ, nên về cơ bản là mình không biết mình đang ở đâu.
+s2 {l:First} I went round in circles for half an hour, {l:then} I showed my hotel's card to a street food seller, {l:and} she drew a little map for me. | Đầu tiên mình đi vòng vòng nửa tiếng, rồi đưa danh thiếp khách sạn cho một cô bán đồ ăn đường phố, và cô vẽ cho mình một tấm bản đồ nhỏ.
+s2 {l:Looking back,} it was a blessing in disguise, {l:because} I discovered a wonderful night market {l:and} realised that strangers are often very kind. | Nhìn lại thì trong cái rủi có cái may, vì mình khám phá một chợ đêm tuyệt vời và nhận ra người lạ thường rất tốt bụng.
+q3 1
+s3 {o:Yes, I think they probably have.} | Có, mình nghĩ có lẽ là vậy.
+s3 {l:Because} we just follow the blue line on the screen, {l:so} we don't notice streets or landmarks, {l:and as a result} we can't find our way without a phone. | Vì ta chỉ đi theo đường xanh trên màn hình, nên không để ý đường phố hay địa điểm làm mốc, và kết quả là không có điện thoại thì không tìm được đường.
+s3 {l:For example,} {f:I have to admit,} I've been to my friend's house many times, but I still need the map app to get there. | Ví dụ, mình phải thừa nhận là đã đến nhà bạn mình rất nhiều lần nhưng vẫn cần ứng dụng bản đồ mới tới được.
+#65|🏺|Museums & Galleries|Bảo tàng & phòng trưng bày|exhibition,artefact,culture
+1 Do you like visiting museums? | Bạn có thích tham quan bảo tàng không?
+1 When was the last time you went to a museum? | Lần cuối bạn đến bảo tàng là khi nào?
+1 Did your school take you to museums? | Trường có đưa bạn đi tham quan bảo tàng không?
+1 Do you prefer history museums or art galleries? | Bạn thích bảo tàng lịch sử hay phòng tranh?
+2 Describe a museum or exhibition you visited. | Hãy mô tả một bảo tàng hoặc triển lãm bạn từng tham quan.
+- where it was | nó ở đâu
+- what you saw there | bạn thấy gì ở đó
+- who you went with | bạn đi cùng ai
++ and explain what you learnt from the visit | và giải thích bạn học được gì từ chuyến tham quan
+3 Should museums be free for everyone? | Bảo tàng có nên miễn phí cho mọi người không?
+3 Why do many young people find museums boring? | Vì sao nhiều người trẻ thấy bảo tàng nhàm chán?
+3 How can technology make museums more interesting? | Công nghệ có thể làm bảo tàng thú vị hơn như thế nào?
+3 Is it better to see historical objects in real life or online? | Xem hiện vật lịch sử ngoài đời hay trên mạng thì tốt hơn?
+v exhibition | n | triển lãm | There's a new photo exhibition downtown.
+v artefact | n | hiện vật | The museum displays ancient artefacts.
+v interactive | adj | có tương tác | Interactive displays are fun for kids.
+v guided tour | phrase | tham quan có hướng dẫn | We joined a guided tour.
+v thought-provoking | adj | gợi suy ngẫm | The exhibition was thought-provoking.
+v admission fee | phrase | phí vào cửa | The admission fee is very low.
+v virtual tour | phrase | tham quan ảo | Some museums offer virtual tours.
+v eye-opening | adj | mở mang tầm mắt | The visit was eye-opening.
+s2 {o:I'd like to describe} the War Remnants Museum in Hồ Chí Minh City, which I visited last year. | Mình muốn kể về Bảo tàng Chứng tích Chiến tranh ở Thành phố Hồ Chí Minh, nơi mình đến năm ngoái.
+s2 {l:Inside,} there are old aircraft and tanks, {l:but} what I remember most are the black-and-white photographs taken by war photographers. | Bên trong có máy bay và xe tăng cũ, nhưng điều mình nhớ nhất là những bức ảnh đen trắng của các phóng viên chiến trường.
+s2 {l:I went with} a friend from Australia {l:who} wanted to understand Vietnamese history, {f:and, honestly,} we were both silent for a long time afterwards. | Mình đi cùng một người bạn Úc muốn hiểu lịch sử Việt Nam, và nói thật là sau đó cả hai im lặng rất lâu.
+s2 {l:I learnt that} peace is something we shouldn't take for granted, {l:and} {l:also} that history feels much more real when you see it with your own eyes. | Mình học được rằng hoà bình là điều không nên xem là hiển nhiên, và lịch sử chân thực hơn nhiều khi tận mắt nhìn thấy.
+q3 3
+s3 {o:Oh, I think technology can bring old objects back to life.} | Ồ, mình nghĩ công nghệ có thể khiến hiện vật cũ sống lại.
+s3 {l:For instance,} virtual reality could let visitors walk through an ancient city, {l:and} interactive screens could tell the story behind each object {l:in} different languages. | Ví dụ, thực tế ảo có thể cho khách đi dạo trong một thành phố cổ, và màn hình tương tác có thể kể câu chuyện đằng sau từng hiện vật bằng nhiều ngôn ngữ.
+s3 {l:As a result,} {f:I'd say,} young visitors would stay longer and actually remember what they saw. | Kết quả là, mình nghĩ khách trẻ sẽ ở lại lâu hơn và thật sự nhớ những gì đã xem.
+#66|🏮|Traditions & Customs|Truyền thống & phong tục|ancestors,ritual,respect
+1 What is a traditional custom in your family? | Gia đình bạn có phong tục truyền thống nào?
+1 Do you follow traditions when you get older? | Khi lớn lên bạn có giữ các truyền thống không?
+1 Is there a custom in your country that foreigners find strange? | Có phong tục nào ở nước bạn khiến người nước ngoài thấy lạ không?
+1 Did your grandparents teach you any traditions? | Ông bà có dạy bạn truyền thống nào không?
+2 Describe a traditional custom or practice in your country. | Hãy mô tả một phong tục hay tập quán truyền thống ở nước bạn.
+- what it is | đó là gì
+- when people do it | người ta thực hiện khi nào
+- how people do it | người ta làm như thế nào
++ and explain why it is still important | và giải thích vì sao nó vẫn quan trọng
+3 Why are some traditions disappearing? | Vì sao một số truyền thống đang mất dần?
+3 Should governments spend money to protect traditional culture? | Chính phủ có nên chi tiền bảo tồn văn hoá truyền thống không?
+3 Can traditions and modern life exist together? | Truyền thống và cuộc sống hiện đại có thể cùng tồn tại không?
+3 Do young people in your country respect old traditions? | Giới trẻ ở nước bạn có tôn trọng truyền thống cũ không?
+v ancestor worship | phrase | thờ cúng tổ tiên | Ancestor worship is common in Vietnam.
+v altar | n | bàn thờ | Every home has a family altar.
+v incense | n | nhang, hương | We burn incense on special days.
+v ritual | n | nghi lễ | It's an old family ritual.
+v deep-rooted | adj | ăn sâu, bám rễ | It's a deep-rooted tradition.
+v generation | n | thế hệ | Three generations live together.
+v gratitude | n | lòng biết ơn | The custom shows gratitude to our ancestors.
+v die out | phrasal v | mai một, biến mất | Some crafts are dying out.
+s2 {o:I'd like to talk about} the custom of worshipping ancestors, which almost every Vietnamese family follows. | Mình muốn kể về phong tục thờ cúng tổ tiên, điều hầu như gia đình Việt nào cũng giữ.
+s2 {l:People do it} on the death anniversaries of relatives, at Tết {l:and} on the first and fifteenth day of each lunar month. | Người ta làm vào ngày giỗ người thân, dịp Tết và ngày mùng một, rằm hằng tháng âm lịch.
+s2 {l:Usually,} the family puts fruit, flowers and food on the altar, burns incense {f:and, well,} silently tells the ancestors their news and wishes. | Thường thì gia đình đặt trái cây, hoa và đồ ăn lên bàn thờ, thắp nhang và, ừm, thầm kể cho tổ tiên nghe chuyện nhà và ước nguyện.
+s2 {l:It's still important because} it reminds us where we came from, {l:and} it brings relatives together, {l:so} family bonds stay strong {l:even} in busy modern life. | Nó vẫn quan trọng vì nhắc ta nhớ về cội nguồn, và gắn kết họ hàng, nên tình thân vẫn bền chặt dù cuộc sống hiện đại bận rộn.
+q3 3
+s3 {o:Absolutely, I believe they can.} | Chắc chắn rồi, mình tin là có thể.
+s3 {l:Because} traditions can adapt, {l:for example} people now send lucky money by banking apps, {l:but} the meaning of good wishes stays the same. | Vì truyền thống có thể thích nghi, ví dụ như giờ người ta lì xì qua ứng dụng ngân hàng, nhưng ý nghĩa chúc may mắn vẫn vậy.
+s3 {l:Another example is that} {f:you know,} families living abroad join death anniversaries by video call, which keeps the custom alive. | Một ví dụ khác là, bạn biết đó, các gia đình sống ở nước ngoài tham dự ngày giỗ qua cuộc gọi video, giúp phong tục được duy trì.
+#67|🌏|Foreign Cultures|Văn hoá nước ngoài|abroad,culture shock,customs
+1 Which foreign country would you like to visit? | Bạn muốn đến thăm nước nào?
+1 Have you ever met people from other countries? | Bạn đã từng gặp người nước khác chưa?
+1 What foreign food do you like? | Bạn thích món ăn nước ngoài nào?
+1 Would you like to live abroad one day? | Một ngày nào đó bạn có muốn sống ở nước ngoài không?
+2 Describe a foreign culture that you find interesting. | Hãy mô tả một nền văn hoá nước ngoài mà bạn thấy thú vị.
+- which country's culture it is | đó là văn hoá nước nào
+- how you learnt about it | bạn tìm hiểu về nó qua đâu
+- what is special about it | nó có gì đặc biệt
++ and explain why you find it interesting | và giải thích vì sao bạn thấy nó thú vị
+3 What problems might people face when they move abroad? | Người chuyển ra nước ngoài có thể gặp những khó khăn gì?
+3 Is globalisation making all countries the same? | Toàn cầu hoá có đang khiến các nước trở nên giống nhau không?
+3 Why do people enjoy learning about other cultures? | Vì sao mọi người thích tìm hiểu về các nền văn hoá khác?
+3 How can people avoid misunderstandings with people from other cultures? | Làm sao tránh hiểu lầm với người từ nền văn hoá khác?
+v culture shock | phrase | sốc văn hoá | I had culture shock in my first month.
+v open-minded | adj | cởi mở | Travel makes you open-minded.
+v stereotype | n | định kiến | Not all stereotypes are true.
+v adapt to | phrasal v | thích nghi với | It took time to adapt to the cold.
+v globalisation | n | toàn cầu hoá | Globalisation brings foreign brands.
+v etiquette | n | phép tắc, nghi thức | Japanese etiquette is very strict.
+v misunderstanding | n | sự hiểu lầm | Small gestures can cause misunderstandings.
+v homesick | adj | nhớ nhà | I felt homesick at Tết.
+s2 {o:A foreign culture I find really interesting is} South Korean culture. | Một nền văn hoá nước ngoài mình thấy rất thú vị là văn hoá Hàn Quốc.
+s2 {l:I learnt about it} mainly through TV dramas, {l:and} later I worked with Korean colleagues at my first company. | Mình tìm hiểu chủ yếu qua phim truyền hình, sau đó làm việc với đồng nghiệp Hàn Quốc ở công ty đầu tiên.
+s2 {l:What's special is} how much they respect age, {f:I mean,} they even use different words when they talk to older people, {l:and} they pour drinks with both hands. | Điều đặc biệt là họ rất coi trọng tuổi tác, ý mình là họ dùng từ khác khi nói với người lớn tuổi, và rót đồ uống bằng hai tay.
+s2 {l:I find it interesting because} it's similar to Vietnamese culture in many ways, {l:yet} it has spread around the world {l:through} music, food and films. | Mình thấy thú vị vì nó giống văn hoá Việt ở nhiều mặt, vậy mà đã lan khắp thế giới qua âm nhạc, ẩm thực và phim ảnh.
+q3 1
+s3 {o:I'd say the biggest problems are} loneliness and language. | Mình sẽ nói khó khăn lớn nhất là cô đơn và ngôn ngữ.
+s3 {l:Because} even simple tasks like seeing a doctor become stressful in a foreign language, {l:and} people miss their families, {l:especially} during holidays. | Vì cả việc đơn giản như đi khám bệnh cũng thành căng thẳng khi dùng ngoại ngữ, và người ta nhớ gia đình, nhất là dịp lễ.
+s3 {l:For example,} {f:to be honest,} my cousin in Canada says the hardest day of her year is Tết, because nobody around her celebrates it. | Ví dụ, nói thật là chị họ mình ở Canada bảo ngày khó khăn nhất trong năm của chị là Tết, vì không ai xung quanh đón Tết cả.
+#68|🎉|Parties & Celebrations|Tiệc & dịp kỷ niệm|birthday,wedding,guest
+1 Do you enjoy going to parties? | Bạn có thích đi dự tiệc không?
+1 How did you celebrate your last birthday? | Sinh nhật gần nhất bạn tổ chức thế nào?
+1 Do you prefer big parties or small gatherings? | Bạn thích tiệc lớn hay buổi họp mặt nhỏ?
+1 What kind of parties did you have as a child? | Hồi nhỏ bạn có những kiểu tiệc nào?
+2 Describe a party for a special event that impressed you a lot. | Hãy mô tả một bữa tiệc cho một sự kiện đặc biệt khiến bạn rất ấn tượng.
+- what the event was | đó là sự kiện gì
+- where the party was held | bữa tiệc tổ chức ở đâu
+- who was there | những ai có mặt
++ and explain why it impressed you | và giải thích vì sao nó gây ấn tượng với bạn
+3 Why do people spend so much money on weddings? | Vì sao người ta chi nhiều tiền cho đám cưới?
+3 Are celebrations in your country becoming more modern? | Các dịp lễ ở nước bạn có đang hiện đại hơn không?
+3 Should companies organise parties for their employees? | Công ty có nên tổ chức tiệc cho nhân viên không?
+3 What makes a party successful? | Điều gì làm nên một bữa tiệc thành công?
+v throw a party | phrase | tổ chức tiệc | We threw a surprise party for her.
+v guest | n | khách mời | There were three hundred guests.
+v get-together | n | buổi họp mặt | We had a small family get-together.
+v reception | n | tiệc chiêu đãi | The wedding reception was in a hotel.
+v speech | n | bài phát biểu | My uncle gave a touching speech.
+v surprise party | phrase | tiệc bất ngờ | We planned a surprise party.
+v extravagant | adj | xa hoa, phung phí | Some weddings are too extravagant.
+v once in a blue moon | idiom | hiếm khi | I go to parties once in a blue moon.
+s2 {o:The party I'd like to talk about is} my grandmother's ninetieth birthday celebration last spring. | Bữa tiệc mình muốn kể là tiệc mừng thọ chín mươi tuổi của bà vào mùa xuân năm ngoái.
+s2 {l:It was held} in the garden of our family house in the countryside, {l:under} a big tent decorated with red lanterns. | Nó được tổ chức trong vườn nhà ở quê, dưới một chiếc rạp lớn trang trí đèn lồng đỏ.
+s2 {l:Around a hundred people came,} {l:including} four generations of our family, {f:and, believe it or not,} some relatives flew back from Germany. | Khoảng một trăm người đến, gồm bốn thế hệ trong gia đình, và tin hay không thì tuỳ, một số họ hàng còn bay về từ Đức.
+s2 {l:It impressed me because} the grandchildren made a video of her life, {l:and} when she watched it, she laughed and cried at the same time, {l:which} made everyone emotional. | Nó gây ấn tượng vì các cháu làm một video về cuộc đời bà, và khi xem bà vừa cười vừa khóc, khiến ai cũng xúc động.
+q3 1
+s3 {o:I think it's largely because of tradition and face.} | Mình nghĩ phần lớn là vì truyền thống và thể diện.
+s3 {l:Because} a wedding is seen as a big moment for two whole families, {l:so} parents want to invite everyone they know {l:and} show respect to guests. | Vì đám cưới được xem là dịp trọng đại của cả hai gia đình, nên bố mẹ muốn mời tất cả người quen và thể hiện sự trân trọng với khách.
+s3 {l:However,} {f:to be fair,} many young couples now prefer small weddings and spend the money on a home or a honeymoon instead. | Tuy nhiên, công bằng mà nói, nhiều cặp đôi trẻ giờ thích đám cưới nhỏ và dùng tiền mua nhà hoặc đi trăng mật thay vào đó.
+#69|📸|Tourists & Visitors|Khách du lịch & người đến thăm|guide,tourism,local
+1 Are there many tourists in your city? | Thành phố bạn có nhiều khách du lịch không?
+1 Have you ever shown a visitor around your city? | Bạn đã từng dẫn khách tham quan thành phố mình chưa?
+1 Where would you take a foreign friend in your city? | Bạn sẽ dẫn một người bạn nước ngoài đi đâu trong thành phố?
+1 Do you like talking to tourists? | Bạn có thích nói chuyện với khách du lịch không?
+2 Describe a time when you showed a visitor around your city or hometown. | Hãy mô tả một lần bạn dẫn khách đi tham quan thành phố hoặc quê mình.
+- who the visitor was | vị khách đó là ai
+- where you took them | bạn dẫn họ đi đâu
+- what you did together | các bạn đã làm gì cùng nhau
++ and explain how you felt about the experience | và giải thích bạn cảm thấy thế nào về trải nghiệm đó
+3 What are the advantages of tourism for local people? | Du lịch đem lại lợi ích gì cho người dân địa phương?
+3 Can too many tourists damage a place? | Quá nhiều du khách có thể làm hại một nơi không?
+3 How should tourists behave when visiting another country? | Du khách nên cư xử thế nào khi đến nước khác?
+3 What can your country do to attract more international visitors? | Nước bạn có thể làm gì để thu hút thêm khách quốc tế?
+v show someone around | phrasal v | dẫn ai đi tham quan | I showed my friend around Hà Nội.
+v must-see | adj / n | nơi nhất định phải xem | The Old Quarter is a must-see.
+v sightseeing | n | ngắm cảnh, tham quan | We spent the day sightseeing.
+v souvenir | n | quà lưu niệm | She bought a silk scarf as a souvenir.
+v tourist trap | phrase | nơi chặt chém du khách | Avoid tourist traps near the station.
+v local economy | phrase | kinh tế địa phương | Tourism helps the local economy.
+v respect local customs | phrase | tôn trọng phong tục địa phương | Tourists should respect local customs.
+v hidden spot | phrase | góc ít người biết | I showed her a hidden spot by the river.
+s2 {o:I'd like to talk about} the weekend I showed my American colleague, Mark, around Hà Nội. | Mình muốn kể về cuối tuần mình dẫn đồng nghiệp người Mỹ tên Mark đi thăm Hà Nội.
+s2 {l:I took him to} the Temple of Literature, the train street {l:and} a tiny café that serves egg coffee in the Old Quarter. | Mình dẫn anh ấy đến Văn Miếu, phố đường tàu và một quán cà phê nhỏ bán cà phê trứng ở Phố Cổ.
+s2 {l:We also} rode a motorbike through the traffic, {f:and, oh my goodness,} he held on so tightly and screamed at every crossroads. | Tụi mình còn chạy xe máy giữa dòng xe cộ, và trời ơi, anh ấy bám chặt và hét lên ở mọi ngã tư.
+s2 {l:I felt} proud of my city {l:and} also saw it with fresh eyes, {l:because} things I find normal, like the noise and street food, amazed him. | Mình thấy tự hào về thành phố và cũng nhìn nó bằng con mắt mới, vì những thứ mình thấy bình thường như tiếng ồn và đồ ăn đường phố lại khiến anh ấy kinh ngạc.
+q3 2
+s3 {o:Yes, unfortunately, I think they can.} | Có, tiếc là mình nghĩ có thể.
+s3 {l:Because} too many visitors create rubbish and noise, {l:and} prices rise, {l:so} local people sometimes can't afford to live there anymore. | Vì quá nhiều du khách tạo ra rác và tiếng ồn, giá cả tăng lên, nên đôi khi người dân địa phương không còn đủ khả năng sống ở đó nữa.
+s3 {l:For example,} {f:you know,} in some parts of Hội An, almost every old house has become a shop for tourists. | Ví dụ, bạn biết đó, ở vài khu của Hội An, gần như ngôi nhà cổ nào cũng đã thành cửa hàng cho khách du lịch.
+#70|🚗|Cars & Driving|Ô tô & lái xe|licence,road trip,traffic jam
+1 Can you drive a car? | Bạn có biết lái ô tô không?
+1 Is it common for families in your country to own a car? | Gia đình ở nước bạn có phổ biến việc sở hữu ô tô không?
+1 Would you like to buy a car in the future? | Bạn có muốn mua ô tô trong tương lai không?
+1 Do you enjoy long car journeys? | Bạn có thích những chuyến đi dài bằng ô tô không?
+2 Describe a memorable journey you made by car. | Hãy mô tả một chuyến đi bằng ô tô đáng nhớ.
+- where you went | bạn đã đi đâu
+- who you were with | bạn đi cùng ai
+- what happened during the journey | chuyện gì đã xảy ra trên đường
++ and explain why it was memorable | và giải thích vì sao nó đáng nhớ
+3 Should people be allowed to drive at seventeen or eighteen? | Có nên cho phép lái xe từ mười bảy hay mười tám tuổi không?
+3 Will self-driving cars be safe? | Xe tự lái có an toàn không?
+3 Why are more families in Vietnam buying cars? | Vì sao ngày càng nhiều gia đình Việt Nam mua ô tô?
+3 What can be done to make roads safer? | Có thể làm gì để đường sá an toàn hơn?
+v driving licence | phrase | bằng lái xe | I got my driving licence last year.
+v road trip | phrase | chuyến đi bằng xe đường dài | We went on a road trip to Đà Lạt.
+v traffic jam | phrase | kẹt xe | We were stuck in a traffic jam for two hours.
+v carsick | adj | say xe | I get carsick on mountain roads.
+v self-driving | adj | tự lái | Self-driving cars are being tested.
+v status symbol | phrase | biểu tượng địa vị | A car is a status symbol in Vietnam.
+v speed limit | phrase | giới hạn tốc độ | Drivers often ignore the speed limit.
+v pull over | phrasal v | tấp vào lề | We pulled over to take photos.
+s2 {o:I'd like to talk about} a family road trip from Sài Gòn to Đà Lạt when I was about twelve. | Mình muốn kể về chuyến đi ô tô cùng gia đình từ Sài Gòn lên Đà Lạt khi mình khoảng mười hai tuổi.
+s2 {l:I was with} my parents and my little sister, {l:and} it was the first time my dad drove such a long distance after buying our first car. | Mình đi với bố mẹ và em gái, và đó là lần đầu bố lái chặng đường dài như vậy sau khi mua chiếc ô tô đầu tiên của gia đình.
+s2 {l:On the way,} the car broke down on a mountain pass, {f:and, honestly,} we were stuck for three hours {l:until} a kind truck driver helped us. | Trên đường, xe bị hỏng trên đèo, và nói thật là tụi mình kẹt ba tiếng cho tới khi một bác tài xế xe tải tốt bụng giúp đỡ.
+s2 {l:It was memorable because} instead of complaining, we sang songs and ate snacks by the road, {l:so} a stressful moment became a funny family story. | Nó đáng nhớ vì thay vì than phiền, cả nhà hát hò và ăn vặt bên đường, nên khoảnh khắc căng thẳng thành câu chuyện vui của gia đình.
+q3 3
+s3 {o:I'd say there are a few reasons, but mainly,} people have more money than before. | Mình sẽ nói có vài lý do, nhưng chủ yếu là mọi người có nhiều tiền hơn trước.
+s3 {l:As incomes rise,} families want a safer way to travel with children, {l:especially} in rainy weather, {l:and} a car is also a status symbol. | Khi thu nhập tăng, các gia đình muốn một cách đi lại an toàn hơn cùng con nhỏ, nhất là khi trời mưa, và ô tô còn là biểu tượng địa vị.
+s3 {l:For example,} {f:I mean,} twenty years ago nobody on my street had a car, but now almost every other house has one. | Ví dụ, ý mình là hai mươi năm trước trên đường nhà mình không ai có ô tô, nhưng giờ cứ cách một nhà là có một chiếc.
