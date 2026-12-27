@@ -924,6 +924,72 @@
     return w.Auth.hasPassageEdit() || !!(w.App && w.App.isOnRieng && w.App.isOnRieng());
   }
 
+  /* Notebook "PDF file" (TJ 2026-12-27: "giữ nguyên file PDF để đọc, khác các notebook khác"):
+     Block có meta.officialUrl đuôi .pdf -> vẽ thẳng từng trang PDF gốc bằng pdf.js ngay trong tab Bài học,
+     không đổi thành chữ. Trang chỉ vẽ khi sắp cuộn tới và được thả khi đi xa (iPhone ít bộ nhớ). */
+  var _pdfTok = 0;
+  function renderPdfInline(box, url) {
+    if (box.getAttribute("data-pdf") === url && box.querySelector(".pdf-page")) return;
+    var tok = ++_pdfTok;
+    box.setAttribute("data-pdf", url);
+    box.innerHTML = '<div class="pdf-pages"><p class="muted pdf-status">⏳ Đang mở file PDF…</p></div>';
+    var wrap = box.firstChild;
+    var fail = function () {
+      if (tok !== _pdfTok) return;
+      box.removeAttribute("data-pdf");
+      wrap.innerHTML = '<p class="muted pdf-status">Chưa mở được file PDF ở đây. Bấm "📄 Mở file PDF gốc ↗" ở trên để xem.</p>';
+    };
+    if (!w.pdfjsLib) { fail(); return; }
+    w.pdfjsLib.getDocument({ url: url }).promise.then(function (pdf) {
+      return pdf.getPage(1).then(function (p1) {
+        if (tok !== _pdfTok) return;
+        var vp1 = p1.getViewport({ scale: 1 });
+        wrap.innerHTML = "";
+        var pages = [];
+        for (var i = 1; i <= pdf.numPages; i++) {
+          var el = document.createElement("div");
+          el.className = "pdf-page";
+          el.setAttribute("data-p", String(i));
+          el.style.aspectRatio = vp1.width + " / " + vp1.height;
+          wrap.appendChild(el);
+          pages.push(el);
+        }
+        var draw = function (el) {
+          if (el._busy || el.querySelector("canvas")) return;
+          el._busy = true;
+          pdf.getPage(Number(el.getAttribute("data-p"))).then(function (page) {
+            var vp = page.getViewport({ scale: 1 });
+            var cssW = el.clientWidth || wrap.clientWidth || 360;
+            var dpr = Math.max(1.5, Math.min(w.devicePixelRatio || 1, 2.5));
+            var scale = cssW * dpr / vp.width;
+            var v = page.getViewport({ scale: scale });
+            var c = document.createElement("canvas");
+            c.width = Math.floor(v.width);
+            c.height = Math.floor(v.height);
+            el.style.aspectRatio = vp.width + " / " + vp.height;
+            return page.render({ canvasContext: c.getContext("2d"), viewport: v }).promise.then(function () {
+              if (tok === _pdfTok && el._want) el.appendChild(c);
+              else { c.width = 0; c.height = 0; }
+            });
+          }).catch(function () {}).then(function () { el._busy = false; });
+        };
+        var drop = function (el) {
+          var c = el.querySelector("canvas");
+          if (c) { c.width = 0; c.height = 0; el.removeChild(c); }
+        };
+        if (!("IntersectionObserver" in w)) { pages.forEach(function (el) { el._want = true; draw(el); }); return; }
+        var io = new IntersectionObserver(function (ents) {
+          if (tok !== _pdfTok) { io.disconnect(); return; }
+          ents.forEach(function (e) {
+            e.target._want = e.isIntersecting;
+            if (e.isIntersecting) draw(e.target); else drop(e.target);
+          });
+        }, { rootMargin: "1200px 0px" });
+        pages.forEach(function (el) { io.observe(el); });
+      });
+    }).catch(fail);
+  }
+
   D.renderPassage = async function () {
     var b = block(), ws = words();
     if (!b) return;
@@ -956,6 +1022,7 @@
     }
     if (editOk) D.renderSourcePicker(b);
 
+    document.body.classList.remove("pdf-doc");
     if (!raw) {
       /* Chưa có bài đọc — để trống thật sự, không tự sinh gì hết. */
       if (contentBox) contentBox.hidden = true;
@@ -973,6 +1040,8 @@
 
     var meta = w.Context.parseMeta(raw);
     if (contentBox) contentBox.dataset.openReading = String(meta.openReading);
+    var pdfUrl = /^https:[/][/][^\s]+[.]pdf$/i.test(meta.officialUrl || "") ? meta.officialUrl : "";
+    document.body.classList.toggle("pdf-doc", !!pdfUrl);
     /* Chỉ hiện tiêu đề/nguồn khi bài đọc THẬT SỰ có (AI sinh, Claude viết,
        hoặc bạn tự đặt lúc dán) — không tự bịa ra tiêu đề từ 1 danh sách cố
        định như trước nữa, tránh tình trạng nhiều Block trùng tiêu đề. */
@@ -1030,6 +1099,13 @@
     /* Bài đọc đổi nội dung -> điểm "▶ Đọc tiếp" cũ không còn đúng chỗ nữa */
     if (D._passagePlain !== built.plain) { w.Speech.clearResume(); D.paintReadBtn(); }
     D._passagePlain = built.plain;
+    if (pdfUrl) {
+      var paneStudy = w.$("#pane-study");
+      if (paneStudy && !paneStudy.classList.contains("active")) D.showTab("study");   /* Block PDF chỉ có tab Bài học */
+      renderPdfInline(w.$("#passage"), pdfUrl);
+      return;
+    }
+    w.$("#passage").removeAttribute("data-pdf");
     w.$("#passage").innerHTML = built.html;
 
     /* Thống kê số từ bài đọc — để biết bài AI sinh có đủ dài không. */
