@@ -5396,6 +5396,8 @@
     w.Speech.init();
     var mode = await w.DB.init();
     await w.Auth.init();
+    /* Hồ sơ trên máy (Local) nạp xong mà không báo onChange -> khung tĩnh kẹt tiếng Việt trong khi phần vẽ sau ra tiếng Anh */
+    if (w.I18N && w.I18N.apply) w.I18N.apply();
     refreshPinsForUser();   /* nạp đúng cài đặt ẩn/hiện cột của user vừa xác định (xem khai báo ở trên) */
     refreshCollapsedForUser();   /* nạp đúng nhánh Notebook đã thu/bung của user vừa xác định */
     await loadNotebookAccess();   /* PHẢI xong TRƯỚC lần loadNotebooksFiltered() đầu tiên bên dưới, không thì lọc sai (myGrantedIds rỗng) */

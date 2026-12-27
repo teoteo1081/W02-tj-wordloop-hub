@@ -219,6 +219,37 @@
     if (w.App && w.App.refreshWordCounter) w.App.refreshWordCounter();
   };
 
+  /* ---------- GÕ TRÊN ĐIỆN THOẠI (Quiz + Dictation, 2026-12-27) ----------
+     Bàn phím ảo chiếm hơn nửa màn hình; phần còn lại bị các thanh dính che mất đúng dòng đề bài.
+     Bàn phím đang mở -> body.kb-open (css: tạm cất các thanh điều hướng, ghim khung bài học đúng vào
+     phần màn hình còn nhìn thấy), rồi cuộn cho đề bài lên đầu. Bàn phím đóng -> mọi thứ trở lại.
+     Phải ghim theo visualViewport: trình duyệt tự đẩy vùng nhìn xuống vài trăm px, chỉ cuộn khung là chưa đủ. */
+  var vv = w.visualViewport;
+  function typingBox() {
+    var el = document.activeElement;
+    return el && (el.id === "q-input" || el.id === "dc-input") && !el.disabled ? el : null;
+  }
+  function pinToView() {
+    document.body.style.setProperty("--vv-top", vv.offsetTop + "px");
+    document.body.style.setProperty("--vv-h", vv.height + "px");
+  }
+  D.fitTyping = function () {
+    if (!vv) return;
+    var el = typingBox();
+    var open = !!el && w.innerHeight - vv.height * vv.scale > 120;
+    document.body.classList.toggle("kb-open", open);
+    if (!open) return;
+    pinToView();
+    var ask = el.id === "q-input" ? w.$(".quiz-meaning") : w.$("#dc-play");
+    var ws = w.$("#workspace");
+    if (ask && ws) ws.scrollTop += ask.getBoundingClientRect().top - ws.getBoundingClientRect().top - 8;
+  };
+  if (vv) {
+    vv.addEventListener("resize", D.fitTyping);
+    vv.addEventListener("scroll", function () { if (document.body.classList.contains("kb-open")) pinToView(); });
+    document.addEventListener("focusout", function () { setTimeout(function () { if (!typingBox()) document.body.classList.remove("kb-open"); }, 60); });
+  }
+
   D.showTab = function (name) {
     if (w.ga4) w.ga4("tab_opened", { tab: name });
     w.$$(".dtab").forEach(function (t) { t.classList.toggle("active", t.dataset.tab === name); });
@@ -1424,8 +1455,12 @@
     });
     var input = w.$("#q-input");
     input.focus();
+    D.fitTyping();
     input.addEventListener("keydown", function (e) {
       if (e.key !== "Enter") return;
+      /* checkAnswer chuyển focus sang nút "Câu tiếp" — không chặn thì CHÍNH cú Enter này bấm luôn nút đó,
+         nhảy câu mà không kịp thấy đáp án (2026-12-27). */
+      e.preventDefault();
       if (D._quiz.answered) D.nextQuestion(); else D.checkAnswer();
     });
     w.$("#q-check").onclick = function () { D.checkAnswer(); };
@@ -1462,6 +1497,8 @@
     w.$("#q-check").textContent = "Câu tiếp →"; w.$("#q-check").focus();   /* Enter sang câu tiếp (ô gõ đã khoá) — QA */
     w.$("#q-check").onclick = function () { D.nextQuestion(); };
     w.$("#q-hint").disabled = true;
+    /* bàn phím điện thoại vừa đóng, màn hình giãn lại — đưa phần đúng/sai vào tầm nhìn */
+    if (w.innerWidth <= 860) setTimeout(function () { var fb = w.$("#q-feedback"); if (fb) fb.scrollIntoView({ block: "nearest" }); }, 350);
     w.Speech.speakWord(item.term);
 
     if (w.ga4) w.ga4("quiz_answered", { correct: ok && !usedHint ? 1 : 0 });
@@ -1539,6 +1576,18 @@
     return a;
   }
 
+  /* Block dưới 4 từ không đủ đáp án nhiễu (Block 1 từ chỉ có đúng 1 ô, bấm là 100% và lên chu kỳ ôn) ->
+     mượn thêm từ NGẮN của các Block khác đang nạp (nguyên một câu thì nhìn là loại được ngay). Block đủ từ thì vẫn chỉ dùng từ trong Block như cũ. */
+  function otherWords() { return shuffle(S().words.filter(function (x) { return x.block_id !== D.blockId && x.term.split(" ").length <= 4; })); }
+  function fillUp(list, pool, seen, need) {
+    for (var i = 0; i < pool.length && list.length < need; i++) {
+      var k = w.normalizeAnswer(pool[i]);
+      if (!k || seen[k]) continue;
+      seen[k] = 1; list.push(pool[i]);
+    }
+    return list;
+  }
+
   /* ---------- Đề điền từ (Phiếu đầy đủ + Từng câu dùng chung) ---------- */
   D.buildExam = function () {
     var b = block(), ws = words();
@@ -1547,6 +1596,7 @@
     var byTerm = {};
     ws.forEach(function (x) { byTerm[x.term.toLowerCase()] = x; });
     var allTerms = ws.map(function (x) { return x.term; });
+    var extraTerms = ws.length < 4 ? otherWords().map(function (x) { return x.term; }) : [];
 
     /* mỗi gap có sẵn `options` (đúng 1 từ + 3 từ nhiễu trong chính Block)
        cho "Từng câu"; "Phiếu đầy đủ" thì dùng `bank` (word bank cố định,
@@ -1559,6 +1609,7 @@
         var wrong = shuffle(allTerms.filter(function (t) {
           var k = w.normalizeAnswer(t); if (seenT[k]) return false; seenT[k] = 1; return true;
         })).slice(0, 3);
+        fillUp(wrong, extraTerms, seenT, 3);
         return { term: g.term, text: g.text, given: null, options: shuffle([g.term].concat(wrong)) };
       });
     if (!gaps.length) return null;
@@ -1567,7 +1618,7 @@
 
     return {
       gaps: gaps,
-      bank: shuffle(ws.map(function (x) { return x.term; })),
+      bank: shuffle(fillUp(allTerms.slice(), extraTerms, allTerms.reduce(function (m, t) { m[w.normalizeAnswer(t)] = 1; return m; }, {}), 4)),
       total: gaps.length,
       graded: false
     };
@@ -1600,6 +1651,7 @@
     var withVi = ws.filter(function (x) { return x[field]; });
     if (!withVi.length) return null;
 
+    var extraMeanings = withVi.length < 4 ? otherWords().map(function (x) { return x[field]; }).filter(function (m) { return m && m.length <= (field === "def_en" ? 120 : 40); }) : [];
     var mcWords = shuffle(withVi).slice(0, Math.min(MEANING_CAP, withVi.length));
     var mc = mcWords.map(function (x) {
       /* không có 2 ô cùng nghĩa (so sau khi chuẩn hoá hoa/thường/dấu câu, kể cả giữa các ô sai với nhau) — TJ 2026-10-21 */
@@ -1608,6 +1660,7 @@
         if (y.id === x.id) return false;
         var k = w.normalizeAnswer(y[field]); if (seenM[k]) return false; seenM[k] = 1; return true;
       })).slice(0, 3).map(function (y) { return y[field]; });
+      fillUp(others, extraMeanings, seenM, 3);
       return { term: x.term, wordId: x.id, answer: x[field], options: shuffle([x[field]].concat(others)), given: null };
     });
 
@@ -1660,7 +1713,7 @@
   /* ---------- TAB: PHIẾU ĐẦY ĐỦ (word bank) ---------- */
   D.renderSheet = function () {
     var ex = D._exam;
-    if (!ex) { w.$("#sheet-card").innerHTML = '<div class="quiz-done">Chưa dựng được đề — hãy mở tab Bài học một lượt.</div>'; return; }
+    if (!ex) { w.$("#sheet-card").innerHTML = '<div class="quiz-done">Block này chưa có bài đọc ngữ cảnh nên chưa dựng được đề — vào tab "Bài học &amp; Đọc" dán/tạo bài đọc trước đã.</div>'; return; }
 
     var b = block() || {};
     var html = "";
@@ -1725,7 +1778,19 @@
       w.$("#sheet-back").onclick = function () { D.close(); w.App.renderBlocks(); };
       return;
     }
-    w.$("#sheet-submit").onclick = function () { D.submitFinal(); };
+    /* Còn chỗ trống -> nhắc 1 lần, bấm lần nữa mới nộp (lỡ chạm là mất cả bài, 0%). */
+    var warnedBlank = false;
+    w.$("#sheet-submit").onclick = function () {
+      var blank = firstEmpty();
+      if (blank && !warnedBlank) {
+        warnedBlank = true;
+        var n = ex.gaps.filter(function (g) { return !g.given; }).length;
+        w.toast("Còn " + n + " chỗ trống — bấm Nộp bài lần nữa nếu vẫn muốn nộp", "err");
+        setActive(blank); blank.scrollIntoView({ block: "center" });
+        return;
+      }
+      D.submitFinal();
+    };
 
     function activeSlot() { return card.querySelector(".slot.active"); }
     function setActive(el) { w.$$(".slot", card).forEach(function (s) { s.classList.toggle("active", s === el); }); }
@@ -1809,7 +1874,7 @@
   /* ---------- TAB: TỪNG CÂU (trắc nghiệm 4 đáp án, đi từng câu) ---------- */
   D.renderSingle = function () {
     var ex = D._exam;
-    if (!ex) { w.$("#single-card").innerHTML = '<div class="quiz-done">Chưa dựng được đề — hãy mở tab Bài học một lượt.</div>'; return; }
+    if (!ex) { w.$("#single-card").innerHTML = '<div class="quiz-done">Block này chưa có bài đọc ngữ cảnh nên chưa dựng được đề — vào tab "Bài học &amp; Đọc" dán/tạo bài đọc trước đã.</div>'; return; }
 
     if (ex.graded) { w.$("#single-card").innerHTML = D.examResultHtml(ex) + D.singleResultActionsHtml(); D.bindSingleResult(); return; }
 
@@ -2522,7 +2587,7 @@
       D.renderDictation();
     };
 
-    if (input && !q.checked) input.focus();
+    if (input && !q.checked) { input.focus(); D.fitTyping(); }
   };
 
   D.dictationResultHtml = function (ex) {

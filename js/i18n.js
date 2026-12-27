@@ -1044,6 +1044,8 @@
        code thô không nên đụng). */
     applyToAttrs(node, target);
     if (SKIP_TAGS[node.tagName]) return;
+    /* Nút chọn tiếng của nghĩa (VN/EN/CN/ES) là MÃ, không phải chữ: "CN" từng bị dịch thành "Sun" (Chủ nhật) — 2026-12-27 */
+    if (node.classList && node.classList.contains("mn-lang-tab")) return;
     for (var i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i], target);
   }
 

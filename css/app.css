@@ -91,7 +91,7 @@
   --text:#2b2621;
   --text-1:#3d372f;
   --text-2:#6b6157;
-  --text-3:#9a8f82;
+  --text-3:#7a7065;
   --blue:#c96442;
   --blue-l:#a84d30;
   --blue-hi:#b0512f;
@@ -677,7 +677,7 @@ body.resizing-left,body.resizing-right{cursor:col-resize;user-select:none;}
 .btn-soft:disabled{opacity:.4;cursor:not-allowed;}
 .btn-soft:disabled:hover{background:var(--bg-raise);border-color:var(--border-hi);}
 .btn-warn{
-  background:var(--warn);color:var(--on-accent);border:none;padding:.42rem .95rem;border-radius:7px;
+  background:var(--warn);color:#241a08;border:none;padding:.42rem .95rem;border-radius:7px;
   font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;
 }
 .btn-warn:hover{background:var(--warn-hi);}
@@ -863,7 +863,7 @@ body.resizing-left,body.resizing-right{cursor:col-resize;user-select:none;}
 .review-bar{
   display:flex;align-items:center;gap:.5rem;padding:.5rem .2rem;
   position:sticky;top:calc(var(--crumb-h,0px) + var(--bbar-h,0px));z-index:7;
-  background:var(--blue-sub);border:1px solid var(--blue-l);border-radius:8px;margin-bottom:.4rem;
+  background:linear-gradient(var(--blue-sub),var(--blue-sub)),var(--bg-main);border:1px solid var(--blue-l);border-radius:8px;margin-bottom:.4rem;
 }
 .review-bar[hidden]{display:none;}
 .review-bar #review-bar-text{font-weight:700;font-size:.8rem;color:var(--blue-l);flex:1;min-width:0;}
@@ -2633,3 +2633,37 @@ body.pdf-doc #passage-content-block { padding: 4px 0 0; border: 0; }
 body.pdf-doc:has(#screen-detail:not([hidden])) #crumb,
 body.pdf-doc:has(#screen-detail:not([hidden])) .batches-bar { position: static !important; }
 @media (max-width: 600px) { body.pdf-doc #pane-study > .card { padding-left: 6px; padding-right: 6px; } }
+
+/* ═══════════ ĐIỆN THOẠI: TRẢ CHỖ CHO BÀI HỌC (2026-12-27) ═══════════
+   Đo trên Android 412x628: cuộn bài học thì đường dẫn + hàng Block + 3 hàng tab dính lại, chiếm 64% màn hình.
+   Trong màn chi tiết Block: đường dẫn và hàng Block cuộn đi như thường, chỉ dải tab còn dính.
+   -.8rem = bù padding-top của .workspace trên điện thoại (không bù thì chữ lộ ra ở khe phía trên thanh dính). */
+@media(max-width:860px){
+  .crumb{top:-.8rem;}
+  .batches-bar{top:calc(var(--crumb-h,0px) - .8rem);}
+  #workspace:has(#screen-detail:not([hidden])) :is(.crumb,.batches-bar){position:static;}
+  .review-bar{top:-.8rem;}
+  .detail-tabs{top:calc(var(--review-h,0px) - .8rem);}
+  .detail-tabs .dtab-top{position:absolute;right:0;bottom:.45rem;margin:0;}
+  .dtab{padding:.55rem .45rem;}
+  /* Phiếu: khay từ là thứ cần dính, không phải dải tab (trước đây khay đè lên nút Quay lại + tên Block) */
+  #screen-detail:has(#pane-sheet.active .wordbank) .detail-tabs{position:static;}
+  .wordbank{top:calc(var(--review-h,0px) - .8rem);}
+
+  #q-feedback{scroll-margin-bottom:5rem;}
+  .mobile-nav button span{font-size:.68rem;}
+  .ws-top-sub{font-size:.67rem;}
+  /* nút ⋯ trên tab Hub chỉ 17x17px: nới vùng chạm, không đổi hình */
+  .hub-tab .dots{position:relative;}
+  .hub-tab .dots::after{content:"";position:absolute;inset:-9px -6px;}
+
+  /* đang gõ bằng bàn phím ảo — xem D.fitTyping trong detail.js */
+  body.kb-open :is(.topbar,.section-bar,.mobile-nav,.crumb,.batches-bar,.review-bar,.detail-tabs){display:none !important;}
+  body.kb-open #workspace{position:fixed;left:0;right:0;top:var(--vv-top,0px);height:var(--vv-h,100%);z-index:850;background:var(--bg-main);scroll-padding-top:.5rem;}
+}
+/* Điện thoại NẰM NGANG (cao ~308px): thanh trên + dưới chiếm ~205px, chỉ còn ~100px cho bài, ô gõ bị thanh dưới che.
+   Trong màn chi tiết Block: tạm cất 2 hàng thanh trên, dải tab cuộn theo. Xoay dọc lại là đủ như cũ. */
+@media(max-width:860px) and (max-height:480px) and (orientation:landscape){
+  body:has(#screen-detail:not([hidden])) :is(.topbar,.section-bar){display:none;}
+  .detail-tabs{position:static;}
+}
