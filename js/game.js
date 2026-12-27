@@ -5372,13 +5372,13 @@
     } else if (msgEl) $(msgEl).textContent = me && me.ng ? T("w_ngmsg") : me ? T("r_write", { p: (me.g || 0) + (me.u || 0), g: me.g, u: me.u }) + gainTail(me.p) : T("timeout", { a: q.term });
     var rows = Object.keys(q.res || {}).filter(function (pid) { return !(isDict(q.type) && msgEl && me && G.me && pid === G.me.id); }).map(function (pid) { return { pid: pid, r: q.res[pid] }; }).sort(function (a, b) { return (b.r.p || 0) - (a.r.p || 0); });
     $(resEl).innerHTML = (typeof mineBox === "string" ? mineBox : "") + rows.map(function (x) {
-      var p = roster[x.pid] || {}, r = x.r;
-      if (r.ng) return '<div class="g-resrow"><div class="g-rhead">' + avatar(p.avatar, "g-av-sm") + label(p) + "<b>" + esc(T("w_ng")) + '</b></div><div class="g-rtext">' + esc(r.text || "") + "</div>" + (msgEl && G.me && x.pid === G.me.id ? '<button type="button" class="g-btn" data-regrade="1">' + esc(T("w_retry")) + "</button>" : "") + "</div>";
+      var p = roster[x.pid] || {}, r = x.r, mr0 = msgEl && G.me && x.pid === G.me.id ? ' data-mine="1"' : "";
+      if (r.ng) return '<div class="g-resrow"' + mr0 + '><div class="g-rhead">' + avatar(p.avatar, "g-av-sm") + label(p) + "<b>" + esc(T("w_ng")) + '</b></div><div class="g-rtext">' + esc(r.text || "") + "</div>" + (msgEl && G.me && x.pid === G.me.id ? '<button type="button" class="g-btn" data-regrade="1">' + esc(T("w_retry")) + "</button>" : "") + "</div>";
       var badge = q.type === "write" ? (r.g || 0) + (r.u || 0) + "/100" : oneWord(q.type) ? (r.ok ? "✓" : "✗") + hintChip(r.hn) : (r.ok === false ? "✗" : "✓") + (r.k || 0) + "/" + Math.max(r.n || 0, String(r.text || "").trim().split(/\s+/).filter(Boolean).length);
       var head = '<div class="g-rhead">' + avatar(p.avatar, "g-av-sm") + label(p) + "<b>" + badge + "</b></div>";
       if (q.type === "sheet") return '<div class="g-resrow">' + head + "</div>";
       if (isDict(q.type)) return '<div class="g-resrow">' + head + '<div class="g-rtext">' + hlLines(r.text, q.ans, r.ok != null ? r.ok && r.k === r.n : r.k === r.n, "en") + "</div></div>";
-      return '<div class="g-resrow">' + head + '<div class="g-rtext">' + (r.fix && normAns(r.fix) !== normAns(r.text) ? hlLines(r.text, r.fix, false, "en") : esc(r.text || "")) + "</div>" +   /* ✍️ AI sửa câu: kiểu HelloTalk */
+      return '<div class="g-resrow"' + mr0 + '>' + head + '<div class="g-rtext">' + (r.fix && normAns(r.fix) !== normAns(r.text) ? hlLines(r.text, r.fix, false, "en") : esc(r.text || "")) + "</div>" +   /* ✍️ AI sửa câu: kiểu HelloTalk */
         '<div class="g-rnote">' + T("r_write", { p: (r.g || 0) + (r.u || 0), g: r.g, u: r.u }) + (r.note ? " · " + esc(r.note) : "") + "</div></div>";
     }).join("");
     if (G.me && q.res && q.res[G.me.id]) {
@@ -5908,6 +5908,29 @@
     var vv = window.visualViewport; if (!vv) return;
     var f = function () { var kb = Math.max(0, innerHeight - vv.height - vv.offsetTop), cb = document.getElementById("cb-bar"); document.documentElement.style.setProperty("--kb", (kb > 60 ? kb : (cb ? cb.offsetHeight : 0)) + "px"); };
     vv.addEventListener("resize", f); vv.addEventListener("scroll", f); setTimeout(f, 1500);
+  })();
+  /* 📱 Chấm xong mà bàn phím vẫn mở (cố ý giữ, để gõ câu sau): cuộn kết quả của MÌNH lên trên bàn phím (TJ 2026-12-27).
+     Game nằm trong iframe nên phải hỏi visualViewport của trang ngoài; chừa 64px cho thanh gợi ý mật khẩu/thẻ của iPhone. */
+  (function () {
+    var res = $("#p-res"), box = $("#s-play"), last = "", y0 = null;
+    function seen() {   /* mép dưới còn nhìn thấy, tính theo toạ độ trong game */
+      var w = window, off = 0;
+      try { if (window.parent !== window && window.frameElement) { w = window.parent; off = window.frameElement.getBoundingClientRect().top; } } catch (e) { w = window; off = 0; }
+      var vv = w.visualViewport; return vv ? vv.offsetTop + vv.height - off : innerHeight;
+    }
+    function clear() { last = ""; if (y0 == null) return; box.style.paddingBottom = ""; window.scrollTo(0, y0); y0 = null; }
+    function fit() {
+      var ti = $("#p-typein"), key = res.textContent;
+      if (!key) return clear();
+      if (key === last || document.activeElement !== ti || ti.dataset.done !== "1") return;
+      var bot = Math.min(seen(), innerHeight); if (!IOS && innerHeight - bot < 120) return;   /* máy tính: không có bàn phím che. iPhone: ô gõ đang chọn = bàn phím mở (Chrome iPhone co cả innerHeight nên không đo được bằng hiệu) */
+      last = key; bot -= 64;
+      var el = res.querySelector("[data-mine]") || res.firstElementChild || res, r = el.getBoundingClientRect(), d = Math.min(r.bottom + 8 - bot, r.top - 8);   /* dài quá thì ưu tiên thấy phần đầu */
+      if (d <= 0) return;
+      if (y0 == null) y0 = window.scrollY;
+      box.style.paddingBottom = Math.ceil(innerHeight - bot + 80) + "px"; window.scrollBy(0, d);
+    }
+    new MutationObserver(function () { requestAnimationFrame(fit); }).observe(res, { childList: true, subtree: true, characterData: true });
   })();
   function tinOff() { var t = $("#p-typein"); return t.disabled || t.dataset.done === "1"; }
   function typeDone(on) {
