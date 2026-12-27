@@ -8,6 +8,7 @@
 (function (w) {
   "use strict";
   var EX = {
+    "⏹ Kết thúc": "⏹ End game", "■ Kết thúc": "■ End", "⏭ Sang câu kế (kiểm nhanh)": "⏭ Next question (quick check)", "⏭ Sang câu kế": "⏭ Next question", "🔁 Ván mới (cả phòng về phòng chờ)": "🔁 New game (everyone back to lobby)",
     "Không có Block nào đến hạn 🎉": "No Block due 🎉", "Không có": "None", "Chọn hết": "Select all",
     "📚 Chủ đề": "📚 Topics", "Ghim / bỏ ghim cột": "Pin / unpin column", "Thu nhỏ cột (bấm 📚 ở mép trái để mở lại)": "Collapse column (press 📚 at the left edge to reopen)", "Chọn tất cả": "Select all", "Bỏ tất cả": "Clear all", "Mở rộng hết": "Expand all", "Thu gọn hết": "Collapse all", "Tải lại cây từ WordLoop": "Reload the tree from WordLoop", "⚙ Quản trị": "⚙ Host controls", "Quản trị": "Host controls", "⚙ Quản trị (hoặc hất chuột qua mép phải)": "⚙ Host controls (or move the mouse past the right edge)", "Ván": "Game", "Phòng": "Room", "Hiển thị": "Display", "📺 Màn hình chung": "📺 Shared screen",
     "Bảng": "Board", "Ván thử": "Practice", "💬 Nghĩa của tôi (chỉ máy này)": "💬 My meaning language (this device only)", "🎮 Từ vựng": "🎮 Vocabulary",
@@ -95,6 +96,7 @@
   };
   /* chữ khu host / phòng chờ bằng [Español, 中文] */
   var XL = {
+    "⏹ Kết thúc": ["⏹ Terminar partida","⏹ 结束本局"], "■ Kết thúc": ["■ Terminar","■ 结束"], "⏭ Sang câu kế (kiểm nhanh)": ["⏭ Siguiente pregunta (revisión rápida)","⏭ 下一题（快速检查）"], "⏭ Sang câu kế": ["⏭ Siguiente pregunta","⏭ 下一题"], "🔁 Ván mới (cả phòng về phòng chờ)": ["🔁 Nueva partida (todos a la sala de espera)","🔁 新一局（全房间回到等候室）"],
     "Không có Block nào đến hạn 🎉": ["Ningún Block pendiente 🎉","没有到期的 Block 🎉"], "Không có": ["Ninguno","无"], "Chọn hết": ["Seleccionar todo","全选"],
     "Bảng": ["Pizarra","白板"],
     "Ván thử": ["Prueba","试玩"],
@@ -240,6 +242,7 @@
   };
   /* mảnh câu do JS ghép (chỉ áp trong FR_ZONES — không đụng tên Notebook/Block/người chơi). Dài trước, ngắn sau. */
   var FR = [
+    [/host cũng chơi/, "host plays too"], [/host chỉ xem/, "host only watches"],
     [/💾 nhớ riêng cho game Từ vựng/g, "💾 saved for the vocabulary game"], [/💾 nhớ riêng cho /g, "💾 saved for "],
     [/ từ khác nhau · có nghĩa: /g, " distinct words · with meaning: "], [/ câu điền chỗ trống \(📚 thư viện /g, " fill-in sentences (📚 library "],
     [/ · 📖 bài đọc /g, " · 📖 readings "], [/ phiếu Block · 🎧 /g, " Block worksheets · 🎧 "], [/ câu dictation · 🎧 chép từ /g, " dictation sentences · 🎧 word dictation "],
@@ -250,9 +253,9 @@
     [/ người đã vào phòng /g, " players who joined room "], [/ người · cập nhật /g, " players · updated "], [/ · cập nhật /g, " · updated "],
     [/^Chưa có ai vào chơi phòng (\S+)\. Gửi 🔗 Copy link mời cho người chơi nhé\.$/, "Nobody has played in room $1 yet. Send players the 🔗 invite link."]
   ];
-  var FR_ZONES = ".g-duehead,.js-volval,#l-pool,#l-autohint,#l-savednote,.g-segdesc,#us-time,#us-body>.g-sub";
-  var ROOTS = "#h-due,.g-side-head,.g-side-tools,#g-admin,#s-lobby,#s-users,#s-guide,.g-top,#g-top,header,#cb-bar";
-  var SKIP = "#ga-players,#ga-room,#gd-body,.g-chip-path,.g-bw,.g-bhead b,.g-bpbatch,#l-code,.g-mename,.g-pname,.g-player,.g-utable td:first-child,.g-utable td:nth-child(2),textarea,input";
+  var FR_ZONES = "#ga-room,.g-duehead,.js-volval,#l-pool,#l-autohint,#l-savednote,.g-segdesc,#us-time,#us-body>.g-sub";
+  var ROOTS = "#h-due,.g-side-head,.g-side-tools,#g-admin,#s-lobby,#s-users,#s-guide,.g-top,#g-top,header,#cb-bar,.g-row:has(>#e-again)";
+  var SKIP = "#ga-players,#ga-room b,#gd-body,.g-chip-path,.g-bw,.g-bhead b,.g-bpbatch,#l-code,.g-mename,.g-pname,.g-player,.g-utable td:first-child,.g-utable td:nth-child(2),textarea,input";
   var lang = "vi", busy = false;
   function ex(t) { var x = lang === "es" || lang === "zh" ? XL[t] : null; return x ? x[lang === "es" ? 0 : 1] : EX[t]; }
   function tr(s, inZone) {

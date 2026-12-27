@@ -917,7 +917,7 @@
   function blockDoneBadge(bp) {
     bp = bp || {};
     var bestOfAny = Math.max(bp.best_score || 0, bp.meaning_best || 0);
-    if (bp.passed || bp.meaning_passed) return { badge: "✓ Done · " + bestOfAny + "%", badgeCls: "" };
+    if (bp.passed || bp.meaning_passed) return { badge: "✓ Done" + (bestOfAny ? " · " + bestOfAny + "%" : ""), badgeCls: "" };
     if (bestOfAny) return { badge: "Chưa đạt · " + bestOfAny + "%", badgeCls: " warn" };
     return { badge: "Chưa thi", badgeCls: " pending" };
   }
