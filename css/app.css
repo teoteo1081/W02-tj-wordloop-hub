@@ -892,6 +892,7 @@ body.resizing-left,body.resizing-right{cursor:col-resize;user-select:none;}
 
 /* Nút Block trước/sau — gộp lên hàng Batch cho gọn, đứng sát nhau. */
 .bn-buttons{display:flex;gap:.3rem;flex-shrink:0;}
+.bn-buttons[hidden]{display:none;}   /* display:flex đè [hidden] -> ←/→ kẹt lại trên màn danh sách Block, bấm không ăn */
 .bn-buttons .btn-soft{padding:.4rem .6rem;}
 .bn-buttons .btn-soft:disabled{opacity:.4;cursor:default;}
 
@@ -2228,6 +2229,7 @@ button,a,input,select,textarea,.jrow,.home-card,.g-row,[role="button"]{
    câu hỏi đang xem (không cố định), bấm để lọc nội dung bên dưới theo
    đúng phương pháp đó. */
 .fw-method-dash{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem;}
+.fw-method-dash[hidden],.read-nav[hidden]{display:none;}   /* cùng lỗi với .bn-buttons: display:flex đè [hidden] */
 .fw-method-pill{
   background:none;border:1px solid var(--border);color:var(--text-2);
   font-size:.78rem;padding:.4rem .8rem;border-radius:10px;cursor:pointer;font-weight:600;

@@ -327,7 +327,7 @@
     var bestOfAny = Math.max(bp.best_score || 0, bp.meaning_best || 0);
     var box = w.$("#st-cycle");
     if (bp.passed || bp.meaning_passed) {
-      box.textContent = "✓ Done · " + bestOfAny + "%";
+      box.textContent = "✓ Done" + (bestOfAny ? " · " + bestOfAny + "%" : "");   /* Done từ trước khi có lưu điểm: đừng ghi "Done · 0%" */
       box.className = "stat-num green";
       box.title = bp.passed
         ? "Đã qua Phiếu đầy đủ/Từng câu · " + st.label

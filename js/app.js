@@ -1306,6 +1306,17 @@
   }
   App.leaveDetail = leaveDetail;
 
+  /* Chọn Notebook / Page lúc Trang chủ hay Journey đang mở: đóng màn đó để thấy ngay chỗ vừa chọn
+     (trước đây chọn được rồi nhưng bị che, tưởng bấm không ăn). Home/Journey.close() trả lại bài đang xem dở
+     -> gọi leaveDetail() SAU đó để không hiện bài cũ. */
+  function closeCover() {
+    if (w.Home && !w.$("#screen-home").hidden) w.Home.close();
+    else if (w.Journey && !w.$("#screen-journey").hidden) w.Journey.close();
+    else return false;
+    leaveDetail();
+    return true;
+  }
+
   /* Đưa S (Hub/Notebook đang mở) về đúng Notebook chứa 1 mục nào đó, KHÔNG
      đổi màn hình hay Section/Page/Batch đang chọn bên trong Notebook đó.
      Dùng trước khi mở context-menu (App.openMenu/doAction) cho 1 dòng lấy
@@ -4278,7 +4289,17 @@
     right.classList.toggle("open", side === "right");
     w.$("#drawer-backdrop").hidden = !(side === "left" || side === "right");
   }
-  function closeDrawers() { openDrawer(null); }
+  function closeDrawers() {
+    openDrawer(null);
+    /* ngăn kéo đóng rồi: nút Notebook / Pages ở thanh đáy không được sáng tiếp -> sáng đúng màn đang đứng */
+    var cur = w.$(".mobile-nav button.active"), m = cur && cur.dataset.m;
+    if (m !== "left" && m !== "right") return;
+    cur.classList.remove("active");
+    var cls = document.body.classList;
+    if (cls.contains("board-mode")) return;   /* chế độ Bảng: không nút nào sáng (gamelayer.js) */
+    var now = w.$('.mobile-nav [data-m="' + (cls.contains("game-on") ? "game" : "main") + '"]');
+    if (now) now.classList.add("active");
+  }
 
   /* ══════════════ GẮN SỰ KIỆN ══════════════ */
   function bind() {
@@ -4394,7 +4415,7 @@
       leaveDetail();
       S.notebookId = el.dataset.nb;
       var nbId = S.notebookId;
-      (loadNotebook.id === nbId ? loadNotebook.cur : loadNotebook(nbId)).then(function () { if (S.notebookId !== nbId) return; saveSel(); renderAll(); closeDrawers(); }, function (er) { console.warn("loadNotebook", er); w.toast("Mạng yếu, chưa tải được Notebook này — bấm lại giúp nhé", "err"); });
+      (loadNotebook.id === nbId ? loadNotebook.cur : loadNotebook(nbId)).then(function () { if (S.notebookId !== nbId) return; closeCover(); saveSel(); renderAll(); closeDrawers(); }, function (er) { console.warn("loadNotebook", er); w.toast("Mạng yếu, chưa tải được Notebook này — bấm lại giúp nhé", "err"); });
     }
     w.$("#notebook-list").onclick = onNotebookActivate;
     w.$("#notebook-list").addEventListener("keydown", function (e) {
@@ -4433,13 +4454,8 @@
       var bts = batchesOfPage(S.pageId);
       S.batchId = bts.length ? bts[0].id : null;
       saveSel(); renderCrumb(); renderPages(); renderBatches(); App.renderBlocks(); closeDrawers();
-      /* Page PDF bấm từ Trang chủ / Journey: đóng màn đó để thấy file ngay. */
-      if (pdfBlockOfPage(S.pageId)) {
-        if (w.Home && !w.$("#screen-home").hidden) w.Home.close();
-        else if (w.Journey && !w.$("#screen-journey").hidden) w.Journey.close();
-        else return;
-        App.openPdfPage();
-      }
+      /* Page bấm từ Trang chủ / Journey: đóng màn đó để thấy ngay (Page PDF thì mở luôn file). */
+      if (closeCover()) App.openPdfPage();   /* tự bỏ qua nếu Page không phải PDF */
     }
     w.$("#page-list").onclick = onPageItemActivate;
     w.$("#page-list").addEventListener("keydown", function (e) {
@@ -5337,8 +5353,8 @@
     w.$$(".mobile-nav button").forEach(function (b) {
       b.onclick = function () {
         var m = b.dataset.m;
+        if (m === "user") { closeDrawers(); renderUserList(); w.$("#modal-user").hidden = false; return; }   /* chỉ là hộp thoại: giữ nút đang sáng */
         w.$$(".mobile-nav button").forEach(function (x) { x.classList.toggle("active", x === b); });
-        if (m === "user") { closeDrawers(); renderUserList(); w.$("#modal-user").hidden = false; return; }
         openDrawer(m === "main" ? null : m);
       };
     });
