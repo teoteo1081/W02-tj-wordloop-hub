@@ -2633,3 +2633,12 @@ body.pdf-doc:has(#screen-detail:not([hidden])) #crumb,
 body.pdf-doc:has(#screen-detail:not([hidden])) .batches-bar,
 body.pdf-doc #detail-tabs { position: static !important; }
 @media (max-width: 600px) { body.pdf-doc #pane-study > .card { padding-left: 6px; padding-right: 6px; } }
+.pdf-up-btn { margin-top: 8px; }
+#modal-pdf-upload .pdf-up-row { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; font-size: 14px; }
+#modal-pdf-upload .pdf-up-row input[type="text"], #modal-pdf-upload .pdf-up-row select { padding: 8px; border-radius: 8px; border: 1px solid var(--border, #444); background: var(--bg-input, transparent); color: inherit; font-size: 15px; }
+#modal-pdf-upload #pdf-up-status { min-height: 1.2em; }
+#modal-pdf-upload .pdf-up-row[hidden] { display: none; }
+body.pdf-nb #screen-blocks #batch-ws, body.pdf-nb #screen-blocks .batch-audio, body.pdf-nb #screen-blocks .alert-box { display: none !important; }
+body.pdf-nb #blocks-list .block-card .tag, body.pdf-nb #blocks-list .block-card .tag-time, body.pdf-nb #blocks-list .block-card .tag-src,
+body.pdf-nb #blocks-list .block-card .block-right, body.pdf-nb #blocks-list .block-card .vocab-chips, body.pdf-nb #blocks-list .block-card .block-bottom { display: none !important; }
+body.pdf-nb #blocks-list .block-card .block-title::after { content: " · 📄 Bấm để đọc PDF"; font-weight: 500; opacity: .75; }
