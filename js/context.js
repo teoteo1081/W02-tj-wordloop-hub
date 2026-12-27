@@ -170,6 +170,7 @@
         title: meta.title || null,
         source: meta.source || null,
         officialUrl: meta.officialUrl || null,
+        toc: Array.isArray(meta.toc) ? meta.toc : null,   /* Notebook "PDF file": tên từng trang PDF (renderPdfInline ở detail.js) */
         fullReading: meta.fullReading || null,
         openReading: meta.openReading === true,
         ai: !!meta.ai,

@@ -21,7 +21,6 @@
     var head = w.$ && w.$("#screen-blocks .screen-head");
     if (!head) return;
     var btn = w.$("#btn-pdf-upload");
-    document.body.classList.toggle("pdf-nb", inPdfNotebook());   /* app.css: ẩn phần ôn từ vựng ở danh sách file */
     var show = inPdfNotebook() && w.Auth && w.Auth.isAdmin && w.Auth.isAdmin();
     if (!show) { if (btn) btn.hidden = true; return; }
     if (!btn) {

@@ -2609,26 +2609,11 @@ body.nb-loading #page-list::before{content:"⏳";display:block;text-align:center
 @media(max-height:500px) and (max-width:960px){ body.game-on .mobile-nav{display:none !important} body.game-on .game-layer,body.game-on .game-layer.board-fit{bottom:0 !important} }
 
 /* Notebook "PDF file" (2026-12-27, detail.js renderPdfInline): Block là 1 file PDF gốc -> chỉ hiện trang PDF, ẩn phần học từ vựng */
-body.pdf-doc #detail-tabs .dtab:not([data-tab="study"]),
-body.pdf-doc #study-summary,
-body.pdf-doc #pane-study > .card:has(#vocab-fill-badge),
-body.pdf-doc #pane-study .card-title-row:has(#btn-toggle-passage),
-body.pdf-doc #regen-prompt-box,
-body.pdf-doc #read-modes,
-body.pdf-doc #passage-empty,
-body.pdf-doc #passage-noperm-hint,
-body.pdf-doc #passage-glossary,
-body.pdf-doc #pane-study .passage-hint,
-body.pdf-doc #btn-go-exam,
-body.pdf-doc #passage-wordcount,
-body.pdf-doc #passage-ai-badge,
-body.pdf-doc #read-nav { display: none !important; }
 body.pdf-doc #passage { max-height: none !important; overflow: visible !important; }
 #passage .pdf-pages { display: flex; flex-direction: column; gap: 10px; }
 #passage .pdf-page { width: 100%; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
 #passage .pdf-page canvas { display: block; width: 100%; height: auto; }
 #passage .pdf-status { padding: 12px 0; }
-body.pdf-doc #passage-content-block { padding: 4px 0 0; border: 0; }
 body.pdf-doc:has(#screen-detail:not([hidden])) #crumb,
 body.pdf-doc:has(#screen-detail:not([hidden])) .batches-bar,
 body.pdf-doc #detail-tabs { position: static !important; }
@@ -2638,7 +2623,14 @@ body.pdf-doc #detail-tabs { position: static !important; }
 #modal-pdf-upload .pdf-up-row input[type="text"], #modal-pdf-upload .pdf-up-row select { padding: 8px; border-radius: 8px; border: 1px solid var(--border, #444); background: var(--bg-input, transparent); color: inherit; font-size: 15px; }
 #modal-pdf-upload #pdf-up-status { min-height: 1.2em; }
 #modal-pdf-upload .pdf-up-row[hidden] { display: none; }
-body.pdf-nb #screen-blocks #batch-ws, body.pdf-nb #screen-blocks .batch-audio, body.pdf-nb #screen-blocks .alert-box { display: none !important; }
-body.pdf-nb #blocks-list .block-card .tag, body.pdf-nb #blocks-list .block-card .tag-time, body.pdf-nb #blocks-list .block-card .tag-src,
-body.pdf-nb #blocks-list .block-card .block-right, body.pdf-nb #blocks-list .block-card .vocab-chips, body.pdf-nb #blocks-list .block-card .block-bottom { display: none !important; }
-body.pdf-nb #blocks-list .block-card .block-title::after { content: " · 📄 Bấm để đọc PDF"; font-weight: 500; opacity: .75; }
+#passage .pdf-pg { display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 8px; }
+#passage .pdf-cap { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-2, #c9c4bc); padding: 2px 2px 0; }
+#passage .pdf-cap-toc { flex: none; font-size: 12px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border, #555); background: transparent; color: inherit; cursor: pointer; }
+#passage .pdf-toc { border: 1px solid var(--border, #555); border-radius: 10px; padding: 8px 10px; scroll-margin-top: 8px; }
+#passage .pdf-toc summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+#passage .pdf-toc-list { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; max-height: 60vh; overflow: auto; }
+#passage .pdf-toc-row { text-align: left; font-size: 14px; line-height: 1.35; padding: 7px 8px; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+#passage .pdf-toc-row:hover, #passage .pdf-toc-row:focus { background: rgba(255,255,255,.07); }
+#passage .pdf-toc-row b { display: inline-block; min-width: 2.2em; opacity: .6; font-weight: 600; }
+#passage .pdf-toc-subs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 8px 6px 2.9em; }
+#passage .pdf-toc-sub { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border, #555); background: transparent; color: inherit; cursor: pointer; opacity: .85; }
