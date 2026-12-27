@@ -2678,3 +2678,32 @@ body.pdf-doc:has(#screen-detail:not([hidden])) .batches-bar { position: static !
 @media (pointer:coarse){
   select,textarea,input:not([type]),input[type=text],input[type=search],input[type=number],input[type=email],input[type=url],input[type=password]{font-size:16px!important}
 }
+
+/* ═══════════ ĐIỆN THOẠI: NÚT ĐỦ TO, KHÔNG RỚT CHỮ (TJ 2026-12-27) ═══════════
+   Đo ở 428px: 🔊/☆ cao 14-16px, "Làm lại" 22px, hàng công cụ rớt chữ 3 dòng. Máy tính giữ nguyên. */
+@media(max-width:860px){
+  #workspace :is(.btn-soft,.btn-primary,.btn-ghost){min-height:38px;}
+  #workspace :is(.mini-select,.mn-lang-tab,.jtab-btn,.rm-btn){min-height:38px;}
+  #workspace :is(.ws-scope,.mn-mute){min-height:34px;}
+  /* hàng công cụ: chữ 1 dòng, mỗi hàng 2-3 nút chia đều */
+  .audio-toolbar{gap:.45rem;}
+  .audio-toolbar :is(.btn-soft,.mini-select){flex:1 1 28%;min-width:0;white-space:nowrap;padding-left:.4rem;padding-right:.4rem;}
+  .audio-toolbar .btn-primary{flex:1 1 40%;white-space:nowrap;padding-left:.4rem;padding-right:.4rem;}
+  .audio-toolbar #voice-select{flex:2 1 58%;}
+  #ws-toolbar :is(.btn-soft,.btn-primary){flex:1 1 45%;}
+  /* 🔊 ☆: nới vùng chạm bằng đệm, lề âm bù lại nên hàng chữ không cao thêm */
+  .spk,.bm-btn{padding:.75rem .5rem;margin-top:-.75rem;margin-bottom:-.75rem;}
+  #workspace .ws-fix-one{min-height:36px;padding:.3rem .7rem;font-size:.76rem;}
+  #workspace .ws-jump{min-height:36px;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left;}   /* tên Block dài từng đẩy lệch cả màn ở máy 360px */
+  .jrow-open,.jrow-dots{width:36px;height:36px;}
+  .home-card-go{width:2.4rem;height:2.4rem;}
+  .bq-tab{min-height:34px;min-width:36px;}
+  #workspace :is(#wb-clear,#glossary-copy,.jrow-game,#btn-review-now){min-height:36px;}
+  /* thanh trên cùng: hình giữ nguyên (không tốn chỗ của bài), chỉ nới vùng chạm lên / xuống */
+  .topbar :is(button,.hub-tab,.user-chip){position:relative;}
+  .topbar :is(button,.user-chip):not(.dots):not([data-menu])::before{content:"";position:absolute;inset:-5px 0;}
+  .dtab-top{min-width:36px;min-height:34px;}
+  .nb-caret{position:relative;}
+  .nb-caret::after{content:"";position:absolute;inset:-12px -10px;}
+}
+@media(max-width:400px){.block-acts>button{font-size:.66rem;padding-left:.15rem;padding-right:.15rem;}}
