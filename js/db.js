@@ -587,6 +587,49 @@
     return insertOne("batches", { page_id: pageId, name: name, sort: Date.now() % 100000, created_at: Date.now() });
   };
 
+  /* Notebook "PDF file" (TJ 2026-12-27): các nhóm con (Notebook con của nb_pdf, mỗi nhóm 1 Section "File PDF")
+     + mỗi file PDF = 1 Page > 1 Batch > 1 Block trỏ tới file trên kệ (meta.officialUrl, xem renderPdfInline ở detail.js). */
+  DB.PDF_NB_ID = "nb_pdf";
+  async function pdfRows(table, col, vals) {
+    if (!vals.length) return [];
+    if (DB.mode === "local") return local()[table].filter(function (r) { return vals.indexOf(r[col]) >= 0; });
+    var r = await DB.sb.from(table).select("*").in(col, vals);
+    if (r.error) throw r.error;
+    return r.data || [];
+  }
+  DB.pdfGroups = async function () {
+    var groups = (await pdfRows("notebooks", "parent_notebook_id", [DB.PDF_NB_ID])).sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); });
+    var secs = await pdfRows("sections", "notebook_id", groups.map(function (g) { return g.id; }));
+    var pages = await pdfRows("pages", "section_id", secs.map(function (x) { return x.id; }));
+    var bts = await pdfRows("batches", "page_id", pages.map(function (x) { return x.id; }));
+    var bls = await pdfRows("blocks", "batch_id", bts.map(function (x) { return x.id; }));
+    return groups.map(function (g) {
+      var sec = secs.filter(function (x) { return x.notebook_id === g.id; }).sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); })[0] || null;
+      var pg = sec ? pages.filter(function (x) { return x.section_id === sec.id; }) : [];
+      var folder = "";
+      pg.some(function (p) {
+        var bt = bts.find(function (x) { return x.page_id === p.id; });
+        var bl = bt && bls.find(function (x) { return x.batch_id === bt.id; });
+        var m = bl && /"officialUrl":"[^"]*[/]file[/]([^"]+)[/][^/"]+[.]pdf"/i.exec(bl.context_passage || "");
+        if (m) { try { folder = decodeURIComponent(m[1]); } catch (e) { folder = ""; } }
+        return !!folder;
+      });
+      return { id: g.id, name: g.name, sort: g.sort || 0, sectionId: sec && sec.id, count: pg.length, folder: folder };
+    });
+  };
+  DB.addPdfGroup = async function (hubId, name, sort) {
+    var nb = await insertOne("notebooks", { hub_id: hubId, name: name, icon: "📄", sort: sort, visibility: "restricted", parent_notebook_id: DB.PDF_NB_ID });
+    var sec = await insertOne("sections", { notebook_id: nb.id, name: "File PDF", sort: 1 });
+    return { id: nb.id, name: nb.name, sort: sort, sectionId: sec.id, count: 0, folder: "" };
+  };
+  DB.addPdfDoc = async function (sectionId, n, title, pages, url) {
+    var meta = { title: title, source: pages + " trang · bản gốc, giữ nguyên bố cục", claude: true, openReading: true, officialUrl: url };
+    var pg = await insertOne("pages", { section_id: sectionId, name: n + ". " + title, sort: n });
+    var bt = await insertOne("batches", { page_id: pg.id, name: pages + " trang", sort: 1, created_at: Date.now() });
+    var bl = await insertOne("blocks", { batch_id: bt.id, name: "Block " + n, global_index: n, sort: 1, context_passage: pages + " pages" + w.Context.META_SEP + JSON.stringify(meta) });
+    return { pageId: pg.id, batchId: bt.id, blockId: bl.id };
+  };
+
   async function insertMany(table, rows) {
     if (!rows.length) return [];
     if (table === "words" && DB.invalidateDistinctWords) DB.invalidateDistinctWords();

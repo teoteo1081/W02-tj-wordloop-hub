@@ -2614,27 +2614,11 @@ body.nb-loading #page-list::before{content:"⏳";display:block;text-align:center
 @media(max-height:500px) and (max-width:960px){ body.game-on .mobile-nav{display:none !important} body.game-on .game-layer,body.game-on .game-layer.board-fit{bottom:0 !important} }
 
 /* Notebook "PDF file" (2026-12-27, detail.js renderPdfInline): Block là 1 file PDF gốc -> chỉ hiện trang PDF, ẩn phần học từ vựng */
-body.pdf-doc #detail-tabs .dtab:not([data-tab="study"]),
-body.pdf-doc #btn-back,
-body.pdf-doc #study-summary,
-body.pdf-doc #pane-study > .card:has(#vocab-fill-badge),
-body.pdf-doc #pane-study .card-title-row:has(#btn-toggle-passage),
-body.pdf-doc #regen-prompt-box,
-body.pdf-doc #read-modes,
-body.pdf-doc #passage-empty,
-body.pdf-doc #passage-noperm-hint,
-body.pdf-doc #passage-glossary,
-body.pdf-doc #pane-study .passage-hint,
-body.pdf-doc #btn-go-exam,
-body.pdf-doc #passage-wordcount,
-body.pdf-doc #passage-ai-badge,
-body.pdf-doc #read-nav { display: none !important; }
 body.pdf-doc #passage { max-height: none !important; overflow: visible !important; }
 #passage .pdf-pages { display: flex; flex-direction: column; gap: 10px; }
 #passage .pdf-page { width: 100%; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
 #passage .pdf-page canvas { display: block; width: 100%; height: auto; }
 #passage .pdf-status { padding: 12px 0; }
-body.pdf-doc #passage-content-block { padding: 4px 0 0; border: 0; }
 body.pdf-doc:has(#screen-detail:not([hidden])) #crumb,
 body.pdf-doc:has(#screen-detail:not([hidden])) .batches-bar { position: static !important; }
 @media (max-width: 600px) { body.pdf-doc #pane-study > .card { padding-left: 6px; padding-right: 6px; } }
@@ -2707,3 +2691,44 @@ body.pdf-doc:has(#screen-detail:not([hidden])) .batches-bar { position: static !
   .nb-caret::after{content:"";position:absolute;inset:-12px -10px;}
 }
 @media(max-width:400px){.block-acts>button{font-size:.66rem;padding-left:.15rem;padding-right:.15rem;}}
+.pdf-up-btn { margin-top: 8px; }
+#modal-pdf-upload .pdf-up-row { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; font-size: 14px; }
+#modal-pdf-upload .pdf-up-row input[type="text"], #modal-pdf-upload .pdf-up-row select { padding: 8px; border-radius: 8px; border: 1px solid var(--border, #444); background: var(--bg-input, transparent); color: inherit; font-size: 15px; }
+#modal-pdf-upload #pdf-up-status { min-height: 1.2em; }
+#modal-pdf-upload .pdf-up-row[hidden] { display: none; }
+#passage .pdf-pg { display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 8px; }
+#passage .pdf-cap { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-2, #c9c4bc); padding: 2px 2px 0; }
+#passage .pdf-cap-toc { flex: none; font-size: 12px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border, #555); background: transparent; color: inherit; cursor: pointer; }
+#passage .pdf-toc { border: 1px solid var(--border, #555); border-radius: 10px; padding: 8px 10px; scroll-margin-top: 8px; }
+#passage .pdf-toc summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+#passage .pdf-toc-list { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; max-height: 60vh; overflow: auto; }
+#passage .pdf-toc-row { text-align: left; font-size: 14px; line-height: 1.35; padding: 7px 8px; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+#passage .pdf-toc-row:hover, #passage .pdf-toc-row:focus { background: rgba(255,255,255,.07); }
+#passage .pdf-toc-row b { display: inline-block; min-width: 2.2em; opacity: .6; font-weight: 600; }
+#passage .pdf-toc-subs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 8px 6px 2.9em; }
+#passage .pdf-toc-sub { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border, #555); background: transparent; color: inherit; cursor: pointer; opacity: .85; }
+
+/* Thanh điều hướng file PDF (TJ 2026-12-28): dính đáy suốt lúc xem PDF — detail.js pdfNavBar */
+#pdf-nav{display:none}
+body.pdf-doc #pdf-nav{display:flex;position:sticky;bottom:.6rem;z-index:40;margin:.8rem auto 0;max-width:640px;gap:4px;padding:5px;
+  background:rgba(28,26,24,.94);border:1px solid var(--border,#444);border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#pdf-nav button{flex:1 1 0;min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border:0;border-radius:11px;background:rgba(255,255,255,.06);color:var(--text-1,#eee);font-size:1.05rem;line-height:1;cursor:pointer;padding:4px 2px;-webkit-tap-highlight-color:transparent}
+#pdf-nav button span{font-size:.66rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;opacity:.85}
+#pdf-nav button:active{background:rgba(255,255,255,.16)}
+#pdf-nav button:disabled{opacity:.35;cursor:default}
+#pdf-nav .pn-list{background:var(--orange,#e0774f);color:#fff}
+#pdf-nav .pn-toc{flex:1.5 1 0;background:rgba(255,190,120,.16)}
+#pdf-nav .pn-toc b{font-size:.92rem;white-space:nowrap}
+#pdf-sheet{position:fixed;inset:0;z-index:950;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+#pdf-sheet[hidden]{display:none}
+#pdf-sheet .pdf-sheet-box{width:100%;max-width:560px;max-height:80vh;display:flex;flex-direction:column;background:var(--bg-sidebar,#222);border-radius:18px 18px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.5)}
+#pdf-sheet .pdf-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 8px;font-size:1rem}
+#pdf-sheet .pdf-sheet-head b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pdf-sheet .pdf-sheet-head button{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:inherit;font-size:1rem;cursor:pointer}
+#pdf-sheet .pdf-sheet-list{overflow:auto;display:flex;flex-direction:column;gap:4px}
+#pdf-sheet .pdf-sheet-list button{text-align:left;font-size:15px;line-height:1.35;padding:12px 10px;min-height:48px;border:0;border-radius:10px;background:rgba(255,255,255,.05);color:inherit;cursor:pointer}
+#pdf-sheet .pdf-sheet-list button b{display:inline-block;min-width:1.8em;opacity:.6}
+#pdf-sheet .pdf-sheet-list button.on{background:rgba(255,190,120,.22);outline:1px solid rgba(255,190,120,.6)}
+#pdf-sheet .pdf-sheet-all{margin-top:10px;min-height:48px;border:0;border-radius:12px;background:var(--orange,#e0774f);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+@media(min-width:861px){#pdf-sheet{align-items:center}#pdf-sheet .pdf-sheet-box{border-radius:18px}}

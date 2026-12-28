@@ -200,6 +200,7 @@
     clearTimeout(D._autoNext);
     clearTimeout(D._autoNextMeaning);
     w.Speech.stop();
+    pdfSheet(false);
     w.$("#screen-detail").hidden = true;
     w.$("#screen-blocks").hidden = false;
     w.$("#btn-back").hidden = true;
@@ -967,9 +968,127 @@
      Block có meta.officialUrl đuôi .pdf -> vẽ thẳng từng trang PDF gốc bằng pdf.js ngay trong tab Bài học,
      không đổi thành chữ. Trang chỉ vẽ khi sắp cuộn tới và được thả khi đi xa (iPhone ít bộ nhớ). */
   var _pdfTok = 0;
-  function renderPdfInline(box, url) {
+
+  /* THANH ĐIỀU HƯỚNG FILE PDF (TJ 2026-12-28, xem trên iPhone: "vào file rồi làm sao quay về mục lục?").
+     Dính ở đáy màn hình (trên thanh menu đáy của điện thoại) suốt lúc xem PDF:
+     ☰ Danh sách (về danh sách topic) · ⏮ Topic trước · ▲ Trang trước · [Trang i/N = mở Mục lục] · ▼ Trang sau · ⏭ Topic sau.
+     Bấm ô giữa mở bảng "Mục lục" liệt kê từng trang (tên lấy từ meta.toc, không có thì "Trang i"). */
+  var _pn = { pgs: [], toc: [], cur: 0, tok: 0 };
+  function pdfNavBar() {
+    var bar = w.$("#pdf-nav");
+    if (bar) return bar;
+    bar = document.createElement("div");
+    bar.id = "pdf-nav";
+    bar.setAttribute("role", "toolbar");
+    bar.setAttribute("aria-label", "Điều hướng file PDF");
+    bar.innerHTML =
+      '<button type="button" data-pn="list" class="pn-list">☰<span>Danh sách</span></button>' +
+      '<button type="button" data-pn="pt" aria-label="Topic trước">⏮<span>Topic trước</span></button>' +
+      '<button type="button" data-pn="pp" aria-label="Trang trước">▲<span>Trang trước</span></button>' +
+      '<button type="button" data-pn="toc" class="pn-toc" aria-label="Mục lục các trang"><b id="pn-pos">1/1</b><span>📑 Mục lục</span></button>' +
+      '<button type="button" data-pn="np" aria-label="Trang sau">▼<span>Trang sau</span></button>' +
+      '<button type="button" data-pn="nt" aria-label="Topic sau">⏭<span>Topic sau</span></button>';
+    var sheet = document.createElement("div");
+    sheet.id = "pdf-sheet";
+    sheet.hidden = true;
+    sheet.innerHTML = '<div class="pdf-sheet-box" role="dialog" aria-label="Mục lục file PDF">' +
+      '<div class="pdf-sheet-head"><b>📑 Mục lục</b><button type="button" data-pn="close" aria-label="Đóng">✕</button></div>' +
+      '<div class="pdf-sheet-list" id="pdf-sheet-list"></div>' +
+      '<button type="button" class="pdf-sheet-all" data-pn="list">☰ Về danh sách tất cả topic</button></div>';
+    var screen = w.$("#screen-detail");
+    screen.appendChild(bar);
+    document.body.appendChild(sheet);
+    var act = function (e) {
+      var go = e.target.closest("[data-go]");
+      if (go) { pdfSheet(false); pdfGo(Number(go.getAttribute("data-go")) - 1); return; }
+      var b = e.target.closest("[data-pn]");
+      if (!b) { if (e.target === sheet) pdfSheet(false); return; }
+      var k = b.getAttribute("data-pn");
+      if (k === "close") pdfSheet(false);
+      else if (k === "toc") pdfSheet(true);
+      else if (k === "pp") pdfGo(_pn.cur - 1);
+      else if (k === "np") pdfGo(_pn.cur + 1);
+      else if (k === "pt" || k === "nt") { pdfSheet(false); D.gotoAdjacentBlock(k === "nt" ? 1 : -1); }
+      else if (k === "list") { pdfSheet(false); pdfBackToList(); }
+    };
+    bar.onclick = act;
+    sheet.onclick = act;
+    var ws = w.$("#workspace"), raf = 0;
+    var onScroll = function () {
+      if (raf || !document.body.classList.contains("pdf-doc")) return;
+      raf = w.requestAnimationFrame(function () { raf = 0; pdfTrack(); });
+    };
+    if (ws) ws.addEventListener("scroll", onScroll, { passive: true });
+    w.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !sheet.hidden) pdfSheet(false);
+    });
+    return bar;
+  }
+  function pdfNavSet(pgs, toc, tok) {
+    _pn.pgs = pgs; _pn.toc = toc || []; _pn.cur = 0; _pn.tok = tok;
+    pdfNavBar();
+    pdfPaint();
+  }
+  function pdfLabel(i) { return _pn.toc[i] || ("Trang " + (i + 1)); }
+  function pdfPaint() {
+    var pos = w.$("#pn-pos"), n = _pn.pgs.length;
+    if (pos) pos.textContent = "Trang " + (n ? _pn.cur + 1 : 0) + "/" + n;
+    var bar = w.$("#pdf-nav");
+    if (bar) {
+      bar.querySelector('[data-pn="pp"]').disabled = _pn.cur <= 0;
+      bar.querySelector('[data-pn="np"]').disabled = _pn.cur >= n - 1;
+    }
+    var list = w.$("#pdf-sheet-list");
+    if (list && !w.$("#pdf-sheet").hidden) {
+      list.querySelectorAll("[data-go]").forEach(function (b) {
+        b.classList.toggle("on", Number(b.getAttribute("data-go")) - 1 === _pn.cur);
+      });
+    }
+  }
+  /* trang đang xem = trang cuối cùng có mép trên đã lên quá 40% chiều cao màn hình */
+  function pdfTrack() {
+    if (!_pn.pgs.length || _pn.tok !== _pdfTok) return;
+    var line = w.innerHeight * 0.4, cur = 0;
+    for (var i = 0; i < _pn.pgs.length; i++) {
+      if (_pn.pgs[i].getBoundingClientRect().top <= line) cur = i; else break;
+    }
+    if (cur !== _pn.cur) { _pn.cur = cur; pdfPaint(); }
+  }
+  function pdfGo(i) {
+    if (i < 0 || i >= _pn.pgs.length) return;
+    _pn.cur = i; pdfPaint();
+    _pn.pgs[i].scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function pdfSheet(open) {
+    var sheet = w.$("#pdf-sheet");
+    if (!sheet) return;
+    if (open) {
+      var t = w.$("#passage-title"), head = sheet.querySelector(".pdf-sheet-head b");
+      head.textContent = "📑 Mục lục" + (t && t.textContent ? " · " + t.textContent : "");
+      w.$("#pdf-sheet-list").innerHTML = _pn.pgs.map(function (_, i) {
+        return '<button type="button" data-go="' + (i + 1) + '"' + (i === _pn.cur ? ' class="on"' : "") + "><b>" + (i + 1) + "</b> " + w.esc(pdfLabel(i)) + "</button>";
+      }).join("");
+    }
+    sheet.hidden = !open;
+  }
+  /* Về danh sách topic: Page có nhiều file (IELTS: 10 topic/Page) -> danh sách Block của Page;
+     Page chỉ 1 file (Morning Speaking) -> mở danh sách Pages (điện thoại: ngăn 📄 Pages), không tự mở lại file. */
+  function pdfBackToList() {
+    var A = w.App;
+    D.close();
+    if (A) { A._noPdfAuto = true; try { A.renderBlocks(); } finally { A._noPdfAuto = false; } }
+    var single = A && A.isPdfPage && A.isPdfPage();
+    var nav = w.$('.mobile-nav [data-m="right"]');
+    if (single && nav && w.getComputedStyle(nav.parentNode).display !== "none") nav.click();
+    var ws = w.$("#workspace");
+    if (ws) ws.scrollTop = 0;
+  }
+
+  function renderPdfInline(box, url, toc) {
     if (box.getAttribute("data-pdf") === url && box.querySelector(".pdf-page")) return;
     var tok = ++_pdfTok;
+    toc = Array.isArray(toc) ? toc : [];
     box.setAttribute("data-pdf", url);
     box.innerHTML = '<div class="pdf-pages"><p class="muted pdf-status">⏳ Đang mở file PDF…</p></div>';
     var wrap = box.firstChild;
@@ -982,17 +1101,51 @@
     w.pdfjsLib.getDocument({ url: url }).promise.then(function (pdf) {
       return pdf.getPage(1).then(function (p1) {
         if (tok !== _pdfTok) return;
-        var vp1 = p1.getViewport({ scale: 1 });
-        wrap.innerHTML = "";
+        var vp1 = p1.getViewport({ scale: 1 }), n = pdf.numPages;
+        var cap = function (i) { return "Trang " + i + "/" + n + (toc[i - 1] ? " · " + toc[i - 1] : ""); };
+        /* Mục lục gom theo topic: "Topic 35 · Facing…" là 1 dòng, các trang cùng topic ("· Từ vựng", "· Câu trả lời mẫu")
+           thành nút nhỏ bên dưới; bỏ trang "· tiếp" và tên lặp lại. Bấm là nhảy tới đúng trang. */
+        var groups = [], seen = {};
+        for (var k = 1; k <= n; k++) {
+          var t = toc[k - 1] || "";
+          if (!t || / · tiếp$/.test(t) || seen[t]) continue;
+          seen[t] = 1;
+          var cut = t.indexOf(" · "), key = cut > 0 ? t.slice(0, cut) : t, last = groups[groups.length - 1];
+          if (last && cut > 0 && last.key === key) last.subs.push({ p: k, t: t.slice(cut + 3) });
+          else groups.push({ key: key, p: k, t: t, subs: [] });
+        }
+        var rows = groups.map(function (g) {
+          return '<div class="pdf-toc-item"><button type="button" class="pdf-toc-row" data-go="' + g.p + '"><b>' + g.p + "</b> " + w.esc(g.t) + "</button>" +
+            (g.subs.length ? '<div class="pdf-toc-subs">' + g.subs.map(function (x) {
+              return '<button type="button" class="pdf-toc-sub" data-go="' + x.p + '">' + w.esc(x.t) + " · tr." + x.p + "</button>";
+            }).join("") + "</div>" : "") + "</div>";
+        });
+        wrap.innerHTML = rows.length
+          ? '<details class="pdf-toc"><summary>📑 Mục lục · ' + n + " trang · bấm để chọn topic</summary>" + '<div class="pdf-toc-list">' + rows.join("") + "</div></details>"
+          : "";
         var pages = [];
-        for (var i = 1; i <= pdf.numPages; i++) {
+        for (var i = 1; i <= n; i++) {
+          var pg = document.createElement("div");
+          pg.className = "pdf-pg";
+          pg.innerHTML = '<div class="pdf-cap"><span>' + w.esc(cap(i)) + "</span>" + (rows.length && i > 1 ? '<button type="button" class="pdf-cap-toc" data-totoc="1">📑 Mục lục</button>' : "") + "</div>";
           var el = document.createElement("div");
           el.className = "pdf-page";
           el.setAttribute("data-p", String(i));
           el.style.aspectRatio = vp1.width + " / " + vp1.height;
-          wrap.appendChild(el);
+          pg.appendChild(el);
+          wrap.appendChild(pg);
           pages.push(el);
         }
+        wrap.onclick = function (e) {
+          var go = e.target.closest && e.target.closest("[data-go]");
+          if (go) {
+            var target = pages[Number(go.getAttribute("data-go")) - 1];
+            if (target) target.parentNode.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+          if (e.target.closest && e.target.closest("[data-totoc]")) pdfSheet(true);
+        };
+        pdfNavSet(pages.map(function (el) { return el.parentNode; }), toc, tok);
         var draw = function (el) {
           if (el._busy || el.querySelector("canvas")) return;
           el._busy = true;
@@ -1062,6 +1215,7 @@
     if (editOk) D.renderSourcePicker(b);
 
     document.body.classList.remove("pdf-doc");
+    pdfSheet(false);
     if (!raw) {
       /* Chưa có bài đọc — để trống thật sự, không tự sinh gì hết. */
       if (contentBox) contentBox.hidden = true;
@@ -1139,9 +1293,7 @@
     if (D._passagePlain !== built.plain) { w.Speech.clearResume(); D.paintReadBtn(); }
     D._passagePlain = built.plain;
     if (pdfUrl) {
-      var paneStudy = w.$("#pane-study");
-      if (paneStudy && !paneStudy.classList.contains("active")) D.showTab("study");   /* Block PDF chỉ có tab Bài học */
-      renderPdfInline(w.$("#passage"), pdfUrl);
+      renderPdfInline(w.$("#passage"), pdfUrl, meta.toc);
       return;
     }
     w.$("#passage").removeAttribute("data-pdf");

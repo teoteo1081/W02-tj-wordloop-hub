@@ -1036,9 +1036,10 @@
     var url = w.Context.parseMeta(list[0].context_passage || "").officialUrl || "";
     return /^https:[/][/][^\s]+[.]pdf$/i.test(url) ? list[0] : null;
   }
+  App.isPdfPage = function () { return !!(S.pageId && pdfBlockOfPage(S.pageId)); };
   App.openPdfPage = function () {
     var cls = document.body.classList;
-    if (!w.Detail || !S.pageId || w.$("#screen-blocks").hidden || cls.contains("game-on") || cls.contains("board-skin")) return;
+    if (App._noPdfAuto || !w.Detail || !S.pageId || w.$("#screen-blocks").hidden || cls.contains("game-on") || cls.contains("board-skin")) return;
     var b = pdfBlockOfPage(S.pageId);
     if (!b) return;
     S.batchId = b.batch_id;
