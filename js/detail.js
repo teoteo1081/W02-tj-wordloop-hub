@@ -982,19 +982,19 @@
     bar.setAttribute("role", "toolbar");
     bar.setAttribute("aria-label", "Điều hướng file PDF");
     bar.innerHTML =
-      '<button type="button" data-pn="list" class="pn-list">☰<span>Danh sách</span></button>' +
+      '<button type="button" data-pn="list" class="pn-list" aria-label="Về mục lục các topic">☰<span>Mục lục</span></button>' +
       '<button type="button" data-pn="pt" aria-label="Topic trước">⏮<span>Topic trước</span></button>' +
-      '<button type="button" data-pn="pp" aria-label="Trang trước">▲<span>Trang trước</span></button>' +
-      '<button type="button" data-pn="toc" class="pn-toc" aria-label="Mục lục các trang"><b id="pn-pos">1/1</b><span>📑 Mục lục</span></button>' +
-      '<button type="button" data-pn="np" aria-label="Trang sau">▼<span>Trang sau</span></button>' +
+      '<button type="button" data-pn="pp" aria-label="Trang trước">▲<span>Lên</span></button>' +
+      '<button type="button" data-pn="toc" class="pn-toc" aria-label="Chọn trang trong file"><b id="pn-pos">1/1</b><span>chọn trang</span></button>' +
+      '<button type="button" data-pn="np" aria-label="Trang sau">▼<span>Xuống</span></button>' +
       '<button type="button" data-pn="nt" aria-label="Topic sau">⏭<span>Topic sau</span></button>';
     var sheet = document.createElement("div");
     sheet.id = "pdf-sheet";
     sheet.hidden = true;
     sheet.innerHTML = '<div class="pdf-sheet-box" role="dialog" aria-label="Mục lục file PDF">' +
-      '<div class="pdf-sheet-head"><b>📑 Mục lục</b><button type="button" data-pn="close" aria-label="Đóng">✕</button></div>' +
+      '<div class="pdf-sheet-head"><b>📑 Các trang</b><button type="button" data-pn="close" aria-label="Đóng">✕</button></div>' +
       '<div class="pdf-sheet-list" id="pdf-sheet-list"></div>' +
-      '<button type="button" class="pdf-sheet-all" data-pn="list">☰ Về danh sách tất cả topic</button></div>';
+      '<button type="button" class="pdf-sheet-all" data-pn="list">☰ Về mục lục các topic</button></div>';
     var screen = w.$("#screen-detail");
     screen.appendChild(bar);
     document.body.appendChild(sheet);
@@ -1065,7 +1065,7 @@
     if (!sheet) return;
     if (open) {
       var t = w.$("#passage-title"), head = sheet.querySelector(".pdf-sheet-head b");
-      head.textContent = "📑 Mục lục" + (t && t.textContent ? " · " + t.textContent : "");
+      head.textContent = "📑 Các trang" + (t && t.textContent ? " · " + t.textContent : "");
       w.$("#pdf-sheet-list").innerHTML = _pn.pgs.map(function (_, i) {
         return '<button type="button" data-go="' + (i + 1) + '"' + (i === _pn.cur ? ' class="on"' : "") + "><b>" + (i + 1) + "</b> " + w.esc(pdfLabel(i)) + "</button>";
       }).join("");
@@ -1293,6 +1293,8 @@
     if (D._passagePlain !== built.plain) { w.Speech.clearResume(); D.paintReadBtn(); }
     D._passagePlain = built.plain;
     if (pdfUrl) {
+      var paneStudy = w.$("#pane-study");
+      if (paneStudy && !paneStudy.classList.contains("active")) D.showTab("study");   /* Block PDF chỉ có tab Bài học */
       renderPdfInline(w.$("#passage"), pdfUrl, meta.toc);
       return;
     }

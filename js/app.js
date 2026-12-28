@@ -1029,6 +1029,9 @@
 
   /* Page chỉ chứa đúng 1 file PDF (1 Block, không có từ, officialUrl đuôi .pdf) -> mở thẳng PDF,
      không bắt đi qua danh sách Block (TJ 2026-12-27). Đang ở Game / Bảng thì giữ nguyên danh sách. */
+  function isPdfBlock(b) {
+    return !App.wordsOf(b.id).length && /^https:[/][/][^\s]+[.]pdf$/i.test(w.Context.parseMeta(b.context_passage || "").officialUrl || "");
+  }
   function pdfBlockOfPage(pageId) {
     var list = [];
     batchesOfPage(pageId).forEach(function (bt) { list = list.concat(App.blocksOf(bt.id)); });
@@ -1054,6 +1057,9 @@
        vựng dùng chung dù chỉ được share "Chỉ xem" (lỗ hổng TJ phát hiện).
        Tính 1 lần ở đây, dùng cho mọi Block card bên dưới. */
     var canDeleteWord = !S.notebookId || myRoleInNotebook(S.notebookId) !== "view";
+    /* Batch toàn file PDF (Notebook "PDF file", TJ 2026-12-28: "trang cho pdf là đặc biệt chỉ có file pdf thôi")
+       -> body.pdf-list ẩn Bảng/Game/Dictation, chu kỳ ôn, đọc cả Batch, ⭐/❌ (xem app.css). */
+    document.body.classList.toggle("pdf-list", list.length > 0 && list.every(isPdfBlock));
 
     /* Đường dẫn thư mục (Notebook[/Notebook con...] › Section › Page ›
        Batch › Block) — GIỐNG hệt #crumb ở đầu trang (kể cả đi hết chuỗi
