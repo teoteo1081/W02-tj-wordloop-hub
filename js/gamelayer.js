@@ -407,8 +407,7 @@
   }
   function pgName(el) { var c = el.cloneNode(true); c.querySelectorAll("button, input, .dots").forEach(function (x) { x.remove(); }); return String(c.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60); }
   function sendScope(list, mode) {
-    if (!layer.firstChild) return;
-    try { layer.firstChild.contentWindow.postMessage({ type: "tjwl-game-scope", scope: list, mode: mode || "" }, location.origin); } catch (e) {}
+    toGame({ type: "tjwl-game-scope", scope: list, mode: mode || "" });   /* khung game còn đang tải: giữ lại, tải xong gửi */
   }
   /* 🗂 mục KHÔNG có Block (game.js tính từ cây, gửi tjwl-nonempty): chủ phòng riêng (Chỉ Game) không thấy Hub / Notebook / Section / Page rỗng */
   var NE = null;

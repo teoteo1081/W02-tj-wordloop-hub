@@ -75,7 +75,7 @@ select.big { max-width:46%; }
 .lb-title { font-size:18px; font-weight:800; margin-bottom:10px; }
 .lb-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width:520px) { .lb-grid { grid-template-columns:1fr; } }
 .lobby label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
-.lobby select { width:100%; padding:10px 8px; border-radius:10px; background:var(--bg); color:var(--ink); border:1px solid var(--line); font:inherit; font-size:14px; }
+.lobby select { width:100%; padding:10px 8px; border-radius:10px; background:var(--bg); color:var(--ink); border:1px solid var(--line); font:inherit; font-size:16px; }
 .lb-info { margin:10px 0 6px; } .lb-start { width:100%; font-size:18px; margin-top:12px; }
 .lobby label.clsrow { flex-direction:row; align-items:center; color:var(--ink); font-size:14px; margin:8px 0 0; }
 
@@ -83,7 +83,7 @@ select.big { max-width:46%; }
 .hubpanel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin:10px 0; }
 .hp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } @media (max-width:560px) { .hp-grid { grid-template-columns:1fr 1fr; } }
 .hubpanel label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
-.hubpanel select, .hubpanel input[type=text], .hubpanel input[type=number] { width:100%; padding:10px 8px; border-radius:10px; background:var(--bg); color:var(--ink); border:1px solid var(--line); font:inherit; font-size:14px; }
+.hubpanel select, .hubpanel input[type=text], .hubpanel input[type=number] { width:100%; padding:10px 8px; border-radius:10px; background:var(--bg); color:var(--ink); border:1px solid var(--line); font:inherit; font-size:16px; }
 .hubpanel label.chk, .hubpanel label.clsrow { flex-direction:row; align-items:center; gap:8px; color:var(--ink); font-size:14px; } .hubpanel label.chk input { width:20px; height:20px; accent-color:var(--acc); }
 .hubpanel label.clsrow { margin:12px 0 0; padding:10px; border:1px solid var(--line); border-radius:12px; }
 .hp-btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; } .hp-btns .pri { font-size:16px; }
@@ -264,9 +264,9 @@ body.one img.zoom { position:fixed !important; inset:0; width:100vw !important; 
   #app .prompt, #app .prompt.read { font-size:var(--pfs, clamp(14px,2.6vh,17px)) !important; line-height:1.45 !important; }   /* không dựa vị trí thẻ: màn chờ của host có thanh "Câu tiếp" đứng trước thẻ đề */
 }
 /* ô phòng: mã phòng bên trái, 2 nút của host (Quản lý người chơi · Copy link mời) bên phải — điện thoại xếp dọc (TJ 2026-10-15) */
-.rc-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
-.rc-btns { display:flex; flex-direction:column; gap:6px; min-width:0; flex:0 1 auto; }
-.rc-btns button { min-height:38px; padding:6px 12px; font-size:13px; white-space:nowrap; }
+.rc-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px; }
+.rc-btns { display:flex; flex-direction:column; gap:6px; min-width:0; max-width:100%; flex:0 1 auto; }
+.rc-btns button { min-height:38px; padding:6px 12px; font-size:13px; white-space:normal; }
 @media (min-width:521px) { .rc-btns { flex-direction:row; flex-wrap:wrap; justify-content:flex-end; } }
 
 /* chữ trong kết quả đọc to bấm được để nghe đọc mẫu (TJ 2026-10-15) */

@@ -256,6 +256,60 @@
   var FR_ZONES = "#ga-room,.g-duehead,.js-volval,#l-pool,#l-autohint,#l-savednote,.g-segdesc,#us-time,#us-body>.g-sub";
   var ROOTS = "#h-due,.g-side-head,.g-side-tools,#g-admin,#s-lobby,#s-users,#s-guide,.g-top,#g-top,header,#cb-bar,.g-row:has(>#e-again)";
   var SKIP = "#ga-players,#ga-room b,#gd-body,.g-chip-path,.g-bw,.g-bhead b,.g-bpbatch,#l-code,.g-mename,.g-pname,.g-player,.g-utable td:first-child,.g-utable td:nth-child(2),textarea,input";
+  /* ô "Dạng câu hỏi" (game.js ghép chữ theo tiếng đang học): [en, es, zh] */
+  var TGT = { "tiếng Anh": ["English", "inglés", "英语"], "tiếng Trung": ["Chinese", "chino", "中文"], "tiếng Tây Ban Nha": ["Spanish", "español", "西班牙语"], "tiếng Việt": ["Vietnamese", "vietnamita", "越南语"] };
+  var QT = {
+    "📝 Điền chỗ trống (1 câu)": ["📝 Fill in the blank (1 sentence)", "📝 Completar el hueco (1 frase)", "📝 填空（1句）"],
+    "⌨️ Gõ từ (Active Recall)": ["⌨️ Type the word (Active Recall)", "⌨️ Escribir la palabra (Active Recall)", "⌨️ 输入单词（主动回忆）"],
+    "🔀 Trộn 4 dạng trên": ["🔀 Mix the 4 types above", "🔀 Mezclar los 4 tipos anteriores", "🔀 混合以上4种"],
+    "🔀 Trộn 3 dạng trên": ["🔀 Mix the 3 types above", "🔀 Mezclar los 3 tipos anteriores", "🔀 混合以上3种"],
+    "📄 Phiếu đầy đủ theo Block": ["📄 Full worksheet per Block", "📄 Hoja completa por Block", "📄 按 Block 的完整练习卷"],
+    "✍️ Đặt câu (AI chấm)": ["✍️ Write a sentence (AI graded)", "✍️ Escribir una frase (corrige la IA)", "✍️ 造句（AI评分）"],
+    "🎧 1 · Nghe từ, gợi ý định nghĩa (tiếng Anh)": ["🎧 1 · Hear the word, definition hint (English)", "🎧 1 · Oír la palabra, pista: definición (inglés)", "🎧 1 · 听单词，提示英文释义（英语）"],
+    "🎧 2 · Nghe từ, gợi ý nghĩa (mọi tiếng)": ["🎧 2 · Hear the word, meaning hint (any language)", "🎧 2 · Oír la palabra, pista: significado (todos los idiomas)", "🎧 2 · 听单词，提示词义（所有语言）"],
+    "🎧 3 · Chỉ nghe (mọi tiếng)": ["🎧 3 · Listening only (any language)", "🎧 3 · Solo escuchar (todos los idiomas)", "🎧 3 · 只听（所有语言）"],
+    "🎧 4 · Nghe nghĩa → gõ từ (mọi tiếng)": ["🎧 4 · Hear the meaning → type the word (any language)", "🎧 4 · Oír el significado → escribir la palabra (todos los idiomas)", "🎧 4 · 听词义 → 输入单词（所有语言）"],
+    "🎧 5 · Nghe định nghĩa → gõ từ (tiếng Anh)": ["🎧 5 · Hear the definition → type the word (English)", "🎧 5 · Oír la definición → escribir la palabra (inglés)", "🎧 5 · 听释义 → 输入单词（英语）"],
+    "🎧 Nghe chép định nghĩa (tiếng Anh)": ["🎧 Definition dictation (English)", "🎧 Dictado de definiciones (inglés)", "🎧 释义听写（英语）"],
+    "🎧 Nghe chép câu (tiếng Anh · cần tai nghe)": ["🎧 Sentence dictation (English · headphones needed)", "🎧 Dictado de frases (inglés · con auriculares)", "🎧 句子听写（英语 · 需要耳机）"],
+    "🔀 Ghép các mảnh thành câu (chunk)": ["🔀 Put the chunks in order", "🔀 Ordenar los bloques en una frase", "🔀 将词块组成句子"],
+    "🧩 Điền chunk còn thiếu": ["🧩 Fill in the missing chunk", "🧩 Completar el bloque que falta", "🧩 填入缺少的词块"],
+    "🎧 Nghe câu → chọn nghĩa": ["🎧 Hear the sentence → pick the meaning", "🎧 Oír la frase → elegir el significado", "🎧 听句子 → 选词义"],
+    "🎭 Chọn câu đúng mức lịch sự": ["🎭 Pick the sentence with the right politeness", "🎭 Elegir la frase con la cortesía adecuada", "🎭 选礼貌程度合适的句子"],
+    "🕵️ Trộn 4 dạng chunk": ["🕵️ Mix the 4 chunk types", "🕵️ Mezclar los 4 tipos de bloques", "🕵️ 混合4种词块题型"]
+  };
+  function qt(s) {
+    var i = lang === "es" ? 1 : lang === "zh" ? 2 : 0, suf = "", m;
+    var t = s.replace(/ — chỉ khi học English$/, function () { suf = [" — only when learning English", " — solo al aprender inglés", " — 仅限学英语时"][i]; return ""; });
+    if (QT[t]) return QT[t][i] + suf;
+    var meaning = /^🔤 Nghĩa (?:\(tiếng mẹ đẻ\) )?→ chọn từ (.+)$/.exec(t), word = /^🔤 Từ (.+?) → chọn nghĩa(?: \(tiếng mẹ đẻ\))?$/.exec(t), L;
+    if ((m = meaning) && (L = TGT[m[1]])) return ["🔤 Meaning (native language) → pick the " + L[0] + " word", "🔤 Significado (lengua materna) → elegir la palabra en " + L[1], "🔤 词义（母语）→ 选" + L[2] + "单词"][i] + suf;
+    if ((m = word) && (L = TGT[m[1]])) return ["🔤 " + L[0] + " word → pick the meaning (native language)", "🔤 Palabra en " + L[1] + " → elegir el significado (lengua materna)", "🔤 " + L[2] + "单词 → 选词义（母语）"][i] + suf;
+    return null;
+  }
+  /* thẻ chọn dạng Dictation (#l-dcards): [en, es, zh] */
+  var DC = {
+    "1 · Nghe từ, gợi ý định nghĩa": ["1 · Hear the word, definition hint", "1 · Oír la palabra, pista: definición", "1 · 听单词，提示释义"],
+    "2 · Nghe từ, gợi ý nghĩa": ["2 · Hear the word, meaning hint", "2 · Oír la palabra, pista: significado", "2 · 听单词，提示词义"],
+    "3 · Chỉ nghe": ["3 · Listening only", "3 · Solo escuchar", "3 · 只听"],
+    "4 · Nghe nghĩa → gõ từ": ["4 · Hear the meaning → type the word", "4 · Oír el significado → escribir", "4 · 听词义 → 输入单词"],
+    "5 · Nghe định nghĩa → gõ từ": ["5 · Hear the definition → type the word", "5 · Oír la definición → escribir", "5 · 听释义 → 输入单词"],
+    "Câu · Nghe chép định nghĩa": ["Sentence · Definition dictation", "Frase · Dictado de definición", "句子 · 释义听写"],
+    "Câu · Nghe chép câu": ["Sentence · Sentence dictation", "Frase · Dictado de frases", "句子 · 句子听写"],
+    "Chính tả + đọc hiểu định nghĩa": ["Spelling + reading the definition", "Ortografía + comprender la definición", "拼写 + 理解释义"],
+    "Luyện chính tả khi nghe": ["Spelling from listening", "Ortografía al escuchar", "听写拼写练习"],
+    "Chính tả thuần, khó nhất": ["Pure spelling, the hardest", "Solo ortografía, el más difícil", "纯拼写，最难"],
+    "Nhớ từ: tiếng mẹ đẻ → tiếng đang học": ["Recall: native language → language you learn", "Recordar: lengua materna → idioma que aprendes", "回忆：母语 → 所学语言"],
+    "Nghe hiểu định nghĩa tiếng Anh": ["Understand an English definition by ear", "Comprender al oído una definición en inglés", "听懂英文释义"],
+    "Gõ lại cả câu định nghĩa": ["Type the whole definition", "Escribir la definición completa", "输入完整释义"],
+    "Gõ lại cả câu trong bài đọc (cần tai nghe)": ["Type a full sentence from the reading (headphones)", "Escribir una frase completa de la lectura (con auriculares)", "输入阅读中的整句（需耳机）"],
+    "Mặc định": ["Default", "Por defecto", "默认"], "Mọi tiếng": ["Any language", "Todos los idiomas", "所有语言"], "Tiếng Anh": ["English", "Inglés", "英语"],
+    "NGHE": ["HEAR", "OYE", "听"], "THẤY": ["SEE", "VE", "看"], "GÕ": ["TYPE", "ESCRIBE", "输入"], "không": ["none", "nada", "无"],
+    "💡 Gợi ý chữ": ["💡 Letter hints", "💡 Pistas de letras", "💡 字母提示"], "Tắt": ["Off", "No", "关"], "Tối đa 50%": ["Up to 50%", "Hasta 50%", "最多 50%"], "Đến cả từ": ["Up to the whole word", "Hasta la palabra entera", "可至整词"],
+    "🔒 Chỉ khi ngôn ngữ đang học là English": ["🔒 Only when the language being learned is English", "🔒 Solo al aprender inglés", "🔒 仅限学英语时"],
+    "Chọn chủ đề có bài đọc để xem câu ví dụ": ["Choose a topic with a reading to see an example", "Elige un tema con lectura para ver un ejemplo", "选择带阅读的主题可查看例句"]
+  };
+  function dc(s) { var t = s.trim(), r = DC[t]; return r ? s.replace(t, function () { return r[lang === "es" ? 1 : lang === "zh" ? 2 : 0]; }) : null; }
   var lang = "vi", busy = false;
   function ex(t) { var x = lang === "es" || lang === "zh" ? XL[t] : null; return x ? x[lang === "es" ? 0 : 1] : EX[t]; }
   function tr(s, inZone) {
@@ -270,14 +324,14 @@
     if (n.__vi != null && n.data === n.__vi && lang === "vi") return;
     n.__vi = n.data; n.__en = null;
     if (lang === "vi") return;
-    var o = tr(n.data, zone); if (o != null) { n.__en = o; n.__lg = lang; n.data = o; }
+    var pe = n.parentElement, o = pe && pe.tagName === "OPTION" && pe.closest("#l-qtype") ? qt(n.data) : pe && pe.closest("#l-dcards") ? dc(n.data) : null; if (o == null) o = tr(n.data, zone); if (o != null) { n.__en = o; n.__lg = lang; n.data = o; }
   }
   function doAttr(el, a) {
     var k = "__a_" + a, v = el.getAttribute(a); if (v == null) return;
     var st = el[k] || (el[k] = {});
     if (st.en != null && v === st.en) { if (st.lg === lang) return; v = st.vi; el.setAttribute(a, v); }
     st.vi = v; st.en = null; if (lang === "vi") return;
-    var t = v.trim(), o = ex(t) != null ? ex(t) : /^Âm lượng/.test(t) ? t.replace(/^Âm lượng( đọc từ)?/, "Volume") : null; if (o != null) { st.en = o; st.lg = lang; el.setAttribute(a, o); }
+    var t = v.trim(), o = el.closest("#l-dcards") && DC[t] ? dc(v) : ex(t) != null ? ex(t) : /^Âm lượng/.test(t) ? t.replace(/^Âm lượng( đọc từ)?/, "Volume") : null; if (o != null) { st.en = o; st.lg = lang; el.setAttribute(a, o); }
   }
   function run() {
     if (busy) return; busy = true;

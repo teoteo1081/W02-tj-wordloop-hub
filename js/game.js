@@ -538,7 +538,8 @@
   function paintQtypes() {
     var sel = $("#l-qtype"); paintTforce(toeicRoom() ? "toeic" : sel && sel.value);   /* chạy TRƯỚC mọi return (chunk/TOEIC) — audit agy #7 */
     if (!sel || (G.st && G.st.qtype === "toeic")) return;
-    if (chunkMode()) {
+    var stale = G.loadedKey !== G.poolKey;   /* đang tải chủ đề mới: chưa biết kho kiểu gì, chưa đổi dạng câu */
+    if (!stale && chunkMode()) {
       $$("#l-qtype option").forEach(function (o) {
         if (o.dataset.orig == null) o.dataset.orig = o.textContent;
         o.disabled = !CHUNK_Q[o.value];
@@ -546,16 +547,19 @@
         o.textContent = o.dataset.orig;
       });
       if (!CHUNK_Q[sel.value]) {
+        if (G.isHost && G.st && !CHUNK_Q[G.st.qtype]) G.st.preChunk = G.st.qtype;   /* nhớ dạng host đã chọn để trả lại khi về bài thường */
         sel.value = "chunkmix"; paintTforce(sel.value);
         if (G.isHost && G.st && G.st.phase === "lobby") sel.dispatchEvent(new Event("change"));
       }
       return;
     }
-    var loaded = (G.pool || []).length > 0;   /* chưa tải xong chủ đề -> chưa biết, không ẩn/đổi gì */
+    var loaded = !stale && (G.pool || []).length > 0;   /* chưa tải xong chủ đề -> chưa biết, không ẩn/đổi gì */
     $$("#l-qtype option").forEach(function (o) { o.hidden = loaded && !!CHUNK_Q[o.value]; });
     if (loaded && CHUNK_Q[sel.value]) {
-      sel.value = "meaning";
+      var back = G.st && G.st.preChunk;   /* xoá SAU khi ô đổi xong (vocabSave còn cần biết là quay về Dictation) */
+      sel.value = back && !CHUNK_Q[back] && sel.querySelector('option[value="' + back + '"]') ? back : "meaning";
       if (G.isHost && G.st && G.st.phase === "lobby") sel.dispatchEvent(new Event("change"));
+      if (G.st) delete G.st.preChunk;
     }
     var t = roomTgt(), L = TGT_NAME.vi[t], other = t !== "en";
     var lab = { meaning: "🔤 Nghĩa (tiếng mẹ đẻ) → chọn từ " + L, en2m: "🔤 Từ " + L + " → chọn nghĩa (tiếng mẹ đẻ)",
@@ -1075,7 +1079,7 @@
   });
   document.addEventListener("tjwl-pick-book", async function (e) {
     if (!G.isHost) return;
-    for (var i = 0; i < 50; i++) { var bs = $("#t-book"); if (bs && [].some.call(bs.options, function (o) { return o.value === e.detail; })) { bs.value = e.detail; paintTests(); return; } await new Promise(function (r) { setTimeout(r, 200); }); }
+    for (var i = 0; i < 50; i++) { var bs = $("#t-book"); if (bs && [].some.call(bs.options, function (o) { return o.value === e.detail; })) { bs.value = e.detail; paintTests(); tSelSave(); return; } await new Promise(function (r) { setTimeout(r, 200); }); }
   });
   /* đường dẫn Hub › Notebook › Section › Page › Batch › Block của mục đã chọn (cần TREE đã tải) */
   function pathOf(p) {
@@ -1411,7 +1415,7 @@
     t = t || {}; var parts = t.parts && t.parts.length ? t.parts : [+t.part];
     var k = testKey(t);
     if (G.poolKey === k && G.tLoaded === k && (G.tItems || []).length) return;
-    G.poolKey = k; decks = {};
+    G.poolKey = k; G.loadedKey = null; decks = {};
     var cols = "id,num,part,stem,stem_vi,opts,answer,tag,explain,passage,answer_src,vocab", q0 = function (c) { return sb.from("test_items").select(c).eq("exam", tExam(t.test)).eq("test", tDbTest(t.test)).in("part", parts).order("num"); };
     var r = await q0(cols + ",i18n");
     if (r.error) r = await q0(cols);   /* bảng chưa có cột i18n (chưa chạy ALTER) -> vẫn chơi được, chỉ có lời giải tiếng Việt */
@@ -1439,7 +1443,7 @@
     var k = scopeKey(scope);
     if (G.poolKey === k) return;
     G.poolKey = k; decks = {}; G.tLoaded = null;   /* kho từ vựng thay chỗ đề thi */
-    if (!scope || !scope.length) { G.pool = []; G.gaps = []; return; }
+    if (!scope || !scope.length) { G.pool = []; G.gaps = []; G.loadedKey = k; return; }
     await loadPool(scope);
   }
   /* ⏱ Tổng thời gian TỰ TÍNH (TJ 2026-10-01): số câu × giây mỗi câu, số câu = số từ trong chủ đề (sau lọc cấp độ;
@@ -1694,6 +1698,7 @@
     }
     await Promise.race([loadTraps(pool), new Promise(function (r) { setTimeout(r, 4000); })]);   /* 🪤 bẫy của các từ trong pool (tối đa chờ 4s) */
     if (G.poolKey !== scopeKey(scope)) return G.pool;   /* đã đổi chủ đề/ngôn ngữ trong lúc tải -> bỏ kết quả cũ */
+    decks = {}; G.loadedKey = G.poolKey;   /* kho ĐÃ tải xong (poolKey đặt từ lúc BẮT ĐẦU tải, G.pool lúc đó còn là chủ đề cũ) */
     G.pool = pool; G.gaps = gaps; G.gapsSrc = gaps; G.gapLib = []; G.sheets = sheets; G.dicts = dicts; G.dictW = dictW; G.dictD = dictD;
     applyGap();
     if (G.gapsIn && G.gapsIn.key === G.poolKey) G.gaps = G.gapsIn.gaps;   /* người chơi: dùng câu ngắn host đã gửi */
@@ -1987,6 +1992,7 @@
   /* ---------- 🕵️ GAME NHỚ CHUNK (1000 câu, TJ 2026-10-03) — words.chunks = {tiles:{en,es,zh:[mảnh]}, key:{en,es,zh}, pol:{l:{casual,neutral,formal}}, level, ctx}
      🔀 order: ghép mảnh thành câu · 🧩 chunk: điền chunk chính còn thiếu · 🎧 listen: nghe câu -> chọn nghĩa · 🎭 polite: chọn câu đúng mức lịch sự */
   var CHUNK_TYPES = ["order", "chunk", "listen", "polite"];
+  $$("#l-qtype option").forEach(function (o) { if (o.dataset.orig == null) o.dataset.orig = o.textContent; });
   function tilesFor(it) {
     var t = tgt(), c = it.ch || {}, tl = c.tiles && c.tiles[t];
     if (tl && tl.length >= 2) return tl.slice();
@@ -2403,22 +2409,30 @@
     }
     var sn = G.snap; G.snap = null; G.forceTake = false;
     if (G.st && G.st.phase === "end" && !(sn && sn.st && sn.st.matchId && sn.st.matchId === G.st.matchId)) {   /* nhận host đúng lúc đang xem kết quả -> GIỮ màn kết quả, không đẩy cả phòng về phòng chờ (audit agy) */
-      G.st = Object.assign({}, G.st); G.endAt = 0; G.qUntil = 0; clearInterval(G.hostTimer); push(); renderEnd(G.st); return;
+      G.st = Object.assign({}, G.st); G.endAt = 0; G.qUntil = 0; clearInterval(G.hostTimer); push(); renderEnd(G.st); applyPendingPick(); return;
     }
     if (sn && sn.st && sn.st.phase === "play" && Date.now() < (sn.endAt || 0) + 30000) return resumeHost(sn);
     if (sn && sn.st && sn.st.phase === "end") {   /* đang ở màn kết quả mà tải lại -> về lại đúng màn kết quả (bảng điểm, 📝 phiếu, bảng vẽ) */
-      G.st = sn.st; G.endAt = 0; G.qUntil = 0; clearInterval(G.hostTimer); push(); renderEnd(G.st); return;
+      G.st = sn.st; G.endAt = 0; G.qUntil = 0; clearInterval(G.hostTimer); push(); renderEnd(G.st); applyPendingPick(); return;
     }
-    G.prefSnap = !!(sn && sn.st && sn.st.phase === "lobby");
-    var pv = (sn && sn.st && sn.st.phase === "lobby" ? sn.st : null) || G.st || {};   /* phòng chờ: lấy lại cài đặt + bảng vẽ đã lưu */   /* trạng thái nhận từ host cũ -> lấy lại CÀI ĐẶT, còn ván đang dở thì bỏ (về phòng chờ) */
+    G.liveSt = !!(G.st && G.st.phase === "lobby" && !G.st.relay);   /* đang nhận trạng thái sống từ host khác -> đó là cài đặt đúng, mới hơn mọi thứ máy này nhớ */
+    var snSt = !G.liveSt && sn && sn.st && sn.st.phase === "lobby" ? sn.st : null;
+    G.prefSnap = G.liveSt || !!snSt;
+    var pv = snSt || G.st || {};   /* phòng chờ: lấy lại cài đặt + bảng vẽ đã lưu */   /* trạng thái nhận từ host cũ -> lấy lại CÀI ĐẶT, còn ván đang dở thì bỏ (về phòng chờ) */
     G.st = { phase: "lobby", sound: pv.sound !== false, auto: pv.auto !== false, levels: pv.levels || [], gapsrc: pv.gapsrc || "lib", scoring: pv.scoring || G.room.scoring || "q", scope: pv.scope || G.room.scope || [], title: pv.title || G.room.title || "", mode: pv.mode || G.room.mode, qtype: pv.qtype || G.room.qtype || "meaning", lang: pv.lang || G.room.meaning_lang || "vi", force: !!pv.force, minutes: pv.minutes || +G.room.minutes, qs: pv.qs || G.room.q_seconds, teams: 0, teamOf: {}, scores: {}, roster: {} };
-    ["race", "calm", "tforce", "hintMax", "dhold", "target", "teams", "teamOf", "hostplay", "hub", "bdoc", "tq", "bts"].forEach(function (k) { if (pv[k] !== undefined) G.st[k] = pv[k]; });   /* tải lại ở phòng chờ: giữ ⚡ Đua, tiếng đang học, đội, host chơi/MC (QA) */
+    ["race", "calm", "tforce", "hintMax", "dhold", "target", "teams", "teamOf", "hostplay", "hub", "bdoc", "tq", "bts", "preChunk"].forEach(function (k) { if (pv[k] !== undefined) G.st[k] = pv[k]; });   /* tải lại ở phòng chờ: giữ ⚡ Đua, tiếng đang học, đội, host chơi/MC (QA) */
     if (pv.board) { G.st.board = true; G.st.bperm = pv.bperm || {}; }   /* đổi máy giữ phòng (mạng chập chờn) -> bảng vẽ KHÔNG tự đóng (TJ 2026-10-04: "bảng tự trả về màn hình chính") */
     G.endAt = 0; G.qUntil = 0; clearInterval(G.hostTimer);
     G.online.forEach(function (p) { G.st.roster[p.id] = { name: p.name, no: p.no, avatar: p.avatar }; });
     push(); initHostLobby();
   }
 
+  /* nhận host đúng lúc đang ở màn kết quả (initHostLobby không chạy): bài vừa chọn đang chờ thì áp như một lần bấm mới */
+  function applyPendingPick() {
+    if (!G.pendingScope || G.pendingBoard) return;
+    var sc = G.pendingScope, md = G.pendingMode || ""; G.pendingScope = null; G.pendingMode = "";
+    window.postMessage({ type: "tjwl-game-scope", scope: sc, mode: md }, location.origin);
+  }
   async function resumeHost(sn) {
     G.st = sn.st; G.answers = sn.answers || []; G.myAns = sn.myAns || [];
     $("#l-hostplay").checked = G.st.hostplay !== false; track();   /* giữ "Host cũng chơi" như trước khi tải lại */
@@ -2467,7 +2481,7 @@
     if (!G.isHost || !G.st) { G.pendingScope = sc; G.pendingMode = e.data.mode || ""; if (G.cand && G.st && G.st.phase !== "play") takeHost(); return; }   /* máy thứ 2 của host chọn bài: nhận quyền host về máy này rồi áp (trước: bấm mà không có gì xảy ra) */   /* chưa vào phòng xong -> initHostLobby áp sau */
     if (!(await hostPrepLobby())) return;
     if (G.st.board) setBoardMeta({ board: false });   /* bấm Chơi game: cả phòng rời Bảng */
-    toVocabHub(); vocabApplyLS();
+    toVocabFromLesson();
     picked = sc.map(function (p) { return { table: p.table, id: p.id, title: p.title || p.id }; });
     if (TREE) paintTree(); else paintPicked();
     hostSetScope(); wantMode(e.data.mode);
@@ -2559,12 +2573,15 @@
     var wantIdle = param("boardidle") === "1" || !!G.pendingIdle; G.pendingIdle = false;
     var wantBoard = param("board") === "1" || !!G.pendingBoard; G.pendingBoard = false;
     var sc = param("scope"), dmode = param("dmode") || G.pendingMode || ""; G.pendingMode = "";
-    if (!sc && G.pendingScope) { var ps = G.pendingScope[0]; sc = ps.table + ":" + ps.id; G.pendingTitle = ps.title; G.pendingScope = null; }
+    var pl = G.pendingScope; G.pendingScope = null;   /* lần bấm sau (đang chờ) mới hơn ?scope= trên địa chỉ; giữ ĐỦ mọi mục đã tick */
+    if (pl && pl.length) { sc = pl[0].table + ":" + pl[0].id; G.pendingTitle = pl[0].title; }
     if (sc) toVocabHub();   /* từ bài học bấm Chơi game: về Hub từ vựng, không kẹt ở TOEIC */
+    if (G.liveSt && G.st.qtype !== "toeic" && G.hub !== "test") vocabRestore(Object.assign(vsetOf(G.st), { hostplay: G.st.hostplay !== false, title: G.st.title }));   /* ô chọn trên máy này khớp cài đặt đang dùng */
+    G.liveSt = false;
     if (!G.prefSnap) vocabApplyLS();   /* host mới vào / tải lại không có trạng thái từ máy khác -> lấy lại kiểu chơi đã chọn */
     if (sc) {   /* mở từ chuột phải trong WordLoop: ?scope=<table>:<id>&title=… -> thành chủ đề ván tới */
       var i = sc.indexOf(":");
-      picked = [{ table: sc.slice(0, i), id: sc.slice(i + 1), title: param("title") || G.pendingTitle || sc }];
+      picked = pl && pl.length ? pl.map(function (p) { return { table: p.table, id: p.id, title: p.title || p.id }; }) : [{ table: sc.slice(0, i), id: sc.slice(i + 1), title: param("title") || G.pendingTitle || sc }];
       history.replaceState(null, "", "?room=" + G.room.code + embQ());
       hostSetScope(); wantMode(dmode);
     } else {
@@ -2910,7 +2927,7 @@
     playBlock: async function (bid, name) {   /* TJ 2026-10-06: Game → trên Bảng = sang thẻ Game với đúng Block đang chiếu, vào PHÒNG CHỜ chờ host chọn dạng game + thời gian rồi tự bấm Bắt đầu (trước: tự bắt đầu ngay) */
       if (!G.isHost || !G.st) return false;
       if (!(await hostPrepLobby())) return false;
-      toVocabHub(); vocabApplyLS();   /* TJ 2026-10-14: "từ Bảng bấm Chơi game không qua thẻ Từ vựng mà vẫn nhớ TOEIC cũ" -> Block là từ vựng: luôn về Hub Từ vựng như nút Chơi game ở WordLoop */
+      toVocabFromLesson();   /* TJ 2026-10-14: "từ Bảng bấm Chơi game không qua thẻ Từ vựng mà vẫn nhớ TOEIC cũ" -> Block là từ vựng: luôn về Hub Từ vựng như nút Chơi game ở WordLoop */
       picked = [{ table: "blocks", id: bid, title: name || "Block" }]; hostSetScope(); if (TREE) paintTree(); else paintPicked();   /* 2026-12-15: dòng "Chủ đề ván này" từng còn ghi bài cũ */
       setBoardMeta({ board: false });
       try { window.parent.postMessage({ type: "tjwl-game-show" }, location.origin); } catch (e) {}   /* WordLoop: rời chế độ Bảng, hiện thẻ Game */
@@ -2994,11 +3011,15 @@
   async function startMatch() {
     if (G.st && G.st.qtype === "toeic" && !G.tStarting) G.st.qtype = $("#l-qtype").value || "meaning";   /* ▶ của Hub từ vựng không được chạy đề thi còn sót */
     G.tStarting = false;
-    if (G.st.scope && G.st.scope.length) await ensurePool(G.st.scope);
-    if (wantsGap(G.st.qtype)) {   /* chờ AI soạn câu ngắn (tối đa 25s, quá thì dùng câu có sẵn) */
-      $("#l-pool").textContent = "✍️ Đang soạn câu điền chỗ trống ngắn…";
-      await Promise.race([aiGaps(), new Promise(function (r) { setTimeout(r, 25000); })]);
-      paintPoolInfo();
+    for (var tries = 0; tries < 4; tries++) {   /* đổi bài / tiếng ngay lúc đang tải -> tải lại đúng cái đang chọn, không chạy kho cũ */
+      var k0 = G.st.scope && G.st.scope.length ? scopeKey(G.st.scope) : "";
+      if (k0) { await ensurePool(G.st.scope); paintQtypes(); }
+      if (wantsGap(G.st.qtype)) {   /* chờ AI soạn câu ngắn (tối đa 25s, quá thì dùng câu có sẵn) */
+        $("#l-pool").textContent = "✍️ Đang soạn câu điền chỗ trống ngắn…";
+        await Promise.race([aiGaps(), new Promise(function (r) { setTimeout(r, 25000); })]);
+        paintPoolInfo();
+      }
+      if (!k0 || G.st.qtype === "toeic" || scopeKey(G.st.scope) === k0) break;
     }
     var need = readyMsg(G.st.qtype, G.st.lang);
     if (need) { alert(need); return; }
@@ -3351,26 +3372,30 @@
     push();
     saveHost();   /* nhớ màn kết quả (trước: xoá -> tải lại trang là mất) */
     var st0 = Object.assign({}, G.st), rid = G.room.id, ans0 = (G.answers || []).slice(); G.ending = true;   /* lưu kết quả bằng bản chụp; đang lưu thì không nhường host (audit agy) */
+    var lostScore = false, lostAns = 0;
+    var twice = async function (make) { var r = await make(); if (r.error) { await new Promise(function (ok) { setTimeout(ok, 1500); }); r = await make(); } return r; };   /* ghi lỗi -> thử lại 1 lần */
     try {
       var ranked = rankList(st0.scores);
       if (ranked.length) {
-        var rr = await sb.from("game_results").upsert(ranked.map(function (x) {
+        var rr = await twice(function () { return sb.from("game_results").upsert(ranked.map(function (x) {
           return { room_id: rid, match_id: st0.matchId, player_id: x.pid, team: st0.teams ? (st0.teamOf[x.pid] || null) : null, score: x.s, correct: x.c, wrong: x.w, best_streak: x.best, rank: x.rank };
-        }), { onConflict: "match_id,player_id" });
-        if (rr.error) console.warn("game_results", rr.error);
+        }), { onConflict: "match_id,player_id" }); });
+        if (rr.error) { console.warn("game_results", rr.error); lostScore = true; }
       }
       for (var i = 0; i < ans0.length; i += 500) {
-        var ra = await sb.from("game_answers").insert(ans0.slice(i, i + 500).map(function (a) {
+        var part = ans0.slice(i, i + 500);
+        var ra = await sb.from("game_answers").insert(part.map(function (a) {   /* KHÔNG tự ghi lại: mất phản hồi mà máy chủ đã nhận thì ghi lần 2 thành 2 dòng */
           return { room_id: rid, match_id: st0.matchId, player_id: a.pid, word_id: a.wid, term: a.term, correct: a.ok, ms: a.ms || null,
                    target: a.tl || roomTgt(), choice: a.c != null ? String(Array.isArray(a.c) ? a.c.join(" | ") : a.c).slice(0, 300) : null };
         }));
-        if (ra.error) console.warn("game_answers", ra.error);
+        if (ra.error) { console.warn("game_answers", ra.error); lostAns += part.length; }
       }
       if (st0.matchId) await sb.from("game_matches").update({ ended_at: new Date().toISOString() }).eq("id", st0.matchId);
       await srsAfterMatch();
       await sb.from("game_rooms").update({ status: "lobby", ended_at: new Date().toISOString() }).eq("id", rid);
-    } catch (e) { console.warn("lưu kết quả lỗi", e); }
+    } catch (e) { console.warn("lưu kết quả lỗi", e); lostScore = true; }
     G.ending = false;
+    if (lostScore || lostAns) setTimeout(function () { alert("⚠ Mạng lỗi, lịch sử ván này lưu chưa đủ:" + (lostScore ? " bảng điểm" : "") + (lostAns ? " " + lostAns + " câu trả lời" : "") + "."); }, 0);
     if (G.isHost && G.yieldTo && G.yieldTo > G.since) { G.yieldTo = 0; setHost(false); }   /* có máy TJ đã nhận host trong lúc mình lưu -> lưu xong thì nhường (audit vòng 3) */
   }
   /* 🔁 Đẩy chu kỳ Tony Buzan sau ván (TJ 2026-10-01: "chơi game xong thì đẩy vào chu trình Tony Buzan nếu đúng hẹn").
@@ -3584,7 +3609,7 @@
       /* host có thể đổi sang "Tự do" sau khi người chơi vào phòng -> lúc đó mới tải kho từ */
       G.tQEnd = 0;
       if (s.qtype === "toeic") freeNext();   /* tự chờ đúng đề (tWait) */
-      else if (G.poolKey === scopeKey(s.scope) && G.pool.length) freeNext();
+      else if (G.loadedKey === scopeKey(s.scope) && G.pool.length) freeNext();
       else { $("#p-vi").textContent = T("loading"); ensurePool(s.scope).then(freeNext); }
     }
   }
@@ -4890,7 +4915,7 @@
   var T_SELK = "tjwl_game_tsel_v1";
   function tSelSave() {
     if (!G.isHost || !$("#t-tnum") || !$("#t-tnum").value) return;
-    try { localStorage.setItem(T_SELK, JSON.stringify({ test: $("#t-tnum").value, scope: $("#t-scope").value, part: +String($("#t-test").value).split("|")[1] || 0 })); } catch (e) {}
+    try { localStorage.setItem(T_SELK, JSON.stringify({ test: $("#t-tnum").value, scope: $("#t-scope").value, part: +String($("#t-test").value).split("|")[1] || 0, parts: $$(".t-pck").filter(function (c) { return c.checked; }).map(function (c) { return +c.value; }) })); } catch (e) {}
   }
   function tSelRestore() {
     var s = null; try { s = JSON.parse(localStorage.getItem(T_SELK) || "null"); } catch (e) {}
@@ -4901,8 +4926,9 @@
     if (so && !so.disabled) { $("#t-scope").value = s.scope; paintScope(); }
     if (s.part && $('#t-test option[value="' + s.test + "|" + s.part + '"]')) { $("#t-test").value = s.test + "|" + s.part; $("#t-test").dispatchEvent(new Event("change", { bubbles: true })); }
     $("#t-scope").dispatchEvent(new Event("change", { bubbles: true }));
+    if (s.parts) { $$(".t-pck").forEach(function (c) { c.checked = !c.disabled && s.parts.indexOf(+c.value) >= 0; }); paintScope(); }
   }
-  document.addEventListener("change", function (e) { var id = e.target && e.target.id; if (e.isTrusted && (id === "t-book" || id === "t-tnum" || id === "t-scope" || id === "t-test")) setTimeout(tSelSave, 0); });
+  document.addEventListener("change", function (e) { var id = e.target && e.target.id; if (e.isTrusted && (id === "t-book" || id === "t-tnum" || id === "t-scope" || id === "t-test" || (e.target.classList && e.target.classList.contains("t-pck")))) setTimeout(tSelSave, 0); });
   async function loadTestList() {
     var sel = $("#t-test"); if (!sel) return;
     var r = { data: [] }, from = 0;   /* > 1000 câu (nhiều đề) -> tải theo trang */
@@ -5046,7 +5072,7 @@
   /* mọi ô cài đặt của Hub từ vựng (chụp lại để nhớ / trả lại) */
   function vsetOf(st) {
     return { qtype: st.qtype, mode: st.mode, qs: st.qs, race: !!st.race, calm: !!st.calm, scoring: st.scoring, teams: st.teams || 0, hostplay: hostPlays(), auto: st.auto !== false, minutes: st.minutes, hintMax: st.hintMax,
-      dhold: st.dhold, target: st.target || "en", lang: st.lang, force: !!st.force, tforce: !!st.tforce, gapsrc: st.gapsrc, sound: st.sound !== false, tq: st.tq };
+      dhold: st.dhold, target: st.target || "en", lang: st.lang, force: !!st.force, tforce: !!st.tforce, gapsrc: st.gapsrc, sound: st.sound !== false, tq: st.tq, preChunk: st.preChunk };
   }
   function vocabSnap() {
     var st = G.st; if (!st || st.qtype === "toeic") return;
@@ -5071,13 +5097,14 @@
   }
   function vocabSave() {
     var st = G.st; if (!G.isHost || !st || G.hub === "test" || st.qtype === "toeic") return;
+    if (CHUNK_Q[st.qtype] && st.preChunk && vCat(st.preChunk) === "dict") return;   /* đang ở chunk do rời Dictation: đừng ghi đè dạng đã nhớ của thẻ Từ vựng */
     var a = vsetAll(), c = vCat(st.qtype); a[c] = vsetOf(st); a.last = c; writeLS(LS_VSET2, a);
   }
   /* áp lại cài đặt đã nhớ vào phòng chờ hiện tại (chỉ Hub từ vựng). cat: "vocab" | "dict" (bỏ trống = nhóm dùng lần cuối); qt: ép dạng câu (host vừa chọn ở ô Dạng câu hỏi) */
   function vocabApplyLS(cat, qt) {
     if (!G.isHost || !G.st || G.hub === "test" || G.st.phase !== "lobby") return;
     var a = vsetAll(); cat = cat || a.last || "vocab";
-    var v = Object.assign(vsetOf(G.st), VDEF[cat] || VDEF.vocab, a[cat] || {}); if (qt) v.qtype = qt; if (!(a[cat] && "hintMax" in a[cat])) v.hintMax = undefined;   /* ô nào nhóm này chưa nhớ thì giữ như đang có */
+    var v = Object.assign(vsetOf(G.st), VDEF[cat] || VDEF.vocab, a[cat] || {}); if (qt) v.qtype = qt; if (qt && CHUNK_Q[qt]) v.preChunk = G.st.preChunk;   /* dạng vừa rời, không phải cái nhớ từ lần trước */ if (!(a[cat] && "hintMax" in a[cat])) v.hintMax = undefined;   /* ô nào nhóm này chưa nhớ thì giữ như đang có */
     if (!v.qtype || v.qtype === "toeic") return;
     vocabRestore(v); paintQtypes(); paintAutoTime();
     if (wantsGap(G.st.qtype)) aiGaps();
@@ -5086,6 +5113,13 @@
   /* mở game từ 1 bài học (Chơi game ở Block/Page…): luôn về Hub TỪ VỰNG + thẻ 🎮 Phòng game, kể cả khi lần trước đang ở thẻ TOEIC / EA / Marketing */
   function toVocabHub() {
     setHub("vocab"); document.dispatchEvent(new CustomEvent("tjwl-learn-home"));
+  }
+  /* chọn bài từ WordLoop / Bảng: chỉ lấy lại cài đặt đã nhớ TRÊN MÁY NÀY khi phòng đang ở TOEIC. Đang ở Từ vựng thì cài đặt hiện tại của phòng là đúng
+     (máy thứ 2 của host vừa nhận quyền: bộ nhớ máy này có thể cũ, đè lên cài đặt đang dùng) */
+  function toVocabFromLesson() {
+    var toe = G.hub === "test" || G.st.qtype === "toeic";
+    toVocabHub();
+    if (toe) vocabApplyLS(); else G.poolKey = null;   /* poolKey = null: tải lại kho (bài vừa được thêm từ) */
   }
   function vocabRestore(v) {
     v = v || G.vSnap; var st = G.st; if (!v || !st) return;
@@ -5097,6 +5131,7 @@
     if (v.sound != null) $("#l-sound").checked = v.sound !== false;
     if (v.dhold != null) st.dhold = v.dhold;
     if (v.tq) st.tq = v.tq;
+    if (v.preChunk) st.preChunk = v.preChunk; else delete st.preChunk;
     if (v.qtype && EN_ONLY[v.qtype] && (st.target || "en") !== "en") v = Object.assign({}, v, { qtype: isDictQ(v.qtype) ? "dictm" : "meaning" });   /* kiểu chỉ có tiếng Anh mà phòng đang học tiếng khác -> kiểu "mọi tiếng" */
     st.qtype = v.qtype || "meaning"; st.hostpace = false; if (v.hintMax != null) st.hintMax = v.hintMax; else delete st.hintMax; st.auto = v.auto !== false; if (v.minutes) { st.minutes = v.minutes; $("#l-min").value = v.minutes; } $("#l-auto").checked = st.auto;
     ["exam", "tplay", "taud", "test"].forEach(function (k) { delete st[k]; });   /* bỏ cài đặt riêng của đề thi (QA: ván từ vựng sau đó chạy 120 phút) */ if (v.title !== undefined) st.title = v.title; if (v.mode) st.mode = v.mode; if (v.qs) st.qs = v.qs; st.race = !!v.race; st.calm = !!v.calm; if (v.scoring) st.scoring = v.scoring;
@@ -6298,6 +6333,7 @@
     }
     picked = (st.scope || []).map(function (p) { return { table: p.table, id: p.id, title: p.title || p.id }; });
     st.phase = "lobby"; st.scores = {}; st.q = null; st.matchId = null; G.pendingDict = null;   /* chơi lại đúng kiểu của ván đó, không lấy thẻ vừa bấm */
+    G._dOn = null; tellDict();   /* thẻ trên cùng tô theo dạng câu của ván chơi lại */
     G.answers = []; G.endAt = 0; G.qUntil = 0; G.lastN = -1; G.srsHtml = ""; G.inHist = false; G.rvMatch = null;
     if (st.qtype === "toeic") G.tStarting = true;
     push(); renderLobby();
@@ -6786,11 +6822,11 @@
   async function ownRoomPlayers() {
     var ids = {}, games = {}, ext = {};
     (G.online || []).forEach(function (p) { if (p && p.id) ids[p.id] = 1; });
-    var r = await sb.from("game_results").select("player_id").eq("room_id", G.room.id).limit(10000); if (r.error) throw r.error;
+    var r = { data: await allRows(function () { return sb.from("game_results").select("player_id").eq("room_id", G.room.id).order("id"); }) };
     (r.data || []).forEach(function (x) { ids[x.player_id] = 1; games[x.player_id] = (games[x.player_id] || 0) + 1; });
     var pids = Object.keys(ids); if (!pids.length) return { list: [], games: games, ext: ext };
     var pl = await sb.from("game_players").select("id,name,name_no,avatar,profile_id,created_at").in("id", pids).order("name").order("name_no"); if (pl.error) throw pl.error;
-    var all = await sb.from("game_results").select("player_id,room_id").in("player_id", pids).neq("room_id", G.room.id).limit(10000);
+    var all = { data: await allRows(function () { return sb.from("game_results").select("player_id,room_id").in("player_id", pids).neq("room_id", G.room.id).order("id"); }) };   /* lỗi -> dừng, không coi là "chỉ chơi phòng này" */
     (all.data || []).forEach(function (x) { ext[x.player_id] = (ext[x.player_id] || 0) + 1; });
     return { list: pl.data || [], games: games, ext: ext };
   }
@@ -6834,6 +6870,31 @@
       }).join("") + "</tbody></table>";
   }
   /* chuyển lịch sử ván + câu trả lời của "from" sang "to" rồi xoá "from" (ván trùng -> giữ kết quả của "to") */
+  /* mọi dòng của 1 truy vấn (Supabase trả tối đa 1000/lần); lỗi thì ném ra */
+  async function allRows(make) {
+    var out = [];
+    for (var pg = 0; ; pg++) {
+      var r = await make().range(pg * 1000, pg * 1000 + 999);
+      if (r.error) throw r.error;
+      out = out.concat(r.data || []); if ((r.data || []).length < 1000) return out;
+    }
+  }
+  /* 🔖 đồ đã lưu (từ, câu đề, đoạn nghe) đi theo người mới; mục người mới đã có thì bỏ bản cũ (khoá trùng player_id + word_id) */
+  async function moveSaves(from, to) {
+    var list = function (pid) { return allRows(function () { return sb.from("vocab_saves").select("word_id").eq("player_id", pid).order("word_id"); }); };
+    var have = {}; (await list(to)).forEach(function (x) { have[x.word_id] = 1; });
+    var mine = (await list(from)).map(function (x) { return x.word_id; }), move = mine.filter(function (id) { return !have[id]; });
+    for (var i = 0; i < move.length; i += 100) {
+      var w = await sb.from("vocab_saves").update({ player_id: to }).eq("player_id", from).in("word_id", move.slice(i, i + 100));
+      if (w.error) throw w.error;
+    }
+    var dup = mine.filter(function (id) { return have[id]; });   /* chỉ xoá bản TRÙNG, không xoá "mọi thứ còn lại" */
+    for (var j = 0; j < dup.length; j += 100) {
+      var d = await sb.from("vocab_saves").delete().eq("player_id", from).in("word_id", dup.slice(j, j + 100));
+      if (d.error) throw d.error;
+    }
+    if ((await list(from)).length) throw new Error("còn mục đã lưu chưa chuyển được, chưa xoá người cũ");
+  }
   /* Gộp người chơi: lấy ĐỦ dòng (Supabase trả tối đa 1000/lần), lỗi ở bước nào thì DỪNG — xoá người cũ là xoá dây chuyền luôn lịch sử chưa chuyển */
   async function allResults(pid, cols) {
     var out = [];
@@ -6854,6 +6915,7 @@
     }
     var an = await sb.from("game_answers").update({ player_id: to }).eq("player_id", from);
     if (an.error) throw an.error;
+    await moveSaves(from, to);
     if ((await allResults(from, "id")).length) throw new Error("còn kết quả chưa chuyển được, chưa xoá người cũ");
     var d = await sb.from("game_players").delete().eq("id", from);
     if (d.error) throw d.error;
@@ -6871,6 +6933,11 @@
       return;
     }
     try {
+      if (G.usersOwn) {   /* hỏi lại NGAY trước khi sửa: người này có ván ở phòng khác không (lỗi truy vấn -> không làm) */
+        var ox = await sb.from("game_results").select("player_id").eq("player_id", id).neq("room_id", G.room.id).limit(1);
+        if (ox.error) throw ox.error;
+        if ((ox.data || []).length) { alert("🔒 " + nm + " còn chơi ở phòng khác nên không đổi tên / gộp / xoá được."); renderUsers(); return; }
+      }
       if (b.dataset.uact === "ren") {
         var v = prompt("Tên mới cho " + nm + ":", u.name); if (!v || !v.trim() || v.trim() === u.name) return;
         var r1 = await sb.from("game_players").update({ name: v.trim() }).eq("id", id); if (r1.error) throw r1.error;
@@ -6987,6 +7054,7 @@
     if (m.qtype && m.qtype !== "toeic") G.st.qtype = m.qtype;
     if (m.meaning_lang) G.st.lang = m.meaning_lang;
     if (m.q_seconds) G.st.qs = m.q_seconds;
+    G._dOn = null; tellDict();
     G.inHist = false;
     hostSetScope();
     renderLobby();   /* TJ 2026-10-06: KHÔNG tự bắt đầu nữa — vào phòng chờ với chủ đề + cài đặt của ván đó, host tự bấm Bắt đầu (trước đây bấm là chạy ván 120 phút ngay) */

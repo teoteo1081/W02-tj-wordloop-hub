@@ -33,6 +33,8 @@
   /* ---------- màn chọn đề (host) / màn chờ ---------- */
   function setup() {
     if (!TESTS.length) return;
+    /* trong khung của trang game mà chưa biết mình là host hay khách (chưa có sw-ctx) -> chỉ chờ, KHÔNG vẽ màn chọn đề của host (máy người chơi từng thấy nút Bắt đầu) */
+    if (window.parent !== window && !CTX.inRoom) { app.innerHTML = '<p class="sub" style="padding:20px">⏳ ' + L("Đang vào phòng…", "Joining the room…", "Entrando en la sala…", "正在进入房间…") + "</p>"; return; }
     if (CTX.inRoom && !CTX.isHost) { app.innerHTML = '<div class="scroll"><div class="w"><div class="card"><h2>🎓 IELTS ' + (LIS ? "Listening" : "Reading") + "</h2>" + L("Chờ host chọn đề và bắt đầu…", "Waiting for the host to pick a test and start…", "Esperando a que el anfitrión elija y empiece…", "等待主持人选题并开始…") + "</div></div></div>"; return; }
     if (!CFG) CFG = Object.assign({ set: TESTS[TESTS.length - 1].id, parts: null, min: 0, aud: "all", hp: true }, rd("tjwl_ielts_room_" + KIND) || {});
     if (!test(CFG.set)) CFG.set = TESTS[0].id;
@@ -59,6 +61,8 @@
   }
 
   /* ---------- host: nhịp phát, gom điểm ---------- */
+  var lastRoom = "";
+  function hkey() { return "tjwl_ielts_host_" + KIND + ":" + (CTX.room || ""); }   /* ván đã lưu khoá theo phòng */
   function board() {
     var on = {}; (CTX.players || []).forEach(function (p) { on[p.id] = p; });
     var ids = Object.keys(on); Object.keys(H.P).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); });
@@ -70,7 +74,7 @@
     if (!H) return;
     var p = { t: "lr", run: H.run, ph: H.ph, set: H.set, parts: H.parts, left: Math.max(0, Math.round((H.endAt - Date.now()) / 1000)), aud: H.aud, au: AU.on ? AU.pi + 1 : 0, board: board(), hp: H.hp ? 1 : 0 };
     if (CTX.inRoom) send(p);
-    try { sessionStorage.setItem("tjwl_ielts_host_" + KIND, JSON.stringify(H)); } catch (e) {}
+    try { sessionStorage.setItem(hkey(), JSON.stringify(H)); } catch (e) {}
     onRun(p); admin();
   }
   function admin() {
@@ -90,7 +94,7 @@
   function endNow() { if (H && H.ph === "play") { H.endAt = Date.now(); beat(); } }   /* mọi máy thấy còn 0 giây -> tự nộp -> 4 giây sau có bảng điểm */
   function closeRun() {
     if (!H) return; H.ph = "close"; beat(); var bye = { t: "lr", run: H.run, ph: "close" }; if (CTX.inRoom) [1500, 5000].forEach(function (ms) { setTimeout(function () { send(Object.assign({}, bye)); }, ms); });   /* máy vừa mở khoá lỡ tin đầu */
-    H = null; try { sessionStorage.removeItem("tjwl_ielts_host_" + KIND); } catch (e) {} admin();
+    H = null; try { sessionStorage.removeItem(hkey()); } catch (e) {} admin();
   }
 
   /* ---------- nhận trạng thái ván ---------- */
@@ -287,9 +291,10 @@
   window.addEventListener("message", function (e) {
     var d = e.data; if (e.origin !== location.origin || !d) return;
     if (d.type === "sw-ctx") {
+      if (d.room) { if (lastRoom && d.room !== lastRoom) { location.reload(); return; } lastRoom = d.room; }   /* đổi phòng mà khung còn sống -> nạp lại, không mang ván phòng cũ sang */
       var sig = JSON.stringify([d.inRoom, d.isHost, d.room, (d.players || []).map(function (p) { return p.id + p.name; }), lang()]), ch = sig !== CTX.sig; CTX = { inRoom: d.inRoom, isHost: d.isHost, me: d.me, players: d.players || [], room: d.room, sig: sig };
       if (H && CTX.inRoom && !CTX.isHost) H = null;   /* đã nhường host */
-      if (!H && CTX.isHost && CTX.inRoom) { var s = null; try { s = JSON.parse(sessionStorage.getItem("tjwl_ielts_host_" + KIND) || "null"); } catch (x) {} if (s && s.ph !== "close" && s.endAt > Date.now() - 600000) { H = s; H.t0 = Date.now(); beat(); } }   /* host tải lại trang giữa ván: chạy tiếp */
+      if (!H && CTX.isHost && CTX.inRoom) { var s = null; try { s = JSON.parse(sessionStorage.getItem(hkey()) || "null"); } catch (x) {} if (s && s.ph !== "close" && s.endAt > Date.now() - 600000) { H = s; H.t0 = Date.now(); beat(); } }   /* host tải lại trang giữa ván: chạy tiếp */
       if (ch && !Z) { var f = document.activeElement; if (!f || !/INPUT|SELECT/.test(f.tagName)) setup(); else CTX.sig = ""; }
     }
     else if (d.type === "sw-lr" && d.p) { if (d.p.t === "lr") { if (!CTX.isHost) onRun(d.p); } else if (d.p.t === "la") onAns(d.p); }

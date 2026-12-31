@@ -2075,12 +2075,19 @@
       return;
     }
     try {
-      var cur = await DB.sb.from("daily_log").select("learned").eq("user_id", userId).eq("date", k).maybeSingle();
-      var curN = (cur.data && cur.data.learned) || 0;
-      await DB.sb.from("daily_log").upsert(
-        { user_id: userId, date: k, learned: curN + n },
-        { onConflict: "user_id,date" }
-      );
+      /* 2 máy cùng ghi: máy chậm từng đè số nhỏ hơn. Nay đọc lỗi thì không ghi; máy khác vừa ghi chen vào thì đọc lại rồi cộng tiếp */
+      for (var tries = 0; tries < 5; tries++) {
+        var cur = await DB.sb.from("daily_log").select("learned").eq("user_id", userId).eq("date", k).maybeSingle();
+        if (cur.error) return;
+        var w;
+        if (!cur.data) w = await DB.sb.from("daily_log").insert({ user_id: userId, date: k, learned: n }).select("learned");
+        else {
+          var q = DB.sb.from("daily_log").update({ learned: (cur.data.learned || 0) + n }).eq("user_id", userId).eq("date", k);
+          q = cur.data.learned == null ? q.is("learned", null) : q.eq("learned", cur.data.learned);
+          w = await q.select("learned");
+        }
+        if (!w.error && w.data && w.data.length) return;
+      }
     } catch (e) { /* offline/lỗi mạng -> bỏ qua, không chặn việc học */ }
   };
 
