@@ -635,8 +635,10 @@
   function isDictQ(t) { return isDict(t) || isListenQ(t); }
   /* thẻ 🎧 Dictation ở thanh trên (learn.js): host bấm -> dạng Nghe từ; bấm 🎮 Từ vựng -> về dạng Nghĩa. Báo lại để tô sáng đúng thẻ */
   document.addEventListener("tjwl-dictmode", function (e) {
-    if (!G.isHost || !G.st || G.st.phase !== "lobby") { G._dOn = null; tellDict(); return; }   /* không đổi được -> tô lại đúng thẻ (audit agy) */
-    var want = !!e.detail; if (want === isDictQ(G.st.qtype)) return;
+    var want = !!e.detail;
+    if (!G.st || (G.isHost ? G.st.phase === "end" : G.cand)) { G.pendingDict = want; return; }   /* trang còn tải / màn kết quả: NHỚ, áp khi về phòng chờ (TJ 2026-12-31: chọn Dictation mà Bắt đầu lại ra Từ vựng) */
+    if (!G.isHost || G.st.phase !== "lobby") { G._dOn = null; tellDict(); return; }   /* không đổi được -> tô lại đúng thẻ (audit agy) */
+    G.pendingDict = null; if (want === isDictQ(G.st.qtype)) return;
     vocabSave(); vocabApplyLS(want ? "dict" : "vocab"); G._dOn = null; tellDict();   /* TJ 2026-11-24: trả lại đúng cài đặt đã nhớ của nhóm đó (không ép về kiểu 1) */
   });
   /* nút 🎮 Chơi game → / 🎧 Dictation → trên thẻ Block (TJ 2026-11-27): chuyển phòng chờ sang đúng loại, lấy cài đặt đã nhớ của loại đó */
@@ -1296,7 +1298,7 @@
     else if (kind === "play" || kind === "dict") {   /* 🎮 Chơi game → (Từ vựng) / 🎧 Dictation → : vào chơi ngay với Block này, mỗi loại lấy cài đặt đã nhớ của nó (TJ 2026-10-15, 2026-11-27) */
       var blk = bpById(TREE.blocks, id); if (!blk || G.bpStarting) return;
       picked = [{ table: "blocks", id: id, title: blk.name }]; G.bpStarting = true;
-      setTimeout(function () { G.bpStarting = false; if (G.st && G.st.phase === "lobby") $("#l-start").click(); }, 600);
+      setTimeout(function () { G.bpStarting = false; var lt = learnTab(); if (G.st && G.st.phase === "lobby" && G.hub !== "test" && (!lt || lt === "dict") && picked.length === 1 && picked[0].id === id && isDictQ(G.st.qtype) === (kind === "dict")) $("#l-start").click(); }, 600);
     } else if (kind === "bk") {   /* chạm thân thẻ = chọn / bỏ (chọn nhiều Block), chưa chơi */
       var blk2 = bpById(TREE.blocks, id); if (!blk2) return;
       var cur = bpExplicit() ? picked.slice() : [], i = cur.findIndex(function (p) { return p.id === id; });
@@ -2583,6 +2585,7 @@
     if (G.soundPh !== "lobby") { G.soundPh = "lobby"; stopAllSound(); }   /* CHỈ lúc đổi màn (renderLobby còn chạy lại mỗi lần phòng gửi trạng thái — tắt hoài sẽ cắt tiếng đọc của Bảng) */
     $("#l-review").hidden = !G.log.length;
     show("s-lobby");
+    if (G.isHost && G.pendingDict != null && G.st && G.st.phase === "lobby") { var pd = G.pendingDict; G.pendingDict = null; setTimeout(function () { document.dispatchEvent(new CustomEvent("tjwl-dictmode", { detail: pd })); }, 0); }
     $("#l-code").textContent = G.room.code;
     applyUI();
     $("#l-host").hidden = !G.isHost; $("#l-wait").hidden = G.isHost; $("#l-hostbtns").hidden = !G.isHost;   /* "Copy link mời" nằm trong thẻ Mã phòng cùng "Quản lý người chơi" (#l-hostbtns); đã bỏ nút Màn hình chung — cũ: không còn trong thẻ mã phòng */
@@ -2644,7 +2647,7 @@
     G.st.teamOf[pid] = ((G.st.teamOf[pid] || 0) % G.st.teams) + 1;
     push(); paintLobbyPlayers();
   });
-  $("#l-auto").addEventListener("click", function () { if (G.isHost) { autoTeams(); push(); paintLobbyPlayers(); } });
+  $("#l-autoteam").addEventListener("click", function () { if (G.isHost && +G.st.teams) { autoTeams(); push(); paintLobbyPlayers(); } });
   function autoTeams() {   /* chia đều: xáo ngẫu nhiên rồi chia vòng, các đội hơn kém nhau tối đa 1 người */
     G.st.teamOf = {};
     shuffle(players().map(function (p) { return p.id; })).forEach(function (pid, i) { G.st.teamOf[pid] = (i % G.st.teams) + 1; });
@@ -2981,7 +2984,11 @@
   try { new IntersectionObserver(function (es) { var h = $("#l-host"); if (h) h.classList.toggle("g-s0vis", es[es.length - 1].isIntersecting); }).observe($("#l-start0")); } catch (e) {}
   $("#l-start0").addEventListener("click", function () { var b = $("#l-start"); if (b && !b.disabled) b.click(); });   /* ▶ ở đầu phòng chờ: cài xong khỏi cuộn xuống (TJ 2026-11-23) */
   $("#l-start").addEventListener("click", async function () {
-    if (!G.isHost) return;
+    if (!G.isHost || G.starting) return;   /* đang khởi tạo ván trước -> bỏ cú bấm lặp */
+    G.starting = true;
+    try { await startMatch(); } finally { G.starting = false; }
+  });
+  async function startMatch() {
     if (G.st && G.st.qtype === "toeic" && !G.tStarting) G.st.qtype = $("#l-qtype").value || "meaning";   /* ▶ của Hub từ vựng không được chạy đề thi còn sót */
     G.tStarting = false;
     if (G.st.scope && G.st.scope.length) await ensurePool(G.st.scope);
@@ -3006,12 +3013,19 @@
     if (window.ga4) window.ga4("game_started", { mode: G.st.mode, qtype: G.st.qtype, players: players().length });
     await sb.from("game_rooms").update({ status: "playing", started_at: new Date().toISOString(), mode: G.st.mode, qtype: G.st.qtype, meaning_lang: G.st.lang, minutes: G.st.minutes, q_seconds: G.st.qs, team_mode: !!G.st.teams, teams: G.st.teams }).eq("id", G.room.id);
     /* mỗi lần bắt đầu = 1 VÁN riêng (lịch sử xem theo ván) */
-    var mr = await sb.from("game_matches").insert({ target: each() ? "each" : tgt(), room_id: G.room.id, title: G.st.title, scope: G.st.scope, mode: G.st.mode, qtype: G.st.qtype, scoring: G.st.scoring || "q", meaning_lang: G.st.lang, minutes: G.st.minutes, q_seconds: G.st.qs, teams: G.st.teams || 0 }).select("id").single();
-    G.st.matchId = mr.data ? mr.data.id : null;
+    var newMatch = async function () { return await sb.from("game_matches").insert({ target: each() ? "each" : tgt(), room_id: G.room.id, title: G.st.title, scope: G.st.scope, mode: G.st.mode, qtype: G.st.qtype, scoring: G.st.scoring || "q", meaning_lang: G.st.lang, minutes: G.st.minutes, q_seconds: G.st.qs, teams: G.st.teams || 0 }).select("id").single(); };
+    var mr = await newMatch(); if (mr.error || !mr.data) mr = await newMatch();
+    if (mr.error || !mr.data) {   /* không có mã ván thì kết quả không lưu / không xem lại được -> về phòng chờ, cho bấm lại */
+      console.warn("game_matches", mr.error);
+      G.st.phase = "lobby"; G.st.scores = {}; G.endAt = 0;
+      await sb.from("game_rooms").update({ status: "lobby" }).eq("id", G.room.id);
+      push(); renderLobby(); alert("Mạng lỗi, chưa tạo được ván. Bấm Bắt đầu lại."); return;
+    }
+    G.st.matchId = mr.data.id;
     if (G.st.mode === "kahoot") hostNextQ(); else { G.qUntil = 0; sendGaps(); push(); }
     clearInterval(G.hostTimer);
     G.hostTimer = setInterval(hostTick, 250);
-  });
+  }
   $("#p-stop").addEventListener("click", function () { if (G.isHost) hostEnd(); });   /* TJ 2026-10-06: bấm Kết thúc là đóng ván luôn, không hỏi */
   function roomLangs() {
     var set = {}; players().forEach(function (p) { set[effLang(p.lang, G.st, "recall", each() ? (p.tg || roomTgt()) : roomTgt())] = 1; });   /* tiếng học của TỪNG người (audit agy #5) */
@@ -4993,7 +5007,7 @@
     if (!e.target.closest || !e.target.closest("#t-start") || !G.isHost || !G.st) return;
     var tt = $("#t-tnum").value, parts = tScopeParts(), sc = $("#t-scope").value; if (!tt || !parts.length) { $("#t-info").textContent = "Chọn đề và Part trước đã."; return; }
     var a = [tt, String(parts[0])], st = G.st, one = sc === "part" || parts.length === 1;
-    var fr = one || sc === "custom" ? +$("#t-from").value || 0 : 0, to = one || sc === "custom" ? +$("#t-to").value || 0 : 0, tg = one || sc === "custom" ? $("#t-tag").value || "" : "";
+    var fr = sc === "part" ? +$("#t-from").value || 0 : 0, to = sc === "part" ? +$("#t-to").value || 0 : 0, tg = one || sc === "custom" ? $("#t-tag").value || "" : "";
     if (!one) { fr = 0; to = 0; }
     st.qtype = "toeic"; st.test = { test: tt, part: parts[0], parts: parts, from: fr, to: to, tag: tg }; st.race = false; st.calm = false; st.auto = true;
     var tm = $("#t-mode").value; if (tExam(tt) === "barron600" && (tm === "exam" || tm === "audio")) tm = "free"; st.exam = tm === "exam"; if (st.exam) tm = "free"; st.race = tm === "race"; st.hostpace = tm === "audio"; st.taud = $("#t-aud") ? $("#t-aud").value : "host"; if (st.exam && st.taud === "host") st.taud = "all"; st.tplay = st.taud !== "off"; if (tExam(tt) === "barron600") st.tplay = false; G.tLastG = ""; st.mode = st.race ? "free" : st.hostpace ? "kahoot" : tm;
@@ -6206,6 +6220,7 @@
     (G.myAns = G.myAns || []).push({ wid: wid, ok: !!ok });   /* để xét đẩy chu kỳ Tony Buzan lúc hết ván (srsAfterMatch) */
     try {
       var r = await sb.from("word_progress").select("attempts,correct").eq("user_id", uid).eq("word_id", wid).maybeSingle();
+      if (r.error) throw r.error;   /* không đọc được số cũ -> bỏ lượt ghi này, đừng đè về 1 */
       var at = ((r.data && r.data.attempts) || 0) + 1, co = ((r.data && r.data.correct) || 0) + (ok ? 1 : 0);
       await sb.from("word_progress").upsert({
         user_id: uid, word_id: wid, attempts: at, correct: co,
@@ -6816,16 +6831,27 @@
       }).join("") + "</tbody></table>";
   }
   /* chuyển lịch sử ván + câu trả lời của "from" sang "to" rồi xoá "from" (ván trùng -> giữ kết quả của "to") */
-  async function mergePlayer(from, to) {
-    var tm = await sb.from("game_results").select("match_id").eq("player_id", to);
-    var have = {}; (tm.data || []).forEach(function (r) { if (r.match_id) have[r.match_id] = 1; });
-    var fr = await sb.from("game_results").select("id,match_id").eq("player_id", from);
-    for (var i = 0; i < (fr.data || []).length; i++) {
-      var r = fr.data[i];
-      if (r.match_id && have[r.match_id]) await sb.from("game_results").delete().eq("id", r.id);
-      else { await sb.from("game_results").update({ player_id: to }).eq("id", r.id); if (r.match_id) have[r.match_id] = 1; }
+  /* Gộp người chơi: lấy ĐỦ dòng (Supabase trả tối đa 1000/lần), lỗi ở bước nào thì DỪNG — xoá người cũ là xoá dây chuyền luôn lịch sử chưa chuyển */
+  async function allResults(pid, cols) {
+    var out = [];
+    for (var pg = 0; ; pg++) {
+      var r = await sb.from("game_results").select(cols).eq("player_id", pid).order("id").range(pg * 1000, pg * 1000 + 999);
+      if (r.error) throw r.error;
+      out = out.concat(r.data || []); if ((r.data || []).length < 1000) return out;
     }
-    await sb.from("game_answers").update({ player_id: to }).eq("player_id", from);
+  }
+  async function mergePlayer(from, to) {
+    var have = {}; (await allResults(to, "id,match_id")).forEach(function (r) { if (r.match_id) have[r.match_id] = 1; });
+    var fr = await allResults(from, "id,match_id");
+    for (var i = 0; i < fr.length; i++) {
+      var r = fr[i], w;
+      if (r.match_id && have[r.match_id]) w = await sb.from("game_results").delete().eq("id", r.id);
+      else { w = await sb.from("game_results").update({ player_id: to }).eq("id", r.id); if (r.match_id) have[r.match_id] = 1; }
+      if (w.error) throw w.error;
+    }
+    var an = await sb.from("game_answers").update({ player_id: to }).eq("player_id", from);
+    if (an.error) throw an.error;
+    if ((await allResults(from, "id")).length) throw new Error("còn kết quả chưa chuyển được, chưa xoá người cũ");
     var d = await sb.from("game_players").delete().eq("id", from);
     if (d.error) throw d.error;
   }

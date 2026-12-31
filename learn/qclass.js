@@ -303,6 +303,7 @@
   window.addEventListener("message", function (e) {
     var d = e.data; if (e.origin !== location.origin || !d || typeof d.type !== "string") return;
     if (d.type === "sw-ctx") { CTX = { inRoom: !!d.inRoom, isHost: !!d.isHost, me: d.me || null, players: d.players || [], room: d.room || "" }; if (!Z && !H) fab.hidden = !(CTX.isHost && CTX.inRoom) || !ov.hidden; tryRestore(); }
+    else if (d.type === "sw-stop" && CTX.isHost && H) closeRun();   /* host chuyển sang thẻ khác */
     else if (d.type === "sw-cmd" && H) {   /* lệnh từ thẻ ⚙ Quản trị của game */
       if (d.cmd === "end") closeRun(); else if (d.cmd === "next") { if (H.ph === "q") reveal(); else if (H.ph === "rev") nextQ(); } else if (d.cmd === "auto") { H.auto = !!d.v; if (!H.auto) { clearTimeout(H.autoT); H.revEnd = 0; } pushState(); }
     }

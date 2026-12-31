@@ -17,7 +17,8 @@
     var f = frameFor(p.kind, p.exam), msg = { type: "sw-class-start", kind: p.kind, exam: p.exam || "", set: p.set, group: p.group, from: p.from, to: p.to, run: p.run, by: p.by };
     pending = msg; setTimeout(function () { if (pending === msg) pending = null; }, 4000); if (f) post(f.contentWindow, msg);   /* luôn giữ lại để gửi lại khi khung nạp xong (tin gửi quá sớm bị mất) */   /* iframe chưa tạo/chưa nạp xong: giữ lại, gửi khi nó xin ngữ cảnh */
   }
-  var openedQz = "";
+  var openedQz = "", qzGame = "", openedKey = "";
+  function swKey(p) { return p.kind === "writing" ? (p.exam === "ielts" ? "ielw" : "wr") : p.exam === "ielts" ? "ielts" : "sp"; }   /* đúng mã thẻ ở js/learn.js */
   function qFwd(p) { frames().forEach(function (f) { if (f.src.indexOf("/learn/" + p.game + "/") >= 0) post(f.contentWindow, { type: "sw-qz", p: p }); }); }
   /* IELTS Reading / Listening cả phòng (learn/ielts/room.js, TJ 2026-12-23): "lr" = trạng thái ván của host, "la" = tiến độ người chơi */
   var openedLr = "", lrKind = "";
@@ -36,7 +37,7 @@
       if (p.t === "qz" && p.ph === "close" && p.run === openedQz) openedQz = "";
       return;
     }
-    if (p.t === "start") { openedRun = p.run; document.dispatchEvent(new CustomEvent("tjwl-sw-open", { detail: p.kind === "writing" ? (p.exam === "ielts" ? "ielw" : "writing") : p.exam === "ielts" ? "ielts" : "speaking" })); setTimeout(function () { deliverStart(p); }, 250); }
+    if (p.t === "start") { openedRun = p.run; openedKey = swKey(p); document.dispatchEvent(new CustomEvent("tjwl-sw-open", { detail: p.kind === "writing" ? (p.exam === "ielts" ? "ielw" : "writing") : p.exam === "ielts" ? "ielts" : "speaking" })); setTimeout(function () { deliverStart(p); }, 250); }
     else if (p.t === "live" && p.phase === "close") { liveFwd(p); if (p.run === openedRun) openedRun = ""; }
     else if (p.t === "live") { if (p.run !== openedRun) { openedRun = p.run; document.dispatchEvent(new CustomEvent("tjwl-sw-open", { detail: p.kind === "writing" ? (p.exam === "ielts" ? "ielw" : "writing") : p.exam === "ielts" ? "ielts" : "speaking" })); setTimeout(function () { liveFwd(p); }, 400); } else liveFwd(p); }
     else if (p.t === "fin") frames().forEach(function (f) { post(f.contentWindow, { type: "sw-class-fin", p: p }); });
@@ -53,7 +54,7 @@
       var c = ctx(); if (!c.isHost || !c.inRoom) return;
       var p = { t: "start", kind: d.kind === "writing" ? "writing" : "speaking", exam: d.exam === "ielts" ? "ielts" : "", set: String(d.set || ""), group: String(d.group || "all"), from: +d.from || 0, to: +d.to || 0, run: Date.now() + "-" + Math.random().toString(36).slice(2, 6), by: c.me && c.me.id };
       send(p); onMsg(p);   /* broadcast không gửi lại cho chính mình -> host tự xử lý */
-    } else if (d.type === "sw-class-send" && d.p) { if (d.p.t === "lr") { openedLr = d.p.ph === "close" ? "" : d.p.run; lrKind = d.p.kind; } send(d.p); }
+    } else if (d.type === "sw-class-send" && d.p) { if (d.p.t === "lr") { openedLr = d.p.ph === "close" ? "" : d.p.run; lrKind = d.p.kind; } if (d.p.t === "qz") { openedQz = d.p.ph === "close" ? "" : d.p.run; qzGame = d.p.game; } if (d.p.t === "live") { if (d.p.phase === "close") openedRun = ""; else { openedRun = d.p.run; openedKey = swKey(d.p); } } send(d.p); }
     else if (d.type === "sw-do") document.dispatchEvent(new CustomEvent("tjwl-sw-do", { detail: d.a }));
     else if (d.type === "sw-leave") document.dispatchEvent(new CustomEvent("tjwl-learn-home"));
     else if (d.type === "sw-focus") document.dispatchEvent(new CustomEvent("tjwl-sw-focus", { detail: !!d.on }));   /* lớp đang làm bài -> thu gọn thanh (js/game.js) */
@@ -63,9 +64,12 @@
   /* host chuyển sang thẻ khác (Từ vựng / TOEIC / EA / Marketing / về trang game) khi lớp đang chạy -> báo cả phòng thoát lớp */
   document.addEventListener("tjwl-learn-shown", function (e) {
     var k = e.detail; if (openedLr && ctx().isHost && k !== lrKind) { openedLr = ""; frames().forEach(function (f) { if (f.src.indexOf(lrSrc(lrKind)) >= 0) post(f.contentWindow, { type: "sw-lr-close" }); }); }
-    if (openedQz && ctx().isHost && k !== "dm" && k !== "ea") { send({ t: "qz", game: "dm", run: openedQz, ph: "close" }); send({ t: "qz", game: "ea", run: openedQz, ph: "close" }); openedQz = ""; }
-    if (!openedRun || !ctx().isHost || k === "sp" || k === "wr" || k === "ielts" || k === "ielw") return;
-    send({ t: "live", run: openedRun, phase: "close" }); openedRun = "";
+    /* host rời ĐÚNG thẻ đang chạy lớp: bảo khung của CHÍNH MÌNH dừng phát (không thì vài giây sau nó kéo cả phòng quay lại), rồi mới báo cả phòng đóng */
+    if (openedQz && ctx().isHost && k !== qzGame) { var qr = openedQz, qg = qzGame; openedQz = ""; frames().forEach(function (f) { if (f.src.indexOf("/learn/" + qg + "/") >= 0) post(f.contentWindow, { type: "sw-stop" }); }); send({ t: "qz", game: qg, run: qr, ph: "close" }); }
+    if (!openedRun || !ctx().isHost || k === openedKey) return;
+    var run = openedRun, kind = openedKey === "wr" || openedKey === "ielw" ? "writing" : "speaking", ex = openedKey === "ielts" || openedKey === "ielw" ? "ielts" : ""; openedRun = "";
+    var f = frameFor(kind, ex); if (f) post(f.contentWindow, { type: "sw-stop" });
+    send({ t: "live", run: run, phase: "close", kind: kind, exam: ex });
   });
   function cmd(kind, c, v) { frames().forEach(function (f) { if (kind && f.src.indexOf(kind === "writing" ? "kind=writing" : kind === "dm" || kind === "ea" ? "/learn/" + kind + "/" : kind === "ielr" || kind === "iell" ? lrSrc(kind) : "kind=speaking") < 0) return; post(f.contentWindow, { type: "sw-cmd", cmd: c, v: v }); }); }
   window.SWClass = { cmd: cmd, attach: function (a) { api = a; }, onMsg: onMsg };

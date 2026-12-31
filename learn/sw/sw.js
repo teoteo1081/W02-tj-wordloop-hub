@@ -1093,6 +1093,10 @@
     else if (d.type === "sw-class-live") liveApply(d.p);
     else if (d.type === "sw-class-fin" && d.p) liveFin(d.p.pid);
     else if (d.type === "sw-class-rdy" && d.p) liveRdy(d.p.pid);
+    else if (d.type === "sw-stop" && CTX.isHost && LIVE) {   /* host chuyển sang thẻ khác: ngừng phát lớp này */
+      S.leftRun = LIVE.run; LIVE = null; clearTimer(); stopSpeech(); try { speechSynthesis.cancel(); } catch (x) {} try { sessionStorage.removeItem("sw-live-v1"); } catch (x) {}
+      toParent({ type: "sw-admin", p: { on: false, kind: S.kind } }); S.screen = "home"; render();
+    }
     else if (d.type === "sw-cmd" && CTX.isHost && LIVE) {   /* lệnh từ thẻ Quản trị */
       var c = d.cmd, v = d.v;
       if (c === "end") liveAct("lend"); else if (c === "stop") liveAct("lstop"); else if (c === "next") liveAct("lnext"); else if (c === "start") liveAct("lstart");
