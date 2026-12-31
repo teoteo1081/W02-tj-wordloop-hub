@@ -666,11 +666,11 @@
       srcBlocks = whereIn(d.blocks, "batch_id", srcBatches.map(function (b) { return b.id; })).sort(bySort);
       srcWords = whereIn(d.words, "block_id", srcBlocks.map(function (b) { return b.id; })).sort(bySort);
     } else {
-      srcBatches = await sbList("batches", function (q) { return q.eq("page_id", pageId).order("sort"); });
+      srcBatches = (await sbListAll("batches", function (q) { return q.eq("page_id", pageId); })).sort(bySort);
       var bIds = srcBatches.map(function (b) { return b.id; });
-      srcBlocks = bIds.length ? await sbList("blocks", function (q) { return q.in("batch_id", bIds).order("sort"); }) : [];
+      srcBlocks = bIds.length ? (await sbListAll("blocks", function (q) { return q.in("batch_id", bIds); })).sort(bySort) : [];
       var blkIds = srcBlocks.map(function (b) { return b.id; });
-      srcWords = blkIds.length ? await sbList("words", function (q) { return q.in("block_id", blkIds).order("sort"); }) : [];
+      srcWords = blkIds.length ? (await sbListAll("words", function (q) { return q.in("block_id", blkIds); })).sort(bySort) : [];
     }
 
     var newPage = await insertOne("pages", {
@@ -785,15 +785,15 @@
       srcBlocks = whereIn(d.blocks, "batch_id", srcBatches.map(function (b) { return b.id; })).sort(bySort);
       srcWords = whereIn(d.words, "block_id", srcBlocks.map(function (b) { return b.id; })).sort(bySort);
     } else {
-      srcSections = await sbList("sections", function (q) { return q.eq("notebook_id", notebookId).order("sort"); });
+      srcSections = (await sbListAll("sections", function (q) { return q.eq("notebook_id", notebookId); })).sort(bySort);
       var secIds0 = srcSections.map(function (s) { return s.id; });
-      srcPages = secIds0.length ? await sbList("pages", function (q) { return q.in("section_id", secIds0).order("sort"); }) : [];
+      srcPages = secIds0.length ? (await sbListAll("pages", function (q) { return q.in("section_id", secIds0); })).sort(bySort) : [];
       var pageIds0 = srcPages.map(function (p) { return p.id; });
-      srcBatches = pageIds0.length ? await sbList("batches", function (q) { return q.in("page_id", pageIds0).order("sort"); }) : [];
+      srcBatches = pageIds0.length ? (await sbListAll("batches", function (q) { return q.in("page_id", pageIds0); })).sort(bySort) : [];
       var batchIds0 = srcBatches.map(function (b) { return b.id; });
-      srcBlocks = batchIds0.length ? await sbList("blocks", function (q) { return q.in("batch_id", batchIds0).order("sort"); }) : [];
+      srcBlocks = batchIds0.length ? (await sbListAll("blocks", function (q) { return q.in("batch_id", batchIds0); })).sort(bySort) : [];
       var blockIds0 = srcBlocks.map(function (b) { return b.id; });
-      srcWords = blockIds0.length ? await sbList("words", function (q) { return q.in("block_id", blockIds0).order("sort"); }) : [];
+      srcWords = blockIds0.length ? (await sbListAll("words", function (q) { return q.in("block_id", blockIds0); })).sort(bySort) : [];
     }
 
     /* hub_id: nếu dán vào LÀM CON của 1 Notebook khác thì PHẢI theo đúng

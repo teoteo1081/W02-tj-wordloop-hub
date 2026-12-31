@@ -2585,6 +2585,7 @@
     if (G.soundPh !== "lobby") { G.soundPh = "lobby"; stopAllSound(); }   /* CHỈ lúc đổi màn (renderLobby còn chạy lại mỗi lần phòng gửi trạng thái — tắt hoài sẽ cắt tiếng đọc của Bảng) */
     $("#l-review").hidden = !G.log.length;
     show("s-lobby");
+    if (!G.isHost && !G.cand && G.pendingDict != null) { G.pendingDict = null; G._dOn = null; tellDict(); }   /* người chơi: không đổi được -> tô lại đúng thẻ */
     if (G.isHost && G.pendingDict != null && G.st && G.st.phase === "lobby") { var pd = G.pendingDict; G.pendingDict = null; setTimeout(function () { document.dispatchEvent(new CustomEvent("tjwl-dictmode", { detail: pd })); }, 0); }
     $("#l-code").textContent = G.room.code;
     applyUI();
@@ -2612,6 +2613,7 @@
       $("#l-min").value = st.minutes || G.room.minutes; $("#l-qs").value = st.qs || G.room.q_seconds;
       $("#l-target").value = roomTgt(); $("#l-tforce").checked = !!st.tforce;
       $("#l-lang").value = roomLang(st); $("#l-teamn").value = String(st.teams || 0); $("#l-force").checked = !!st.force;
+      if ($("#l-hostplay")) { $("#l-hostplay").checked = st.hostplay !== false; if ($("#t-hostplay")) $("#t-hostplay").checked = st.hostplay !== false; }
       $("#l-auto").checked = st.auto !== false; paintAutoTime();
       $("#l-sound").checked = st.sound !== false;
       paintForceWrap();
@@ -2985,6 +2987,7 @@
   $("#l-start0").addEventListener("click", function () { var b = $("#l-start"); if (b && !b.disabled) b.click(); });   /* ▶ ở đầu phòng chờ: cài xong khỏi cuộn xuống (TJ 2026-11-23) */
   $("#l-start").addEventListener("click", async function () {
     if (!G.isHost || G.starting) return;   /* đang khởi tạo ván trước -> bỏ cú bấm lặp */
+    if (G.pendingDict != null && G.st && G.st.phase === "lobby") { var pd = G.pendingDict; G.pendingDict = null; document.dispatchEvent(new CustomEvent("tjwl-dictmode", { detail: pd })); }   /* bấm Bắt đầu khi lựa chọn thẻ còn đang chờ áp */
     G.starting = true;
     try { await startMatch(); } finally { G.starting = false; }
   });
@@ -6294,7 +6297,7 @@
       if (st.qtype === "toeic" && !st.test) st.qtype = "meaning";
     }
     picked = (st.scope || []).map(function (p) { return { table: p.table, id: p.id, title: p.title || p.id }; });
-    st.phase = "lobby"; st.scores = {}; st.q = null; st.matchId = null;
+    st.phase = "lobby"; st.scores = {}; st.q = null; st.matchId = null; G.pendingDict = null;   /* chơi lại đúng kiểu của ván đó, không lấy thẻ vừa bấm */
     G.answers = []; G.endAt = 0; G.qUntil = 0; G.lastN = -1; G.srsHtml = ""; G.inHist = false; G.rvMatch = null;
     if (st.qtype === "toeic") G.tStarting = true;
     push(); renderLobby();
@@ -6452,7 +6455,7 @@
     if (!plazaLocked() || !G.st || G.st.qtype === "toeic" || G.hub === "test") return;   /* đề TOEIC giữ giờ riêng của đề */
     var R = G.room || {};
     G.st.qs = +R.q_seconds || 15; G.st.calm = false; G.st.auto = true;
-    if (isDuel()) { G.st.mode = "race"; G.st.race = true; G.st.auto = false; G.st.minutes = 3; }
+    if (isDuel()) { G.st.mode = "free"; G.st.race = true; G.st.auto = false; G.st.minutes = 3; }
     else { G.st.mode = R.mode && R.mode !== "free" ? R.mode : "kahoot"; G.st.race = false; G.st.minutes = +R.minutes || 5; }
   }
   function paintPlazaBtns() {
@@ -6972,6 +6975,7 @@
     return true;
   }
   async function replayMatch(mid) {
+    G.pendingDict = null;
     if (!G.isHost || !G.st) { alert("Chỉ host mới bắt đầu được ván mới."); return; }
     if (!(await hostPrepLobby())) return;   /* TJ 2026-10-06: đang chơi dở -> tự kết thúc ván rồi sang phòng chờ, không bắt bấm lại */
     var r = await sb.from("game_matches").select("scope,title,mode,qtype,meaning_lang,q_seconds").eq("id", mid).maybeSingle();

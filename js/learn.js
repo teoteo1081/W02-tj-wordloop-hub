@@ -79,7 +79,7 @@
       paintCur();
     });
   }
-  document.addEventListener("click", function (e) { if (bpop && !e.target.closest(".g-barron") && !e.target.closest('[data-learn="barron"]')) closeBarron(); });
+  document.addEventListener("click", function (e) { if (bpop && !e.target.closest(".g-barron") && !e.target.closest('[data-learn="barron"]') && !e.target.closest("#cx-pop")) closeBarron(); });
   nav.addEventListener("click", function (e) {
     var b = e.target.closest("[data-learn]"); if (!b || b.disabled) return;
     if (b.dataset.learn === "barron") { toggleBarron(b); return; }   /* TJ 2026-10-25: thẻ Barron 600 = hộp 2 lựa chọn (Từ vựng / Words in Context), không đổi thẻ đang mở */
@@ -99,7 +99,7 @@
     function closePop() { pop.hidden = true; path.setAttribute("aria-expanded", "false"); }
     function openPop() {
       var on = nav.querySelector("[data-learn].on"); pop.textContent = "";
-      [].slice.call(nav.querySelectorAll("[data-learn]")).forEach(function (nb) {
+      [].slice.call(nav.querySelectorAll("[data-learn]:not([hidden])")).forEach(function (nb) {
         var it = document.createElement("button"); it.type = "button"; it.dataset.cx = nb.dataset.learn; it.textContent = nb.textContent.trim(); it.disabled = !!nb.disabled; it.setAttribute("role", "option");
         if (nb === on) { it.className = "on"; it.setAttribute("aria-selected", "true"); } pop.appendChild(it);
       });
