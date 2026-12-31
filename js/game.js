@@ -5960,6 +5960,17 @@
     var vv = window.visualViewport; if (!vv) return;
     var f = function () { var kb = Math.max(0, innerHeight - vv.height - vv.offsetTop), cb = document.getElementById("cb-bar"); document.documentElement.style.setProperty("--kb", (kb > 60 ? kb : (cb ? cb.offsetHeight : 0)) + "px"); };
     vv.addEventListener("resize", f); vv.addEventListener("scroll", f); setTimeout(f, 1500);
+    /* 📱 Android: bàn phím bật thì ô gõ (dính đáy) đè lên câu nghĩa dài -> cuộn cho câu hỏi lên đầu màn (TJ 2026-12-31). CHỈ Android: iPhone chưa thử được nên giữ nguyên */
+    if (!/Android/i.test(navigator.userAgent)) return;
+    var lift = function () {
+      var t = document.getElementById("p-typein"), q = document.getElementById("p-vi"), row = document.getElementById("p-type");
+      if (!t || !q || !row || row.hidden || document.activeElement !== t || t.dataset.done === "1") return;
+      var a = q.getBoundingClientRect(), b = row.getBoundingClientRect();
+      if (a.height && a.bottom > b.top + 2 && a.top < b.bottom && a.top > 40) window.scrollBy(0, a.top - 24);
+    };
+    var later = function () { setTimeout(lift, 350); };
+    vv.addEventListener("resize", later); document.addEventListener("focusin", later);
+    new MutationObserver(later).observe(document.getElementById("p-vi"), { childList: true, subtree: true, characterData: true });
   })();
   /* 📱 Chấm xong mà bàn phím vẫn mở (cố ý giữ, để gõ câu sau): cuộn kết quả của MÌNH lên trên bàn phím (TJ 2026-12-27).
      Game nằm trong iframe nên phải hỏi visualViewport của trang ngoài; chừa 64px cho thanh gợi ý mật khẩu/thẻ của iPhone. */
