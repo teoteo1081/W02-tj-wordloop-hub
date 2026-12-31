@@ -839,13 +839,13 @@ const test2 = {
                 { key: "NO", text: "NO" },
                 { key: "NOT GIVEN", text: "NOT GIVEN" }
               ],
-              answer: "YES",
-              accept: ["yes"],
+              answer: "NOT GIVEN",
+              accept: ["not given"],
               evidence: {
                 ref: "F",
-                quote: "Public authorities must abandon sensationalist scarcity theatre and invest in institutions that build civic transparency..."
+                quote: "Environmental ministries and non-governmental advocacy groups remain deeply addicted to alarmist rhetoric, partly because catastrophe narratives generate sensational headlines and drive short-term political donations."
               },
-              explanationVi: "Tác giả phê phán việc các tổ chức nghiện dùng luận điệu báo động giật gân để gây quỹ và yêu cầu từ bỏ thứ 'kịch trường cạn kiệt giật gân' này để hướng tới sự minh bạch -> YES."
+              explanationVi: "Đoạn F chỉ phê phán các bộ môi trường và tổ chức phi chính phủ nghiện lối nói báo động vì nó tạo tin giật gân và thu hút tiền quyên góp. Bài không nói gì về việc đặt tính chính xác khoa học lên trên chuyện gây quỹ -> NOT GIVEN."
             },
             {
               q: 40,

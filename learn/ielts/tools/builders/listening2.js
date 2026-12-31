@@ -1131,12 +1131,12 @@ const test2 = {
               wordLimit: "ONE_WORD_OR_NUMBER",
               stem: "Bioreporter cells alter light emission when detecting toxic {{gap}} in water.",
               answer: "cadmium",
-              accept: ["cadmium"],
+              accept: ["cadmium", "metals", "mercury"],
               evidence: {
                 ref: "L2-S4-T10",
                 quote: "When exposed to toxic heavy metals such as cadmium or industrial mercury, these engineered cellular sensors modulate their light output..."
               },
-              explanationVi: "Tế bào cảm biến sinh học thay đổi độ phát sáng khi phát hiện kim loại nặng độc hại như cadmi (cadmium) -> đáp án là 'cadmium'."
+              explanationVi: "Lời thoại nói 'toxic heavy metals such as cadmium or industrial mercury': cảm biến đổi độ phát sáng khi gặp kim loại độc trong nước -> nhận 'cadmium', 'mercury' hoặc 'metals'."
             },
             {
               q: 40,

@@ -2603,15 +2603,15 @@
                       "text": "NOT GIVEN"
                     }
                   ],
-                  "answer": "YES",
+                  "answer": "NOT GIVEN",
                   "accept": [
-                    "yes"
+                    "not given"
                   ],
                   "evidence": {
                     "ref": "F",
-                    "quote": "Public authorities must abandon sensationalist scarcity theatre and invest in institutions that build civic transparency..."
+                    "quote": "Environmental ministries and non-governmental advocacy groups remain deeply addicted to alarmist rhetoric, partly because catastrophe narratives generate sensational headlines and drive short-term political donations."
                   },
-                  "explanationVi": "Tác giả phê phán việc các tổ chức nghiện dùng luận điệu báo động giật gân để gây quỹ và yêu cầu từ bỏ thứ 'kịch trường cạn kiệt giật gân' này để hướng tới sự minh bạch -> YES."
+                  "explanationVi": "Đoạn F chỉ phê phán các bộ môi trường và tổ chức phi chính phủ nghiện lối nói báo động vì nó tạo tin giật gân và thu hút tiền quyên góp. Bài không nói gì về việc đặt tính chính xác khoa học lên trên chuyện gây quỹ -> NOT GIVEN."
                 },
                 {
                   "q": 40,
@@ -10127,13 +10127,15 @@
                   "stem": "Bioreporter cells alter light emission when detecting toxic {{gap}} in water.",
                   "answer": "cadmium",
                   "accept": [
-                    "cadmium"
+                    "cadmium",
+                    "metals",
+                    "mercury"
                   ],
                   "evidence": {
                     "ref": "L2-S4-T10",
                     "quote": "When exposed to toxic heavy metals such as cadmium or industrial mercury, these engineered cellular sensors modulate their light output..."
                   },
-                  "explanationVi": "Tế bào cảm biến sinh học thay đổi độ phát sáng khi phát hiện kim loại nặng độc hại như cadmi (cadmium) -> đáp án là 'cadmium'."
+                  "explanationVi": "Lời thoại nói 'toxic heavy metals such as cadmium or industrial mercury': cảm biến đổi độ phát sáng khi gặp kim loại độc trong nước -> nhận 'cadmium', 'mercury' hoặc 'metals'."
                 },
                 {
                   "q": 40,
