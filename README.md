@@ -240,6 +240,12 @@ Mỗi Block card trong danh sách Block (chưa mở) có **preview nhanh** (`app
 
 ## Việc còn dang dở
 
+### Đợt rà game 2026-12-31 (nhánh `fix/game-audit-2026-12-31`, game v508, CHƯA lên web — chờ TJ)
+- Đã thử trên giả lập Android, Chrome, WebKit. **Còn nợ iPhone thật** — kiểm đầu tiên: bàn phím bật trong Dictation có che câu nghĩa không (bản sửa mới chỉ áp cho Android).
+- Còn mắc: vào phòng khác trong cùng tab còn mở thẻ cũ; Android còn che một phần nút Nghe; vài chữ tiếng Việt ở khung TOEIC, mẹo chiến thuật, nhận xét AI, EA/DM học một mình.
+- Chờ TJ: EA/DM người cuối trả lời là chốt ngay (giữ hay chờ thêm).
+- Chưa đụng: chạy lại file SQL đổi ngôn ngữ mọi hồ sơ sang English; hai yêu cầu AI cùng lúc vượt hạn mức 3 Block/ngày; thiếu file SQL cho cột `rules` và bảng `vocab_saves`.
+
 ### Notebook AI_1–3 và EA 2027 Part I–III (2026-12-23)
 
 - 6 Notebook, mỗi cái 8 bài tự soạn + 80 từ (vi/en/zh/es), đã nạp Supabase ở chế độ `restricted` (chỉ Admin thấy). AI ở Hub TJ (`hub_toeic_hub`), EA ở Hub EA2025.
