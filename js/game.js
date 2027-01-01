@@ -515,6 +515,7 @@
     $$("#n-langs [data-ml], #l-langs [data-ml], #l-langs2 [data-ml]").forEach(function (b) { b.classList.toggle("on", b.dataset.ml === G.myLang); });
     $("#p-typein").placeholder = T("type_ph");
     paintForce(); if (typeof syncPressed === "function") syncPressed();
+    try { paintSoundBtn(); } catch (e) {}   /* nút 🔊 Có tiếng + nhãn âm lượng vẽ bằng JS: đổi tiếng giao diện phải vẽ lại, không thì còn chữ tiếng cũ */
     if (G.room) { $("#g-room-badge").textContent = T("room") + " " + G.room.code; $("#l-info").textContent = scopeInfo(G.st); }
   }
   /* host 🔒 ép tiếng NGHĨA cho cả phòng -> nhãn nhỏ cạnh ô 🌐 Language: "🔒 Nghĩa: 🇨🇳 中文" (TJ 2026-10-03: "đổi qua tiếng
