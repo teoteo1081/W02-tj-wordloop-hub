@@ -363,6 +363,6 @@ body.lhost.one #app:has(> .hostbar.below) > .top .t { padding-right:150px; }   /
 @media (pointer:coarse) { .card:has(> textarea:focus) > .kbw { display:flex; } }
 /* đang gõ mà màn thấp (bàn phím làm co khung): ảnh đề nhường chỗ cho ô gõ */
 @media (pointer:coarse) and (max-height:600px) {
-   body.one #app:has(textarea:focus) > .card:has(> .imgwrap) > .imgwrap img { max-height:20vh !important; }
-   body.one #app > .card:has(> .timer):has(> textarea:focus) { min-height:172px; }
+   body.one #app:has(.kbw):has(textarea:focus) > .card:has(> .imgwrap) > .imgwrap img { max-height:20vh !important; }
+   body.one #app > .card:has(> .kbw):has(> textarea:focus) { min-height:172px; }
 }
