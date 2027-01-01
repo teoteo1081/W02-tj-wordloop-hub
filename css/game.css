@@ -3217,3 +3217,9 @@ body.learn-lr #g-side,body.learn-lr #h-sidetab,body.learn-lr #h-sidebd,body.lear
   body.g-playing .g-clock:has(.g-pml:not([hidden])) .g-vol{width:48px}
   body.g-playing .g-clock:has(.g-pml:not([hidden])) .g-qtools{gap:4px}
 }
+/* chừa sẵn chỗ cho hình người chọn dưới đáp án: ô không cao thêm lúc hiện hình, 4 ô khỏi giật (đo iPhone 2027-01-01) */
+#p-opts:not(.g-tbook):not(.g-opts-1) > .g-opt{min-height:68px;padding-top:4px;padding-bottom:4px}
+#p-opts:not(.g-tbook):not(.g-opts-1) > .g-opt .g-pickers .g-av{width:22px;height:22px;font-size:13px}
+#p-opts:not(.g-tbook):not(.g-opts-1):not(:empty) ~ #p-msg:empty{min-height:2.7em}
+#p-opts:not(.g-tbook):not(.g-opts-1) > .g-opt{gap:0}
+#p-opts:not(.g-tbook):not(.g-opts-1) > .g-opt .g-pickers{margin-top:0}

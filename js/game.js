@@ -3595,7 +3595,10 @@
       if (tq) bar.style.width = mq.done ? "0%" : Math.max(0, Math.min(100, (G.tQEnd - Date.now()) / ((G.st.qs || 20) * 1000) * 100)) + "%";
       else if (G.st && G.st.mode === "kahoot" && G.qUntilLocal) bar.style.width = Math.max(0, Math.min(100, (G.qUntilLocal - Date.now()) / ((G.qLimit || G.st.qs || 15) * 1000) * 100)) + "%";
       else bar.style.width = "0%";
-      bar.parentNode.hidden = !(tq || (G.st && G.st.mode === "kahoot" && G.qUntilLocal));   /* thanh giờ từng câu: không có giờ câu thì ẩn (trước: vạch rỗng chiếm ~17px) */
+      var barOn = !!(tq || (G.st && G.st.mode === "kahoot" && G.qUntilLocal));
+      if (barOn) G.qbarMatch = G.st.matchId || G.st.started || "m";   /* KHÔNG dùng G.endAt: mỗi tin trạng thái tính lại nó */
+      bar.parentNode.hidden = !(barOn || (G.st && G.st.mode === "kahoot" && G.qbarMatch === (G.st.matchId || G.st.started || "m")));   /* thanh giờ từng câu: ván không có giờ câu thì ẩn; ván có giờ thì lúc hiện đáp án vẫn GIỮ CHỖ, khỏi giật ~17px */
+      bar.parentNode.style.visibility = barOn ? "" : "hidden";
       if (G.st && G.st.mode === "free" && Date.now() >= G.endAt) { $("#p-next").hidden = true; lockAll(T("time_up")); }
       if (!G.isHost) {
         var hostHere = hostOnline();
