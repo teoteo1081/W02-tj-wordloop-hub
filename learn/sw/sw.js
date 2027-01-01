@@ -448,6 +448,7 @@
     if (L.phase !== "ready") h += othersHtml(t.q) + (run ? "" : boardHtml());
     if (run && spk) h += rosterHtml(false);
     if (hostbar && !below) { var ti = h.indexOf("</div></div>") + 12; h = h.slice(0, ti) + hostbar + h.slice(ti); }   /* thanh điều khiển của host DÍNH Ở ĐẦU màn (cuộn đâu cũng thấy; ảnh to không đẩy nút xuống khuất) */
+    document.body.classList.toggle("lhost", !!host);   /* host: game mẹ đặt nút 📌 Quản trị đè góc trên phải -> sw.css chừa chỗ */
     app.innerHTML = h; dockLive(); fitPrompt(); smoothBar(); liveTick(); adminSync();
     if (S.kind === "speaking" && L.phase === "resp" && $("#live")) liveUpd();   /* vẽ lại giữa chừng không làm mất phụ đề + tô màu đề */
   }
