@@ -6011,7 +6011,7 @@
     var t = $("#p-typein"); if (t && !$("#p-type").hidden) t.focus();   /* giữ bàn phím */
   });
   /* 📱 iPhone (đo máy thật 2027-01-01): chạm "Gửi"/"Câu tiếp"/🔊 làm ô gõ mất focus -> bàn phím sập, câu sau phải chạm lại. Chặn mousedown thì focus ở yên, click vẫn chạy */
-  $("#p-type").addEventListener("mousedown", function (e) { if (e.target.closest("button")) e.preventDefault(); });
+  ["#p-type", "#p-saywrap", "#p-hintrow"].forEach(function (sel) { var el = $(sel); if (el) el.addEventListener("mousedown", function (e) { if (e.target.closest("button")) e.preventDefault(); }); });   /* cả 🔊 Nghe, 1×, 💡 Gợi ý chữ */
   $("#p-type").addEventListener("submit", function (e) {
     e.preventDefault();
     if ($("#p-typein").dataset.done === "1") {   /* đã gửi: Enter = Câu tiếp (giữ focus -> bàn phím không sập, câu sau gõ luôn) */

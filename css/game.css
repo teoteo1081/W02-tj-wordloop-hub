@@ -3224,3 +3224,4 @@ body.learn-lr #g-side,body.learn-lr #h-sidetab,body.learn-lr #h-sidebd,body.lear
 #p-opts:not(.g-tbook):not(.g-opts-1) > .g-opt{gap:0}
 #p-opts:not(.g-tbook):not(.g-opts-1) > .g-opt .g-pickers{margin-top:0}
 @media (max-width:560px){ body.g-playing .g-clock:has(.g-pml[hidden]){flex-wrap:wrap} body.g-playing .g-clock:has(.g-pml[hidden]) #p-mode{order:9;flex:1 0 100%;line-height:1.3;margin-top:-4px} }
+@media (max-width:420px){ #p-opts:not(.g-tbook):not(.g-opts-1) > .g-opt{min-height:60px} }   /* 1 cột: chỉ cao vừa đủ chữ + hình người chọn */
