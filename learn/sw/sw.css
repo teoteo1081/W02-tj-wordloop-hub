@@ -356,3 +356,4 @@ select option { color:#222; background:#fff; }
 /* host trong phòng game: nút 📌 Quản trị (game.css #g-righthandle) nằm đè góc trên phải khung này -> đừng để nút nào chui xuống dưới nó */
 body.lhost .top { padding-right:38px; }
 body.lhost.one #app > .hostbar.below { right:46px; }
+body.lhost.one #app:has(> .hostbar.below) > .top .t { padding-right:150px; }   /* nút host dời vào 46px thì tiêu đề cũng chừa thêm */
