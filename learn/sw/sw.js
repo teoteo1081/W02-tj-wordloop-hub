@@ -404,7 +404,7 @@
     var t = curTask(), tm = liveTimes(), run = L.phase === "prep" || L.phase === "resp", last = S.i >= S.tasks.length - 1, act = meActive(L), mybox = "";
     var fin = '<button class="rec big" data-act="lfin" style="width:100%;margin-top:8px">' + T_("⏹ Xong") + '</button>';
     if (act && L.phase === "resp" && !L.mineOn) mybox = '<p class="sub" style="margin-top:8px">' + T_(L.my === "grading" ? "✓ Đã nộp — AI đang chấm…" : "✓ Đã nộp") + "</p>";
-    else if (act && L.phase === "resp") mybox = spk ? '<div class="live" id="live"><i>🎤 Mic của bạn đang bật — hãy nói…</i></div>' + (SR || MOCK ? "" : '<textarea id="manual" placeholder="Trình duyệt không nhận giọng: gõ lại điều bạn nói"></textarea>') + fin : '<textarea id="ans" placeholder="' + T_("Gõ bài viết của bạn…") + '"></textarea>' + fin;
+    else if (act && L.phase === "resp") mybox = spk ? '<div class="live" id="live"><i>🎤 Mic của bạn đang bật — hãy nói…</i></div>' + (SR || MOCK ? "" : '<textarea id="manual" placeholder="Trình duyệt không nhận giọng: gõ lại điều bạn nói"></textarea>') + fin : '<textarea id="ans" placeholder="' + T_("Gõ bài viết của bạn…") + '"></textarea>' + kbWords(t) + fin;
     else if (!L.ai && myTurn(L) && L.phase === "resp") mybox = fin;
     else if (act) mybox = '<p class="sub">' + (spk ? "Đến lượt bạn — hết giờ chuẩn bị máy tự bật mic." : T_("Chuẩn bị viết…")) + "</p>";
     if (L.phase === "prep" && !L.sp) mybox = '<p class="sub">' + T_("Cả phòng cùng chuẩn bị — xong thì bấm \"Sẵn sàng\".") + '</p>';
@@ -603,7 +603,7 @@
       h += '<div class="card"><div class="row"><span class="badge ' + (ph === "resp" ? "resp" : "prep") + '">' + badge + '</span></div>' + (ph === "hear" ? '<p class="sub">' + T_("Đọc xong câu hỏi, đồng hồ chuẩn bị mới chạy.") + '</p>' : '<div class="timer ' + (ph === "resp" ? "resp" : "prep") + '" id="tm">0:00</div><div class="bar ' + (ph === "resp" ? "resp" : "") + '"><i id="pg"></i></div>');
       if (ph === "resp" && S.kind === "speaking" && !MIC_ON) h += '<p class="sub">' + T_("🎧 Nói trên HelloTalk · web chỉ đếm giờ (không ghi âm, không chấm)") + '</p>';
       else if (ph === "resp" && S.kind === "speaking") h += '<div class="live" id="live"><i>🎤 Hãy nói… lời bạn nói sẽ hiện ở đây</i></div>' + (SR || MOCK ? "" : '<textarea id="manual" placeholder="Trình duyệt không nhận giọng: gõ lại điều bạn đã nói…"></textarea>');
-      if (ph === "resp" && S.kind === "writing") h += '<textarea id="ans" placeholder="' + T_("Gõ bài viết của bạn ở đây…") + '" autofocus>' + esc(S.text || "") + '</textarea><p class="sub" id="wc">' + T_("{0} từ", 0) + '</p>';
+      if (ph === "resp" && S.kind === "writing") h += '<textarea id="ans" placeholder="' + T_("Gõ bài viết của bạn ở đây…") + '" autofocus>' + esc(S.text || "") + '</textarea>' + kbWords(S.tasks[S.i]) + '<p class="sub" id="wc">' + T_("{0} từ", 0) + '</p>';
       h += "</div>";
       h += '<div class="bottom"><div class="in">' + (ph === "resp" ? '<button class="' + (S.kind === "speaking" ? "rec" : "pri") + ' big" data-act="stop">' + (S.kind === "speaking" ? (MIC_ON ? "⏹ Xong, nộp bài" : T_("⏹ Xong")) : T_("✔ Nộp bài")) + "</button>" : '<button class="big" data-act="skipprep">' + T_("Bắt đầu nói ngay ▶") + '</button>') + "</div></div>";
     }
@@ -614,6 +614,8 @@
   function imgHtml(t) {   /* ảnh đề + dòng ghi nguồn nhỏ (ảnh tự do trên Wikimedia Commons) */
     return '<img src="' + esc(t.image) + '" alt="" style="max-width:100%;max-height:min(420px,38vh);object-fit:contain;border-radius:10px;display:block;margin:0 auto">' + (t.credit ? '<div class="sub imgcred" style="font-size:11px;text-align:center;margin-top:4px">' + esc(T_(t.credit)) + "</div>" : "");
   }
+  /* ⌨️ bàn phím điện thoại đẩy ảnh đề + 2 từ bắt buộc khỏi màn -> nhắc lại 2 từ ngay dưới ô gõ (CSS chỉ hiện khi đang gõ trên máy cảm ứng) */
+  function kbWords(t) { return t && t.type === "sentence" ? '<div class="kbw">' + t.words.map(function (w) { return "<span>" + esc(w) + "</span>"; }).join("<i>+</i>") + "</div>" : ""; }
   function promptHtml(t) {
     var h = "";
     if (t.type === "read_aloud") h += '<div class="prompt read">' + esc(t.text) + "</div>";

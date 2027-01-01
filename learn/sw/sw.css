@@ -357,3 +357,12 @@ select option { color:#222; background:#fff; }
 body.lhost .top { padding-right:38px; }
 body.lhost.one #app > .hostbar.below { right:46px; }
 body.lhost.one #app:has(> .hostbar.below) > .top .t { padding-right:150px; }   /* nút host dời vào 46px thì tiêu đề cũng chừa thêm */
+/* 2 từ bắt buộc nhắc lại dưới ô gõ, chỉ lúc đang gõ trên máy cảm ứng */
+.kbw { display:none; justify-content:center; align-items:center; flex-wrap:wrap; gap:6px; margin:4px 0 0; font-weight:800; font-size:15px; }
+.kbw span { padding:2px 12px; border-radius:999px; background:#d97757; color:#fff; } .kbw i { font-style:normal; color:var(--muted); }
+@media (pointer:coarse) { .card:has(> textarea:focus) > .kbw { display:flex; } }
+/* đang gõ mà màn thấp (bàn phím làm co khung): ảnh đề nhường chỗ cho ô gõ */
+@media (pointer:coarse) and (max-height:600px) {
+   body.one #app:has(textarea:focus) > .card:has(> .imgwrap) > .imgwrap img { max-height:20vh !important; }
+   body.one #app > .card:has(> .timer):has(> textarea:focus) { min-height:172px; }
+}
