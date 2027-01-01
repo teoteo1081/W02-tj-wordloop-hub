@@ -241,7 +241,8 @@ Mỗi Block card trong danh sách Block (chưa mở) có **preview nhanh** (`app
 ## Việc còn dang dở
 
 ### Đợt rà game 2026-12-31 (nhánh `fix/game-audit-2026-12-31`, game v508, CHƯA lên web — chờ TJ)
-- Đã thử trên giả lập Android, Chrome, WebKit. **Còn nợ iPhone thật** — kiểm đầu tiên: bàn phím bật trong Dictation có che câu nghĩa không (bản sửa mới chỉ áp cho Android).
+- Đã thử trên giả lập Android, Chrome, WebKit; iPhone thật (2027-01-01, qua máy chủ giả, game v511): Dictation (bàn phím không che câu nghĩa; đã sửa bàn phím đóng khi bấm nút), Từ vựng (đã sửa nhảy khung khi hiện đáp án, còn một hàng xê 4px), TOEIC Part 1.
+- **Chưa thử trên iPhone:** Barron, Speaking/Writing, IELTS Reading/Listening, EA, Digital Marketing, các Part TOEIC khác, giao diện tiếng khác, đồng bộ host ↔ người chơi hai máy.
 - Còn mắc: vào phòng khác trong cùng tab còn mở thẻ cũ; Android còn che một phần nút Nghe; vài chữ tiếng Việt ở khung TOEIC, mẹo chiến thuật, nhận xét AI, EA/DM học một mình.
 - Chờ TJ: EA/DM người cuối trả lời là chốt ngay (giữ hay chờ thêm).
 - Chưa đụng: chạy lại file SQL đổi ngôn ngữ mọi hồ sơ sang English; hai yêu cầu AI cùng lúc vượt hạn mức 3 Block/ngày; thiếu file SQL cho cột `rules` và bảng `vocab_saves`.
