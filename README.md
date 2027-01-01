@@ -240,7 +240,7 @@ Mỗi Block card trong danh sách Block (chưa mở) có **preview nhanh** (`app
 
 ## Việc còn dang dở
 
-### Đợt rà game 2026-12-31 (nhánh `fix/game-audit-2026-12-31`, game v513, CHƯA lên web — chờ TJ)
+### Đợt rà game 2026-12-31 (nhánh `fix/game-audit-2026-12-31`, game v513, đã lên web 2027-01-01 theo lệnh TJ, còn phần chưa thử ghi bên dưới)
 - Đã thử trên giả lập Android, Chrome, WebKit; iPhone thật (2027-01-01, qua máy chủ giả): Dictation, Từ vựng, TOEIC Part 1 (màn câu hỏi), Barron, IELTS Reading/Listening, EA và Digital Marketing (màn đầu), TOEIC Speaking và Writing (chế độ lớp), hai máy cùng phòng (iPhone host, máy tính người chơi tiếng Trung). Đã sửa: bàn phím đóng khi bấm nút, Từ vựng nhảy khung (còn một hàng xê 4px), nút 📌 Quản trị đè nút của host ở Speaking/Writing, nhãn 🔊/âm lượng không đổi theo tiếng.
 - **Chưa thử trên iPhone:** các Part TOEIC khác, trả lời và xem đáp án trong các lớp, chấm bài AI, IELTS Speaking/Writing (chưa mở lớp), iPhone làm người chơi (mới làm host), giao diện 中文/Español (mới quét trên máy tính ở cỡ điện thoại), iPhone màn hẹp (≤420px).
 - **Còn thấy, chưa sửa:** (1) Writing: mở bàn phím thì hai từ bắt buộc cuộn khỏi màn; (2) khi chọn tiếng khác vẫn còn tiếng Việt ở khung chọn đề TOEIC của host, mẹo chiến thuật Speaking/Writing/IELTS và màn đầu EA/Digital Marketing; (3) một lần sau "Về chọn đề" thanh chọn game không hiện trên iPhone, thử lại hai lần trên iPhone và một lần trên máy tính (màn không cuộn được) đều hiện bình thường.
