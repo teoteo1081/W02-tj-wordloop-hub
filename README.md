@@ -241,8 +241,9 @@ Mỗi Block card trong danh sách Block (chưa mở) có **preview nhanh** (`app
 ## Việc còn dang dở
 
 ### Đợt rà game 2026-12-31 (nhánh `fix/game-audit-2026-12-31`, game v508, CHƯA lên web — chờ TJ)
-- Đã thử trên giả lập Android, Chrome, WebKit; iPhone thật (2027-01-01, qua máy chủ giả, game v512): Dictation (đã sửa bàn phím đóng khi bấm Gửi/Câu tiếp/Nghe/tốc độ/Gợi ý), Từ vựng (đã sửa nhảy khung khi hiện đáp án, còn một hàng xê 4px), TOEIC Part 1 (mới xem màn câu hỏi), Barron Words in Context, IELTS Reading và Listening (mở, vào làm bài), EA và Digital Marketing (chỉ màn đầu).
-- **Chưa thử trên iPhone:** Speaking/Writing, các Part TOEIC khác, làm và xem đáp án trong các lớp, giao diện tiếng khác, đồng bộ host ↔ người chơi hai máy. Chưa đo iPhone màn hẹp (≤420px) sau khi tăng chiều cao ô đáp án.
+- Đã thử trên giả lập Android, Chrome, WebKit; iPhone thật (2027-01-01, qua máy chủ giả): Dictation, Từ vựng, TOEIC Part 1 (màn câu hỏi), Barron, IELTS Reading/Listening, EA và Digital Marketing (màn đầu), TOEIC Speaking và Writing (chế độ lớp), hai máy cùng phòng (iPhone host, máy tính người chơi tiếng Trung). Đã sửa: bàn phím đóng khi bấm nút, Từ vựng nhảy khung (còn một hàng xê 4px), nút 📌 Quản trị đè nút của host ở Speaking/Writing, nhãn 🔊/âm lượng không đổi theo tiếng.
+- **Chưa thử trên iPhone:** các Part TOEIC khác, trả lời và xem đáp án trong các lớp, chấm bài AI, giao diện 中文/Español (mới quét trên máy tính ở cỡ điện thoại), iPhone màn hẹp (≤420px).
+- **Còn thấy, chưa sửa:** (1) Writing: mở bàn phím thì hai từ bắt buộc cuộn khỏi màn; (2) khung chọn đề TOEIC của host vẫn tiếng Việt khi chọn tiếng khác (theo quy ước khu host, nhưng chủ phòng riêng cũng thấy); (3) một lần sau "Về chọn đề" thanh chọn game không hiện trên iPhone, thử lại hai lần không lặp được.
 - Còn mắc: vào phòng khác trong cùng tab còn mở thẻ cũ; Android còn che một phần nút Nghe; vài chữ tiếng Việt ở khung TOEIC, mẹo chiến thuật, nhận xét AI, EA/DM học một mình.
 - Chờ TJ: EA/DM người cuối trả lời là chốt ngay (giữ hay chờ thêm).
 - Chưa đụng: chạy lại file SQL đổi ngôn ngữ mọi hồ sơ sang English; hai yêu cầu AI cùng lúc vượt hạn mức 3 Block/ngày; thiếu file SQL cho cột `rules` và bảng `vocab_saves`.
